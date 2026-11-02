@@ -25,10 +25,10 @@ The site serves three purposes: a freelancing showcase, a job-ready résumé, an
 | 13 | Testing | Jest setup and 19 tests | ✅ | |
 | 14 | Testing | Automated accessibility check | ✅ | `jest-axe`; can't check contrast |
 | 15 | SEO | Page metadata and social tags | ✅ | |
-| 16 | SEO | Favicon, sharing image, sitemap, `robots.txt` | ✅ | Uses `nishant-sooty.vercel.app`; not yet deployed |
+| 16 | SEO | Favicon, sharing image, sitemap, `robots.txt` | ✅ | Uses `nishant-sooty.vercel.app` |
 | 17 | Deploy | CI with GitHub Actions | ✅ | Written but hasn't run on GitHub yet |
-| 18 | Deploy | Hosting setup and preview deployment | ⏳ | Vercel preview builds; the live site goes up when PR #1 merges |
-| 19 | Final QA | Lighthouse and axe on the preview | 🔲 | Target 90+ |
+| 18 | Deploy | Hosting setup and preview deployment | ✅ | Live at `nishant-sooty.vercel.app` |
+| 19 | Final QA | Lighthouse and axe on the live site | ✅ | Mobile 95/100/100/100, desktop 100/100/100/100; no axe violations |
 | 20 | Final QA | Test on a real phone and gather feedback | 🔲 | |
 | 21 | Later | Analytics | ⏭️ | |
 | 22 | Later | Case studies and project filtering | ⏭️ | |
