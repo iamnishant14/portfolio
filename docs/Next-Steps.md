@@ -1,6 +1,6 @@
 # Next Steps for Publishing and Maintenance
 
-The site is live at <https://nishant-sooty.vercel.app>. The [launch plan](../doc/launch_plan.md) has the full details and decisions.
+The site is live at <https://iamnishant14.vercel.app>. The [launch plan](../doc/launch_plan.md) has the full details and decisions.
 
 ## 1. Test on a Real Phone
 Check navigation, the theme toggle, the contact form, and saving the résumé.

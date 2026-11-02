@@ -2,7 +2,7 @@
 
 Written 2026-11-02. This plan turns [`docs/Next-Steps.md`](../docs/Next-Steps.md) and the open items in the [implementation plan](../implementation_plan.md) into one ordered list.
 
-**Status:** The site is live at <https://nishant-sooty.vercel.app>. Phase 1 and tasks 2.1, 3.1 to 3.4 are done, and 3.6 is done except for the tag. Tasks 2.2, 2.3, 3.5, and 3.7 remain.
+**Status:** The site is live at <https://iamnishant14.vercel.app>. Phase 1 and tasks 2.1, 3.1 to 3.4 are done, and 3.6 is done except for the tag. Tasks 2.2, 2.3, 3.5, and 3.7 remain.
 
 Lighthouse scores on the live home page (performance, accessibility, best practices, SEO): mobile 95/100/100/100, desktop 100/100/100/100.
 
@@ -33,7 +33,7 @@ The table records what the first review of the CI workflow, `docs/`, license, an
 **Decided:**
 
 - **A:** MIT covers the whole repository, including the content in `app/data/`.
-- **B:** the site is hosted on Vercel at `nishant-sooty.vercel.app`, which Vercel assigned because `nishant.vercel.app` is taken.
+- **B:** the site is hosted on Vercel at `iamnishant14.vercel.app`, chosen to match the GitHub username.
 
 | # | Decision | Recommendation | Blocks |
 |---|----------|----------------|--------|

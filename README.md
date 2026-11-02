@@ -104,7 +104,7 @@ The site's public address is `siteUrl` in `app/data/config.ts`. Sharing images, 
 
 The build fetches fonts from Google Fonts, so the build machine needs internet access. The result is plain static files in `out/`.
 
-Vercel is connected to this repository. Each push to `main` updates `nishant-sooty.vercel.app`, and other branches get previews. The [deployment guide](docs/Deploy.md) has the settings.
+Vercel is connected to this repository. Each push to `main` updates `iamnishant14.vercel.app`, and other branches get previews. The [deployment guide](docs/Deploy.md) has the settings.
 
 ## Documentation
 
