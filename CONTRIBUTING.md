@@ -43,7 +43,7 @@ This runs **ESLint** with the configuration bundled by `eslint-config-next`.  Fi
 
 ## Branching strategy
 
-* All work should happen on a feature branch named descriptively, e.g. `feature/add-contact-form`.
+* All work should happen on a feature branch named descriptively, e.g. `feature/add-case-study`.
 * Keep the `main` branch clean – it should always be deployable.
 
 ## Pull requests
@@ -51,7 +51,7 @@ This runs **ESLint** with the configuration bundled by `eslint-config-next`.  Fi
 1. Push your branch to GitHub.
 2. Open a pull request against `main`.
 3. Provide a clear description of the change and any relevant context.
-4. The CI workflow will automatically run lint, tests, a build, and a type check.  Please ensure all checks pass.
+4. The CI workflow will automatically run lint, tests, a build, a type check, and browser checks.  Please ensure all checks pass.
 5. After review, the PR can be merged.
 
 ## Code style & conventions

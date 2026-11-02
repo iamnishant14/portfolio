@@ -12,7 +12,9 @@ On 2026-11-03 Nishant asked for every résumé detail to be shown and for softer
 
 - **Experience:** every bullet shows on screen; nothing is print-only. Technology Intern, Software Engineer, and Software Engineer II are one entry, because the résumé lists them as one role.
 - **Budgets:** the page may be 8,500 px tall at 375 px (it is 7,977 px), and the results table has 7 rows.
+- **Projects and skills:** there are five projects, and every résumé skill is listed.
 - **Motion:** each block reveals on its own, 90 ms apart, over 700 ms (fade) and 1,000 ms (movement). The hero and results now ease in on load, and the theme crossfade takes 450 ms.
+- **Status:** Step 0 is merged in PR #4. Steps 1–3 and Step 4's doc edits are on this branch and aren't merged. The real-people test in Step 4 hasn't been done.
 
 ## 1. Goal
 

@@ -1,6 +1,6 @@
 # Implementation Plan
 
-Last updated 2026-11-02. This plan replaces the original Vite plan and matches the code in the repository.
+Last updated 2026-11-03. This plan replaces the original Vite plan and matches the code on the `redesign-content-motion` branch, which isn't merged yet. The live site still runs the earlier design until it is.
 
 ## Overview
 
@@ -14,10 +14,12 @@ The site is a single-page portfolio and interactive résumé built with Next.js 
 | Page structure | One page with anchored sections | Recruiters and clients can scan everything without changing pages |
 | Content | TypeScript files in `app/data/` | Type-checked and simple for a small amount of content |
 | Styling | Tailwind CSS with CSS variable tokens | Light and dark themes share the same class names |
-| Theme | Dark by default, saved in `localStorage` | An inline script applies the saved theme before first paint |
-| Motion | CSS for the hero, Framer Motion elsewhere | The first screen doesn't wait for JavaScript, and animations respect reduced-motion settings |
+| Theme | Saved choice, then the visitor's system setting, then dark | An inline script applies it before first paint, so the wrong theme never flashes |
+| Motion | CSS, with one shared `IntersectionObserver` | Removes 38 KB of Framer Motion. Blocks reveal one at a time, 90 ms apart, with a 700 ms fade and 1,000 ms movement. Content is never hidden without JavaScript or with reduced motion on |
 | Résumé PDF | Browser print with a print stylesheet | Needs no separate file, and the private résumé PDF stays unpublished |
-| Contact | Formspree, falling back to the visitor's email app | The form still works before a form service is configured |
+| Contact | Visible email address and a copy button, with no form | Fewer steps for visitors, and no outside service |
+| Experience detail | Every résumé bullet is shown on screen and in print | Nishant asked for no position to be left empty |
+| Early job history | Technology Intern, Software Engineer, and Software Engineer II share one entry | The résumé lists all of that work under one role, so splitting it would mean guessing |
 | Section links | Plain `<a href="/#section">` anchors | Next's `Link` hash scrolling conflicted with CSS smooth scrolling |
 
 ## Files
@@ -31,28 +33,31 @@ The site is a single-page portfolio and interactive résumé built with Next.js 
 | `app/globals.css` | Color tokens, component classes, animation, print styles |
 | `app/types/index.ts` | Shared types |
 | `app/data/config.ts` | Identity, social links, navigation |
-| `app/data/experience.ts` | Impact metrics, roles, education, languages |
+| `app/data/experience.ts` | Measured results, roles, education, languages |
 | `app/data/projects.ts` | Projects |
 | `app/data/skills.ts` | Skill groups |
 | `app/hooks/useTheme.tsx` | Theme provider and hook |
 | `app/components/Header.tsx` | Sticky navigation, section tracking, theme toggle, mobile menu |
-| `app/components/Hero.tsx`, `ImpactPanel.tsx` | Introduction and measured results |
-| `app/components/Experience.tsx` | Role timeline |
-| `app/components/Projects.tsx`, `ProjectCard.tsx` | Project grid |
+| `app/components/Hero.tsx` | Introduction and main actions |
+| `app/components/ResultsLedger.tsx` | Measured results table |
+| `app/components/Experience.tsx` | Roles, with their results and skills |
+| `app/components/Projects.tsx`, `ProjectCard.tsx` | Five projects |
 | `app/components/Skills.tsx` | Skills, education, languages |
-| `app/components/Contact.tsx`, `ContactForm.tsx` | Contact details and form |
-| `app/components/Section.tsx`, `Reveal.tsx`, `MotionProvider.tsx` | Section layout and scroll animation |
+| `app/components/Contact.tsx`, `CopyEmail.tsx` | Contact details and copy button |
+| `app/components/Section.tsx`, `Reveal.tsx` | Section layout and scroll animation |
 | `app/components/SaveResumeButton.tsx` | Opens the print dialog |
 | `app/components/Footer.tsx` | Copyright and social links |
 | `__tests__/` | Jest tests |
+| `scripts/check-site.mjs` | Browser checks on the built site |
+| `scripts/make-og.mjs` | Generates the sharing image |
 
 ## Types
 
 Defined in `app/types/index.ts`:
 
 - `SiteConfig` and `NavLink`: identity and navigation
-- `ImpactMetric`: a result shown in the hero panel
-- `Role` and `Highlight`: experience entries
+- `ImpactMetric`: a row in the results table
+- `Role` and `Highlight`: experience entries, each with a list of skills
 - `Project`: project cards, with optional links
 - `SkillGroup`: named lists of skills
 
@@ -64,45 +69,58 @@ Defined in `app/types/index.ts`:
 | `react`, `react-dom` | ^19.3.1 | UI |
 | `tailwindcss` | ^3.3.0 | Styling |
 | `postcss`, `autoprefixer` | ^8.4.0, ^10.4.0 | CSS pipeline |
-| `framer-motion` | ^14.9.0 | Scroll and bar animation |
 | `react-icons` | ^5.7.0 | Icons |
 | `jest`, `jest-environment-jsdom` | ^29.7.0 | Tests |
 | `@testing-library/react`, `dom`, `jest-dom` | ^16.3.3, ^10.4.2, ^6.9.1 | Test utilities |
 | `jest-axe` | ^10.0.0 | Accessibility tests |
+| `playwright` | ^1.64.1 | Browser checks and the sharing image |
 | `eslint`, `eslint-config-next`, `eslint-config-prettier` | ^9.39.5, ^16.4.3, ^10.1.8 | Linting |
 
 ## Testing
 
-There are 19 tests, run with `npm test`:
+There are 28 tests, run with `npm test`:
 
 - **Accessibility:** axe finds no violations on the home and 404 pages, and detects a known violation
 - **Search engine files:** `robots.txt` and the sitemap use the site address
-- **Home page:** one main heading, a section for each nav link, every role, earlier job, degree, and award listed, no phone number published
+- **Home page:** one main heading, a section for each nav link, every role, earlier job, degree, award, and result listed, no empty role, every early job title present, no contact form, no phone number published
 - **Header:** links to every section
-- **Contact form:** success, failure with an email fallback, and spam field handling
+- **Copy email:** copying and its confirmation
+- **Reveal:** content on screen stays visible, and content below the screen waits
 - **Project card:** shows only the links a project has
-- **Theme:** dark default, saved theme kept under Strict Mode, toggle saves and applies
+- **Theme:** system setting on first visit, saved theme kept under Strict Mode, toggle saves and applies
+
+`npm run check:site` then checks the built site in a browser:
+
+| Check | Budget | Latest result |
+|-------|--------|---------------|
+| First-load JavaScript (Brotli) | 160 KB | 154 KB |
+| Page height at 375 px | 8,500 px | 7,977 px |
+| Printed résumé (A4) | 3 pages | 3 pages |
+| Last result on a 1440×900 screen | y=900 | y=898 |
+
+It also checks the first phone screen, the menu, section reveals, the theme button, sideways scrolling, and console errors. The latest mobile Lighthouse run scored 96/100/100/100.
 
 ## Remaining work
 
 ### Needs your input
 
-1. Add links and images for AI Desk and Feed K.
-2. Create a Formspree form and set `NEXT_PUBLIC_FORMSPREE_URL`.
+1. Review the `redesign-content-motion` preview and merge it. CI hasn't been confirmed on this branch.
+2. Add links and images for AI Desk and Feed K.
+3. Answer the open résumé questions: the Associate end date, and what the 97th percentile was for.
 
 ### To finish the launch
 
 The site is live. The [launch plan](doc/launch_plan.md) has the order and details.
 
-3. Test on a real phone.
+4. Test with 3–5 people on a phone, as in [Step 4 of the redesign spec](doc/redesign/spec.md#step-4-update-the-docs-and-test-on-real-people). Include a screen reader, Safari, and Firefox.
 
 ### Cleanup
 
-4. Move `components`, `data`, `hooks`, and `types` out of `app/`, leaving it for routes.
+5. Move `components`, `data`, `hooks`, and `types` out of `app/`, leaving it for routes.
 
 ### After launch
 
-5. Add privacy-friendly analytics for résumé saves and form submissions.
-6. Add case-study pages.
-7. Add a blog with `@next/mdx` when the first post is ready.
-8. Add project filtering if the list grows.
+6. Add privacy-friendly analytics for résumé saves and email copies.
+7. Add case-study pages.
+8. Add a blog with `@next/mdx` when the first post is ready.
+9. Add project filtering if the list grows well beyond five projects.

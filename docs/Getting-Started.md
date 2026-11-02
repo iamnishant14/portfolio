@@ -31,6 +31,14 @@ npm test
 ```
 All tests should pass, including the automated [accessibility checks](Accessibility.md).
 
+## Browser Checks
+```bash
+npm run build
+npx playwright install chromium
+npm run check:site
+```
+These check the built site in a real browser. To use installed Chrome instead, set `PW_CHANNEL=chrome`.
+
 ## Linting
 ```bash
 npm run lint

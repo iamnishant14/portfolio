@@ -1,10 +1,10 @@
 # Implementation Review
 
-First reviewed 2026-11-02 against the plans and `NishantResume.pdf`. Updated the same day after the fixes and redesign. The original findings are in the git history of this file.
+First reviewed 2026-11-02 against the plans and `NishantResume.pdf`. Updated the same day after the fixes and first redesign, and on 2026-11-03 for the second redesign. The original findings are in the git history of this file.
 
 ## Status
 
-**The site is live at <https://iamnishant14.vercel.app>.** `npm run build`, `npm run lint`, `npm test`, and `tsc` all pass, and `npm audit --omit=dev` reported no vulnerabilities when last run.
+**The site is live at <https://iamnishant14.vercel.app>.** `npm run build`, `npm run lint`, `npm test`, and `tsc` all pass, and `npm audit --omit=dev` reported no vulnerabilities when last run. The second redesign is on the `redesign-content-motion` branch with a working preview, and isn't merged yet.
 
 ## Decisions made
 
@@ -17,6 +17,11 @@ First reviewed 2026-11-02 against the plans and `NishantResume.pdf`. Updated the
 | Public details | Email and JPMorgan Chase figures stay on the site | Confirmed by Nishant; the internal project name stays out |
 | License | MIT for the whole repository, including the content in `app/data/` | Chosen by Nishant |
 | Job history | LinkedIn's dates, except the Associate end date stays Jan 2024 | The résumé PDF has older dates and should be updated to match |
+| Early roles | Technology Intern, Software Engineer, and Software Engineer II share one entry | The résumé has no separate details for them; nothing was invented |
+| Experience detail | Every résumé bullet shows on screen | Requested by Nishant; this replaced the print-only bullets in the spec and raised the phone page budget to 8,500 px |
+| Visual direction | "The Annual Report" | Confirmed by Nishant from the spec; the preview still needs review |
+| Contact form | Removed | Confirmed by Nishant; visitors use the email link or copy button |
+| Animation | CSS instead of Framer Motion | Saves 38 KB; softened on 2026-11-03 at Nishant's request |
 | Hosting | Vercel | Chosen by Nishant after Cloudflare's setup kept creating a Worker |
 | Site address | `iamnishant14.vercel.app` | Chosen by Nishant to match the GitHub username; a custom domain can replace it |
 
@@ -25,11 +30,14 @@ First reviewed 2026-11-02 against the plans and `NishantResume.pdf`. Updated the
 ### Needs your input
 
 - **Project links and images** for AI Desk and Feed K.
-- **Formspree URL.** Until it is set, the contact form opens the visitor's email app. A real submission is untested.
+- **Redesign preview.** Review it, confirm CI, and merge.
+- **Résumé questions.** The Associate end date, and what the 97th percentile was for.
+
+Formspree is dropped, because the redesign removes the form.
 
 ### To finish the launch
 
-- Test on a real phone.
+- Test on a real phone with 3–5 people.
 
 ### Lower priority
 
@@ -66,6 +74,7 @@ First reviewed 2026-11-02 against the plans and `NishantResume.pdf`. Updated the
 **Not run:**
 
 - A test on a physical phone, with a screen reader, or a full keyboard walkthrough
-- A real Formspree submission (the tests mock the request)
 
-Vercel's plan terms, Formspree's limit, and Plausible's pricing are from memory and should be confirmed on their sites.
+**Second redesign, on 2026-11-03:** lint, 28 tests, the type check, the build, and all 23 browser checks passed on a local build. One mobile Lighthouse run scored 96/100/100/100. Animation timing was sampled in Chrome, including a fix for blocks arriving together after a jump to a section. Nobody has judged the motion by eye, dark mode wasn't re-checked by eye, and axe wasn't re-run in a browser after the content was added. Safari and Firefox are also untested.
+
+Vercel's plan terms and Plausible's pricing are from memory and should be confirmed on their sites.
