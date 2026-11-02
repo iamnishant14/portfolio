@@ -76,7 +76,7 @@ See the [step tracker](step_tracker.md) for progress.
 
 ## 5. Deployment and hosting
 
-Cloudflare Pages is the default. Use the **Next.js (Static HTML Export)** preset, with `npm run build` as the build command and `out` as the output directory. The [README](../README.md#deployment) has the full steps.
+Cloudflare Pages is the default, and a GitHub Actions workflow handles deployments. The [deployment guide](../docs/Deploy.md) has the full steps.
 
 Vercel also works. Its free Hobby plan is, as far as I recall, for non-commercial use, so confirm its terms if the site promotes freelance work.
 

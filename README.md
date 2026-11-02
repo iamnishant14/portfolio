@@ -106,11 +106,7 @@ The build fetches fonts from Google Fonts, so the build machine needs internet a
 
 ### Cloudflare Pages (recommended)
 
-1. In the Cloudflare dashboard, create a Pages project and connect this GitHub repository.
-2. Choose the **Next.js (Static HTML Export)** framework preset.
-3. Set the build command to `npm run build` and the output directory to `out`.
-4. Name the project `nishant` to get `nishant.pages.dev`. If you get a different address, update `siteUrl` in `app/data/config.ts`.
-5. Add `NEXT_PUBLIC_FORMSPREE_URL` if you use Formspree, then deploy.
+The `Deploy` GitHub Actions workflow publishes pushes to `main` to `nishant.pages.dev`, and gives each pull request a preview. It needs a one-time setup of a Cloudflare project and two GitHub secrets, described in the [deployment guide](docs/Deploy.md).
 
 ### Vercel
 
