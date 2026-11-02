@@ -13,7 +13,7 @@ Commit all edits, push to GitHub, and open a PR to `main`.
 Check that the GitHub Actions workflow (`ci.yml`) passes on the PR. It runs on pull requests to `main` and pushes to `main`, not on other branch pushes.
 
 ## 4. Deploy a Preview
-Complete the one-time setup in the [deployment guide](Deploy.md), confirm the project gets the address `nishant.pages.dev`, and re-run the `Deploy` workflow on the PR.
+Complete the one-time setup in the [deployment guide](Deploy.md), and confirm the project gets the address `nishant.pages.dev`. Cloudflare then builds a preview of the PR's branch.
 
 ## 5. Run the Browser Checks
 Run Lighthouse and axe on the preview in both themes, and test on a real phone. See the [accessibility guide](Accessibility.md).

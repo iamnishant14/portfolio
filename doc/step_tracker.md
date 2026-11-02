@@ -27,7 +27,7 @@ The site serves three purposes: a freelancing showcase, a job-ready résumé, an
 | 15 | SEO | Page metadata and social tags | ✅ | |
 | 16 | SEO | Favicon, sharing image, sitemap, `robots.txt` | ✅ | Uses `nishant.pages.dev`; not yet deployed |
 | 17 | Deploy | CI with GitHub Actions | ✅ | Written but hasn't run on GitHub yet |
-| 18 | Deploy | Hosting setup and preview deployment | ⏳ | `Deploy` workflow written but hasn't run; needs a Cloudflare project and GitHub secrets |
+| 18 | Deploy | Hosting setup and preview deployment | ⏳ | Needs a Cloudflare Pages project connected to GitHub |
 | 19 | Final QA | Lighthouse and axe on the preview | 🔲 | Target 90+ |
 | 20 | Final QA | Test on a real phone and gather feedback | 🔲 | |
 | 21 | Later | Analytics | ⏭️ | |

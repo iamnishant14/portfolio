@@ -106,7 +106,7 @@ The build fetches fonts from Google Fonts, so the build machine needs internet a
 
 ### Cloudflare Pages (recommended)
 
-The `Deploy` GitHub Actions workflow publishes pushes to `main` to `nishant.pages.dev`, and gives each pull request a preview. It needs a one-time setup of a Cloudflare project and two GitHub secrets, described in the [deployment guide](docs/Deploy.md).
+Cloudflare Pages is connected to this repository. Each push to `main` updates `nishant.pages.dev`, and other branches get previews. The [deployment guide](docs/Deploy.md) has the one-time setup.
 
 ### Vercel
 
