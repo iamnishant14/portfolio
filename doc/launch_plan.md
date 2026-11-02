@@ -2,7 +2,7 @@
 
 Written 2026-11-02. This plan turns [`docs/Next-Steps.md`](../docs/Next-Steps.md) and the open items in the [implementation plan](../implementation_plan.md) into one ordered list.
 
-**Status:** The site is live at <https://iamnishant14.vercel.app>. Phase 1 and tasks 2.1, 3.1 to 3.4 are done, and 3.6 is done except for the tag. Tasks 2.2, 2.3, 3.5, and 3.7 remain.
+**Status:** The site is live at <https://iamnishant14.vercel.app>. Phase 1 and tasks 2.1, 3.1 to 3.4 are done, and 3.6 is done, with `v0.1.0` tagged, except for adding the release to `CHANGELOG.md`. Tasks 2.2, 3.5, and 3.7 remain, and 2.3 is dropped because the redesign removes the form. The redesign itself is on the `redesign-content-motion` branch, awaiting review; [its spec](redesign/spec.md) has the details.
 
 Lighthouse scores on the live home page (performance, accessibility, best practices, SEO): mobile 95/100/100/100, desktop 100/100/100/100.
 
@@ -34,11 +34,11 @@ The table records what the first review of the CI workflow, `docs/`, license, an
 
 - **A:** MIT covers the whole repository, including the content in `app/data/`.
 - **B:** the site is hosted on Vercel at `iamnishant14.vercel.app`, chosen to match the GitHub username.
+- **D:** no form. The redesign removes it, so Formspree isn't needed.
 
 | # | Decision | Recommendation | Blocks |
 |---|----------|----------------|--------|
 | C | Links and images for AI Desk and Feed K | Provide whatever exists; cards without them still work | 2.2 |
-| D | Formspree form URL | Create a free form, or stay with the email fallback for launch | 2.3 |
 | E | Add a contributing link to the footer (Next-Steps step 9)? | README only; the footer is seen by recruiters and clients | 1.5 |
 | F | Add `husky` commit hooks (Next-Steps step 6)? | Skip them; CI already runs the same checks | 1.6 |
 
@@ -64,7 +64,7 @@ None of this needs outside accounts.
 |---|------|-------|-----------|
 | 2.1 | Add `app/robots.ts` and `app/sitemap.ts`, built from the site address. | `app/` | `out/robots.txt` and `out/sitemap.xml` contain the real address |
 | 2.2 | Add project links, plus an optional `image` field shown on project cards. | `app/types/index.ts`, `app/data/projects.ts`, `app/components/ProjectCard.tsx`, `public/`, `__tests__/` | Cards display correctly with and without an image at desktop and 375 px widths, and in print |
-| 2.3 | Connect Formspree. | `.env.local`, hosting settings | A real message arrives in your inbox |
+| 2.3 | Dropped: connect Formspree. | None | The redesign removes the form |
 
 ## Phase 3: Ship
 
@@ -76,7 +76,7 @@ Steps 3.1, 3.3, and 3.6 change things outside this machine, so each needs your g
 | 3.2 | Check CI on the PR. This is the first real run of the workflow. | All steps pass |
 | 3.3 | Check that Vercel builds a preview of the branch. The [deployment guide](../docs/Deploy.md) has the settings. | The preview address loads when signed in to Vercel |
 | 3.4 | Run Lighthouse and axe in a browser on the preview, including contrast in both themes, and fix what they find. | Scores are 90+ with no serious axe issues, and `docs/Accessibility.md` reports the results |
-| 3.5 | Test on a real phone: navigation, theme, form, and résumé save. | No blocking issues |
+| 3.5 | Test on a real phone: navigation, theme, transitions, copying the email, and résumé save. | No blocking issues |
 | 3.6 | Merge the PR, go live, tag `v0.1.0` on the merged commit, and add the release to `CHANGELOG.md`. | The live site matches the tag |
 | 3.7 | Add a CI status badge to the README. | The badge shows the status of `main` |
 
@@ -84,8 +84,8 @@ Steps 3.1, 3.3, and 3.6 change things outside this machine, so each needs your g
 
 These stay out of the first release, in this order:
 
-1. Analytics for résumé saves and form submissions, using a free privacy-friendly option to keep the $0 budget.
+1. Analytics for résumé saves and email copies, using a free privacy-friendly option to keep the $0 budget.
 2. Case-study pages, starting with AI Desk.
 3. A blog with `@next/mdx`, when the first post is ready.
-4. Project filtering, if the list grows well beyond three projects.
+4. Project filtering, if the list grows well beyond five projects.
 5. Moving `components`, `data`, `hooks`, and `types` out of `app/`, and merging `doc/` into `docs/`. Neither affects visitors, so both can wait.

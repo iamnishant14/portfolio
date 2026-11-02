@@ -17,8 +17,6 @@ The Vercel project `nishant` is connected to the GitHub repository and builds th
 * **Node.js version:** 24.x
 * **Deployment protection:** Vercel Authentication for previews only, so the live site stays public
 
-If you use Formspree, add `NEXT_PUBLIC_FORMSPREE_URL` under **Settings → Environment Variables**, then redeploy.
-
 ### Changing the address
 
 If you change the site's address or add a custom domain, update `siteUrl` in `app/data/config.ts`. Sharing images, `robots.txt`, and `sitemap.xml` all use it.

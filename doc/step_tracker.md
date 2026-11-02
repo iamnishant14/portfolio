@@ -1,6 +1,6 @@
 # Portfolio Implementation Tracker
 
-Last updated 2026-11-02. The original October dates have passed, and new target dates haven't been set.
+Last updated 2026-11-03. The original October dates have passed, and new target dates haven't been set.
 
 The site serves three purposes: a freelancing showcase, a job-ready résumé, and a personal brand.
 
@@ -13,16 +13,16 @@ The site serves three purposes: a freelancing showcase, a job-ready résumé, an
 | 1 | Scaffold | Set up Next.js, TypeScript, and Tailwind | ✅ | Replaced the original Vite setup |
 | 2 | Scaffold | Upgrade to Next.js 16 and React 19 | ✅ | Production audit is clean |
 | 3 | Layout | Header, footer, and page layout | ✅ | Includes a mobile menu and section tracking |
-| 4 | Design | Theme tokens, dark and light modes, fonts | ✅ | Dark by default |
+| 4 | Design | Theme tokens, dark and light modes, fonts | ✅ | Follows the system setting, then dark, on the redesign branch |
 | 5 | Content | Load résumé details into data files | ✅ | Internal project name left out |
-| 6 | Résumé | Hero, impact panel, experience timeline | ✅ | |
+| 6 | Résumé | Hero, results table, experience | ✅ | Results table is on the redesign branch |
 | 7 | Résumé | Skills, education, languages | ✅ | Charts replaced by grouped skills |
 | 8 | Résumé | Save as PDF | ✅ | Print stylesheet, no phone number |
-| 9 | Projects | Project cards | ✅ | |
+| 9 | Projects | Project list | ✅ | Five projects on the redesign branch |
 | 10 | Projects | Add links and images | ⏳ | AI Desk and Feed K |
-| 11 | Contact | Form with labels, validation, and spam field | ✅ | Falls back to the visitor's email app |
-| 12 | Contact | Connect Formspree | ⏳ | Needs a form URL; real submission untested |
-| 13 | Testing | Jest setup and 19 tests | ✅ | |
+| 11 | Contact | Form with labels, validation, and spam field | ❌ | Removed by the redesign; replaced by a copy email button |
+| 12 | Contact | Connect Formspree | ❌ | Dropped with the form |
+| 13 | Testing | Jest setup and tests | ✅ | 28 tests on the redesign branch |
 | 14 | Testing | Automated accessibility check | ✅ | `jest-axe`; can't check contrast |
 | 15 | SEO | Page metadata and social tags | ✅ | |
 | 16 | SEO | Favicon, sharing image, sitemap, `robots.txt` | ✅ | Uses `iamnishant14.vercel.app` |
@@ -35,3 +35,9 @@ The site serves three purposes: a freelancing showcase, a job-ready résumé, an
 | 23 | Later | Blog | ⏭️ | Using `@next/mdx` |
 | 24 | Dropped | Contentlayer | ❌ | No longer maintained |
 | 25 | Dropped | Radial skill charts | ❌ | Replaced by grouped skills |
+| 26 | Redesign | Research and implementation spec | ✅ | Merged in PR #4 |
+| 27 | Redesign | Browser checks, easier access, CSS motion, new look | ⏳ | On `redesign-content-motion`; preview ready, not merged |
+| 28 | Redesign | Every résumé detail per role, more projects and skills | ⏳ | Same branch; early roles share one entry |
+| 29 | Redesign | Soft, staggered transitions | ⏳ | Same branch; needs a review by eye |
+| 30 | Redesign | Update the docs | ⏳ | Same branch |
+| 31 | Redesign | Test with 3–5 people, a screen reader, Safari, and Firefox | 🔲 | Step 4 of the spec |

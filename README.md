@@ -8,9 +8,9 @@ Personal portfolio and interactive résumé for Nishant, Technical Team Lead. It
 |-------|------------|
 | Framework | Next.js 16 (App Router, static export), React 19, TypeScript |
 | Styling | Tailwind CSS 3 with CSS variable color tokens |
-| Animation | Framer Motion and CSS |
+| Animation | CSS, with one shared `IntersectionObserver` for scroll reveals |
 | Icons | React Icons |
-| Testing | Jest and React Testing Library |
+| Testing | Jest and React Testing Library, plus Playwright checks on the built site |
 | Linting | ESLint 9 with `eslint-config-next` |
 
 ## Getting Started
@@ -41,6 +41,8 @@ Open your browser at `http://localhost:3000`.
 | `npm run preview` | Serves `out/` locally (run `npm run build` first) |
 | `npm run lint` | Runs ESLint |
 | `npm test` | Runs the Jest tests, including accessibility checks |
+| `npm run check:site` | Checks the built site in a browser: page size, first screen, menu, motion, theme, and printed pages (run `npm run build` first) |
+| `npm run make:og` | Regenerates the social sharing image |
 
 `next start` is not available because the site is a static export.
 
@@ -61,6 +63,7 @@ portfolio/
 ├── doc/               # Planning, progress, and review documents
 ├── docs/              # How-to guides
 ├── public/            # Favicon and social sharing image
+├── scripts/           # Browser checks and sharing image generator
 ├── next.config.js     # Static export settings
 └── tailwind.config.ts # Theme tokens and fonts
 ```
@@ -72,23 +75,19 @@ All text lives in `app/data/`:
 | File | Content |
 |------|---------|
 | `config.ts` | Name, role, headline, summary, email, site address, social links, navigation |
-| `experience.ts` | Impact metrics, company, roles, earlier work, education, awards, languages |
+| `experience.ts` | Measured results, company, roles, earlier work, education, awards, languages |
 | `projects.ts` | Projects, including optional `liveDemo` and `repo` links |
 | `skills.ts` | Skill groups |
 
-The impact bars use `remaining`, the percentage of the original value left after the improvement. For example, a 60% reduction has `remaining: 40`.
+The [Content Guide](docs/Content-Guide.md) explains how to edit roles, results, and projects.
 
-## Contact form
+## Contact
 
-The form sends through [Formspree](https://formspree.io) when `NEXT_PUBLIC_FORMSPREE_URL` is set. Without it, submitting opens the visitor's email app with the message filled in.
+The site has no form. Visitors can use the email link or copy the address with **Copy email**.
 
-To set it locally, copy the example file and add your form URL:
+## Motion
 
-```bash
-cp .env.example .env.local
-```
-
-Set the same variable on your hosting provider. It is read at build time, so rebuild after changing it.
+Blocks below the screen fade in as they're reached, 90 ms apart, and the top of the page eases in on load. Content stays visible if JavaScript fails, and visitors who turn off animation see everything instantly.
 
 ## Site address
 

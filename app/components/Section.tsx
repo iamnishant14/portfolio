@@ -10,14 +10,14 @@ interface SectionProps {
 export default function Section({ id, label, title, children }: SectionProps) {
   return (
     <section id={id} className="border-t border-line">
-      <div className="mx-auto max-w-page px-5 py-16 md:px-8 md:py-24">
+      <div className="section-inner mx-auto max-w-page px-5 py-14 md:px-8 md:py-20">
         <Reveal>
           <p className="label-mono">{label}</p>
-          <h2 className="mt-3 max-w-3xl text-balance font-display text-3xl font-semibold tracking-tight md:text-5xl">
+          <h2 className="section-title mt-3 max-w-3xl text-balance font-display text-3xl font-medium tracking-tight md:text-5xl">
             {title}
           </h2>
         </Reveal>
-        <div className="mt-10 md:mt-14">{children}</div>
+        <div className="section-body mt-8 md:mt-12">{children}</div>
       </div>
     </section>
   )

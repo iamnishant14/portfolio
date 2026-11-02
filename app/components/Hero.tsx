@@ -1,34 +1,28 @@
-import { FaArrowDown, FaMapMarkerAlt } from 'react-icons/fa'
+import { FaEnvelope } from 'react-icons/fa'
 import { config } from '@/data/config'
-import ImpactPanel from './ImpactPanel'
+import { company } from '@/data/experience'
 import SaveResumeButton from './SaveResumeButton'
 
 export default function Hero() {
   return (
-    <section className="relative overflow-hidden">
-      <div className="hero-grid absolute inset-0" aria-hidden />
-      <div className="relative mx-auto grid max-w-page items-center gap-12 px-5 py-14 md:px-8 md:py-24 lg:grid-cols-[1.25fr_1fr] lg:gap-16">
-        <div className="rise">
-          <p className="font-mono text-sm text-accent">{config.role}</p>
-          <h1 className="mt-4 font-display text-5xl font-bold leading-[1.02] tracking-tight md:text-7xl">
-            {config.name}
-          </h1>
-          <p className="mt-6 max-w-xl text-xl leading-snug md:text-2xl">{config.headline}</p>
-          <p className="mt-4 max-w-xl leading-relaxed text-muted">{config.summary}</p>
-          <p className="mt-5 flex items-center gap-2 text-sm text-muted">
-            <FaMapMarkerAlt aria-hidden className="text-accent" />
-            {config.location}
-          </p>
-          <div className="no-print mt-8 flex flex-wrap gap-3">
-            <a href="#experience" className="btn-primary">
-              See my work
-              <FaArrowDown aria-hidden />
-            </a>
-            <SaveResumeButton />
-          </div>
-        </div>
-        <div className="rise [animation-delay:120ms]">
-          <ImpactPanel />
+    <section>
+      <div className="mx-auto max-w-page px-5 pb-8 pt-8 md:px-8 md:pb-12 md:pt-12">
+        <p className="settle font-mono text-sm leading-relaxed text-muted">
+          {config.role} · <span className="text-ink">{company.name}</span> · 8+ years · {config.location}
+        </p>
+        <h1 className="settle [--settle-delay:70ms] hero-title mt-4 max-w-5xl text-balance font-display font-normal tracking-tight">
+          {config.name} {config.headline}
+        </h1>
+        <p className="settle [--settle-delay:140ms] mt-4 max-w-3xl leading-relaxed text-muted">{config.summary}</p>
+        <div className="settle [--settle-delay:210ms] no-print mt-6 flex flex-wrap items-center gap-3">
+          <SaveResumeButton />
+          <a href={`mailto:${config.email}`} className="btn-ghost">
+            <FaEnvelope aria-hidden />
+            Email me
+          </a>
+          <a href="#projects" className="px-2 py-3 text-sm font-medium text-accent hover:underline">
+            See projects
+          </a>
         </div>
       </div>
     </section>
