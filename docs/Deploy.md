@@ -8,7 +8,7 @@ The Vercel project `nishant` is connected to the GitHub repository and builds th
 
 | Event | Result |
 |-------|--------|
-| Push to `main` | Updates the live site at `nishant-sooty.vercel.app` |
+| Push to `main` | Updates the live site at `iamnishant14.vercel.app` |
 | Push to any other branch | Deploys a preview, which requires signing in to Vercel to view |
 
 ### Project settings

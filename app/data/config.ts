@@ -8,7 +8,7 @@ export const config: SiteConfig = {
   summary:
     'Technical Team Lead with 8+ years in software engineering, specializing in full-stack platforms, performance optimization, and AI-powered tooling.',
   email: 'nishantnks@hotmail.com',
-  siteUrl: process.env.NEXT_PUBLIC_SITE_URL || 'https://nishant-sooty.vercel.app',
+  siteUrl: process.env.NEXT_PUBLIC_SITE_URL || 'https://iamnishant14.vercel.app',
   social: [
     { label: 'LinkedIn', href: 'https://www.linkedin.com/in/iamnishant14/' },
     { label: 'GitHub', href: 'https://github.com/iamnishant14' },

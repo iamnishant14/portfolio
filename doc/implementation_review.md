@@ -4,7 +4,7 @@ First reviewed 2026-11-02 against the plans and `NishantResume.pdf`. Updated the
 
 ## Status
 
-**The site is live at <https://nishant-sooty.vercel.app>.** `npm run build`, `npm run lint`, `npm test`, and `tsc` all pass, and `npm audit --omit=dev` reported no vulnerabilities when last run.
+**The site is live at <https://iamnishant14.vercel.app>.** `npm run build`, `npm run lint`, `npm test`, and `tsc` all pass, and `npm audit --omit=dev` reported no vulnerabilities when last run.
 
 ## Decisions made
 
@@ -18,7 +18,7 @@ First reviewed 2026-11-02 against the plans and `NishantResume.pdf`. Updated the
 | License | MIT for the whole repository, including the content in `app/data/` | Chosen by Nishant |
 | Job history | LinkedIn's dates, except the Associate end date stays Jan 2024 | The résumé PDF has older dates and should be updated to match |
 | Hosting | Vercel | Chosen by Nishant after Cloudflare's setup kept creating a Worker |
-| Site address | `nishant-sooty.vercel.app` | Assigned by Vercel because `nishant.vercel.app` is taken; a custom domain can replace it |
+| Site address | `iamnishant14.vercel.app` | Chosen by Nishant to match the GitHub username; a custom domain can replace it |
 
 ## Open items
 
