@@ -5,10 +5,10 @@ All notable changes to this project are documented in this file. Each release is
 ## [Unreleased]
 - Added MIT license.
 - Added a GitHub Actions CI workflow for lint, tests, build, and type check.
-- Documented deployment through Cloudflare Pages' GitHub connection.
+- Set up deployment through Vercel's GitHub connection.
 - Updated job history from LinkedIn, and added earlier work, a BCA, and a Recognition card.
 - Added a favicon and a social sharing image.
-- Set the site's public address to `nishant.pages.dev`, with `NEXT_PUBLIC_SITE_URL` to override it.
+- Set the site's public address to `nishant-sooty.vercel.app`, with `NEXT_PUBLIC_SITE_URL` to override it.
 - Added `robots.txt` and `sitemap.xml`.
 - Added automated accessibility tests with `jest-axe`.
 - Fixed invalid description list markup in the Skills section.

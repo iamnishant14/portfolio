@@ -17,7 +17,8 @@ First reviewed 2026-11-02 against the plans and `NishantResume.pdf`. Updated the
 | Public details | Email and JPMorgan Chase figures stay on the site | Confirmed by Nishant; the internal project name stays out |
 | License | MIT for the whole repository, including the content in `app/data/` | Chosen by Nishant |
 | Job history | LinkedIn's dates, except the Associate end date stays Jan 2024 | The résumé PDF has older dates and should be updated to match |
-| Site address | `nishant.pages.dev` | Chosen by Nishant; availability is confirmed when the Cloudflare project is created |
+| Hosting | Vercel | Chosen by Nishant after Cloudflare's setup kept creating a Worker |
+| Site address | `nishant-sooty.vercel.app` | Assigned by Vercel because `nishant.vercel.app` is taken; a custom domain can replace it |
 
 ## Open items
 

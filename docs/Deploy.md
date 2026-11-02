@@ -2,35 +2,35 @@
 
 The portfolio is a **static Next.js export**.  After building it produces a set of plain HTML/CSS/JS files that can be served from any static hosting provider.
 
-## Cloudflare Pages (recommended)
+## Vercel
 
-Cloudflare Pages is connected to the GitHub repository and builds the site itself:
+The Vercel project `nishant` is connected to the GitHub repository and builds the site itself:
 
 | Event | Result |
 |-------|--------|
-| Push to `main` | Updates the live site at `nishant.pages.dev` |
-| Push to any other branch | Deploys a preview, shown in the project's **Deployments** list |
+| Push to `main` | Updates the live site at `nishant-sooty.vercel.app` |
+| Push to any other branch | Deploys a preview, which requires signing in to Vercel to view |
 
-### One-time setup
+### Project settings
 
-1. In the Cloudflare dashboard, go to **Workers & Pages → Create application**, and open the **Pages** tab. The Workers options run `npx wrangler deploy`, which doesn't suit this site.
-2. Choose **Import an existing Git repository**, and select this repository.
-3. Name the project `nishant` to get `nishant.pages.dev`. If you get a different address, update `siteUrl` in `app/data/config.ts`.
-4. Set the production branch to `main`, and use these build settings:
-   * **Framework preset:** Next.js (Static HTML Export)
-   * **Build command:** `npm run build`
-   * **Build output directory:** `out`
-5. Add these environment variables:
-   * `NODE_VERSION`: `20`
-   * `NEXT_PUBLIC_FORMSPREE_URL`: your form URL, if you use Formspree
-6. Save and deploy.
+* **Framework preset:** Next.js
+* **Node.js version:** 20.x
+* **Deployment protection:** Vercel Authentication for previews only, so the live site stays public
+
+If you use Formspree, add `NEXT_PUBLIC_FORMSPREE_URL` under **Settings → Environment Variables**, then redeploy.
+
+### Changing the address
+
+If you change the site's address or add a custom domain, update `siteUrl` in `app/data/config.ts`. Sharing images, `robots.txt`, and `sitemap.xml` all use it.
 
 ### Tests and deployment
 
-Cloudflare's build doesn't run the tests, and it deploys even if CI fails. Merge to `main` through pull requests, after CI passes.
+Vercel's build doesn't run the tests, and it deploys even if CI fails. Merge to `main` through pull requests, after CI passes.
 
-## Vercel
-1. Import the repo at <https://vercel.com>.
-2. Vercel auto‑detects the Next.js static export. Set the build command to `npm run build` and the output directory to `out`.
-3. Set `NEXT_PUBLIC_SITE_URL` to the Vercel address, and add `NEXT_PUBLIC_FORMSPREE_URL` if required.
-4. Deploy.
+### Plan terms
+
+The project is on Vercel's free Hobby plan, which is limited to non-commercial use. Check [Vercel's terms](https://vercel.com/legal/terms) before promoting paid freelance work on the site.
+
+## Other hosts
+
+Build with `npm run build`, then serve the `out/` directory from any static host, and set `NEXT_PUBLIC_SITE_URL` to that host's address.

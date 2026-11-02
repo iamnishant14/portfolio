@@ -35,7 +35,7 @@ Last updated 2026-11-02. See the [implementation plan](../implementation_plan.md
 | Content | TypeScript data files, with `@next/mdx` when the blog ships | Simple and type-checked |
 | SEO | Next.js Metadata API | Built in |
 | Analytics | To be chosen, with a privacy-friendly option preferred | Must fit the budget below |
-| Deployment | Cloudflare Pages | Free static hosting |
+| Deployment | Vercel | Free static hosting, deploys from GitHub |
 | Testing | Jest and React Testing Library | Installed and configured |
 | CI | GitHub Actions | Not added yet |
 
@@ -76,16 +76,16 @@ See the [step tracker](step_tracker.md) for progress.
 
 ## 5. Deployment and hosting
 
-Cloudflare Pages is the default. It's connected to the GitHub repository and deploys each push to `main`. The [deployment guide](../docs/Deploy.md) has the full steps.
+Vercel is connected to the GitHub repository and deploys each push to `main`. The [deployment guide](../docs/Deploy.md) has the settings.
 
-Vercel also works. Its free Hobby plan is, as far as I recall, for non-commercial use, so confirm its terms if the site promotes freelance work.
+Its free Hobby plan is, as far as I recall, for non-commercial use, so confirm its terms if the site promotes freelance work.
 
 ## 6. Costs
 
 | Item | Cost |
 |------|------|
 | GitHub repository and Actions | Free for this size of project |
-| Cloudflare Pages | Free tier |
+| Vercel | Free Hobby plan |
 | Formspree | Free tier, about 50 messages a month (confirm the current limit) |
 | Analytics | Free option to be chosen; Plausible's hosted plan is paid |
 | Custom domain | Optional, paid separately |

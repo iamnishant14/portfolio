@@ -31,7 +31,7 @@ The table records what the first review of the CI workflow, `docs/`, license, an
 **Decided:**
 
 - **A:** MIT covers the whole repository, including the content in `app/data/`.
-- **B:** the site address is `nishant.pages.dev`. Cloudflare confirms whether it's available when the project is created.
+- **B:** the site is hosted on Vercel at `nishant-sooty.vercel.app`, which Vercel assigned because `nishant.vercel.app` is taken.
 
 | # | Decision | Recommendation | Blocks |
 |---|----------|----------------|--------|
@@ -72,7 +72,7 @@ Steps 3.1, 3.3, and 3.6 change things outside this machine, so each needs your g
 |---|------|-----------|
 | 3.1 | Push the branch and open a PR to `main`. The `gh` command isn't installed here, so use the app's PR button or GitHub. | The PR is open |
 | 3.2 | Check CI on the PR. This is the first real run of the workflow. | All steps pass |
-| 3.3 | Create the Cloudflare Pages project connected to GitHub, using the [deployment guide](../docs/Deploy.md). The account setup is a dashboard step for you. | The preview address loads |
+| 3.3 | Check that Vercel builds a preview of the branch. The [deployment guide](../docs/Deploy.md) has the settings. | The preview address loads when signed in to Vercel |
 | 3.4 | Run Lighthouse and axe in a browser on the preview, including contrast in both themes, and fix what they find. | Scores are 90+ with no serious axe issues, and `docs/Accessibility.md` reports the results |
 | 3.5 | Test on a real phone: navigation, theme, form, and résumé save. | No blocking issues |
 | 3.6 | Merge the PR, go live, tag `v0.1.0` on the merged commit, and add the release to `CHANGELOG.md`. | The live site matches the tag |

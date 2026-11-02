@@ -104,13 +104,7 @@ The site's public address is `siteUrl` in `app/data/config.ts`. Sharing images, 
 
 The build fetches fonts from Google Fonts, so the build machine needs internet access. The result is plain static files in `out/`.
 
-### Cloudflare Pages (recommended)
-
-Cloudflare Pages is connected to this repository. Each push to `main` updates `nishant.pages.dev`, and other branches get previews. The [deployment guide](docs/Deploy.md) has the one-time setup.
-
-### Vercel
-
-Import the repository at <https://vercel.com>. Vercel detects Next.js and its static export. Check that its plan terms fit your use if the site promotes paid freelance work.
+Vercel is connected to this repository. Each push to `main` updates `nishant-sooty.vercel.app`, and other branches get previews. The [deployment guide](docs/Deploy.md) has the settings.
 
 ## Documentation
 
