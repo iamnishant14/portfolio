@@ -1,4 +1,4 @@
-import { education, languages } from '@/data/experience'
+import { awards, education, languages } from '@/data/experience'
 import { skillGroups } from '@/data/skills'
 import Reveal from './Reveal'
 import Section from './Section'
@@ -23,14 +23,20 @@ export default function Skills() {
         ))}
       </dl>
 
-      <div className="mt-10 grid gap-5 md:grid-cols-2">
+      <div className="mt-10 grid gap-5 md:grid-cols-3">
         <Reveal className="h-full">
           <div className="h-full rounded-2xl border border-line bg-surface p-6">
             <h3 className="label-mono">Education</h3>
-            <p className="mt-3 font-display text-lg font-semibold">{education.degree}</p>
-            <p className="mt-1 text-muted">
-              {education.school} · {education.period}
-            </p>
+            <ul className="mt-3 space-y-4">
+              {education.map((item) => (
+                <li key={item.degree}>
+                  <p className="font-display text-lg font-semibold">{item.degree}</p>
+                  <p className="mt-1 text-muted">
+                    {item.school} · {item.period}
+                  </p>
+                </li>
+              ))}
+            </ul>
           </div>
         </Reveal>
         <Reveal delay={0.08} className="h-full">
@@ -41,6 +47,18 @@ export default function Skills() {
                 <li key={language.name}>
                   <span className="font-display text-lg font-semibold">{language.name}</span>
                   <span className="text-muted"> · {language.level}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </Reveal>
+        <Reveal delay={0.16} className="h-full">
+          <div className="h-full rounded-2xl border border-line bg-surface p-6">
+            <h3 className="label-mono">Recognition</h3>
+            <ul className="mt-3 space-y-1">
+              {awards.map((award) => (
+                <li key={award} className="font-display text-lg font-semibold">
+                  {award}
                 </li>
               ))}
             </ul>

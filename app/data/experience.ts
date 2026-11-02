@@ -1,4 +1,4 @@
-import type { ImpactMetric, Role } from "@/types";
+import type { EarlierRole, Education, ImpactMetric, Role } from "@/types";
 
 export const company = {
   name: 'JPMorgan Chase & Co.',
@@ -70,20 +70,55 @@ export const roles: Role[] = [
   },
   {
     title: 'Software Engineer II',
-    period: 'Jan 2018 – Jan 2021',
+    period: 'Jan 2020 – Jan 2021',
     summary: 'Built the first capacity management tool and its delivery pipeline.',
     highlights: [
       { metric: '10 h → 20 min', text: 'Reduced the runtime of legacy capacity management scripts.' },
       { text: 'Developed Capacity Management Tool v1 in Core Python, with intensive CI/CD, for capacity analysis and failover scenarios across several locations.' },
     ],
   },
+  {
+    title: 'Software Engineer',
+    period: 'Jul 2018 – Jan 2020',
+    highlights: [],
+  },
+  {
+    title: 'Technology Intern',
+    period: 'Jan 2018 – Jul 2018',
+    summary: 'Mumbai, India.',
+    highlights: [],
+  },
 ]
 
-export const education = {
-  degree: 'Master of Computer Applications (MCA)',
-  school: 'National Institute of Technology Durgapur',
-  period: '2015 – 2018',
-}
+export const earlierRoles: EarlierRole[] = [
+  {
+    title: 'Android SDK Developer',
+    company: 'GPSDesk Infotech Pvt. Ltd.',
+    period: 'May 2017 – Jul 2017',
+    description: 'Built an Android SDK for an analytics app from scratch, with strict design constraints and a modular structure.',
+  },
+  {
+    title: 'Android Developer',
+    company: 'TruCar.in',
+    period: 'Mar 2017 – Apr 2017',
+    description: 'Developed and enhanced the company’s Android app.',
+  },
+]
+
+export const education: Education[] = [
+  {
+    degree: 'Master of Computer Applications (MCA)',
+    school: 'National Institute of Technology Durgapur',
+    period: '2015 – 2018',
+  },
+  {
+    degree: 'Bachelor of Computer Applications (BCA)',
+    school: 'Birla Institute of Technology',
+    period: '2012 – 2015',
+  },
+]
+
+export const awards = ['97th percentile in Algorithms']
 
 export const languages = [
   { name: 'English', level: 'Proficient' },

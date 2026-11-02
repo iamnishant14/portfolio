@@ -31,8 +31,21 @@ export interface Highlight {
 export interface Role {
   title: string;
   period: string;
-  summary: string;
+  summary?: string;
   highlights: Highlight[];
+}
+
+export interface EarlierRole {
+  title: string;
+  company: string;
+  period: string;
+  description: string;
+}
+
+export interface Education {
+  degree: string;
+  school: string;
+  period: string;
 }
 
 export interface Project {

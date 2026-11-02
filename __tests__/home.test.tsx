@@ -3,7 +3,7 @@ import Home from '@/page'
 import Header from '@/components/Header'
 import { ThemeProvider } from '@/hooks/useTheme'
 import { config } from '@/data/config'
-import { roles } from '@/data/experience'
+import { awards, earlierRoles, education, roles } from '@/data/experience'
 
 describe('home page', () => {
   it('has one main heading with the name', () => {
@@ -24,6 +24,13 @@ describe('home page', () => {
     roles.forEach((role) => {
       expect(screen.getByRole('heading', { name: role.title })).toBeInTheDocument()
     })
+  })
+
+  it('lists earlier work, every degree, and awards', () => {
+    const { container } = render(<Home />)
+    earlierRoles.forEach((role) => expect(container).toHaveTextContent(role.company))
+    education.forEach((item) => expect(container).toHaveTextContent(item.degree))
+    awards.forEach((award) => expect(container).toHaveTextContent(award))
   })
 
   it('does not publish a phone number', () => {

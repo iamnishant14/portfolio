@@ -72,7 +72,7 @@ All text lives in `app/data/`:
 | File | Content |
 |------|---------|
 | `config.ts` | Name, role, headline, summary, email, site address, social links, navigation |
-| `experience.ts` | Impact metrics, company, roles, education, languages |
+| `experience.ts` | Impact metrics, company, roles, earlier work, education, awards, languages |
 | `projects.ts` | Projects, including optional `liveDemo` and `repo` links |
 | `skills.ts` | Skill groups |
 

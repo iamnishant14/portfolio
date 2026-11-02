@@ -9,7 +9,7 @@ All user-visible content lives in `app/data/`, typed by the shared types in `app
 | File | Purpose |
 |------|---------|
 | `config.ts` | Name, role, headline, summary, email, social links, navigation |
-| `experience.ts` | Impact metrics, company, roles, education, languages |
+| `experience.ts` | Impact metrics, company, roles, earlier work, education, awards, languages |
 | `projects.ts` | Projects and their optional links |
 | `skills.ts` | Skill groups |
 

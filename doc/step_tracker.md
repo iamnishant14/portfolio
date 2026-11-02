@@ -22,7 +22,7 @@ The site serves three purposes: a freelancing showcase, a job-ready résumé, an
 | 10 | Projects | Add links and images | ⏳ | AI Desk and Feed K |
 | 11 | Contact | Form with labels, validation, and spam field | ✅ | Falls back to the visitor's email app |
 | 12 | Contact | Connect Formspree | ⏳ | Needs a form URL; real submission untested |
-| 13 | Testing | Jest setup and 18 tests | ✅ | |
+| 13 | Testing | Jest setup and 19 tests | ✅ | |
 | 14 | Testing | Automated accessibility check | ✅ | `jest-axe`; can't check contrast |
 | 15 | SEO | Page metadata and social tags | ✅ | |
 | 16 | SEO | Favicon, sharing image, sitemap, `robots.txt` | ✅ | Uses `nishant.pages.dev`; not yet deployed |

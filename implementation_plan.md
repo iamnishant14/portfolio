@@ -73,11 +73,11 @@ Defined in `app/types/index.ts`:
 
 ## Testing
 
-There are 18 tests, run with `npm test`:
+There are 19 tests, run with `npm test`:
 
 - **Accessibility:** axe finds no violations on the home and 404 pages, and detects a known violation
 - **Search engine files:** `robots.txt` and the sitemap use the site address
-- **Home page:** one main heading, a section for each nav link, every role listed, no phone number published
+- **Home page:** one main heading, a section for each nav link, every role, earlier job, degree, and award listed, no phone number published
 - **Header:** links to every section
 - **Contact form:** success, failure with an email fallback, and spam field handling
 - **Project card:** shows only the links a project has
