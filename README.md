@@ -1,6 +1,6 @@
-# Portfolio – Nishant Sharma
+# Portfolio – Nishant
 
-Personal portfolio and interactive résumé for Nishant Sharma, Technical Team Lead. It is a single page with measured impact, work experience, projects, skills, and contact details.
+Personal portfolio and interactive résumé for Nishant, Technical Team Lead. It is a single page with measured impact, work experience, projects, skills, and contact details.
 
 ## Tech stack
 
@@ -71,7 +71,7 @@ All text lives in `app/data/`:
 
 | File | Content |
 |------|---------|
-| `config.ts` | Name, role, headline, summary, email, social links, navigation |
+| `config.ts` | Name, role, headline, summary, email, site address, social links, navigation |
 | `experience.ts` | Impact metrics, company, roles, education, languages |
 | `projects.ts` | Projects, including optional `liveDemo` and `repo` links |
 | `skills.ts` | Skill groups |
@@ -92,7 +92,7 @@ Set the same variable on your hosting provider. It is read at build time, so reb
 
 ## Site address
 
-Set `NEXT_PUBLIC_SITE_URL` to the site's public address, such as `https://your-site.pages.dev`. Social sharing images need it, so the build leaves them out when it's empty. It is also read at build time.
+The site's public address is `siteUrl` in `app/data/config.ts`. Sharing images, `robots.txt`, and `sitemap.xml` all use it. To override it for a build, such as when adding a custom domain, set `NEXT_PUBLIC_SITE_URL`.
 
 ## Résumé PDF
 
@@ -109,7 +109,8 @@ The build fetches fonts from Google Fonts, so the build machine needs internet a
 1. In the Cloudflare dashboard, create a Pages project and connect this GitHub repository.
 2. Choose the **Next.js (Static HTML Export)** framework preset.
 3. Set the build command to `npm run build` and the output directory to `out`.
-4. Set `NEXT_PUBLIC_SITE_URL`, add `NEXT_PUBLIC_FORMSPREE_URL` if you use Formspree, then deploy.
+4. Name the project `nishant` to get `nishant.pages.dev`. If you get a different address, update `siteUrl` in `app/data/config.ts`.
+5. Add `NEXT_PUBLIC_FORMSPREE_URL` if you use Formspree, then deploy.
 
 ### Vercel
 

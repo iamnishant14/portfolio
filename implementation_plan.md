@@ -27,6 +27,7 @@ The site is a single-page portfolio and interactive résumé built with Next.js 
 | `app/layout.tsx` | Fonts, metadata, theme script, skip link, header, and footer |
 | `app/page.tsx` | Assembles the page sections |
 | `app/not-found.tsx` | 404 page |
+| `app/robots.ts`, `app/sitemap.ts` | Search engine files, built from the site address |
 | `app/globals.css` | Color tokens, component classes, animation, print styles |
 | `app/types/index.ts` | Shared types |
 | `app/data/config.ts` | Identity, social links, navigation |
@@ -72,9 +73,10 @@ Defined in `app/types/index.ts`:
 
 ## Testing
 
-There are 16 tests, run with `npm test`:
+There are 18 tests, run with `npm test`:
 
 - **Accessibility:** axe finds no violations on the home and 404 pages, and detects a known violation
+- **Search engine files:** `robots.txt` and the sitemap use the site address
 - **Home page:** one main heading, a section for each nav link, every role listed, no phone number published
 - **Header:** links to every section
 - **Contact form:** success, failure with an email fallback, and spam field handling
@@ -87,24 +89,22 @@ There are 16 tests, run with `npm test`:
 
 1. Add links and images for AI Desk and Feed K.
 2. Create a Formspree form and set `NEXT_PUBLIC_FORMSPREE_URL`.
-3. Choose a site address.
 
 ### Before launch
 
 The [launch plan](doc/launch_plan.md) has the order and details.
 
-4. Add `app/robots.ts` and `app/sitemap.ts` once the address is known.
-5. Confirm CI passes on GitHub.
-6. Run Lighthouse and axe on a preview deployment. The target is 90+.
-7. Test on a real phone, and go live.
+3. Confirm CI passes on GitHub.
+4. Run Lighthouse and axe on a preview deployment. The target is 90+.
+5. Test on a real phone, and go live.
 
 ### Cleanup
 
-8. Move `components`, `data`, `hooks`, and `types` out of `app/`, leaving it for routes.
+6. Move `components`, `data`, `hooks`, and `types` out of `app/`, leaving it for routes.
 
 ### After launch
 
-9. Add privacy-friendly analytics for résumé saves and form submissions.
-10. Add case-study pages.
-11. Add a blog with `@next/mdx` when the first post is ready.
-12. Add project filtering if the list grows.
+7. Add privacy-friendly analytics for résumé saves and form submissions.
+8. Add case-study pages.
+9. Add a blog with `@next/mdx` when the first post is ready.
+10. Add project filtering if the list grows.

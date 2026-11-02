@@ -2,7 +2,7 @@
 
 Written 2026-11-02. This plan turns [`docs/Next-Steps.md`](../docs/Next-Steps.md) and the open items in the [implementation plan](../implementation_plan.md) into one ordered list.
 
-**Status:** Phase 1 is done. Phases 2 and 3 haven't started.
+**Status:** Phase 1 and task 2.1 are done. Tasks 2.2 and 2.3 and Phase 3 haven't started.
 
 ## Findings
 
@@ -28,11 +28,13 @@ The table records what the first review of the CI workflow, `docs/`, license, an
 
 ## Decisions
 
-**Decided:** A. MIT covers the whole repository, including the content in `app/data/`.
+**Decided:**
+
+- **A:** MIT covers the whole repository, including the content in `app/data/`.
+- **B:** the site address is `nishant.pages.dev`. Cloudflare confirms whether it's available when the project is created.
 
 | # | Decision | Recommendation | Blocks |
 |---|----------|----------------|--------|
-| B | Site address | Start with a free `*.pages.dev` address and add a custom domain later | 2.1, 3.3 |
 | C | Links and images for AI Desk and Feed K | Provide whatever exists; cards without them still work | 2.2 |
 | D | Formspree form URL | Create a free form, or stay with the email fallback for launch | 2.3 |
 | E | Add a contributing link to the footer (Next-Steps step 9)? | README only; the footer is seen by recruiters and clients | 1.5 |

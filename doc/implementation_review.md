@@ -16,6 +16,7 @@ First reviewed 2026-11-02 against the plans and `NishantResume.pdf`. Updated the
 | Résumé PDF | Kept out of the repo | It contains private contact details |
 | Public details | Email and JPMorgan Chase figures stay on the site | Confirmed by Nishant; the internal project name stays out |
 | License | MIT for the whole repository, including the content in `app/data/` | Chosen by Nishant |
+| Site address | `nishant.pages.dev` | Chosen by Nishant; availability is confirmed when the Cloudflare project is created |
 
 ## Open items
 
@@ -23,7 +24,6 @@ First reviewed 2026-11-02 against the plans and `NishantResume.pdf`. Updated the
 
 - **Project links and images** for AI Desk and Feed K.
 - **Formspree URL.** Until it is set, the contact form opens the visitor's email app. A real submission is untested.
-- **Site address,** which is needed for `NEXT_PUBLIC_SITE_URL`, `robots.txt`, `sitemap.xml`, and sharing links.
 
 ### Before launch
 
@@ -42,9 +42,9 @@ First reviewed 2026-11-02 against the plans and `NishantResume.pdf`. Updated the
 |------|---------|------------|
 | Build | Vite and Next.js apps shared the repo, creating stray routes | Vite code removed |
 | Build | Broken path aliases, duplicate `metadata`, JSX in a `.ts` file, missing package, invalid Contact page | Fixed |
-| Tooling | Lint could not start, and there were no tests | ESLint 9 and 16 Jest tests added |
+| Tooling | Lint could not start, and there were no tests | ESLint 9 and 18 Jest tests added |
 | Tooling | No CI, and unused or misplaced dependencies | CI workflow added, Babel packages removed, test and type packages moved to `devDependencies` |
-| SEO | No favicon or sharing image | Added; sharing tags are set by `NEXT_PUBLIC_SITE_URL` |
+| SEO | No favicon, sharing image, `robots.txt`, or sitemap | Added, using `siteUrl` from `app/data/config.ts` |
 | Accessibility | Skills list had invalid description list markup | Found by `jest-axe` and fixed |
 | Security | Critical `next` and high `postcss` advisories | Upgraded to Next 16.4.3 |
 | Security | Wildcard image setting allowed an open image proxy | Removed |

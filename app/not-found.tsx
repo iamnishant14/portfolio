@@ -1,7 +1,8 @@
 import Link from 'next/link'
+import { config } from '@/data/config'
 
 export const metadata = {
-  title: 'Page not found – Nishant Sharma',
+  title: `Page not found – ${config.name}`,
 }
 
 export default function NotFound() {

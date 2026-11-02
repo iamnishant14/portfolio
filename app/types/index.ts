@@ -11,6 +11,7 @@ export interface SiteConfig {
   headline: string;
   summary: string;
   email: string;
+  siteUrl: string;
   social: { label: string; href: string }[];
   navLinks: NavLink[];
 }

@@ -3,7 +3,6 @@
 These are the remaining actions before the site is ready for production. The [launch plan](../doc/launch_plan.md) has the full details and decisions.
 
 ## 1. Add the Remaining Features
-* Add `app/robots.ts` and `app/sitemap.ts`.
 * Add links and images for AI Desk and Feed K.
 * Connect Formspree.
 
@@ -14,7 +13,7 @@ Commit all edits, push to GitHub, and open a PR to `main`.
 Check that the GitHub Actions workflow (`ci.yml`) passes on the PR. It runs on pull requests to `main` and pushes to `main`, not on other branch pushes.
 
 ## 4. Deploy a Preview
-Follow the [deployment guide](Deploy.md), and set `NEXT_PUBLIC_SITE_URL` to the site's address.
+Follow the [deployment guide](Deploy.md), and confirm the project gets the address `nishant.pages.dev`.
 
 ## 5. Run the Browser Checks
 Run Lighthouse and axe on the preview in both themes, and test on a real phone. See the [accessibility guide](Accessibility.md).

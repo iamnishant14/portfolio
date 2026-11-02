@@ -6,7 +6,8 @@ All notable changes to this project are documented in this file. Each release is
 - Added MIT license.
 - Added a GitHub Actions CI workflow for lint, tests, build, and type check.
 - Added a favicon and a social sharing image.
-- Added `NEXT_PUBLIC_SITE_URL` to set the site's public address.
+- Set the site's public address to `nishant.pages.dev`, with `NEXT_PUBLIC_SITE_URL` to override it.
+- Added `robots.txt` and `sitemap.xml`.
 - Added automated accessibility tests with `jest-axe`.
 - Fixed invalid description list markup in the Skills section.
 - Updated README with a Getting Started section.
