@@ -4,7 +4,7 @@ export const config: SiteConfig = {
   name: 'Nishant',
   role: 'Technical Team Lead',
   location: 'Bengaluru, India',
-  headline: 'I build full-stack platforms that catch problems sooner and keep systems running.',
+  headline: 'builds full-stack platforms that catch problems sooner and keep systems running.',
   summary:
     'Technical Team Lead with 8+ years in software engineering, specializing in full-stack platforms, performance optimization, and AI-powered tooling.',
   email: 'nishantnks@hotmail.com',
@@ -14,6 +14,7 @@ export const config: SiteConfig = {
     { label: 'GitHub', href: 'https://github.com/iamnishant14' },
   ],
   navLinks: [
+    { title: 'Results', href: '/#results' },
     { title: 'Experience', href: '/#experience' },
     { title: 'Projects', href: '/#projects' },
     { title: 'Skills', href: '/#skills' },

@@ -1,31 +1,32 @@
 import './globals.css'
 import type { Metadata } from 'next'
-import { Bricolage_Grotesque, Instrument_Sans, JetBrains_Mono } from 'next/font/google'
+import { Instrument_Sans, JetBrains_Mono, Newsreader } from 'next/font/google'
 import Header from '@/components/Header'
 import Footer from '@/components/Footer'
-import MotionProvider from '@/components/MotionProvider'
 import { ThemeProvider } from '@/hooks/useTheme'
 import { config } from '@/data/config'
+import { company } from '@/data/experience'
 
-const display = Bricolage_Grotesque({ subsets: ['latin'], variable: '--font-display' })
+const display = Newsreader({ subsets: ['latin'], variable: '--font-display' })
 const body = Instrument_Sans({ subsets: ['latin'], variable: '--font-body' })
-const mono = JetBrains_Mono({ subsets: ['latin'], variable: '--font-mono' })
+const mono = JetBrains_Mono({ subsets: ['latin'], variable: '--font-mono', preload: false })
 
 const title = `${config.name} – ${config.role}`
+const description = `${config.role} at ${company.name}. ${config.summary}`
 
 const images = ['/og.png']
 
 export const metadata: Metadata = {
   title,
-  description: config.summary,
+  description,
   metadataBase: new URL(config.siteUrl),
   icons: { icon: '/favicon.svg' },
-  openGraph: { title, description: config.summary, type: 'profile', images },
-  twitter: { card: 'summary_large_image', title, description: config.summary, images },
+  openGraph: { title, description, type: 'profile', images },
+  twitter: { card: 'summary_large_image', title, description, images },
 }
 
-// Runs before first paint so a saved light theme never flashes dark
-const themeScript = `try{if(localStorage.getItem('theme')==='light')document.documentElement.classList.remove('dark')}catch(e){}`
+// Runs before first paint so the visitor's saved or system theme never flashes the wrong one
+const themeScript = `try{var t=localStorage.getItem('theme');if(t==='light'||(t!=='dark'&&matchMedia('(prefers-color-scheme: light)').matches))document.documentElement.classList.remove('dark')}catch(e){}`
 
 export default function RootLayout({
   children,
@@ -41,9 +42,6 @@ export default function RootLayout({
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
-        <noscript>
-          <style>{`.reveal,.bar-fill{opacity:1!important;transform:none!important}`}</style>
-        </noscript>
       </head>
       <body>
         <a
@@ -53,11 +51,9 @@ export default function RootLayout({
           Skip to content
         </a>
         <ThemeProvider>
-          <MotionProvider>
-            <Header />
-            <main id="main">{children}</main>
-            <Footer />
-          </MotionProvider>
+          <Header />
+          <main id="main">{children}</main>
+          <Footer />
         </ThemeProvider>
       </body>
     </html>

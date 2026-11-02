@@ -6,6 +6,14 @@ Follow the steps in order. Every code change is in a patch in `doc/redesign/patc
 
 No plan can promise zero mistakes. This one makes mistakes hard to make and easy to catch. [Section 8](#8-what-this-spec-doesnt-cover) lists what the checks can't catch.
 
+## Update: applied together, with the full résumé
+
+On 2026-11-03 Nishant asked for every résumé detail to be shown and for softer transitions. Steps 1–3 were then applied together on `redesign-content-motion`, so the patches record the starting point and the code is now the reference. Where this spec differs, the code wins:
+
+- **Experience:** every bullet shows on screen; nothing is print-only. Technology Intern, Software Engineer, and Software Engineer II are one entry, because the résumé lists them as one role.
+- **Budgets:** the page may be 8,500 px tall at 375 px (it is 7,977 px), and the results table has 7 rows.
+- **Motion:** each block reveals on its own, 90 ms apart, over 700 ms (fade) and 1,000 ms (movement). The hero and results now ease in on load, and the theme crossfade takes 450 ms.
+
 ## 1. Goal
 
 Make the site's key facts quicker to reach, and make its look and transitions more elegant, without losing speed or the printed résumé.

@@ -3,26 +3,33 @@
 @tailwind utilities;
 
 :root {
-  --canvas: 245 248 247;
-  --surface: 255 255 255;
-  --raised: 234 240 238;
-  --line: 208 219 216;
-  --ink: 15 28 30;
-  --muted: 79 98 102;
-  --accent: 15 118 110;
+  --canvas: 250 248 244;
+  --surface: 241 237 229;
+  --raised: 233 228 218;
+  --line: 221 214 201;
+  --rule: 140 133 120;
+  --ink: 28 26 23;
+  --muted: 95 90 82;
+  --accent: 143 47 30;
   --on-accent: 255 255 255;
+  --dur-fast: 180ms;
+  --dur-base: 320ms;
+  --dur-fade: 700ms;
+  --dur-reveal: 1000ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   color-scheme: light;
 }
 
 html.dark {
-  --canvas: 11 17 19;
-  --surface: 17 25 28;
-  --raised: 26 37 41;
-  --line: 40 54 59;
-  --ink: 233 240 239;
-  --muted: 150 169 168;
-  --accent: 45 212 191;
-  --on-accent: 6 28 26;
+  --canvas: 20 19 15;
+  --surface: 31 29 24;
+  --raised: 42 39 32;
+  --line: 55 52 44;
+  --rule: 111 106 95;
+  --ink: 237 233 225;
+  --muted: 168 162 150;
+  --accent: 232 160 127;
+  --on-accent: 20 19 15;
   color-scheme: dark;
 }
 
@@ -47,125 +54,188 @@ body {
 
 @layer components {
   .btn {
-    @apply inline-flex items-center justify-center gap-2 rounded-lg px-5 py-3 text-sm font-semibold transition-colors;
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-md px-4 text-sm font-semibold;
+    transition: color var(--dur-fast) ease-out, background-color var(--dur-fast) ease-out,
+      border-color var(--dur-fast) ease-out, transform var(--dur-fast) var(--ease-out);
+  }
+  .btn:active {
+    transform: scale(0.97);
   }
   .btn-primary {
     @apply btn bg-accent text-on-accent hover:bg-accent/85;
   }
   .btn-ghost {
-    @apply btn border border-line text-ink hover:border-accent hover:text-accent;
+    @apply btn border border-rule text-ink hover:border-accent hover:text-accent;
   }
-  .field {
-    @apply w-full rounded-lg border border-line bg-canvas px-4 py-3 text-ink transition-colors placeholder:text-muted hover:border-muted focus:border-accent;
+  .icon-btn {
+    @apply flex h-11 w-11 items-center justify-center rounded-md text-muted transition-colors hover:bg-raised hover:text-ink;
   }
   .label-mono {
     @apply font-mono text-xs uppercase tracking-[0.14em] text-muted;
   }
+  .nav-link {
+    @apply relative flex h-11 items-center px-2 text-sm font-medium text-muted transition-colors hover:text-ink md:px-3;
+  }
+  .nav-link[aria-current='true'] {
+    @apply text-ink;
+  }
+  .nav-link::after {
+    content: '';
+    position: absolute;
+    left: 0.5rem;
+    right: 0.5rem;
+    bottom: 0.5rem;
+    height: 1px;
+    background: rgb(var(--accent));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform var(--dur-base) var(--ease-out);
+  }
+  .nav-link[aria-current='true']::after {
+    transform: scaleX(1);
+  }
+  .mobile-menu {
+    @apply absolute inset-x-0 top-full border-b border-line bg-canvas px-5 py-2;
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(-8px);
+    transition: opacity var(--dur-fast) ease-out, transform var(--dur-fast) ease-out,
+      visibility 0s linear var(--dur-fast);
+  }
+  .mobile-menu[data-open='true'] {
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+    transition: opacity var(--dur-base) var(--ease-out), transform var(--dur-base) var(--ease-out);
+  }
+  .hero-title {
+    font-size: clamp(2rem, 1.35rem + 3.2vw, 4.25rem);
+    line-height: 1.08;
+  }
 }
 
-/* A faint measurement grid behind the hero, fading out toward the page */
-.hero-grid {
-  background-image:
-    linear-gradient(rgb(var(--line) / 0.55) 1px, transparent 1px),
-    linear-gradient(90deg, rgb(var(--line) / 0.55) 1px, transparent 1px);
-  background-size: 48px 48px;
-  mask-image: radial-gradient(ellipse 70% 80% at 30% 20%, black, transparent 75%);
+/* Opacity finishes before the movement does, so blocks ease to rest rather than stop. */
+.reveal {
+  transition: opacity var(--dur-fade) ease-out var(--reveal-delay, 0ms),
+    transform var(--dur-reveal) var(--ease-out) var(--reveal-delay, 0ms);
 }
 
-/* CSS-only so the first screen never waits on JavaScript */
-.rise {
-  animation: rise 0.6s ease-out both;
+.reveal-pending {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: none;
 }
 
-@keyframes rise {
+.settle {
+  animation: settle var(--dur-reveal) var(--ease-out) var(--settle-delay, 0ms) both;
+}
+
+@keyframes settle {
   from {
     opacity: 0;
-    transform: translateY(16px);
+    transform: translateY(14px);
   }
+}
+
+/* Theme crossfade */
+.theme-switching,
+.theme-switching * {
+  transition: none !important;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 450ms;
+  animation-timing-function: ease-in-out;
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
-  .rise {
+  .settle {
     animation: none;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }
 
 /* "Save as PDF" prints the page as a one-column, light résumé */
+@page {
+  margin: 14mm;
+}
+
 @media print {
-  html,
+  :root,
   html.dark {
     --canvas: 255 255 255;
     --surface: 255 255 255;
-    --raised: 240 243 242;
-    --line: 208 219 216;
-    --ink: 15 28 30;
-    --muted: 79 98 102;
-    --accent: 15 118 110;
+    --raised: 233 228 218;
+    --line: 221 214 201;
+    --rule: 140 133 120;
+    --ink: 28 26 23;
+    --muted: 95 90 82;
+    --accent: 143 47 30;
     --on-accent: 255 255 255;
     color-scheme: light;
-    font-size: 13px;
+    font-size: 12px;
   }
   .no-print {
     display: none !important;
   }
-  .reveal,
-  .rise,
-  .bar-fill {
+  .reveal-pending {
     opacity: 1 !important;
     transform: none !important;
-    animation: none !important;
   }
-  .hero-grid {
-    display: none;
-  }
-  section > div {
-    padding-top: 0.75rem !important;
-    padding-bottom: 0.75rem !important;
+  .settle {
+    animation: none;
   }
   section {
     border-color: transparent !important;
   }
-  #contact a[href^="http"]::after {
-    content: attr(href);
+  .section-inner {
+    padding-top: 0.5rem !important;
+    padding-bottom: 0.5rem !important;
   }
-  #contact a[href^="http"] svg {
-    display: none;
-  }
-  section h2:not(.label-mono) {
-    font-size: 1.35rem !important;
-    margin-top: 0.25rem !important;
+  .section-title {
+    font-size: 1.25rem !important;
+    margin-top: 0.15rem !important;
     break-after: avoid;
   }
-  section > div > div {
-    margin-top: 1rem !important;
+  .section-body {
+    margin-top: 0.5rem !important;
   }
-  section > div > .reveal:first-child {
-    break-after: avoid;
+  .hero-title {
+    font-size: 1.6rem;
+  }
+  .role {
+    display: block !important;
+    padding-top: 0.5rem !important;
+    padding-bottom: 0.5rem !important;
+  }
+  .role li {
+    break-inside: avoid;
   }
   h3 {
     break-after: avoid;
   }
-  #experience ul li,
-  #projects li,
-  #skills dl > div,
-  #skills .rounded-2xl {
+  .project,
+  .skill-row,
+  .fact {
     break-inside: avoid;
   }
-  #experience ul li {
-    padding-top: 0.5rem !important;
-    padding-bottom: 0.5rem !important;
+  #contact .section-title {
+    display: none;
   }
-  #experience ol {
-    margin-top: 1.25rem !important;
-    row-gap: 1.25rem;
+  #contact a[href^='http']::after {
+    content: ' ' attr(href);
   }
-  .rounded-2xl {
-    padding: 1rem !important;
-  }
-  #contact h2 {
+  #contact a[href^='http'] svg {
     display: none;
   }
   * {

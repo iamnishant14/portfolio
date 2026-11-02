@@ -20,7 +20,6 @@ export interface ImpactMetric {
   label: string;
   change: string;
   detail: string;
-  remaining: number; // share of the original value left, 0-100
 }
 
 export interface Highlight {
@@ -33,6 +32,7 @@ export interface Role {
   period: string;
   summary?: string;
   highlights: Highlight[];
+  skills: string[];
 }
 
 export interface EarlierRole {

@@ -1,0 +1,136 @@
+// Measures the built site in out/ and fails if it misses a budget.
+// Run `npm run build` first. Set PW_CHANNEL=chrome to use installed Chrome.
+import { createServer } from 'node:http'
+import { readFileSync, existsSync, statSync } from 'node:fs'
+import { extname, join } from 'node:path'
+import { brotliCompressSync } from 'node:zlib'
+import { chromium } from 'playwright'
+
+const BUDGET = {
+  maxPhoneHeight: 8500,
+  maxPrintPages: 3,
+  maxJsBrotliKb: 160,
+  firstScreen: true,
+}
+
+const OUT = 'out'
+const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.woff2': 'font/woff2', '.txt': 'text/plain', '.xml': 'application/xml' }
+
+const server = createServer((req, res) => {
+  const path = decodeURIComponent(req.url.split('?')[0])
+  let file = join(OUT, path)
+  if (existsSync(file) && statSync(file).isDirectory()) file = join(file, 'index.html')
+  if (!existsSync(file)) {
+    res.writeHead(404)
+    return res.end()
+  }
+  res.writeHead(200, { 'Content-Type': TYPES[extname(file)] ?? 'application/octet-stream' })
+  res.end(readFileSync(file))
+}).listen(0)
+const base = `http://localhost:${server.address().port}/`
+
+const failures = []
+const expect = (ok, message) => {
+  console.log(`${ok ? 'pass' : 'FAIL'}  ${message}`)
+  if (!ok) failures.push(message)
+}
+
+const html = readFileSync(join(OUT, 'index.html'), 'utf8')
+const scripts = [...html.matchAll(/<script[^>]*\ssrc="([^"]+)"/g)]
+  .filter((match) => !match[0].includes('noModule'))
+  .map((match) => match[1].split('?')[0])
+const jsBytes = [...new Set(scripts)].reduce((sum, src) => sum + brotliCompressSync(readFileSync(join(OUT, src))).length, 0)
+const jsKb = Math.round(jsBytes / 1024)
+
+expect(jsKb <= BUDGET.maxJsBrotliKb, `first-load JS is ${jsKb} KB Brotli (budget ${BUDGET.maxJsBrotliKb})`)
+expect(!/\d{10}/.test(html.replace(/<script[\s\S]*?<\/script>/g, '').replace(/<[^>]*>/g, ' ')), 'no 10-digit number in the page text')
+expect(!existsSync(join(OUT, 'NishantResume.pdf')), 'private résumé is not published')
+
+const browser = await chromium.launch({ channel: process.env.PW_CHANNEL })
+const open = async (width, height) => {
+  const context = await browser.newContext({ viewport: { width, height }, reducedMotion: 'reduce' })
+  const page = await context.newPage()
+  const errors = []
+  page.on('pageerror', (error) => errors.push(error.message))
+  page.on('console', (message) => message.type() === 'error' && errors.push(message.text()))
+  await page.goto(base, { waitUntil: 'networkidle' })
+  return { page, errors }
+}
+const overflow = (page) => page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)
+
+// Phone
+const phone = await open(375, 812)
+const phoneHeight = await phone.page.evaluate(() => document.documentElement.scrollHeight)
+expect(phoneHeight <= BUDGET.maxPhoneHeight, `page is ${phoneHeight} px tall at 375 px (budget ${BUDGET.maxPhoneHeight})`)
+expect((await overflow(phone.page)) === 0, 'no sideways scrolling at 375 px')
+expect(phone.errors.length === 0, `no console errors ${phone.errors.join(' | ')}`)
+
+if (BUDGET.firstScreen) {
+  const bottom = async (locator) => (await locator.boundingBox()).y + (await locator.boundingBox()).height
+  const main = phone.page.locator('main')
+  const checks = {
+    'employer': main.getByText('JPMorgan Chase & Co.').first(),
+    'résumé action': main.getByRole('button', { name: /résumé/i }).first(),
+    'email action': main.getByRole('link', { name: /^email/i }).first(),
+    'second result': phone.page.locator('#results li').nth(1),
+  }
+  for (const [name, locator] of Object.entries(checks)) {
+    const y = await bottom(locator)
+    expect(y <= 812, `${name} ends at y=${Math.round(y)} on a 375x812 screen`)
+  }
+  const header = phone.page.locator('header')
+  expect(await header.getByRole('button', { name: /résumé/i }).isVisible(), 'résumé is in the phone header')
+  expect(await header.getByRole('link', { name: 'Contact' }).isVisible(), 'contact is in the phone header')
+
+  const menuButton = phone.page.getByRole('button', { name: 'Open menu' })
+  const before = await phone.page.evaluate(() => document.documentElement.scrollHeight)
+  await expectHidden(phone.page)
+  await menuButton.click()
+  const after = await phone.page.evaluate(() => document.documentElement.scrollHeight)
+  expect(after === before, 'opening the menu does not change the page height')
+  expect(await phone.page.locator('#mobile-menu').isVisible(), 'menu opens')
+  await phone.page.keyboard.press('Escape')
+  await phone.page.waitForTimeout(50)
+  expect(await phone.page.getByRole('button', { name: 'Open menu' }).evaluate((el) => el === document.activeElement), 'Escape returns focus to the menu button')
+
+  const narrow = await open(320, 640)
+  expect((await overflow(narrow.page)) === 0, 'no sideways scrolling at 320 px')
+
+  const desktop = await open(1440, 900)
+  const lastRow = await bottom(desktop.page.locator('#results li').last())
+  expect(lastRow <= 900, `last result ends at y=${Math.round(lastRow)} on a 1440x900 screen`)
+
+  expect(!html.includes('opacity:0'), 'no content starts hidden in the static HTML')
+
+  // Motion on, as most visitors see it
+  const motionContext = await browser.newContext({ viewport: { width: 1280, height: 800 } })
+  const motion = await motionContext.newPage()
+  await motion.goto(base, { waitUntil: 'networkidle' })
+  const contact = motion.locator('#contact .reveal')
+  expect(await contact.evaluate((el) => el.classList.contains('reveal-pending')), 'sections below the screen wait to reveal')
+  await motion.locator('#contact').scrollIntoViewIfNeeded()
+  await motion.waitForFunction(() => !document.querySelector('#contact .reveal').classList.contains('reveal-pending'))
+  expect(true, 'sections reveal when scrolled to')
+  const wasDark = await motion.evaluate(() => document.documentElement.classList.contains('dark'))
+  await motion.getByRole('button', { name: /^Switch to/ }).click()
+  await motion.waitForFunction(() => !document.documentElement.classList.contains('theme-switching'))
+  const isDark = await motion.evaluate(() => document.documentElement.classList.contains('dark'))
+  expect(isDark !== wasDark, 'theme button switches the theme')
+}
+
+async function expectHidden(page) {
+  const focusable = await page.locator('#mobile-menu a').first().evaluate((el) => getComputedStyle(el).visibility)
+  expect(focusable === 'hidden', 'closed menu links cannot be focused')
+}
+
+// Printed résumé
+const pdf = await phone.page.pdf({ format: 'A4', printBackground: true, preferCSSPageSize: true })
+const pages = (pdf.toString('latin1').match(/\/Type\s*\/Page[^s]/g) ?? []).length
+expect(pages > 0 && pages <= BUDGET.maxPrintPages, `résumé prints on ${pages} A4 pages (budget ${BUDGET.maxPrintPages})`)
+
+await browser.close()
+server.close()
+if (failures.length) {
+  console.error(`\n${failures.length} check(s) failed`)
+  process.exit(1)
+}

@@ -24,3 +24,5 @@ jobs:
       - run: npm run build
       # After the build, which generates next-env.d.ts
       - run: npx tsc --noEmit
+      - run: npx playwright install --with-deps chromium
+      - run: npm run check:site

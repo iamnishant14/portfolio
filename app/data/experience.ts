@@ -10,32 +10,37 @@ export const impact: ImpactMetric[] = [
   {
     label: 'Time to detect incidents',
     change: '−50%',
-    detail: 'AI-powered observability app',
-    remaining: 50,
+    detail: 'OpenAI-powered observability app',
   },
   {
     label: 'System downtime',
     change: '−60%',
     detail: '$500K saved each year',
-    remaining: 40,
   },
   {
     label: 'Application memory use',
     change: '−65%',
     detail: 'Network Infrastructure Service',
-    remaining: 35,
   },
   {
     label: 'Database CPU use',
     change: '−50%',
     detail: 'Rolling cache, query optimization',
-    remaining: 50,
   },
   {
     label: 'Legacy script runtime',
     change: '10 h → 20 min',
     detail: 'Capacity management scripts',
-    remaining: 3.3,
+  },
+  {
+    label: 'Customer satisfaction',
+    change: '+15%',
+    detail: 'Interface redesigned around client feedback',
+  },
+  {
+    label: 'Capacity planning efficiency',
+    change: '95%',
+    detail: 'Capacity Management Tool v2',
   },
 ]
 
@@ -47,46 +52,39 @@ export const roles: Role[] = [
     highlights: [
       {
         metric: '−50%',
-        text: 'Built a network observability app (React, Django, OpenAI APIs) with incident summaries, natural-language queries, and root-cause suggestions, cutting mean time to detect.',
+        text: 'Built a full-stack network observability app (React, Django) using OpenAI APIs for incident impact summaries, natural-language queries over network data, and root-cause suggestions, cutting mean time to detect network incidents.',
       },
       { metric: '−60%', text: 'Reduced system downtime, saving $500K a year in operational costs and mitigating major incidents.' },
-      { metric: '−65%', text: 'Cut memory consumption of the Network Infrastructure Service application (Django, MVC).' },
-      { metric: '−50%', text: 'Reduced database CPU use with rolling cache techniques and MySQL query optimization.' },
+      { metric: '−65%', text: 'Cut memory consumption of the Network Infrastructure Service application using Django and MVC architecture.' },
+      { metric: '−50%', text: 'Reduced database CPU use with rolling cache techniques in the backend and MySQL query optimization.' },
       { metric: '−50%', text: 'Shortened deployment time by implementing automated CI/CD pipelines.' },
-      { metric: '+15%', text: 'Raised customer satisfaction by redesigning the user interface around client feedback.' },
-      { metric: '50%', text: 'Improved development time for new infrastructure dashboard components (ReactJS, Redux).' },
+      { metric: '+15%', text: 'Raised customer satisfaction by redesigning the user interface in line with client feedback.' },
+      { metric: '50%', text: 'Led the team to deliver newly designed infrastructure dashboard components (ReactJS, Redux) with a 50% improvement in development time.' },
     ],
+    skills: ['React', 'Redux', 'Django', 'MVC', 'MySQL', 'OpenAI API', 'CI/CD', 'Observability'],
   },
   {
     title: 'Associate',
     period: 'Jan 2021 – Jan 2024',
     summary: 'Rebuilt capacity planning tooling and automated how it ships.',
     highlights: [
-      { metric: '95%', text: 'Developed Capacity Management Tool v2 (ReactJS, Django), reaching 95% efficiency in capacity planning and performance analysis.' },
-      { metric: '−70%', text: 'Reduced login time with custom Active Directory authentication between the UI and backend.' },
-      { metric: '−85%', text: 'Cut manual intervention with fully automated CI/CD for UI, backend, and database.' },
-      { metric: '95%', text: 'Reached a 95% client satisfaction rate by streamlining processes and automating them.' },
+      { metric: '95%', text: 'Developed Capacity Management Tool v2 (ReactJS, Django), reaching 100% utility and 95% efficiency in capacity planning and performance-metric analysis for a business location.' },
+      { metric: '−70%', text: 'Reduced login time with custom Active Directory authentication, making communication between the UI and backend more robust.' },
+      { metric: '−85%', text: 'Cut manual intervention by embedding fully automated CI/CD builds for the UI, backend, and database.' },
+      { metric: '95%', text: 'Reached a 95% client satisfaction rate by streamlining processes and implementing automation.' },
     ],
+    skills: ['React', 'Django', 'Active Directory', 'CI/CD', 'Automation'],
   },
   {
     title: 'Software Engineer II',
-    period: 'Jan 2020 – Jan 2021',
-    summary: 'Built the first capacity management tool and its delivery pipeline.',
+    period: 'Jan 2018 – Jan 2021',
+    summary: 'Joined as a Technology Intern in Mumbai (Jan – Jul 2018), became a Software Engineer (Jul 2018 – Jan 2020), then a Software Engineer II (Jan 2020 – Jan 2021).',
     highlights: [
-      { metric: '10 h → 20 min', text: 'Reduced the runtime of legacy capacity management scripts.' },
+      { metric: '10 h → 20 min', text: 'Reduced the runtime of legacy capacity management scripts from about 10 hours to 20 minutes.' },
       { text: 'Developed Capacity Management Tool v1 in Core Python, with intensive CI/CD, for capacity analysis and failover scenarios across several locations.' },
+      { text: 'Delivered a best-in-class customer experience through the performance and delivery of the capacity management tool.' },
     ],
-  },
-  {
-    title: 'Software Engineer',
-    period: 'Jul 2018 – Jan 2020',
-    highlights: [],
-  },
-  {
-    title: 'Technology Intern',
-    period: 'Jan 2018 – Jul 2018',
-    summary: 'Mumbai, India.',
-    highlights: [],
+    skills: ['Core Python', 'CI/CD', 'Performance Optimization'],
   },
 ]
 
@@ -107,7 +105,7 @@ export const earlierRoles: EarlierRole[] = [
 
 export const education: Education[] = [
   {
-    degree: 'Master of Computer Applications (MCA)',
+    degree: 'Master of Computer Applications (MCA), Computer Programming',
     school: 'National Institute of Technology Durgapur',
     period: '2015 – 2018',
   },

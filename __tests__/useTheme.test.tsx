@@ -25,6 +25,33 @@ describe('useTheme', () => {
     expect(document.documentElement).toHaveClass('dark')
   })
 
+  describe('when the system prefers light', () => {
+    beforeEach(() => {
+      window.matchMedia = jest.fn().mockReturnValue({
+        matches: true,
+        addEventListener: jest.fn(),
+        removeEventListener: jest.fn(),
+      })
+    })
+
+    afterEach(() => {
+      // @ts-expect-error jsdom has no matchMedia by default
+      delete window.matchMedia
+    })
+
+    it('follows the system on a first visit', () => {
+      renderToggle()
+      expect(screen.getByRole('button')).toHaveTextContent('light')
+      expect(document.documentElement).not.toHaveClass('dark')
+    })
+
+    it('lets a saved choice win', () => {
+      localStorage.setItem('theme', 'dark')
+      renderToggle()
+      expect(screen.getByRole('button')).toHaveTextContent('dark')
+    })
+  })
+
   it('keeps a saved theme on load', () => {
     localStorage.setItem('theme', 'light')
     renderToggle()
