@@ -27,7 +27,7 @@ The site serves three purposes: a freelancing showcase, a job-ready résumé, an
 | 15 | SEO | Page metadata and social tags | ✅ | |
 | 16 | SEO | Favicon, sharing image, sitemap, `robots.txt` | ✅ | Uses `nishant-sooty.vercel.app`; not yet deployed |
 | 17 | Deploy | CI with GitHub Actions | ✅ | Written but hasn't run on GitHub yet |
-| 18 | Deploy | Hosting setup and preview deployment | ⏳ | Vercel project created; no deployment has run yet |
+| 18 | Deploy | Hosting setup and preview deployment | ⏳ | Vercel preview builds; the live site goes up when PR #1 merges |
 | 19 | Final QA | Lighthouse and axe on the preview | 🔲 | Target 90+ |
 | 20 | Final QA | Test on a real phone and gather feedback | 🔲 | |
 | 21 | Later | Analytics | ⏭️ | |

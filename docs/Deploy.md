@@ -14,7 +14,7 @@ The Vercel project `nishant` is connected to the GitHub repository and builds th
 ### Project settings
 
 * **Framework preset:** Next.js
-* **Node.js version:** 20.x
+* **Node.js version:** 24.x
 * **Deployment protection:** Vercel Authentication for previews only, so the live site stays public
 
 If you use Formspree, add `NEXT_PUBLIC_FORMSPREE_URL` under **Settings → Environment Variables**, then redeploy.
