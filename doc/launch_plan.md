@@ -2,7 +2,9 @@
 
 Written 2026-11-02. This plan turns [`docs/Next-Steps.md`](../docs/Next-Steps.md) and the open items in the [implementation plan](../implementation_plan.md) into one ordered list.
 
-**Status:** Phase 1 and task 2.1 are done. Tasks 2.2 and 2.3 and Phase 3 haven't started.
+**Status:** The site is live at <https://nishant-sooty.vercel.app>. Phase 1 and tasks 2.1, 3.1 to 3.4 are done, and 3.6 is done except for the tag. Tasks 2.2, 2.3, 3.5, and 3.7 remain.
+
+Lighthouse scores on the live home page (performance, accessibility, best practices, SEO): mobile 95/100/100/100, desktop 100/100/100/100.
 
 ## Findings
 

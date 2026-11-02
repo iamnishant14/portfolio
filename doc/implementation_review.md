@@ -4,7 +4,7 @@ First reviewed 2026-11-02 against the plans and `NishantResume.pdf`. Updated the
 
 ## Status
 
-**The site builds, works, and shows real content, but it hasn't been deployed.** `npm run build`, `npm run lint`, `npm test`, and `tsc` all pass, and `npm audit --omit=dev` reports no vulnerabilities.
+**The site is live at <https://nishant-sooty.vercel.app>.** `npm run build`, `npm run lint`, `npm test`, and `tsc` all pass, and `npm audit --omit=dev` reported no vulnerabilities when last run.
 
 ## Decisions made
 
@@ -27,10 +27,9 @@ First reviewed 2026-11-02 against the plans and `NishantResume.pdf`. Updated the
 - **Project links and images** for AI Desk and Feed K.
 - **Formspree URL.** Until it is set, the contact form opens the visitor's email app. A real submission is untested.
 
-### Before launch
+### To finish the launch
 
-- Confirm the CI workflow passes on GitHub.
-- Deploy a preview, run Lighthouse and axe, and test on a real phone.
+- Test on a real phone.
 
 ### Lower priority
 
@@ -66,9 +65,7 @@ First reviewed 2026-11-02 against the plans and `NishantResume.pdf`. Updated the
 
 **Not run:**
 
-- Lighthouse or an axe audit in a browser, so color contrast is unchecked
-- The CI workflow on GitHub
-- A real deployment or a test on a physical phone
+- A test on a physical phone, with a screen reader, or a full keyboard walkthrough
 - A real Formspree submission (the tests mock the request)
 
 Vercel's plan terms, Formspree's limit, and Plausible's pricing are from memory and should be confirmed on their sites.

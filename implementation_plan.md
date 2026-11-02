@@ -90,21 +90,19 @@ There are 19 tests, run with `npm test`:
 1. Add links and images for AI Desk and Feed K.
 2. Create a Formspree form and set `NEXT_PUBLIC_FORMSPREE_URL`.
 
-### Before launch
+### To finish the launch
 
-The [launch plan](doc/launch_plan.md) has the order and details.
+The site is live. The [launch plan](doc/launch_plan.md) has the order and details.
 
-3. Confirm CI passes on GitHub.
-4. Run Lighthouse and axe on a preview deployment. The target is 90+.
-5. Test on a real phone, and go live.
+3. Test on a real phone.
 
 ### Cleanup
 
-6. Move `components`, `data`, `hooks`, and `types` out of `app/`, leaving it for routes.
+4. Move `components`, `data`, `hooks`, and `types` out of `app/`, leaving it for routes.
 
 ### After launch
 
-7. Add privacy-friendly analytics for résumé saves and form submissions.
-8. Add case-study pages.
-9. Add a blog with `@next/mdx` when the first post is ready.
-10. Add project filtering if the list grows.
+5. Add privacy-friendly analytics for résumé saves and form submissions.
+6. Add case-study pages.
+7. Add a blog with `@next/mdx` when the first post is ready.
+8. Add project filtering if the list grows.

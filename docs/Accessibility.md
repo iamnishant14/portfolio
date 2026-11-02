@@ -15,6 +15,15 @@ These tests can't check color contrast, because the test environment has no layo
 
 ## Browser checks
 
-Run Lighthouse and axe on a preview deployment, in both dark and light themes, before launch. The target is a score of 90+ with no serious axe issues.
+Results from the live home page on 2026-11-02:
 
-**This hasn't been done yet,** so color contrast is unconfirmed.
+| Check | Result |
+|-------|--------|
+| Lighthouse accessibility, mobile and desktop | 100 |
+| axe in a browser, dark theme | No violations |
+| axe in a browser, light theme | No violations; 25 elements couldn't be measured because other elements overlap them |
+| Calculated contrast of each theme's text colors on its backgrounds | All at least 4.74:1, above the 4.5:1 AA minimum |
+
+Not tested: a physical phone, a screen reader, or a full keyboard walkthrough.
+
+To test the light theme, reload the page with it selected. Running axe straight after switching themes can report false contrast failures while colors are changing.
