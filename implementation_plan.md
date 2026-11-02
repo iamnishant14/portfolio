@@ -66,13 +66,15 @@ Defined in `app/types/index.ts`:
 | `framer-motion` | ^14.9.0 | Scroll and bar animation |
 | `react-icons` | ^5.7.0 | Icons |
 | `jest`, `jest-environment-jsdom` | ^29.7.0 | Tests |
-| `@testing-library/react`, `dom`, `jest-dom` | ^16.3.3, ^10.4.2, ^6.4.0 | Test utilities |
+| `@testing-library/react`, `dom`, `jest-dom` | ^16.3.3, ^10.4.2, ^6.9.1 | Test utilities |
+| `jest-axe` | ^10.0.0 | Accessibility tests |
 | `eslint`, `eslint-config-next`, `eslint-config-prettier` | ^9.39.5, ^16.4.3, ^10.1.8 | Linting |
 
 ## Testing
 
-There are 13 tests, run with `npm test`:
+There are 16 tests, run with `npm test`:
 
+- **Accessibility:** axe finds no violations on the home and 404 pages, and detects a known violation
 - **Home page:** one main heading, a section for each nav link, every role listed, no phone number published
 - **Header:** links to every section
 - **Contact form:** success, failure with an email fallback, and spam field handling
@@ -85,26 +87,24 @@ There are 13 tests, run with `npm test`:
 
 1. Add links and images for AI Desk and Feed K.
 2. Create a Formspree form and set `NEXT_PUBLIC_FORMSPREE_URL`.
-3. Choose a domain.
-4. Choose a license, or leave the code unlicensed.
+3. Choose a site address.
 
 ### Before launch
 
-5. Add `metadataBase`, a social sharing image, `app/robots.ts`, and `app/sitemap.ts` once the domain is known.
-6. Add a favicon.
-7. Add `.github/workflows/ci.yml` for lint, type check, test, and build.
-8. Add an automated axe check, then run Lighthouse and axe on a preview deployment. The target is 90+.
-9. Deploy a preview, test on a real phone, and go live.
+The [launch plan](doc/launch_plan.md) has the order and details.
+
+4. Add `app/robots.ts` and `app/sitemap.ts` once the address is known.
+5. Confirm CI passes on GitHub.
+6. Run Lighthouse and axe on a preview deployment. The target is 90+.
+7. Test on a real phone, and go live.
 
 ### Cleanup
 
-10. Remove `babel-jest` and `@babel/preset-react`, which `next/jest` makes unnecessary.
-11. Move `@types/*` and `@testing-library/*` to `devDependencies`.
-12. Move `components`, `data`, `hooks`, and `types` out of `app/`, leaving it for routes.
+8. Move `components`, `data`, `hooks`, and `types` out of `app/`, leaving it for routes.
 
 ### After launch
 
-13. Add privacy-friendly analytics for résumé saves and form submissions.
-14. Add case-study pages.
-15. Add a blog with `@next/mdx` when the first post is ready.
-16. Add project filtering if the list grows.
+9. Add privacy-friendly analytics for résumé saves and form submissions.
+10. Add case-study pages.
+11. Add a blog with `@next/mdx` when the first post is ready.
+12. Add project filtering if the list grows.

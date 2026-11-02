@@ -13,30 +13,24 @@ Personal portfolio and interactive résumé for Nishant Sharma, Technical Team L
 | Testing | Jest and React Testing Library |
 | Linting | ESLint 9 with `eslint-config-next` |
 
-## Prerequisites
+## Getting Started
 
-- Node.js 20.9 or later
-- npm
+### Prerequisites
+* **Node.js** ≥ 20.9 (recommended via nvm or the official installer)
+* **Git** – to clone the repository and push branches.
 
-## Get started
-
+### Setup
 ```bash
 git clone https://github.com/iamnishant14/portfolio.git
-```
-
-```bash
 cd portfolio
+npm ci
 ```
 
-```bash
-npm install
-```
-
+### Run the development server
 ```bash
 npm run dev
 ```
-
-Then open <http://localhost:3000>.
+Open your browser at `http://localhost:3000`.
 
 ## Scripts
 
@@ -46,7 +40,7 @@ Then open <http://localhost:3000>.
 | `npm run build` | Builds the static site into `out/` |
 | `npm run preview` | Serves `out/` locally (run `npm run build` first) |
 | `npm run lint` | Runs ESLint |
-| `npm test` | Runs the Jest tests |
+| `npm test` | Runs the Jest tests, including accessibility checks |
 
 `next start` is not available because the site is a static export.
 
@@ -65,6 +59,8 @@ portfolio/
 │   └── page.tsx       # Home page
 ├── __tests__/         # Jest tests
 ├── doc/               # Planning, progress, and review documents
+├── docs/              # How-to guides
+├── public/            # Favicon and social sharing image
 ├── next.config.js     # Static export settings
 └── tailwind.config.ts # Theme tokens and fonts
 ```
@@ -94,6 +90,10 @@ cp .env.example .env.local
 
 Set the same variable on your hosting provider. It is read at build time, so rebuild after changing it.
 
+## Site address
+
+Set `NEXT_PUBLIC_SITE_URL` to the site's public address, such as `https://your-site.pages.dev`. Social sharing images need it, so the build leaves them out when it's empty. It is also read at build time.
+
 ## Résumé PDF
 
 "Save résumé as PDF" opens the browser's print dialog, and the print styles in `app/globals.css` lay the page out as a light résumé.
@@ -109,7 +109,7 @@ The build fetches fonts from Google Fonts, so the build machine needs internet a
 1. In the Cloudflare dashboard, create a Pages project and connect this GitHub repository.
 2. Choose the **Next.js (Static HTML Export)** framework preset.
 3. Set the build command to `npm run build` and the output directory to `out`.
-4. Add `NEXT_PUBLIC_FORMSPREE_URL` if you use Formspree, then deploy.
+4. Set `NEXT_PUBLIC_SITE_URL`, add `NEXT_PUBLIC_FORMSPREE_URL` if you use Formspree, then deploy.
 
 ### Vercel
 
@@ -117,11 +117,19 @@ Import the repository at <https://vercel.com>. Vercel detects Next.js and its st
 
 ## Documentation
 
-- [Implementation plan](implementation_plan.md): architecture and remaining work
-- [Implementation review](doc/implementation_review.md): current status and open items
-- [Step tracker](doc/step_tracker.md): milestone progress
-- [Planning materials](doc/planning_materials.md): goals and technical decisions
+- [Getting Started](docs/Getting-Started.md)
+- [Deploy](docs/Deploy.md)
+- [FAQ](docs/FAQ.md)
+- [Content Guide](docs/Content-Guide.md)
+- [Accessibility](docs/Accessibility.md)
+- [Contributing](CONTRIBUTING.md)
+- [Next steps](docs/Next-Steps.md)
+- [Launch plan](doc/launch_plan.md)
+- [Implementation plan](implementation_plan.md)
+- [Implementation review](doc/implementation_review.md)
+- [Step tracker](doc/step_tracker.md)
+- [Planning materials](doc/planning_materials.md)
 
 ## License
 
-No license has been chosen yet, so default copyright applies. Add a `LICENSE` file if you want others to reuse this code.
+This project, including its content in `app/data/`, is licensed under the MIT license. See the [LICENSE](LICENSE) file for details.

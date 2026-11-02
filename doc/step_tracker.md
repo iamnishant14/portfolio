@@ -22,11 +22,11 @@ The site serves three purposes: a freelancing showcase, a job-ready résumé, an
 | 10 | Projects | Add links and images | ⏳ | AI Desk and Feed K |
 | 11 | Contact | Form with labels, validation, and spam field | ✅ | Falls back to the visitor's email app |
 | 12 | Contact | Connect Formspree | ⏳ | Needs a form URL; real submission untested |
-| 13 | Testing | Jest setup and 13 tests | ✅ | |
-| 14 | Testing | Automated accessibility check | 🔲 | |
+| 13 | Testing | Jest setup and 16 tests | ✅ | |
+| 14 | Testing | Automated accessibility check | ✅ | `jest-axe`; can't check contrast |
 | 15 | SEO | Page metadata and social tags | ✅ | |
-| 16 | SEO | Favicon, sharing image, sitemap, `robots.txt` | ⏳ | The last three need a domain |
-| 17 | Deploy | CI with GitHub Actions | 🔲 | Lint, type check, test, build |
+| 16 | SEO | Favicon, sharing image, sitemap, `robots.txt` | ⏳ | Images done; sharing needs `NEXT_PUBLIC_SITE_URL`, and the sitemap and `robots.txt` need the address |
+| 17 | Deploy | CI with GitHub Actions | ✅ | Written but hasn't run on GitHub yet |
 | 18 | Deploy | Hosting setup and preview deployment | 🔲 | Cloudflare Pages recommended |
 | 19 | Final QA | Lighthouse and axe on the preview | 🔲 | Target 90+ |
 | 20 | Final QA | Test on a real phone and gather feedback | 🔲 | |

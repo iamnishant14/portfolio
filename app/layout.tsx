@@ -13,11 +13,17 @@ const mono = JetBrains_Mono({ subsets: ['latin'], variable: '--font-mono' })
 
 const title = `${config.name} – ${config.role}`
 
+// Sharing images need an absolute URL, so they are left out until the address is set
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL
+const images = siteUrl ? ['/og.png'] : undefined
+
 export const metadata: Metadata = {
   title,
   description: config.summary,
-  openGraph: { title, description: config.summary, type: 'profile' },
-  twitter: { card: 'summary', title, description: config.summary },
+  metadataBase: siteUrl ? new URL(siteUrl) : undefined,
+  icons: { icon: '/favicon.svg' },
+  openGraph: { title, description: config.summary, type: 'profile', images },
+  twitter: { card: 'summary_large_image', title, description: config.summary, images },
 }
 
 // Runs before first paint so a saved light theme never flashes dark

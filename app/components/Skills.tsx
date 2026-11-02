@@ -8,19 +8,17 @@ export default function Skills() {
     <Section id="skills" label="Skills" title="From the interface to the infrastructure.">
       <dl className="divide-y divide-line border-y border-line">
         {skillGroups.map((group) => (
-          <Reveal key={group.title}>
-            <div className="grid gap-3 py-5 md:grid-cols-[10rem_1fr] md:gap-6">
-              <dt className="label-mono pt-1.5">{group.title}</dt>
-              <dd>
-                <ul className="flex flex-wrap gap-2">
-                  {group.skills.map((skill) => (
-                    <li key={skill} className="rounded-md border border-line px-3 py-1.5 text-sm font-medium">
-                      {skill}
-                    </li>
-                  ))}
-                </ul>
-              </dd>
-            </div>
+          <Reveal key={group.title} className="grid gap-3 py-5 md:grid-cols-[10rem_1fr] md:gap-6">
+            <dt className="label-mono pt-1.5">{group.title}</dt>
+            <dd>
+              <ul className="flex flex-wrap gap-2">
+                {group.skills.map((skill) => (
+                  <li key={skill} className="rounded-md border border-line px-3 py-1.5 text-sm font-medium">
+                    {skill}
+                  </li>
+                ))}
+              </ul>
+            </dd>
           </Reveal>
         ))}
       </dl>
