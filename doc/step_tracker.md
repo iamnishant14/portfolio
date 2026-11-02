@@ -1,37 +1,37 @@
 # Portfolio Implementation Tracker
 
-## Project Overview
-This document tracks the implementation progress of a portfolio website designed to serve three primary purposes:
-1. Freelancing showcase
-2. Job-ready résumé
-3. Personal brand establishment
+Last updated 2026-11-02. The original October dates have passed, and new target dates haven't been set.
 
-## Milestone Tracking
+The site serves three purposes: a freelancing showcase, a job-ready résumé, and a personal brand.
 
-| # | Milestone | Task | Owner | Start | Due | Status | Notes |
-| 1 | Project Scaffold | 1️⃣ Initialize Vite + React + TS project | Nishant | 2026-10-02 | 2026-10-02 | ✅ Done | `npm create vite@latest` with react-ts template |
-| 2 | Project Scaffold | 2️⃣ Install core dependencies (React Router, Tailwind, Framer Motion) | Nishant | 2026-10-02 | 2026-10-02 | ✅ Done | `npm i react-router-dom@6 framer-motion tailwindcss postcss autoprefixer` |
-| 3 | Project Scaffold | 3️⃣ Configure Tailwind (init, config, globals) | Nishant | 2026-10-02 | 2026-10-02 | ✅ Done | `npx tailwindcss init -p` & global.css import |
-| 4 | Routing & Layout | 1️⃣ Create Layout component with Header & Footer | Nishant | 2026-10-04 | 2026-10-04 | 🔲 Not Started | Persist across routes |
-| 5 | Routing & Layout | 2️⃣ Set up BrowserRouter in main.tsx & define routes for Home, About, Projects, Contact | Nishant | 2026-10-04 | 2026-10-04 | 🔲 Not Started | Use React Router v6 syntax |
-| 6 | Content Layer | 1️⃣ Install Contentlayer and MDX support | Nishant | 2026-10-06 | 2026-10-06 | 🔲 Not Started | `npm i contentlayer @mdx-js/loader` |
-| 7 | Content Layer | 2️⃣ Define schema for projects, skills, config | Nishant | 2026-10-06 | 2026-10-06 | 🔲 Not Started | `contentlayer.config.ts` |
-| 8 | Content Layer | 3️⃣ Create sample content files (.mdx) for projects | Nishant | 2026-10-06 | 2026-10-06 | 🔲 Not Started | Store in `content/projects` |
-| 9 | Projects Page | 1️⃣ Build Masonry grid component for project cards | Nishant | 2026-10-08 | 2026-10-08 | 🔲 Not Started | Use `react-masonry-css` |
-|10 | Projects Page | 2️⃣ Wire data from Contentlayer into gallery | Nishant | 2026-10-08 | 2026-10-08 | 🔲 Not Started | Fetch in getStaticProps |
-|11 | Blog | 1️⃣ Add MDX blog support (Vite plugin, routing) | Nishant | 2026-10-10 | 2026-10-10 | 🔲 Not Started | `vite-plugin-mdx` |
-|12 | Blog | 2️⃣ Implement pagination component | Nishant | 2026-10-10 | 2026-10-10 | 🔲 Not Started | Show 5 posts per page |
-|13 | Contact Form | 1️⃣ Create form component with validation | Nishant | 2026-10-12 | 2026-10-12 | 🔲 Not Started | Use React Hook Form |
-|14 | Contact Form | 2️⃣ Integrate Formspree API | Nishant | 2026-10-12 | 2026-10-12 | 🔲 Not Started | Post to `https://formspree.io/f/{form_id}` |
-|15 | Polish & SEO | 1️⃣ Add react‑helmet‑async for meta tags | Nishant | 2026-10-14 | 2026-10-14 | 🔲 Not Started | Set default title & description |
-|16 | Polish & SEO | 2️⃣ Audit accessibility (axe, Lighthouse) | Nishant | 2026-10-14 | 2026-10-14 | 🔲 Not Started | Fix violations |
-|17 | Deploy | 1️⃣ Set up Vercel project & build config | Nishant | 2026-10-15 | 2026-10-15 | 🔲 Not Started | Build command `npm run build`, output `dist` |
-|18 | Deploy | 2️⃣ Configure CI/CD pipeline (GitHub Actions) | Nishant | 2026-10-15 | 2026-10-15 | 🔲 Not Started | Deploy on push to main |
-|19 | Final QA | 1️⃣ Run Lighthouse audit on production URL | Nishant | 2026-10-17 | 2026-10-17 | 🔲 Not Started | Aim for 90+ score |
-|20 | Final QA | 2️⃣ Perform manual user testing & gather feedback | Nishant | 2026-10-17 | 2026-10-17 | 🔲 Not Started | Fix bugs before launch |
+**Status key:** ✅ Done · ⏳ Needs your input · 🔲 Not started · ⏭️ After launch · ❌ Dropped
 
-## Implementation Notes
-- Dates are now set to actual milestone dates.
-- Milestone status indicators:
-  - ✅ Done
-  - 🔲 Not Started
+## Milestones
+
+| # | Milestone | Task | Status | Notes |
+|---|-----------|------|--------|-------|
+| 1 | Scaffold | Set up Next.js, TypeScript, and Tailwind | ✅ | Replaced the original Vite setup |
+| 2 | Scaffold | Upgrade to Next.js 16 and React 19 | ✅ | Production audit is clean |
+| 3 | Layout | Header, footer, and page layout | ✅ | Includes a mobile menu and section tracking |
+| 4 | Design | Theme tokens, dark and light modes, fonts | ✅ | Dark by default |
+| 5 | Content | Load résumé details into data files | ✅ | Internal project name left out |
+| 6 | Résumé | Hero, impact panel, experience timeline | ✅ | |
+| 7 | Résumé | Skills, education, languages | ✅ | Charts replaced by grouped skills |
+| 8 | Résumé | Save as PDF | ✅ | Print stylesheet, no phone number |
+| 9 | Projects | Project cards | ✅ | |
+| 10 | Projects | Add links and images | ⏳ | AI Desk and Feed K |
+| 11 | Contact | Form with labels, validation, and spam field | ✅ | Falls back to the visitor's email app |
+| 12 | Contact | Connect Formspree | ⏳ | Needs a form URL; real submission untested |
+| 13 | Testing | Jest setup and 13 tests | ✅ | |
+| 14 | Testing | Automated accessibility check | 🔲 | |
+| 15 | SEO | Page metadata and social tags | ✅ | |
+| 16 | SEO | Favicon, sharing image, sitemap, `robots.txt` | ⏳ | The last three need a domain |
+| 17 | Deploy | CI with GitHub Actions | 🔲 | Lint, type check, test, build |
+| 18 | Deploy | Hosting setup and preview deployment | 🔲 | Cloudflare Pages recommended |
+| 19 | Final QA | Lighthouse and axe on the preview | 🔲 | Target 90+ |
+| 20 | Final QA | Test on a real phone and gather feedback | 🔲 | |
+| 21 | Later | Analytics | ⏭️ | |
+| 22 | Later | Case studies and project filtering | ⏭️ | |
+| 23 | Later | Blog | ⏭️ | Using `@next/mdx` |
+| 24 | Dropped | Contentlayer | ❌ | No longer maintained |
+| 25 | Dropped | Radial skill charts | ❌ | Replaced by grouped skills |

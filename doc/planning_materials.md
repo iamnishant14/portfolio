@@ -1,109 +1,93 @@
 # Portfolio Website Planning Materials
 
-## 1. Goal Definition & Feature List
+Last updated 2026-11-02. See the [implementation plan](../implementation_plan.md) for architecture and remaining work.
 
-### Primary Objectives
-- **Freelancing Showcase**: Demonstrate technical skills and past work for potential clients
-- **Job-Ready Résumé**: Present qualifications in an engaging, interactive format
-- **Personal Brand**: Establish professional online presence with consistent messaging
+## 1. Goals and features
 
-### Key Features
-| Purpose | Primary Feature | Secondary / Optional Features |
-|---------|-----------------|--------------------------------|
-| **Freelancing showcase** | Project portfolio gallery (Masonry grid, case-study cards) | Filter by tech, client logos, live demo links |
-| **Job-ready résumé** | Interactive résumé section + downloadable PDF | Skill-tags, endorsements, work-timeline |
-| **Personal brand** | Short bio, mission statement | Blog / knowledge share (MDX) |
-| **SEO & Social** | Open Graph / Twitter cards, sitemap, robots.txt |
-| **Analytics** | Plausible (privacy-friendly) or Google Analytics | Event tracking for downloads & form submissions |
-| **Accessibility** | WCAG 2.1 AA compliance: semantic HTML, aria-labels, focus order |
+### Primary objectives
 
-## 2. Suggested Tech Stack
+- **Freelancing showcase:** demonstrate technical skills and past work for potential clients
+- **Job-ready résumé:** present qualifications in an engaging, interactive format
+- **Personal brand:** establish a professional online presence with consistent messaging
 
-| Layer | Tech | Rationale |
-|-------|------|-----------|
-| **Framework** | React 18 (Vite) + TypeScript | Fast dev server, type safety |
-| **Styling** | Tailwind CSS + Headless UI | Utility-first CSS, accessible primitives |
-| **Routing** | React Router v6 | Declarative routing, nested routes |
-| **State** | Zustand (or React Context) | Tiny global store for theme, analytics state |
-| **Content** | MDX + Contentlayer | Static content, editor support, type-safe schema |
-| **SEO** | react-helmet-async | Dynamic meta tags & structured data |
-| **Analytics** | Plausible (or Google Analytics) | Lightweight & privacy-respecting |
-| **Deployment** | Vercel | CI/CD, preview URLs, Edge Functions |
-| **CI / Testing** | GitHub Actions (lint, test, build), Vitest (unit) + Cypress (E2E) |
-| **Version Control** | GitHub | Collaboration, issue tracking |
+### Features
 
-## 3. Architecture & Folder Structure
+| Purpose | Feature | Status |
+|---------|---------|--------|
+| Freelancing showcase | Project cards | Done, needs links and images |
+| Freelancing showcase | Case studies, project filtering, client logos | After launch |
+| Job-ready résumé | Experience timeline, measured impact, skills, PDF export | Done |
+| Personal brand | Headline and summary | Done |
+| Personal brand | Blog | After launch |
+| SEO and social | Page metadata, Open Graph and Twitter tags | Done |
+| SEO and social | Sharing image, sitemap, `robots.txt` | Needs a domain |
+| Analytics | Résumé save and form submission tracking | After launch |
+| Accessibility | Semantic HTML, form labels, skip link, focus styles, reduced motion | Done, audit pending |
+
+## 2. Tech stack
+
+| Layer | Choice | Why |
+|-------|--------|-----|
+| Framework | Next.js 16 with static export, React 19, TypeScript | Pre-rendered pages, type safety, free hosting |
+| Styling | Tailwind CSS | Fast to build with, and works well with theme tokens |
+| Routing | Next.js App Router | Built in |
+| State | React state and `useSyncExternalStore` for the theme | No global store is needed |
+| Content | TypeScript data files, with `@next/mdx` when the blog ships | Simple and type-checked |
+| SEO | Next.js Metadata API | Built in |
+| Analytics | To be chosen, with a privacy-friendly option preferred | Must fit the budget below |
+| Deployment | Cloudflare Pages | Free static hosting |
+| Testing | Jest and React Testing Library | Installed and configured |
+| CI | GitHub Actions | Not added yet |
+
+### Replaced from the original plan
+
+| Original | Replacement | Reason |
+|----------|-------------|--------|
+| Vite and React Router | Next.js App Router | Pre-rendering for SEO, and the code had already moved |
+| `react-helmet-async` | Metadata API | Built into Next.js |
+| Contentlayer | Data files, later `@next/mdx` | Last published in June 2023, and its Vite plugin isn't on npm |
+| Vitest and Cypress | Jest | One runner is enough for now |
+| Radial skill charts | Grouped skills | Self-rated percentages are not evidence of skill |
+| Zustand, Headless UI, React Query | Removed | Not needed for a static page |
+
+## 3. Folder structure
 
 ```
 portfolio/
-├─ public/                  # Static assets: favicons, robots.txt, sitemap.xml
-├─ src/
-│  ├─ components/          # Reusable UI elements (Header, Footer, Card, Button, etc.)
-│  ├─ pages/               # Route-specific components
-│  │  ├─ index.tsx
-│  │  ├─ about.tsx
-│  │  ├─ projects.tsx
-│  │  ├─ blog.tsx
-│  │  └─ contact.tsx
-│  ├─ data/                # Markdown / MDX files or API fixtures
-│  ├─ hooks/               # Custom hooks (useAnalytics, useTheme, useContent)
-│  ├─ lib/                 # Utility functions, API wrappers, type-helpers
-│  ├─ routes/              # Route definitions (index, nested routes)
-│  ├─ styles/              # Tailwind config, global CSS, dark-mode styles
-│  └─ types/                # Shared TypeScript interfaces/types
-├─ scripts/                 # Helper scripts (generate-sitemap, build-docs)
-├─ .gitignore
-├─ vite.config.ts
-├─ tailwind.config.ts
-├─ postcss.config.cjs
-├─ tsconfig.json
-└─ README.md
+├── app/
+│   ├── components/
+│   ├── data/
+│   ├── hooks/
+│   ├── types/
+│   ├── globals.css
+│   ├── layout.tsx
+│   ├── not-found.tsx
+│   └── page.tsx
+├── __tests__/
+├── doc/
+├── next.config.js
+├── tailwind.config.ts
+└── tsconfig.json
 ```
 
-## 4. Roadmap & Milestones
+## 4. Roadmap
 
-| # | Milestone | Owner | Start | Due | Status | Notes |
-|---|-----------|-------|-------|-----|--------|-------|
-| 1 | Project Scaffold | dev | 2026-10-02 | 2026-10-02 | ✅ | Vite + TS, Tailwind, Router, Husky pre-commit |
-| 2 | Routing & Layout | dev | 2026-10-04 | 2026-10-04 | ✅ | BrowserRouter + Persisted layout |
-| 3 | Content Layer | dev | 2026-10-06 | 2026-10-06 | ✅ | Contentlayer schema + MDX sample |
-| 4 | Projects Page | dev | 2026-10-08 | 2026-10-08 | ⏳ | Masonry grid, filter, connect data |
-| 5 | Blog | dev | 2026-10-10 | 2026-10-10 | ⏳ | MDX blog rendering, pagination |
-| 6 | Contact Form | dev | 2026-10-12 | 2026-10-12 | ⏳ | Formspree integration, validation |
-| 7 | Polish & SEO | dev | 2026-10-14 | 2026-10-14 | ⏳ | Accessibility audit, meta tags |
-| 8 | Deploy | dev | 2026-10-15 | 2026-10-15 | ⏳ | Vercel config, preview envs |
-| 9 | Final QA | qa | 2026-10-17 | 2026-10-17 | ⏳ | UX review, performance | 
+See the [step tracker](step_tracker.md) for progress.
 
-## 5. Next Steps
-1. Commit scaffolded repo to GitHub.
-2. Push `main` to trigger Vercel preview.
-3. Start implementing Header & Hero section.
-4. Create first project card (static) as demo.
-5. Schedule weekly syncs to review progress.
+## 5. Deployment and hosting
 
----
-*This plan is living. Update as tasks move or scope changes.*
- 86 |
- 87 | ## 6. Deployment & Hosting
- 88 | The portfolio will be deployed using **Cloudflare Pages** or **Vercel**, both free for static sites.
- 89 | 
- 90 | **Cloudflare Pages**
- 91 | - Connect the GitHub repo via the Cloudflare dashboard.
- 92 | - Select **Vite** as the framework preset.
- 93 | - Set the build command to `npm run build` and output directory to `dist`.
- 94 | - Deploy and add a custom domain if desired.
- 95 | 
- 96 | **Vercel**
- 97 | - Push to GitHub.
- 98 | - Import the repo on Vercel.
- 99 | - Vercel automatically detects Vite and deploys.
-100 | 
-101 | ## 7. Costs & Sustainability
-102 | All components used have free tiers sufficient for a personal portfolio:
-103 | - GitHub (repo, Actions): Free
-104 | - Cloudflare Pages / Vercel: Free forever for static sites
-105 | - Formspree (contact form): Free tier (50 messages/month)
-106 | - Custom domain: User‑provided (optional)
-107 | Total monthly cost: **$0**
-108 | 
-109 | *This plan ensures a fully functional, publicly‑available portfolio with no recurring costs.*
+Cloudflare Pages is the default. Use the **Next.js (Static HTML Export)** preset, with `npm run build` as the build command and `out` as the output directory. The [README](../README.md#deployment) has the full steps.
+
+Vercel also works. Its free Hobby plan is, as far as I recall, for non-commercial use, so confirm its terms if the site promotes freelance work.
+
+## 6. Costs
+
+| Item | Cost |
+|------|------|
+| GitHub repository and Actions | Free for this size of project |
+| Cloudflare Pages | Free tier |
+| Formspree | Free tier, about 50 messages a month (confirm the current limit) |
+| Analytics | Free option to be chosen; Plausible's hosted plan is paid |
+| Custom domain | Optional, paid separately |
+
+Apart from an optional domain, the target monthly cost is **$0**. Prices and limits should be checked against each provider's site before launch.

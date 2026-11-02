@@ -1,133 +1,110 @@
 # Implementation Plan
 
+Last updated 2026-11-02. This plan replaces the original Vite plan and matches the code in the repository.
+
 ## Overview
-This plan details the construction of a **Vite‑React‑TS portfolio website** that showcases a full‑stack developer’s skills, projects, and UX‑centric design. The site will use **Tailwind CSS** with a **dark theme and teal accents**, feature **radial skill charts**, and integrate **Framer Motion** for smooth animations. Content will be sourced through **Contentlayer/MDX** for a flexible, type‑safe content layer, and **react‑helmet‑async** will handle dynamic SEO metadata.
 
-The overall approach follows a feature‑driven architecture, separating concerns into *components*, *pages*, *data*, *hooks*, *lib*, *routes*, *styles*, and *types*. Tests will be written with **Vitest** and **React Testing Library**. CI/CD is set up via GitHub Actions, and the site will be deployed to Vercel for free hosting.
+The site is a single-page portfolio and interactive résumé built with Next.js and exported as static files. All content comes from typed data files, so no server, database, or content system is needed.
 
-## Types
-Define a set of TypeScript interfaces that model the core data entities. These are placed in `src/types/index.ts`.
+## Architecture
 
-```ts
-export interface Skill {
-  id: string;
-  name: string;
-  proficiency: number; // 0–100
-}
-
-export interface Project {
-  id: string;
-  title: string;
-  description: string;
-  tags: string[];
-  image: string; // path or URL
-  liveDemo?: string;
-  repo?: string;
-  techStack: string[];
-  featured?: boolean;
-}
-
-export interface SiteConfig {
-  name: string;
-  bio: string;
-  social: Record<string, string>; // name → url
-}
-```
+| Decision | Choice | Why |
+|----------|--------|-----|
+| Framework | Next.js 16 App Router with `output: 'export'` | Pre-rendered pages for SEO, free static hosting, no server to maintain |
+| Page structure | One page with anchored sections | Recruiters and clients can scan everything without changing pages |
+| Content | TypeScript files in `app/data/` | Type-checked and simple for a small amount of content |
+| Styling | Tailwind CSS with CSS variable tokens | Light and dark themes share the same class names |
+| Theme | Dark by default, saved in `localStorage` | An inline script applies the saved theme before first paint |
+| Motion | CSS for the hero, Framer Motion elsewhere | The first screen doesn't wait for JavaScript, and animations respect reduced-motion settings |
+| Résumé PDF | Browser print with a print stylesheet | Needs no separate file, and the private résumé PDF stays unpublished |
+| Contact | Formspree, falling back to the visitor's email app | The form still works before a form service is configured |
+| Section links | Plain `<a href="/#section">` anchors | Next's `Link` hash scrolling conflicted with CSS smooth scrolling |
 
 ## Files
-### New files
+
 | Path | Purpose |
 |------|---------|
-| `src/types/index.ts` | Core interfaces (see above). |
-| `src/data/config.ts` | Static site configuration (name, bio, socials). |
-| `src/data/skills.ts` | Array of `Skill` objects. |
-| `src/data/projects.ts` | Array of `Project` objects. |
-| `src/components/Layout.tsx` | Layout wrapper with Header, Footer, and `Outlet`. |
-| `src/components/Header.tsx` | Navigation bar with dark‑mode toggle. |
-| `src/components/Footer.tsx` | Footer with contact links. |
-| `src/components/SkillChart.tsx` | Radial chart component using `recharts` (or `chart.js`). |
-| `src/components/ProjectCard.tsx` | Card component for project items. |
-| `src/components/Section.tsx` | Reusable section wrapper with title and optional subtitle. |
-| `src/pages/Home.tsx` | Hero section with animated tagline. |
-| `src/pages/About.tsx` | Personal bio and skills showcase. |
-| `src/pages/Projects.tsx` | Masonry grid of `ProjectCard`. |
-| `src/pages/Blog.tsx` | MDX blog page (stub – to be populated by Contentlayer). |
-| `src/pages/Contact.tsx` | Contact form using Formspree or custom endpoint. |
-| `src/routes/AppRoutes.tsx` | React Router v6 route definitions. |
-| `src/hooks/useTheme.ts` | Hook for dark‑mode persistence (localStorage). |
-| `src/hooks/useScrollAnimation.ts` | Hook that returns intersection observer data for Framer Motion animations. |
-| `src/lib/utils.ts` | Helper functions (e.g., `formatDate`, `sanitizeURL`). |
-| `src/styles/global.css` | Tailwind base imports and global overrides. |
-| `tailwind.config.ts` | Tailwind configuration with dark mode, custom teal palette, and content paths. |
-| `postcss.config.cjs` | PostCSS pipeline for Tailwind + Autoprefixer. |
-| `src/App.tsx` | Root component rendering `<Router>` and `<AppRoutes>`. |
-| `src/main.tsx` | Entry point, rendering `<App>` into the root element. |
+| `app/layout.tsx` | Fonts, metadata, theme script, skip link, header, and footer |
+| `app/page.tsx` | Assembles the page sections |
+| `app/not-found.tsx` | 404 page |
+| `app/globals.css` | Color tokens, component classes, animation, print styles |
+| `app/types/index.ts` | Shared types |
+| `app/data/config.ts` | Identity, social links, navigation |
+| `app/data/experience.ts` | Impact metrics, roles, education, languages |
+| `app/data/projects.ts` | Projects |
+| `app/data/skills.ts` | Skill groups |
+| `app/hooks/useTheme.tsx` | Theme provider and hook |
+| `app/components/Header.tsx` | Sticky navigation, section tracking, theme toggle, mobile menu |
+| `app/components/Hero.tsx`, `ImpactPanel.tsx` | Introduction and measured results |
+| `app/components/Experience.tsx` | Role timeline |
+| `app/components/Projects.tsx`, `ProjectCard.tsx` | Project grid |
+| `app/components/Skills.tsx` | Skills, education, languages |
+| `app/components/Contact.tsx`, `ContactForm.tsx` | Contact details and form |
+| `app/components/Section.tsx`, `Reveal.tsx`, `MotionProvider.tsx` | Section layout and scroll animation |
+| `app/components/SaveResumeButton.tsx` | Opens the print dialog |
+| `app/components/Footer.tsx` | Copyright and social links |
+| `__tests__/` | Jest tests |
 
-### Existing files to modify
-| Path | Change |
-|------|--------|
-| `package.json` | Add dependencies (Tailwind, autoprefixer, postcss, recharts, react‑helmet‑async, @tanstack/react-query, contentlayer, mdx, framer-motion, types, vitest, @testing-library/react). |
-| `vite.config.ts` | Ensure `@vitejs/plugin-react` is loaded; add `@contentlayer/vite` plugin. |
-| `tsconfig.json` | Extend `include` to `src/**/*`. |
-| `README.md` | Update usage instructions to include Contentlayer commands (`npx contentlayer dev` / `contentlayer build`). |
+## Types
 
-## Functions
-* `useSkillChart(proficiency: number)`: Returns data structure suitable for the radial chart.
-* `fetchProjects()`: Async function that loads project data (from static file or Contentlayer). |
+Defined in `app/types/index.ts`:
 
-## Classes
-None required; component functions and hooks will handle logic.
+- `SiteConfig` and `NavLink`: identity and navigation
+- `ImpactMetric`: a result shown in the hero panel
+- `Role` and `Highlight`: experience entries
+- `Project`: project cards, with optional links
+- `SkillGroup`: named lists of skills
 
 ## Dependencies
+
 | Package | Version | Purpose |
 |---------|---------|---------|
-| `react` | ^18.2.0 | Core library |
-| `react-dom` | ^18.2.0 | Rendering |
-| `react-router-dom` | ^6.23.0 | Routing |
-| `@tanstack/react-query` | ^5.0.0 | Data fetching & caching |
-| `tailwindcss` | ^3.3.0 | Utility‑first CSS |
-| `autoprefixer` | ^10.4.0 | PostCSS plugin |
-| `postcss` | ^8.4.0 | PostCSS pipeline |
-| `@vitejs/plugin-react` | ^4.0.0 | Vite React support |
-| `vite` | ^5.0.0 | Build tool |
-| `framer-motion` | ^10.12.0 | Animation library |
-| `react-helmet-async` | ^1.3.0 | SEO metadata |
-| `contentlayer` | ^0.3.0 | Static content source |
-| `@mdx-js/mdx` | ^2.1.0 | MDX support |
-| `recharts` | ^2.7.0 | Radial skill charts |
-| `vitest` | ^1.0.0 | Unit testing |
-| `@testing-library/react` | ^14.0.0 | Test utilities |
-| `@testing-library/jest-dom` | ^6.0.0 | Jest matchers |
+| `next` | ^16.4.3 | Framework and static export |
+| `react`, `react-dom` | ^19.3.1 | UI |
+| `tailwindcss` | ^3.3.0 | Styling |
+| `postcss`, `autoprefixer` | ^8.4.0, ^10.4.0 | CSS pipeline |
+| `framer-motion` | ^14.9.0 | Scroll and bar animation |
+| `react-icons` | ^5.7.0 | Icons |
+| `jest`, `jest-environment-jsdom` | ^29.7.0 | Tests |
+| `@testing-library/react`, `dom`, `jest-dom` | ^16.3.3, ^10.4.2, ^6.4.0 | Test utilities |
+| `eslint`, `eslint-config-next`, `eslint-config-prettier` | ^9.39.5, ^16.4.3, ^10.1.8 | Linting |
 
 ## Testing
-* **Component tests** for `Layout`, `Header`, `SkillChart`, and `ProjectCard`. |
-* **Integration tests** for routing (Home → Projects → Project detail). |
-* **Accessibility tests** using `jest-axe` or `@testing-library/jest-dom` assertions. |
-* Run tests via `npm test` (Vitest). |
 
-## Implementation Order
-1. **Project scaffolding** – Ensure `src/` exists, create `README.md` and basic `index.html` placeholder. |
-2. **Configure build** – Install Vite plugins, add `tailwind.config.ts`, `postcss.config.cjs`. |
-3. **Set up Tailwind** – Add base, components, and utilities imports; enable dark mode and teal palette. |
-4. **Add core types** – `src/types/index.ts`. |
-5. **Create global styles** – `src/styles/global.css` and import in `main.tsx`. |
-6. **Implement Layout & Routing** – `Layout.tsx`, `AppRoutes.tsx`, `App.tsx`, `main.tsx`. |
-7. **Build page skeletons** – `Home.tsx`, `About.tsx`, `Projects.tsx`, `Blog.tsx`, `Contact.tsx`. |
-8. **Add data layer** – `config.ts`, `skills.ts`, `projects.ts`; later replace with Contentlayer. |
-9. **Implement components** – `Header`, `Footer`, `Section`, `SkillChart`, `ProjectCard`. |
-10. **Hook integration** – `useTheme`, `useScrollAnimation`. |
-11. **Add Framer Motion** – animate hero, skill chart, project cards. |
-12. **SEO** – `react-helmet-async` in each page. |
-13. **Testing** – write unit & integration tests. |
-14. **CI/CD** – add GitHub Actions workflow for lint, test, build. |
-15. **Deployment** – Vercel configuration. |
-16. **Polish & QA** – accessibility audit, performance profiling, content validation. |
+There are 13 tests, run with `npm test`:
 
-## Deliverables
-* Fully functional Vite‑React‑TS portfolio with dark‑mode, teal accents, radial skill charts.
-* Test suite covering core components and routing.
-* GitHub Actions workflow for CI.
-* Documentation in `README.md` and `implementation_plan.md`.
+- **Home page:** one main heading, a section for each nav link, every role listed, no phone number published
+- **Header:** links to every section
+- **Contact form:** success, failure with an email fallback, and spam field handling
+- **Project card:** shows only the links a project has
+- **Theme:** dark default, saved theme kept under Strict Mode, toggle saves and applies
 
----
-**Note:** All file paths are absolute from the repository root (`/Users/nishantsharma/github/portfolio`).
+## Remaining work
+
+### Needs your input
+
+1. Add links and images for AI Desk and Feed K.
+2. Create a Formspree form and set `NEXT_PUBLIC_FORMSPREE_URL`.
+3. Choose a domain.
+4. Choose a license, or leave the code unlicensed.
+
+### Before launch
+
+5. Add `metadataBase`, a social sharing image, `app/robots.ts`, and `app/sitemap.ts` once the domain is known.
+6. Add a favicon.
+7. Add `.github/workflows/ci.yml` for lint, type check, test, and build.
+8. Add an automated axe check, then run Lighthouse and axe on a preview deployment. The target is 90+.
+9. Deploy a preview, test on a real phone, and go live.
+
+### Cleanup
+
+10. Remove `babel-jest` and `@babel/preset-react`, which `next/jest` makes unnecessary.
+11. Move `@types/*` and `@testing-library/*` to `devDependencies`.
+12. Move `components`, `data`, `hooks`, and `types` out of `app/`, leaving it for routes.
+
+### After launch
+
+13. Add privacy-friendly analytics for résumé saves and form submissions.
+14. Add case-study pages.
+15. Add a blog with `@next/mdx` when the first post is ready.
+16. Add project filtering if the list grows.
