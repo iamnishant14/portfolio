@@ -1,35 +1,24 @@
-"use client"
-// app/components/Section.tsx
-import React from "react";
+import Reveal from './Reveal'
 
 interface SectionProps {
+  id: string;
+  label: string;
   title: string;
-  subtitle?: string;
   children: React.ReactNode;
-  className?: string;
 }
 
-const Section: React.FC<SectionProps> = ({
-  title,
-  subtitle,
-  children,
-  className,
-}) => {
+export default function Section({ id, label, title, children }: SectionProps) {
   return (
-    <section className={className}>
-      <div className="max-w-7xl mx-auto px-4 md:px-8 py-12">
-        <div className="text-center mb-8">
-          <h2 className="text-3xl font-semibold text-gray-800 dark:text-gray-200">
+    <section id={id} className="border-t border-line">
+      <div className="mx-auto max-w-page px-5 py-16 md:px-8 md:py-24">
+        <Reveal>
+          <p className="label-mono">{label}</p>
+          <h2 className="mt-3 max-w-3xl text-balance font-display text-3xl font-semibold tracking-tight md:text-5xl">
             {title}
           </h2>
-          {subtitle && (
-            <p className="mt-2 text-gray-600 dark:text-gray-400">{subtitle}</p>
-          )}
-        </div>
-        {children}
+        </Reveal>
+        <div className="mt-10 md:mt-14">{children}</div>
       </div>
     </section>
-  );
-};
-
-export default Section;
+  )
+}

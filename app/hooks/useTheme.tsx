@@ -22,12 +22,13 @@ function subscribe(listener: () => void) {
   }
 }
 
+// Dark is the default; only an explicit saved choice switches to light
 function getSnapshot(): Theme {
-  return localStorage.getItem('theme') === 'dark' ? 'dark' : 'light'
+  return localStorage.getItem('theme') === 'light' ? 'light' : 'dark'
 }
 
 function getServerSnapshot(): Theme {
-  return 'light'
+  return 'dark'
 }
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {

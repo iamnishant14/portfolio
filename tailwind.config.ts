@@ -1,24 +1,30 @@
 // tailwind.config.ts
 import { Config } from "tailwindcss";
 
+const token = (name: string) => `rgb(var(--${name}) / <alpha-value>)`;
+
 const config: Config = {
   content: ["./app/**/*.{js,ts,jsx,tsx,mdx}"],
   darkMode: "class",
   theme: {
     extend: {
       colors: {
-        teal: {
-          50: "#f0fdf4",
-          100: "#ccfbf1",
-          200: "#99f6e4",
-          300: "#5eead4",
-          400: "#2dd4bf",
-          500: "#14b8a6",
-          600: "#0d9488",
-          700: "#0f766e",
-          800: "#115e59",
-          900: "#134e4a",
-        },
+        canvas: token("canvas"),
+        surface: token("surface"),
+        raised: token("raised"),
+        line: token("line"),
+        ink: token("ink"),
+        muted: token("muted"),
+        accent: token("accent"),
+        "on-accent": token("on-accent"),
+      },
+      fontFamily: {
+        display: ["var(--font-display)", "system-ui", "sans-serif"],
+        sans: ["var(--font-body)", "system-ui", "sans-serif"],
+        mono: ["var(--font-mono)", "ui-monospace", "monospace"],
+      },
+      maxWidth: {
+        page: "72rem",
       },
     },
   },

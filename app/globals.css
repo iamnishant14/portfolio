@@ -2,7 +2,174 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Custom overrides */
+:root {
+  --canvas: 245 248 247;
+  --surface: 255 255 255;
+  --raised: 234 240 238;
+  --line: 208 219 216;
+  --ink: 15 28 30;
+  --muted: 79 98 102;
+  --accent: 15 118 110;
+  --on-accent: 255 255 255;
+  color-scheme: light;
+}
+
+html.dark {
+  --canvas: 11 17 19;
+  --surface: 17 25 28;
+  --raised: 26 37 41;
+  --line: 40 54 59;
+  --ink: 233 240 239;
+  --muted: 150 169 168;
+  --accent: 45 212 191;
+  --on-accent: 6 28 26;
+  color-scheme: dark;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5.5rem;
+}
+
 body {
-  @apply bg-gray-100 dark:bg-gray-900 text-gray-800 dark:text-gray-200;
+  @apply bg-canvas text-ink font-sans antialiased;
+}
+
+:focus-visible {
+  outline: 2px solid rgb(var(--accent));
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+::selection {
+  background: rgb(var(--accent) / 0.3);
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-5 py-3 text-sm font-semibold transition-colors;
+  }
+  .btn-primary {
+    @apply btn bg-accent text-on-accent hover:bg-accent/85;
+  }
+  .btn-ghost {
+    @apply btn border border-line text-ink hover:border-accent hover:text-accent;
+  }
+  .field {
+    @apply w-full rounded-lg border border-line bg-canvas px-4 py-3 text-ink transition-colors placeholder:text-muted hover:border-muted focus:border-accent;
+  }
+  .label-mono {
+    @apply font-mono text-xs uppercase tracking-[0.14em] text-muted;
+  }
+}
+
+/* A faint measurement grid behind the hero, fading out toward the page */
+.hero-grid {
+  background-image:
+    linear-gradient(rgb(var(--line) / 0.55) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(var(--line) / 0.55) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse 70% 80% at 30% 20%, black, transparent 75%);
+}
+
+/* CSS-only so the first screen never waits on JavaScript */
+.rise {
+  animation: rise 0.6s ease-out both;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .rise {
+    animation: none;
+  }
+}
+
+/* "Save as PDF" prints the page as a one-column, light résumé */
+@media print {
+  html,
+  html.dark {
+    --canvas: 255 255 255;
+    --surface: 255 255 255;
+    --raised: 240 243 242;
+    --line: 208 219 216;
+    --ink: 15 28 30;
+    --muted: 79 98 102;
+    --accent: 15 118 110;
+    --on-accent: 255 255 255;
+    color-scheme: light;
+    font-size: 13px;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .reveal,
+  .rise,
+  .bar-fill {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+  }
+  .hero-grid {
+    display: none;
+  }
+  section > div {
+    padding-top: 0.75rem !important;
+    padding-bottom: 0.75rem !important;
+  }
+  section {
+    border-color: transparent !important;
+  }
+  #contact a[href^="http"]::after {
+    content: attr(href);
+  }
+  #contact a[href^="http"] svg {
+    display: none;
+  }
+  section h2:not(.label-mono) {
+    font-size: 1.35rem !important;
+    margin-top: 0.25rem !important;
+    break-after: avoid;
+  }
+  section > div > div {
+    margin-top: 1rem !important;
+  }
+  section > div > .reveal:first-child {
+    break-after: avoid;
+  }
+  h3 {
+    break-after: avoid;
+  }
+  #experience ul li,
+  #projects li,
+  #skills dl > div,
+  #skills .rounded-2xl {
+    break-inside: avoid;
+  }
+  #experience ul li {
+    padding-top: 0.5rem !important;
+    padding-bottom: 0.5rem !important;
+  }
+  #experience ol {
+    margin-top: 1.25rem !important;
+    row-gap: 1.25rem;
+  }
+  .rounded-2xl {
+    padding: 1rem !important;
+  }
+  #contact h2 {
+    display: none;
+  }
+  * {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
 }

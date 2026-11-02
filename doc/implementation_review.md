@@ -4,13 +4,18 @@ Reviewed 2026-11-02 against `implementation_plan.md`, `doc/planning_materials.md
 
 ## Status
 
-**Updated 2026-11-02: the build blockers are fixed and Next.js is upgraded, but the site is not ready to launch.**
+**Updated 2026-11-02: the site is redesigned, but a few things remain before launch.**
 
-- `npm run build`, `npm run lint`, `npm test`, and `tsc` pass on Next 16.4.3 and React 19, and the project builds as a static site into `out/`.
-- `npm audit --omit=dev` reports 0 vulnerabilities. The full audit still reports 36 low and moderate issues, in development tools only (ESLint and Jest and their dependencies).
-- Still open: placeholder content, the résumé section, and the rest of P1 and P2.
-- Decisions 2 and 3 below are still open.
-- The plan documents still describe Vite and need the corrections listed below.
+The redesign is a single page with hero, experience, projects, skills, and contact sections, built from `NishantResume.pdf`. It adds a dark default theme with a light option, a mobile menu, and a "Save résumé as PDF" button that prints a light, phone-free version. These earlier findings are now resolved: placeholder content, the résumé section, skill charts (replaced by grouped skills), the blog (removed until there are posts), layout and contact form bugs, heading and label accessibility issues, and the theme flash. You confirmed that the email address and JPMorgan Chase figures can be public; the internal project name stays out.
+
+Still open:
+
+- **Your content:** links and images for AI Desk and Feed K, and a Formspree URL. Without that URL, the contact form opens the visitor's email app.
+- **Launch work:** `metadataBase`, `robots.txt`, and `sitemap.xml` (these need your domain), CI, deployment, analytics, and Lighthouse and axe audits.
+- **Documents:** `README.md` and the plan documents still describe Vite.
+- **Development tools:** `npm audit` still lists low and moderate issues in them; production dependencies show none.
+
+Sections below are the original review and may describe problems that have since been fixed.
 
 ## Original verdict
 

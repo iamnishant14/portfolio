@@ -1,0 +1,54 @@
+import { education, languages } from '@/data/experience'
+import { skillGroups } from '@/data/skills'
+import Reveal from './Reveal'
+import Section from './Section'
+
+export default function Skills() {
+  return (
+    <Section id="skills" label="Skills" title="From the interface to the infrastructure.">
+      <dl className="divide-y divide-line border-y border-line">
+        {skillGroups.map((group) => (
+          <Reveal key={group.title}>
+            <div className="grid gap-3 py-5 md:grid-cols-[10rem_1fr] md:gap-6">
+              <dt className="label-mono pt-1.5">{group.title}</dt>
+              <dd>
+                <ul className="flex flex-wrap gap-2">
+                  {group.skills.map((skill) => (
+                    <li key={skill} className="rounded-md border border-line px-3 py-1.5 text-sm font-medium">
+                      {skill}
+                    </li>
+                  ))}
+                </ul>
+              </dd>
+            </div>
+          </Reveal>
+        ))}
+      </dl>
+
+      <div className="mt-10 grid gap-5 md:grid-cols-2">
+        <Reveal className="h-full">
+          <div className="h-full rounded-2xl border border-line bg-surface p-6">
+            <h3 className="label-mono">Education</h3>
+            <p className="mt-3 font-display text-lg font-semibold">{education.degree}</p>
+            <p className="mt-1 text-muted">
+              {education.school} · {education.period}
+            </p>
+          </div>
+        </Reveal>
+        <Reveal delay={0.08} className="h-full">
+          <div className="h-full rounded-2xl border border-line bg-surface p-6">
+            <h3 className="label-mono">Languages</h3>
+            <ul className="mt-3 space-y-1">
+              {languages.map((language) => (
+                <li key={language.name}>
+                  <span className="font-display text-lg font-semibold">{language.name}</span>
+                  <span className="text-muted"> · {language.level}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </Reveal>
+      </div>
+    </Section>
+  )
+}

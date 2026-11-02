@@ -5,9 +5,8 @@ import type { Project } from '@/types'
 const project: Project = {
   id: 'demo',
   title: 'Demo',
+  kind: 'Personal project',
   description: 'A demo project',
-  tags: ['React'],
-  image: '/demo.png',
   techStack: ['React'],
 }
 
@@ -16,7 +15,12 @@ describe('ProjectCard', () => {
     render(<ProjectCard project={{ ...project, repo: 'https://example.com/repo' }} />)
     expect(screen.getByRole('heading', { name: 'Demo' })).toBeInTheDocument()
     expect(screen.getByText('React')).toBeInTheDocument()
-    expect(screen.getByText('Source').closest('a')).toHaveAttribute('href', 'https://example.com/repo')
-    expect(screen.queryByText('Live Demo')).not.toBeInTheDocument()
+    expect(screen.getByRole('link', { name: 'Source' })).toHaveAttribute('href', 'https://example.com/repo')
+    expect(screen.queryByRole('link', { name: /Live demo/ })).not.toBeInTheDocument()
+  })
+
+  it('shows no links when a project has none', () => {
+    render(<ProjectCard project={project} />)
+    expect(screen.queryByRole('link')).not.toBeInTheDocument()
   })
 })

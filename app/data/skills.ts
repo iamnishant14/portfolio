@@ -1,13 +1,10 @@
-export interface Skill {
-  id: string
-  name: string
-  proficiency: number
-}
+import type { SkillGroup } from "@/types";
 
-export const skills: Skill[] = [
-  { id: 'react', name: 'React', proficiency: 90 },
-  { id: 'typescript', name: 'TypeScript', proficiency: 85 },
-  { id: 'tailwind', name: 'Tailwind CSS', proficiency: 80 },
-  { id: 'framer-motion', name: 'Framer Motion', proficiency: 75 },
-  { id: 'node', name: 'Node.js', proficiency: 80 },
+export const skillGroups: SkillGroup[] = [
+  { title: 'Frontend', skills: ['React', 'Next.js', 'Redux'] },
+  { title: 'Backend', skills: ['Python', 'Django', 'Flask', 'FastAPI', 'Node.js', 'API Design'] },
+  { title: 'AI', skills: ['LLM API Integration', 'OpenAI API', 'Prompt Engineering'] },
+  { title: 'Data', skills: ['MySQL', 'MongoDB', 'NoSQL', 'ETL', 'Airflow'] },
+  { title: 'DevOps', skills: ['CI/CD', 'Docker', 'Kubernetes', 'Observability'] },
+  { title: 'Foundations', skills: ['Algorithms', 'Data Structures'] },
 ]

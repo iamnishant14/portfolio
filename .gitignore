@@ -5,3 +5,5 @@ out
 .env*.local
 *.tsbuildinfo
 coverage
+# Contains private contact details; publish a redacted copy instead
+NishantResume.pdf

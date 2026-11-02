@@ -1,25 +1,52 @@
 // app/types/index.ts
-export interface Skill {
-  id: string;
+export interface NavLink {
+  title: string;
+  href: string;
+}
+
+export interface SiteConfig {
   name: string;
-  proficiency: number; // 0-100 percentage
+  role: string;
+  location: string;
+  headline: string;
+  summary: string;
+  email: string;
+  social: { label: string; href: string }[];
+  navLinks: NavLink[];
+}
+
+export interface ImpactMetric {
+  label: string;
+  change: string;
+  detail: string;
+  remaining: number; // share of the original value left, 0-100
+}
+
+export interface Highlight {
+  metric?: string;
+  text: string;
+}
+
+export interface Role {
+  title: string;
+  period: string;
+  summary: string;
+  highlights: Highlight[];
 }
 
 export interface Project {
   id: string;
   title: string;
+  kind: string;
   description: string;
-  tags: string[];
-  image: string; // relative path or external URL
+  outcome?: string;
+  techStack: string[];
   liveDemo?: string;
   repo?: string;
-  techStack: string[];
   featured?: boolean;
 }
 
-export interface SiteConfig {
-  name: string;
-  bio: string;
-  social: Record<string, string>;
-  navLinks: { title: string; href: string }[];
+export interface SkillGroup {
+  title: string;
+  skills: string[];
 }
