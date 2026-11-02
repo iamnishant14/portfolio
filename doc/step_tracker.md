@@ -36,8 +36,16 @@ The site serves three purposes: a freelancing showcase, a job-ready résumé, an
 | 24 | Dropped | Contentlayer | ❌ | No longer maintained |
 | 25 | Dropped | Radial skill charts | ❌ | Replaced by grouped skills |
 | 26 | Redesign | Research and implementation spec | ✅ | Merged in PR #4 |
-| 27 | Redesign | Browser checks, easier access, CSS motion, new look | ⏳ | On `redesign-content-motion`; preview ready, not merged |
-| 28 | Redesign | Every résumé detail per role, more projects and skills | ⏳ | Same branch; early roles share one entry |
-| 29 | Redesign | Soft, staggered transitions | ⏳ | Same branch; needs a review by eye |
-| 30 | Redesign | Update the docs | ⏳ | Same branch |
-| 31 | Redesign | Test with 3–5 people, a screen reader, Safari, and Firefox | 🔲 | Step 4 of the spec |
+| 27 | Redesign | Browser checks, easier access, CSS motion, new look | ✅ | Merged in PR #5; the live address hasn't picked it up |
+| 28 | Redesign | Every résumé detail per role, more projects and skills | ✅ | Merged in PR #5; early roles share one entry |
+| 29 | Redesign | Soft, staggered transitions | ✅ | Merged in PR #5 |
+| 30 | Redesign | Update the docs | ✅ | Merged in PR #5 |
+| 31 | Redesign | Test with 3–5 people, a screen reader, Safari, and Firefox | 🔲 | Moved to Step 6 of the Control Room guide |
+| 32 | Deploy | Get new `main` builds onto `iamnishant14.vercel.app` | ⏳ | Live address is still on `045ec05`; cause not confirmed |
+| 33 | Control Room | Step 0: approve the prototype | ⏳ | Needs Nishant's list of changes |
+| 34 | Control Room | Step 1: colors, fonts, theme, and header | 🔲 | [Guide](redesign/control-room.md) |
+| 35 | Control Room | Step 2: living network and animated results | 🔲 | |
+| 36 | Control Room | Step 3: career path, project diagrams, and skill explorer | 🔲 | |
+| 37 | Control Room | Step 4: command palette and small touches | 🔲 | |
+| 38 | Control Room | Step 5: polish and docs | 🔲 | |
+| 39 | Control Room | Step 6: release and real-people test | 🔲 | |

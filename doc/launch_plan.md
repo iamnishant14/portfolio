@@ -2,7 +2,7 @@
 
 Written 2026-11-02. This plan turns [`docs/Next-Steps.md`](../docs/Next-Steps.md) and the open items in the [implementation plan](../implementation_plan.md) into one ordered list.
 
-**Status:** The site is live at <https://iamnishant14.vercel.app>. Phase 1 and tasks 2.1, 3.1 to 3.4 are done, and 3.6 is done, with `v0.1.0` tagged, except for adding the release to `CHANGELOG.md`. Tasks 2.2, 3.5, and 3.7 remain, and 2.3 is dropped because the redesign removes the form. The redesign itself is on the `redesign-content-motion` branch, awaiting review; [its spec](redesign/spec.md) has the details.
+**Status:** The site is live at <https://iamnishant14.vercel.app>. Phase 1 and tasks 2.1, 3.1 to 3.4 are done, and 3.6 is done, with `v0.1.0` tagged, except for adding the release to `CHANGELOG.md`. Tasks 2.2, 3.5, and 3.7 remain, and 2.3 is dropped because the redesign removes the form. The [first redesign](redesign/spec.md) is merged, but the live address hasn't picked it up. The [Control Room guide](redesign/control-room.md) is the next plan.
 
 Lighthouse scores on the live home page (performance, accessibility, best practices, SEO): mobile 95/100/100/100, desktop 100/100/100/100.
 

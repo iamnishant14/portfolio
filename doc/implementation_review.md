@@ -4,7 +4,7 @@ First reviewed 2026-11-02 against the plans and `NishantResume.pdf`. Updated the
 
 ## Status
 
-**The site is live at <https://iamnishant14.vercel.app>.** `npm run build`, `npm run lint`, `npm test`, and `tsc` all pass, and `npm audit --omit=dev` reported no vulnerabilities when last run. The second redesign is on the `redesign-content-motion` branch with a working preview, and isn't merged yet.
+**The site is live at <https://iamnishant14.vercel.app>.** `npm run build`, `npm run lint`, `npm test`, and `tsc` all pass, and `npm audit --omit=dev` reported no vulnerabilities when last run. The second redesign is merged in PR #5, but the live address still serves the deployment from `045ec05`. Nishant asked to replace that look, and the [Control Room guide](redesign/control-room.md) is the plan.
 
 ## Decisions made
 
@@ -21,6 +21,7 @@ First reviewed 2026-11-02 against the plans and `NishantResume.pdf`. Updated the
 | Experience detail | Every résumé bullet shows on screen | Requested by Nishant; this replaced the print-only bullets in the spec and raised the phone page budget to 8,500 px |
 | Visual direction | "The Annual Report" | Confirmed by Nishant from the spec; the preview still needs review |
 | Contact form | Removed | Confirmed by Nishant; visitors use the email link or copy button |
+| Next look | Control Room replaces the Annual Report | Nishant found the Annual Report plain and old; the prototype isn't approved yet |
 | Animation | CSS instead of Framer Motion | Saves 38 KB; softened on 2026-11-03 at Nishant's request |
 | Hosting | Vercel | Chosen by Nishant after Cloudflare's setup kept creating a Worker |
 | Site address | `iamnishant14.vercel.app` | Chosen by Nishant to match the GitHub username; a custom domain can replace it |
@@ -30,7 +31,8 @@ First reviewed 2026-11-02 against the plans and `NishantResume.pdf`. Updated the
 ### Needs your input
 
 - **Project links and images** for AI Desk and Feed K.
-- **Redesign preview.** Review it, confirm CI, and merge.
+- **Control Room prototype.** Nishant asked for changes, and they're still needed before building.
+- **Live address.** Find out why new `main` builds aren't reaching `iamnishant14.vercel.app`.
 - **Résumé questions.** The Associate end date, and what the 97th percentile was for.
 
 Formspree is dropped, because the redesign removes the form.

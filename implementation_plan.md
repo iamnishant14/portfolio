@@ -1,6 +1,8 @@
 # Implementation Plan
 
-Last updated 2026-11-03. This plan replaces the original Vite plan and matches the code on the `redesign-content-motion` branch, which isn't merged yet. The live site still runs the earlier design until it is.
+Last updated 2026-11-03. This plan replaces the original Vite plan and matches the code on `main`. The next redesign is planned in the [Control Room guide](doc/redesign/control-room.md), and isn't built yet.
+
+**The live address is behind `main`.** `iamnishant14.vercel.app` still serves the deployment from `045ec05`, so the design this plan describes isn't what visitors see. [Step 6 of the guide](doc/redesign/control-room.md#step-6-release) covers the fix.
 
 ## Overview
 
@@ -104,7 +106,7 @@ It also checks the first phone screen, the menu, section reveals, the theme butt
 
 ### Needs your input
 
-1. Review the `redesign-content-motion` preview and merge it. CI hasn't been confirmed on this branch.
+1. Give the changes wanted to the Control Room prototype, then follow the [step-by-step guide](doc/redesign/control-room.md).
 2. Add links and images for AI Desk and Feed K.
 3. Answer the open résumé questions: the Associate end date, and what the 97th percentile was for.
 
