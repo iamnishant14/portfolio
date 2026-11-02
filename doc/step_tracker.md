@@ -1,0 +1,37 @@
+# Portfolio Implementation Tracker
+
+Last updated 2026-11-02. The original October dates have passed, and new target dates haven't been set.
+
+The site serves three purposes: a freelancing showcase, a job-ready résumé, and a personal brand.
+
+**Status key:** ✅ Done · ⏳ Needs your input · 🔲 Not started · ⏭️ After launch · ❌ Dropped
+
+## Milestones
+
+| # | Milestone | Task | Status | Notes |
+|---|-----------|------|--------|-------|
+| 1 | Scaffold | Set up Next.js, TypeScript, and Tailwind | ✅ | Replaced the original Vite setup |
+| 2 | Scaffold | Upgrade to Next.js 16 and React 19 | ✅ | Production audit is clean |
+| 3 | Layout | Header, footer, and page layout | ✅ | Includes a mobile menu and section tracking |
+| 4 | Design | Theme tokens, dark and light modes, fonts | ✅ | Dark by default |
+| 5 | Content | Load résumé details into data files | ✅ | Internal project name left out |
+| 6 | Résumé | Hero, impact panel, experience timeline | ✅ | |
+| 7 | Résumé | Skills, education, languages | ✅ | Charts replaced by grouped skills |
+| 8 | Résumé | Save as PDF | ✅ | Print stylesheet, no phone number |
+| 9 | Projects | Project cards | ✅ | |
+| 10 | Projects | Add links and images | ⏳ | AI Desk and Feed K |
+| 11 | Contact | Form with labels, validation, and spam field | ✅ | Falls back to the visitor's email app |
+| 12 | Contact | Connect Formspree | ⏳ | Needs a form URL; real submission untested |
+| 13 | Testing | Jest setup and 19 tests | ✅ | |
+| 14 | Testing | Automated accessibility check | ✅ | `jest-axe`; can't check contrast |
+| 15 | SEO | Page metadata and social tags | ✅ | |
+| 16 | SEO | Favicon, sharing image, sitemap, `robots.txt` | ✅ | Uses `nishant-sooty.vercel.app`; not yet deployed |
+| 17 | Deploy | CI with GitHub Actions | ✅ | Written but hasn't run on GitHub yet |
+| 18 | Deploy | Hosting setup and preview deployment | ⏳ | Vercel preview builds; the live site goes up when PR #1 merges |
+| 19 | Final QA | Lighthouse and axe on the preview | 🔲 | Target 90+ |
+| 20 | Final QA | Test on a real phone and gather feedback | 🔲 | |
+| 21 | Later | Analytics | ⏭️ | |
+| 22 | Later | Case studies and project filtering | ⏭️ | |
+| 23 | Later | Blog | ⏭️ | Using `@next/mdx` |
+| 24 | Dropped | Contentlayer | ❌ | No longer maintained |
+| 25 | Dropped | Radial skill charts | ❌ | Replaced by grouped skills |
