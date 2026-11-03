@@ -10,11 +10,17 @@ const MAGNET_PULL = 0.2
 export default function PanelGlow() {
   useEffect(() => {
     if (!window.matchMedia?.('(hover: hover) and (pointer: fine)').matches) return
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)')
     let pulled: HTMLElement | null = null
     const cap = (value: number) => Math.max(-MAGNET_REACH_PX, Math.min(MAGNET_REACH_PX, value))
 
     const move = (event: PointerEvent) => {
+      // Read each time, so turning the setting on takes effect on an open page
+      if (reduced.matches) {
+        if (pulled) pulled.style.transform = ''
+        pulled = null
+        return
+      }
       const target = event.target as Element
       const panel = target.closest?.<HTMLElement>('.panel')
       if (panel) {

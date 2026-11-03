@@ -113,8 +113,25 @@ describe('CommandPalette', () => {
     setup()
     const input = await openWithKeyboard()
     fireEvent.change(input, { target: { value: 'django' } })
-    fireEvent(input.closest('dialog') as HTMLDialogElement, new Event('close'))
+    const dialog = input.closest('dialog') as HTMLDialogElement
+    dialog.removeAttribute('open')
+    fireEvent(dialog, new Event('close'))
     await waitFor(() => expect(input).toHaveValue(''))
+  })
+
+  it('clears the search as soon as a command runs, ready for an immediate reopen', async () => {
+    const print = jest.spyOn(window, 'print').mockImplementation(() => {})
+    setup()
+    const input = await openWithKeyboard()
+    fireEvent.change(input, { target: { value: 'résumé' } })
+    // The real close event arrives later, so the stand-in sends none here
+    const close = jest.spyOn(HTMLDialogElement.prototype, 'close').mockImplementation(function (this: HTMLDialogElement) {
+      this.removeAttribute('open')
+    })
+    fireEvent.keyDown(input, { key: 'Enter' })
+    expect(input).toHaveValue('')
+    close.mockRestore()
+    print.mockRestore()
   })
 
   it('has no accessibility violations while open', async () => {

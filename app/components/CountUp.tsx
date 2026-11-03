@@ -31,7 +31,8 @@ export default function CountUp({ text, count }: { text: string; count?: number 
       ([entry], current) => {
         if (!entry.isIntersecting) return
         current.disconnect()
-        run()
+        // Checked again here, in case the setting was turned on after the page opened
+        if (!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) run()
       },
       { rootMargin: '0px 0px -8% 0px' }
     )

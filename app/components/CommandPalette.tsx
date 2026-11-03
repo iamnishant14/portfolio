@@ -84,12 +84,19 @@ export default function CommandPalette({ open, onClose }: { open: boolean; onClo
   const results = commands.filter((command) => `${command.label} ${command.type}`.toLowerCase().includes(needle))
   const active = Math.min(activeIndex, Math.max(results.length - 1, 0))
 
+  const clearSearch = () => {
+    setQuery('')
+    setActiveIndex(0)
+    reset()
+  }
+
   const run = (command: Command | undefined) => {
     if (!command) return
     // Closes first, so focus is back on the page before the command moves it or opens print
     if (!command.staysOpen) {
       dialogRef.current?.close()
-      // The close event comes a moment later, and Ctrl+K pressed before it would read as "close"
+      // The close event comes a moment later, too late if Ctrl+K is pressed again straight away
+      clearSearch()
       onClose()
     }
     command.run()
@@ -120,11 +127,10 @@ export default function CommandPalette({ open, onClose }: { open: boolean; onClo
       aria-label="Search this site"
       className="palette no-print"
       onClose={() => {
-        setQuery('')
-        setActiveIndex(0)
-        reset()
-        // Already reopened by the time this late event arrived
-        if (!dialogRef.current?.open) onClose()
+        // Already reopened by the time this late event arrived, so leave the new search alone
+        if (dialogRef.current?.open) return
+        clearSearch()
+        onClose()
       }}
       // A click on the dialog itself, not its contents, is a click on the backdrop
       onClick={(event) => {

@@ -546,6 +546,11 @@ section:target h2 {
   .chip:active {
     transform: none;
   }
+  /* Blocks already waiting when the setting is turned on stop waiting */
+  .reveal-pending {
+    opacity: 1;
+    transform: none;
+  }
   *,
   *::before,
   *::after {

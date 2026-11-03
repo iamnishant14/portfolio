@@ -52,7 +52,7 @@ describe('CountUp', () => {
 describe('HeroNetwork', () => {
   it('loads no canvas with reduced motion, and keeps the still picture', () => {
     jest.useFakeTimers()
-    window.matchMedia = jest.fn().mockReturnValue({ matches: true })
+    window.matchMedia = jest.fn().mockReturnValue({ matches: true, addEventListener: jest.fn(), removeEventListener: jest.fn() })
     const { container } = render(
       <HeroNetwork fallback={<svg data-testid="still" />}>
         <p>Hero</p>

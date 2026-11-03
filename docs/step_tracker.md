@@ -2,7 +2,7 @@
 
 Tracks [`revamp-plan.md`](revamp-plan.md), using its steps. Tick an item only after its check has passed. Last checked 2026-11-04.
 
-**Status: Step 4 is done.** Lint, tests, build, the type check, and `check-site` pass. Lighthouse on mobile, run locally with Brotli, is recorded in the guide's section 4.
+**Status: Step 4 is done, and Step 5 is in progress.** Lint, tests, build, the type check, and `check-site` pass. Lighthouse on mobile, run locally with Brotli, is recorded in the guide's section 4. The rest of Step 5 needs other browsers, a physical phone, and screen readers.
 
 ## Before Step 0
 
@@ -66,12 +66,12 @@ Tracks [`revamp-plan.md`](revamp-plan.md), using its steps. Tick an item only af
 
 ## Step 5: Test the motion
 
-- [ ] Performance panel at 4x throttle
-- [ ] Real OS reduced-motion setting
+- [ ] Performance panel at 4x throttle. A scripted frame measurement in headless Chrome held 60 fps with no long tasks at 4x and 6x on the hero, a fast scroll, and a skill selection, but nobody has recorded the panel by hand
+- [ ] Real OS reduced-motion setting. Switching it on in Chrome's emulation while the page is open now stops the network and button pull (`check-site`); the real setting is still untested
 - [ ] Firefox 159 and Safari 26 or later
-- [ ] Physical phone
+- [ ] Physical phone. In Chrome, Back returns to the top once a jump has finished; pressing it mid-scroll can stay at the target, and a plain test page didn't show that
 - [ ] VoiceOver and NVDA
-- [ ] Desktop page length recorded
+- [x] Desktop page length recorded: 6,819 px at 1024×768 (8.9 screens, above the 5 to 7 guide) and 6,524 px at 1440×900 (7.2 screens)
 
 ## Step 6: Release and test for fatigue
 

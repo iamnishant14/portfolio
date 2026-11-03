@@ -192,6 +192,22 @@ if (BUDGET.firstScreen) {
   const isDark = await motion.evaluate(() => document.documentElement.classList.contains('dark'))
   expect(isDark !== wasDark, 'theme button switches the theme')
 
+  // Reduced motion turned on while the page is open
+  const liveContext = await browser.newContext({ viewport: { width: 1440, height: 900 } })
+  const live = await liveContext.newPage()
+  await live.goto(base, { waitUntil: 'networkidle' })
+  await live.waitForSelector('canvas', { state: 'attached' })
+  await live.emulateMedia({ reducedMotion: 'reduce' })
+  await live.waitForSelector('svg.network-fallback', { state: 'attached' })
+  expect(await live.locator('canvas').count() === 0, 'turning on reduced motion swaps the network for the still one')
+  const magnet = await live.locator('main .magnet').first().boundingBox()
+  await live.mouse.move(magnet.x + magnet.width - 3, magnet.y + 3)
+  await live.mouse.move(magnet.x + magnet.width - 2, magnet.y + 2, { steps: 2 })
+  await live.waitForTimeout(100)
+  expect(await live.locator('main .magnet-in').first().evaluate((el) => el.style.transform === ''), 'turning on reduced motion stops the button pull')
+  expect(await live.evaluate(() => [...document.querySelectorAll('.reveal-pending:not(.result)')].every((el) => getComputedStyle(el).opacity === '1')), 'turning on reduced motion shows blocks still waiting to reveal')
+  await liveContext.close()
+
   // Command palette, by keyboard alone
   const paletteContext = await browser.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' })
   const palette = await paletteContext.newPage()

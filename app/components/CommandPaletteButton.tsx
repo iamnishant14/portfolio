@@ -30,7 +30,6 @@ export default function CommandPaletteButton() {
     <>
       <button
         type="button"
-        aria-label="Search"
         aria-haspopup="dialog"
         aria-keyshortcuts="Meta+K Control+K"
         className="palette-button no-print"
@@ -40,8 +39,8 @@ export default function CommandPaletteButton() {
         }}
       >
         <FaSearch aria-hidden />
-        <span className="hidden lg:inline">Search</span>
-        <kbd className="hidden font-mono text-xs lg:inline">{shortcut}</kbd>
+        <span className="sr-only lg:not-sr-only">Search</span>
+        <kbd aria-hidden="true" className="hidden font-mono text-xs lg:inline">{shortcut}</kbd>
       </button>
       {loaded && <CommandPalette open={open} onClose={() => setOpen(false)} />}
     </>
