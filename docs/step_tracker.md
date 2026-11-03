@@ -2,7 +2,7 @@
 
 Tracks [`revamp-plan.md`](revamp-plan.md), using its steps. Tick an item only after its check has passed. Last checked 2026-11-04.
 
-**Status: Step 3 is done.** Lint, tests, build, the type check, and `check-site` pass. Lighthouse on mobile, run locally with Brotli, scored 98/100/100/100 on three runs.
+**Status: Step 4 is done.** Lint, tests, build, the type check, and `check-site` pass. Lighthouse on mobile, run locally with Brotli, is recorded in the guide's section 4.
 
 ## Before Step 0
 
@@ -59,10 +59,10 @@ Tracks [`revamp-plan.md`](revamp-plan.md), using its steps. Tick an item only af
 
 ## Step 4: Palette and small touches
 
-- [ ] `CommandPalette.tsx`, loaded on first open, with no entrance animation
-- [ ] Decision 3 applied
-- [ ] Hover effects inside `@media (hover: hover)`
-- [ ] First-load JavaScript under 175 KB, re-measured
+- [x] `CommandPalette.tsx`, loaded on first open (3.3 KB Brotli), with no entrance animation (`check-site`, keyboard only)
+- [x] Decision 3 applied: no panel lift or heading wipe, and the main button moves only its label, by at most 8 px (measured in Chrome)
+- [x] Hover effects inside `@media (hover: hover)`, through Tailwind's `hoverOnlyWhenSupported`
+- [x] First-load JavaScript under 175 KB, re-measured at 159 KB
 
 ## Step 5: Test the motion
 

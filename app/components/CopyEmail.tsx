@@ -1,20 +1,10 @@
 "use client"
 
-import { useState } from 'react'
 import { FaCheck, FaCopy } from 'react-icons/fa'
-import { config } from '@/data/config'
+import { useCopyEmail } from '@/hooks/useCopyEmail'
 
 export default function CopyEmail() {
-  const [status, setStatus] = useState<'idle' | 'copied' | 'failed'>('idle')
-
-  const copy = async () => {
-    try {
-      await navigator.clipboard.writeText(config.email)
-      setStatus('copied')
-    } catch {
-      setStatus('failed')
-    }
-  }
+  const { status, copy } = useCopyEmail()
 
   return (
     <>

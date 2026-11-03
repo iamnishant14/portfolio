@@ -74,10 +74,54 @@ body {
   .btn {
     @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-md px-4 text-sm font-semibold;
     transition: color var(--dur-fast) ease-out, background-color var(--dur-fast) ease-out,
-      border-color var(--dur-fast) ease-out, transform var(--dur-fast) var(--settle);
+      border-color var(--dur-fast) ease-out, transform 120ms ease-out;
   }
   .btn:active {
     transform: scale(0.97);
+  }
+  .magnet-in {
+    @apply inline-flex items-center gap-2;
+    transition: transform 120ms ease-out;
+  }
+  .palette-button {
+    @apply hidden h-11 items-center gap-2 rounded-md px-3 text-sm font-medium text-muted transition-colors hover:bg-raised hover:text-ink md:flex;
+  }
+  .palette {
+    @apply w-full rounded-2xl border border-line bg-surface p-0 text-ink;
+    max-width: min(36rem, calc(100vw - 2rem));
+    margin: 12vh auto auto;
+  }
+  .palette::backdrop {
+    background: rgb(var(--canvas) / 0.7);
+  }
+  .palette-input {
+    @apply w-full border-b border-line bg-transparent px-4 py-3.5 text-base text-ink placeholder:text-muted;
+  }
+  /* The usual outline is cut off by the dialog's edge, so the underline shows focus */
+  input.palette-input:focus-visible {
+    outline: none;
+    border-bottom-color: rgb(var(--accent));
+  }
+  .palette-list {
+    @apply overflow-y-auto p-2;
+    max-height: min(24rem, 55vh);
+    overscroll-behavior: contain;
+  }
+  .palette-option {
+    @apply flex min-h-11 cursor-pointer items-center justify-between gap-4 rounded-lg px-3 py-2 text-sm;
+  }
+  .palette-option[aria-selected='true'] {
+    @apply bg-raised;
+    box-shadow: inset 2px 0 0 rgb(var(--accent));
+  }
+  .palette-option small {
+    @apply whitespace-nowrap font-mono text-xs text-muted;
+  }
+  .palette-empty {
+    @apply px-5 pb-2 text-sm text-muted;
+  }
+  .palette-status {
+    @apply border-t border-line px-4 py-2 font-mono text-xs text-muted;
   }
   .btn-primary {
     @apply btn bg-accent text-on-accent hover:bg-accent/85;
@@ -497,6 +541,10 @@ section:target h2 {
   }
   .settle {
     animation: none;
+  }
+  .btn:active,
+  .chip:active {
+    transform: none;
   }
   *,
   *::before,

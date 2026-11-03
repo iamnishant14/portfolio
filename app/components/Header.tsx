@@ -5,6 +5,7 @@ import Link from 'next/link'
 import { FaBars, FaMoon, FaSun, FaTimes } from 'react-icons/fa'
 import { useTheme } from '@/hooks/useTheme'
 import { config } from '@/data/config'
+import CommandPaletteButton from './CommandPaletteButton'
 import SaveResumeButton from './SaveResumeButton'
 
 const isContact = (href: string) => href === '/#contact'
@@ -96,6 +97,7 @@ export default function Header() {
             ))}
           </ul>
           <SaveResumeButton compact />
+          <CommandPaletteButton />
           <button
             onClick={(event) => {
               const box = event.currentTarget.getBoundingClientRect()

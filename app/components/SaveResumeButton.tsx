@@ -16,9 +16,11 @@ export default function SaveResumeButton({ compact = false }: { compact?: boolea
     )
   }
   return (
-    <button type="button" onClick={() => window.print()} className="btn-primary">
-      <FaFilePdf aria-hidden />
-      Save résumé as PDF
+    <button type="button" onClick={() => window.print()} className="btn-primary magnet">
+      <span className="magnet-in">
+        <FaFilePdf aria-hidden />
+        Save résumé as PDF
+      </span>
     </button>
   )
 }

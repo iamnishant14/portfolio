@@ -191,6 +191,60 @@ if (BUDGET.firstScreen) {
   await motion.waitForFunction(() => !document.documentElement.classList.contains('theme-switching'))
   const isDark = await motion.evaluate(() => document.documentElement.classList.contains('dark'))
   expect(isDark !== wasDark, 'theme button switches the theme')
+
+  // Command palette, by keyboard alone
+  const paletteContext = await browser.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' })
+  const palette = await paletteContext.newPage()
+  const paletteErrors = []
+  palette.on('pageerror', (error) => paletteErrors.push(error.message))
+  palette.on('console', (message) => message.type() === 'error' && paletteErrors.push(message.text()))
+  await palette.goto(base, { waitUntil: 'networkidle' })
+  expect(await palette.locator('dialog').count() === 0, 'palette code is not loaded before first open')
+  const opener = palette.getByRole('button', { name: 'Search' })
+  await opener.focus()
+  await palette.keyboard.press('Control+k')
+  const input = palette.locator('dialog[open] input')
+  await input.waitFor()
+  expect(await input.evaluate((el) => el === document.activeElement), 'Ctrl+K opens the palette with the search focused')
+  expect(await palette.evaluate(() => document.querySelector('dialog').matches(':modal')), 'palette is a true modal')
+  await palette.keyboard.press('Escape')
+  await palette.waitForFunction(() => !document.querySelector('dialog[open]'))
+  expect(await opener.evaluate((el) => el === document.activeElement), 'Escape closes the palette and returns focus')
+
+  await palette.keyboard.press('Control+k')
+  await input.waitFor()
+  await palette.keyboard.type('capacity')
+  await palette.keyboard.press('Enter')
+  await palette.waitForFunction(() => window.location.hash === '#capacity-management')
+  await palette.waitForTimeout(100)
+  const landed = await palette.evaluate(() => {
+    const box = document.getElementById('capacity-management').getBoundingClientRect()
+    return box.top >= document.querySelector('header').getBoundingClientRect().bottom && box.top < window.innerHeight
+  })
+  expect(landed, 'Enter goes to a project, clear of the header')
+
+  await palette.keyboard.press('Control+k')
+  await input.waitFor()
+  await palette.keyboard.type('kubernetes')
+  await palette.keyboard.press('Enter')
+  await palette.waitForFunction(() => window.location.hash === '#skills')
+  expect(await palette.locator('.usage-skill').textContent() === 'Kubernetes', 'choosing a skill selects it in the explorer')
+
+  const paletteDark = await palette.evaluate(() => document.documentElement.classList.contains('dark'))
+  await palette.keyboard.press('Control+k')
+  await input.waitFor()
+  await palette.keyboard.type('switch to')
+  await palette.keyboard.press('Enter')
+  await palette.waitForFunction((dark) => document.documentElement.classList.contains('dark') !== dark, paletteDark)
+  expect(true, 'the palette switches the theme')
+
+  await palette.emulateMedia({ media: 'print' })
+  expect(!(await opener.isVisible()), 'the search button never prints')
+  await palette.emulateMedia({ media: 'screen' })
+  expect(paletteErrors.length === 0, `no console errors using the palette ${paletteErrors.join(' | ')}`)
+
+  const tablet = await open(768, 1024)
+  expect((await overflow(tablet.page)) === 0, 'no sideways scrolling at 768 px')
 }
 
 async function expectHidden(page) {

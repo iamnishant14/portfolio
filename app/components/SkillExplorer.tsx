@@ -17,6 +17,16 @@ export default function SkillExplorer({ groups, usage }: { groups: SkillGroup[];
   const [picked, setPicked] = useState(false)
   const uses = usage[selected] ?? []
 
+  // The command palette picks a skill through this event
+  useEffect(() => {
+    const onSelect = (event: Event) => {
+      setSelected((event as CustomEvent<string>).detail)
+      setPicked(true)
+    }
+    window.addEventListener('select-skill', onSelect)
+    return () => window.removeEventListener('select-skill', onSelect)
+  }, [])
+
   useEffect(() => {
     if (!picked) return
     document.querySelectorAll<HTMLElement>('[data-skills]').forEach((element) => {

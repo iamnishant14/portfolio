@@ -6,6 +6,8 @@ const token = (name: string) => `rgb(var(--${name}) / <alpha-value>)`;
 const config: Config = {
   content: ["./app/**/*.{js,ts,jsx,tsx,mdx}"],
   darkMode: "class",
+  // Every hover: style only applies on devices that can hover, so taps never leave one stuck
+  future: { hoverOnlyWhenSupported: true },
   theme: {
     extend: {
       colors: {

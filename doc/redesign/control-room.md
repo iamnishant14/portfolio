@@ -93,7 +93,7 @@ Each of these is checked by `scripts/check-site.mjs`, except Lighthouse. [`docs/
 
 | Measure | Limit | Today |
 |---------|-------|-------|
-| First-load JavaScript (Brotli) | 175 KB | 158 KB |
+| First-load JavaScript (Brotli) | 175 KB | 159 KB |
 | Network code, loaded later (Brotli) | 15 KB | 2.1 KB |
 | Page height at 375 px | 9,100 px, raised on 2026-11-04 after the Step 3 height rules, so every role keeps its skill tags on phones | 9,011 px |
 | Printed résumé | 3 A4 pages | 3 |
