@@ -3,33 +3,43 @@
 @tailwind utilities;
 
 :root {
-  --canvas: 250 248 244;
-  --surface: 241 237 229;
-  --raised: 233 228 218;
-  --line: 221 214 201;
-  --rule: 140 133 120;
-  --ink: 28 26 23;
-  --muted: 95 90 82;
-  --accent: 143 47 30;
+  --canvas: 244 247 248;
+  --surface: 255 255 255;
+  --raised: 232 238 240;
+  --line: 211 220 224;
+  --dim: 169 182 189;
+  --rule: 116 131 141;
+  --ink: 14 26 34;
+  --muted: 79 97 109;
+  --accent: 10 111 100;
   --on-accent: 255 255 255;
+  --alert: 138 87 0;
+  --dot: 79 97 109 / 0.13;
+  --glow: 10 111 100 / 0.09;
   --dur-fast: 180ms;
   --dur-base: 320ms;
-  --dur-fade: 700ms;
-  --dur-reveal: 1000ms;
-  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fade: 300ms;
+  --dur-reveal: 400ms;
+  --dur-hero: 500ms;
+  --dur-explain: 1000ms;
+  --settle: cubic-bezier(0.22, 1, 0.36, 1);
   color-scheme: light;
 }
 
 html.dark {
-  --canvas: 20 19 15;
-  --surface: 31 29 24;
-  --raised: 42 39 32;
-  --line: 55 52 44;
-  --rule: 111 106 95;
-  --ink: 237 233 225;
-  --muted: 168 162 150;
-  --accent: 232 160 127;
-  --on-accent: 20 19 15;
+  --canvas: 10 15 20;
+  --surface: 17 24 32;
+  --raised: 24 34 44;
+  --line: 36 49 60;
+  --dim: 74 90 103;
+  --rule: 98 113 125;
+  --ink: 232 238 242;
+  --muted: 147 164 177;
+  --accent: 45 212 191;
+  --on-accent: 6 33 30;
+  --alert: 245 184 75;
+  --dot: 147 164 177 / 0.11;
+  --glow: 45 212 191 / 0.13;
   color-scheme: dark;
 }
 
@@ -40,6 +50,8 @@ html {
 
 body {
   @apply bg-canvas text-ink font-sans antialiased;
+  background-image: radial-gradient(rgb(var(--dot)) 1px, transparent 1px);
+  background-size: 26px 26px;
 }
 
 :focus-visible {
@@ -56,7 +68,7 @@ body {
   .btn {
     @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-md px-4 text-sm font-semibold;
     transition: color var(--dur-fast) ease-out, background-color var(--dur-fast) ease-out,
-      border-color var(--dur-fast) ease-out, transform var(--dur-fast) var(--ease-out);
+      border-color var(--dur-fast) ease-out, transform var(--dur-fast) var(--settle);
   }
   .btn:active {
     transform: scale(0.97);
@@ -79,20 +91,34 @@ body {
   .nav-link[aria-current='true'] {
     @apply text-ink;
   }
-  .nav-link::after {
+  .nav-pill {
+    @apply absolute left-0 top-1 hidden rounded-md bg-raised opacity-0 md:block;
+    height: 2.25rem;
+    transition: transform 200ms var(--settle), width 200ms var(--settle), opacity 200ms ease-out;
+  }
+  .panel {
+    @apply relative rounded-2xl border border-line bg-surface;
+    box-shadow: inset 0 1px 0 rgb(var(--ink) / 0.06);
+    isolation: isolate;
+    transition: border-color 150ms ease-out;
+  }
+  .panel::before {
     content: '';
     position: absolute;
-    left: 0.5rem;
-    right: 0.5rem;
-    bottom: 0.5rem;
-    height: 1px;
-    background: rgb(var(--accent));
-    transform: scaleX(0);
-    transform-origin: left;
-    transition: transform var(--dur-base) var(--ease-out);
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    opacity: 0;
+    transition: opacity 150ms ease-out;
+    background: radial-gradient(340px circle at var(--mx, 50%) var(--my, 50%), rgb(var(--glow)), transparent 70%);
   }
-  .nav-link[aria-current='true']::after {
-    transform: scaleX(1);
+  @media (hover: hover) {
+    .panel:hover {
+      border-color: rgb(var(--accent) / 0.45);
+    }
+    .panel:hover::before {
+      opacity: 1;
+    }
   }
   .mobile-menu {
     @apply absolute inset-x-0 top-full border-b border-line bg-canvas px-5 py-2;
@@ -106,7 +132,7 @@ body {
     visibility: visible;
     opacity: 1;
     transform: none;
-    transition: opacity var(--dur-base) var(--ease-out), transform var(--dur-base) var(--ease-out);
+    transition: opacity var(--dur-base) var(--settle), transform var(--dur-base) var(--settle);
   }
   .hero-title {
     font-size: clamp(2rem, 1.35rem + 3.2vw, 4.25rem);
@@ -117,17 +143,17 @@ body {
 /* Opacity finishes before the movement does, so blocks ease to rest rather than stop. */
 .reveal {
   transition: opacity var(--dur-fade) ease-out var(--reveal-delay, 0ms),
-    transform var(--dur-reveal) var(--ease-out) var(--reveal-delay, 0ms);
+    transform var(--dur-reveal) var(--settle) var(--reveal-delay, 0ms);
 }
 
 .reveal-pending {
   opacity: 0;
-  transform: translateY(20px);
+  transform: translateY(16px);
   transition: none;
 }
 
 .settle {
-  animation: settle var(--dur-reveal) var(--ease-out) var(--settle-delay, 0ms) both;
+  animation: settle var(--dur-hero) var(--settle) var(--settle-delay, 0ms) both;
 }
 
 @keyframes settle {
@@ -137,7 +163,18 @@ body {
   }
 }
 
-/* Theme crossfade */
+/* Marks where a nav link landed */
+section:target h2 {
+  animation: arrive 700ms ease-out;
+}
+
+@keyframes arrive {
+  from {
+    color: rgb(var(--accent));
+  }
+}
+
+/* Theme wipe. The script animates the new view's clip-path from the toggle. */
 .theme-switching,
 .theme-switching * {
   transition: none !important;
@@ -145,8 +182,12 @@ body {
 
 ::view-transition-old(root),
 ::view-transition-new(root) {
-  animation-duration: 450ms;
-  animation-timing-function: ease-in-out;
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-new(root) {
+  z-index: 2;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -161,7 +202,13 @@ body {
   *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
+    animation-delay: 0ms !important;
     transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+  }
+  /* Color only, so it still shows where a link landed */
+  section:target h2 {
+    animation-duration: 700ms !important;
   }
 }
 
@@ -175,15 +222,20 @@ body {
   html.dark {
     --canvas: 255 255 255;
     --surface: 255 255 255;
-    --raised: 233 228 218;
-    --line: 221 214 201;
-    --rule: 140 133 120;
-    --ink: 28 26 23;
-    --muted: 95 90 82;
-    --accent: 143 47 30;
+    --raised: 232 238 240;
+    --line: 211 220 224;
+    --dim: 169 182 189;
+    --rule: 116 131 141;
+    --ink: 14 26 34;
+    --muted: 79 97 109;
+    --accent: 10 111 100;
     --on-accent: 255 255 255;
+    --alert: 138 87 0;
     color-scheme: light;
     font-size: 12px;
+  }
+  body {
+    background-image: none;
   }
   .no-print {
     display: none !important;

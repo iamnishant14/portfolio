@@ -1,15 +1,14 @@
 import './globals.css'
 import type { Metadata } from 'next'
-import { Instrument_Sans, JetBrains_Mono, Newsreader } from 'next/font/google'
+import { Geist, Geist_Mono } from 'next/font/google'
 import Header from '@/components/Header'
 import Footer from '@/components/Footer'
 import { ThemeProvider } from '@/hooks/useTheme'
 import { config } from '@/data/config'
 import { company } from '@/data/experience'
 
-const display = Newsreader({ subsets: ['latin'], variable: '--font-display' })
-const body = Instrument_Sans({ subsets: ['latin'], variable: '--font-body' })
-const mono = JetBrains_Mono({ subsets: ['latin'], variable: '--font-mono', preload: false })
+const body = Geist({ subsets: ['latin'], weight: ['400', '500', '600'], variable: '--font-body' })
+const mono = Geist_Mono({ subsets: ['latin'], variable: '--font-mono', preload: false })
 
 const title = `${config.name} – ${config.role}`
 const description = `${config.role} at ${company.name}. ${config.summary}`
@@ -25,8 +24,8 @@ export const metadata: Metadata = {
   twitter: { card: 'summary_large_image', title, description, images },
 }
 
-// Runs before first paint so the visitor's saved or system theme never flashes the wrong one
-const themeScript = `try{var t=localStorage.getItem('theme');if(t==='light'||(t!=='dark'&&matchMedia('(prefers-color-scheme: light)').matches))document.documentElement.classList.remove('dark')}catch(e){}`
+// Runs before first paint so a saved light theme never flashes dark. First visits are always dark.
+const themeScript = `try{if(localStorage.getItem('theme')==='light')document.documentElement.classList.remove('dark')}catch(e){}`
 
 export default function RootLayout({
   children,
@@ -36,7 +35,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`dark ${display.variable} ${body.variable} ${mono.variable}`}
+      className={`dark ${body.variable} ${mono.variable}`}
       data-scroll-behavior="smooth"
       suppressHydrationWarning
     >

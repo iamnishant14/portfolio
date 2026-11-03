@@ -70,7 +70,6 @@ Use `alert` only for the moment the network finds a problem, never for results.
 | Token | Value |
 |-------|-------|
 | `--settle` | `cubic-bezier(.22, 1, .36, 1)` |
-| `--spring` | `linear(0, .35 8%, .82 18%, 1.06 28%, 1.09 36%, 1.03 50%, .995 66%, 1)` |
 | `--dur-fade` | 300 ms |
 | `--dur-reveal` | 400 ms |
 | `--dur-hero` | 500 ms |

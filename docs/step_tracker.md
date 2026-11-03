@@ -2,17 +2,17 @@
 
 Tracks [`revamp-plan.md`](revamp-plan.md), using its steps. Tick an item only after its check has passed. Last checked 2026-11-04.
 
-**Status: Step 0 is done, and Step 1 is next.** Lint, tests, build, and the type check pass. `check:site` fails on two items, listed under "Open problems".
+**Status: Step 1 is built, but two first-screen checks still fail, so Step 2 shouldn't start until they're resolved.** Lint, tests, build, and the type check pass. `check:site` fails on two items, listed under "Open problems".
 
 ## Before Step 0
 
 - [x] Set aside the uncommitted animated components
 - [x] Link the plan from the guide
-- [ ] `check-site`: fail on `opacity-0` in static HTML
-- [ ] `check-site`: every role title and earlier company is visible in print
-- [ ] `check-site`: results and role text have opacity 1 with reduced motion
-- [ ] `check-site`: focus is never fully under the header, tabbing both ways
-- [ ] `check-site`: controls are at least 24 px
+- [x] `check-site`: fail on `opacity-0` in static HTML
+- [x] `check-site`: every role title and earlier company is visible in print
+- [x] `check-site`: results and role text have opacity 1 with reduced motion
+- [x] `check-site`: focus is never fully under the header, tabbing both ways
+- [x] `check-site`: controls are at least 24 px
 
 ## Step 0: Approve the prototype
 
@@ -29,12 +29,15 @@ Tracks [`revamp-plan.md`](revamp-plan.md), using its steps. Tick an item only af
 - [x] Contact lights at the bottom of the page (measured in a browser at 375 and 1440 px, before the tick row rebuild, using the same observer)
 - [x] No JavaScript progress bar
 - [x] Opaque header background on phones
-- [ ] Control Room colors and Geist fonts
-- [ ] Reveal tokens set to 300/400 ms, with `--dur-hero` and `--dur-explain` added
-- [ ] Zero delays in the reduced-motion rule
-- [ ] Sliding nav pill
-- [ ] `:target` highlight on section headings
-- [ ] Circular theme wipe, at most 400 ms
+- [x] Control Room colors and Geist fonts in both themes (axe in Chrome: no violations at 375 and 1440 px)
+- [x] First visit is always dark, and a saved light theme wins
+- [x] New favicon and sharing image
+- [x] Reveal tokens set to 300/400 ms, with `--dur-hero` and `--dur-explain` added
+- [x] Zero delays in the reduced-motion rule
+- [x] Sliding nav pill
+- [x] `:target` highlight on section headings
+- [x] Circular theme wipe, 400 ms
+- [x] Blurred header at `md` and up (scrolling held about 60 frames per second at 4x CPU throttle in Chrome)
 
 ## Step 2: Hero, network, and results
 
@@ -81,7 +84,7 @@ Tracks [`revamp-plan.md`](revamp-plan.md), using its steps. Tick an item only af
 |---|---|
 | 1. Keep native scrolling | Met |
 | 2. No animation library | Met |
-| 3. Static HTML shows everything | Passes the current check, which is weak until it's tightened |
+| 3. Static HTML shows everything | Met, and checked by `check-site` |
 | 4. Headings are never late | **Not met:** `Section.tsx` wraps headings in `Reveal` (Step 3) |
 | 5. No text reveals on phones | **Not met:** `Reveal.tsx` has no width check (Step 2) |
 | 6. Each reveal plays once | Met |

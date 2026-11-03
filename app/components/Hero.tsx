@@ -10,11 +10,11 @@ export default function Hero() {
         <p className="settle font-mono text-sm leading-relaxed text-muted">
           {config.role} · <span className="text-ink">{company.name}</span> · 8+ years · {config.location}
         </p>
-        <h1 className="settle [--settle-delay:70ms] hero-title mt-4 max-w-5xl text-balance font-display font-normal tracking-tight">
+        <h1 className="settle [--settle-delay:40ms] hero-title mt-4 max-w-5xl text-balance font-display font-normal tracking-tight">
           {config.name} {config.headline}
         </h1>
-        <p className="settle [--settle-delay:140ms] mt-4 max-w-3xl leading-relaxed text-muted">{config.summary}</p>
-        <div className="settle [--settle-delay:210ms] no-print mt-6 flex flex-wrap items-center gap-3">
+        <p className="settle [--settle-delay:80ms] mt-4 max-w-3xl leading-relaxed text-muted">{config.summary}</p>
+        <div className="settle [--settle-delay:120ms] no-print mt-6 flex flex-wrap items-center gap-3">
           <SaveResumeButton />
           <a href={`mailto:${config.email}`} className="btn-ghost">
             <FaEnvelope aria-hidden />

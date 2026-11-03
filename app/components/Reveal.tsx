@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from 'react'
 
-const STAGGER_MS = 90
+const STAGGER_MS = 60
 const MAX_STAGGER = 3
 
 let observer: IntersectionObserver | undefined

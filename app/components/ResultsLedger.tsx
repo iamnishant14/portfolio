@@ -3,7 +3,7 @@ import { impact } from '@/data/experience'
 export default function ResultsLedger() {
   return (
     <section id="results" aria-labelledby="results-title" className="no-print">
-      <div className="settle [--settle-delay:280ms] mx-auto max-w-page px-5 pb-12 md:px-8 md:pb-16">
+      <div className="settle [--settle-delay:160ms] mx-auto max-w-page px-5 pb-12 md:px-8 md:pb-16">
         <h2 id="results-title" className="label-mono">Measured results</h2>
         <ul className="mt-3 divide-y divide-line border-y border-line">
           {impact.map((item) => (

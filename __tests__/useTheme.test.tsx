@@ -4,7 +4,7 @@ import { ThemeProvider, useTheme } from '@/hooks/useTheme'
 
 function Toggle() {
   const { theme, toggleTheme } = useTheme()
-  return <button onClick={toggleTheme}>{theme}</button>
+  return <button onClick={() => toggleTheme()}>{theme}</button>
 }
 
 const renderToggle = () =>
@@ -39,16 +39,16 @@ describe('useTheme', () => {
       delete window.matchMedia
     })
 
-    it('follows the system on a first visit', () => {
+    it('stays dark on a first visit', () => {
       renderToggle()
-      expect(screen.getByRole('button')).toHaveTextContent('light')
-      expect(document.documentElement).not.toHaveClass('dark')
+      expect(screen.getByRole('button')).toHaveTextContent('dark')
+      expect(document.documentElement).toHaveClass('dark')
     })
 
     it('lets a saved choice win', () => {
-      localStorage.setItem('theme', 'dark')
+      localStorage.setItem('theme', 'light')
       renderToggle()
-      expect(screen.getByRole('button')).toHaveTextContent('dark')
+      expect(screen.getByRole('button')).toHaveTextContent('light')
     })
   })
 

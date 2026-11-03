@@ -117,7 +117,41 @@ if (BUDGET.firstScreen) {
     await page.evaluate(() => window.scrollTo(0, 0))
   }
 
-  expect(!html.includes('opacity:0'), 'no content starts hidden in the static HTML')
+  expect(!html.includes('opacity:0') && !/class="[^"]*\bopacity-0\b/.test(html), 'no content starts hidden in the static HTML')
+
+  // Opacity multiplies down the tree, so a hidden parent hides the text too
+  const opacities = await phone.page.evaluate(() => [...document.querySelectorAll('#results li, #experience li')].map((el) => {
+    let opacity = 1
+    for (let node = el; node; node = node.parentElement) opacity *= Number(getComputedStyle(node).opacity)
+    return opacity
+  }))
+  expect(opacities.length > 0 && opacities.every((opacity) => opacity === 1), `results and roles are fully visible with reduced motion (${opacities.length} checked)`)
+
+  for (const [name, { page }] of [['375', phone], ['1440', desktop]]) {
+    const stops = await page.evaluate(() => [...document.querySelectorAll('a[href], button')]
+      .filter((el) => !el.matches('a[href="#main"]') && el.checkVisibility({ visibilityProperty: true })).length)
+    const covered = []
+    for (const key of ['Tab', 'Shift+Tab']) {
+      for (let i = 0; i < stops; i++) {
+        await page.keyboard.press(key)
+        await page.waitForTimeout(20)
+        const text = await page.evaluate(() => {
+          const el = document.activeElement
+          const header = document.querySelector('header')
+          if (!el || el === document.body || el.matches('a[href="#main"]') || header.contains(el)) return null
+          return el.getBoundingClientRect().bottom <= header.getBoundingClientRect().bottom ? el.textContent.trim() || el.tagName : null
+        })
+        if (text) covered.push(`${key}: ${text}`)
+      }
+    }
+    expect(covered.length === 0, `focus is never fully under the header at ${name} px, tabbing both ways ${covered.join(' | ')}`)
+
+    const small = await page.evaluate(() => [...document.querySelectorAll('a[href], button')]
+      .filter((el) => !el.matches('a[href="#main"]') && el.checkVisibility({ visibilityProperty: true }))
+      .filter((el) => { const box = el.getBoundingClientRect(); return box.width < 24 || box.height < 24 })
+      .map((el) => el.textContent.trim() || el.getAttribute('aria-label')))
+    expect(small.length === 0, `controls are at least 24 px at ${name} px ${small.join(' | ')}`)
+  }
 
   // Motion on, as most visitors see it
   const motionContext = await browser.newContext({ viewport: { width: 1280, height: 800 } })
@@ -144,6 +178,19 @@ async function expectHidden(page) {
 const pdf = await phone.page.pdf({ format: 'A4', printBackground: true, preferCSSPageSize: true })
 const pages = (pdf.toString('latin1').match(/\/Type\s*\/Page[^s]/g) ?? []).length
 expect(pages > 0 && pages <= BUDGET.maxPrintPages, `résumé prints on ${pages} A4 pages (budget ${BUDGET.maxPrintPages})`)
+
+const experience = readFileSync('app/data/experience.ts', 'utf8')
+const printNames = [...experience.matchAll(/^\s*(?:title|company): '([^']+)'/gm)].map((match) => match[1])
+await phone.page.emulateMedia({ media: 'print' })
+const missing = await phone.page.evaluate((names) => {
+  const visible = []
+  const walker = document.createTreeWalker(document.querySelector('main'), NodeFilter.SHOW_TEXT)
+  while (walker.nextNode()) {
+    if (walker.currentNode.parentElement.checkVisibility({ opacityProperty: true, visibilityProperty: true })) visible.push(walker.currentNode.textContent)
+  }
+  return names.filter((name) => !visible.some((text) => text.includes(name)))
+}, printNames)
+expect(printNames.length > 0 && missing.length === 0, `every role and earlier company is visible in print (${printNames.length} checked) ${missing.join(' | ')}`)
 
 await browser.close()
 server.close()

@@ -18,9 +18,11 @@ const config: Config = {
         muted: token("muted"),
         accent: token("accent"),
         "on-accent": token("on-accent"),
+        alert: token("alert"),
+        dim: token("dim"),
       },
       fontFamily: {
-        display: ["var(--font-display)", "Georgia", "serif"],
+        display: ["var(--font-body)", "system-ui", "sans-serif"],
         sans: ["var(--font-body)", "system-ui", "sans-serif"],
         mono: ["var(--font-mono)", "ui-monospace", "monospace"],
       },
