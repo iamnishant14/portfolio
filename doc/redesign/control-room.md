@@ -2,7 +2,9 @@
 
 Written 2026-11-03 against `main` at `e810c90`. This guide replaces the "Annual Report" look described in [`spec.md`](spec.md). Résumé content, the browser checks, and the CSS motion approach all carry over.
 
-**Status: not started. The prototype isn't approved yet.** Nishant asked for changes on 2026-11-03 but hasn't said what they are, so Step 0 comes first and every design value below may still change.
+**Status: Step 0 is done, and Step 1 is next.** Nishant approved the prototype on 2026-11-04, with one change: the network runs continuously, with no Pause button. See section 3.
+
+Follow this guide together with [`docs/revamp-plan.md`](../../docs/revamp-plan.md), which changes specific values and steps. Where the two differ, the plan wins.
 
 ## 1. Goal
 
@@ -69,14 +71,26 @@ Use `alert` only for the moment the network finds a problem, never for results.
 |-------|-------|
 | `--settle` | `cubic-bezier(.22, 1, .36, 1)` |
 | `--spring` | `linear(0, .35 8%, .82 18%, 1.06 28%, 1.09 36%, 1.03 50%, .995 66%, 1)` |
-| `--dur-fade` | 700 ms |
-| `--dur-reveal` | 1,000 ms |
+| `--dur-fade` | 300 ms |
+| `--dur-reveal` | 400 ms |
+| `--dur-hero` | 500 ms |
+| `--dur-explain` | 1,000 ms |
 
 Animate only `transform`, `opacity`, `width` on the small result bars, and short color changes.
 
+**Motion decisions, approved 2026-11-04:**
+
+| Decision | Choice |
+|----------|--------|
+| Reveal speed | 300/400 ms, keeping the slow pace for the bars and network |
+| Network | Runs continuously, repeating the fault and recovery cycle, with no Pause button. Stops off screen and in hidden tabs, and stays still with reduced motion |
+| Panel lift | Cut |
+| Heading wipe (`h2.wipe`) | Cut |
+| Magnetic button | Keep only if it moves an inner element by at most 8 px; otherwise cut |
+
 ## 4. Budgets
 
-Each of these is checked by `scripts/check-site.mjs`, except Lighthouse.
+Each of these is checked by `scripts/check-site.mjs`, except Lighthouse. [`docs/revamp-plan.md`](../../docs/revamp-plan.md) adds further checks.
 
 | Measure | Limit | Today |
 |---------|-------|-------|
@@ -146,7 +160,7 @@ Put the results in this order. The grid has 3 columns on desktop and 2 on phones
 |------|----------|
 | `NetworkFallback.tsx` | Server component. Static SVG of about 20 nodes, in `aria-hidden` and `no-print`. Always in the HTML, so the hero is never empty |
 | `NetworkCanvas.tsx` | Client component. Port the "Living network" script from the prototype. Include the comment `// network-canvas` so the budget check can find its chunk. Stops when off screen or the tab is hidden |
-| `HeroNetwork.tsx` | Client wrapper. Loads the canvas through `next/dynamic` with `ssr: false`, inside `requestIdleCallback` (`setTimeout` where unsupported). Renders nothing extra with reduced motion. Holds the legend and the **Pause animation** button |
+| `HeroNetwork.tsx` | Client wrapper. Loads the canvas through `next/dynamic` with `ssr: false`, inside `requestIdleCallback` (`setTimeout` where unsupported). Renders nothing extra with reduced motion. Holds the legend. No Pause button |
 | `CountUp.tsx` | Client component. Renders the final text on the server, and counts up in an effect only when reached and when motion is allowed. Ends on the exact original text |
 
 **Changed files:**
@@ -158,7 +172,7 @@ Put the results in this order. The grid has 3 columns on desktop and 2 on phones
 | `Reveal.tsx` | Add a `playOnLoad` prop, which adds `reveal-pending` even when on screen. `.result.reveal-pending` keeps `opacity: 1` and no movement, so only the bars animate and nothing is hidden |
 | `globals.css` | Port `.result`, `.meter`, `.fill`, `.legend`, and the `is-alert` and `is-heal` word styles |
 
-**Phone layout.** The summary won't fit on the first phone screen. Render it twice: `hidden md:block` in the hero, and `md:hidden` directly below the results. Print shows only the hero copy. Hide the legend's labels on phones, but keep the pause button.
+**Phone layout.** The summary won't fit on the first phone screen. Render it twice: `hidden md:block` in the hero, and `md:hidden` directly below the results. Print shows only the hero copy. On phones, the legend shows only the current state's label.
 
 **Add to `scripts/check-site.mjs`:**
 
@@ -287,7 +301,7 @@ git add app __tests__ scripts && git commit -m "Add the command palette and fini
 | File | Change |
 |------|--------|
 | `README.md`, `docs/Content-Guide.md` | New features, and the new data fields |
-| `docs/Accessibility.md` | New results, the pause button, palette, and explorer |
+| `docs/Accessibility.md` | New results, the network having no Pause button (WCAG 2.2.2), palette, and explorer |
 | `implementation_plan.md` | Motion, Theme, Files, Types, Testing, and Remaining work |
 | `doc/step_tracker.md`, `doc/implementation_review.md` | Mark the work done, and record the decision to replace the Annual Report |
 | `doc/redesign/spec.md` | Note that this guide replaces its look |

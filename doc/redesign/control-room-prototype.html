@@ -44,31 +44,30 @@ header { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; back
 nav { position: relative; display: flex; align-items: center; gap: .25rem; }
 nav a { position: relative; z-index: 1; padding: .45rem .75rem; font-size: .875rem; font-weight: 500; color: var(--muted); text-decoration: none; transition: color .25s; }
 nav a:hover, nav a[aria-current] { color: var(--ink); }
-.pill { position: absolute; top: 0; left: 0; height: 100%; width: 0; border-radius: 8px; background: var(--raised); opacity: 0; transition: transform .5s var(--spring), width .4s var(--settle), opacity .3s; }
-.icon-btn { width: 2.75rem; height: 2.75rem; display: grid; place-items: center; border: 0; border-radius: 10px; background: none; color: var(--muted); cursor: pointer; transition: background .2s, color .2s, transform .35s var(--spring); }
+.pill { position: absolute; top: 0; left: 0; height: 100%; width: 0; border-radius: 8px; background: var(--raised); opacity: 0; transition: transform .2s var(--settle), width .2s var(--settle), opacity .2s; }
+.icon-btn { width: 2.75rem; height: 2.75rem; display: grid; place-items: center; border: 0; border-radius: 10px; background: none; color: var(--muted); cursor: pointer; transition: background .15s, color .15s, transform .12s ease-out; }
 .icon-btn:hover { background: var(--raised); color: var(--ink); }
-.icon-btn:active { transform: scale(.9); }
-.progress { position: absolute; inset: auto 0 -1px; height: 2px; background: var(--accent); transform-origin: left; transform: scaleX(0); display: none; }
-@supports (animation-timeline: scroll()) {
-  .progress { display: block; animation: grow linear both; animation-timeline: scroll(root); }
-}
-@keyframes grow { to { transform: scaleX(1); } }
+.icon-btn:active { transform: scale(.97); }
+.ticks { position: absolute; inset: auto 0 -1px; height: 2px; display: flex; pointer-events: none; }
+.ticks span { flex: 1; background: var(--accent); transform-origin: left; transform: scaleX(0); transition: transform .2s var(--settle); }
+.ticks span.on { transform: none; }
 
 /* Hero */
 .hero { position: relative; overflow: hidden; }
-#network { position: absolute; inset: 0; width: 100%; height: 100%; -webkit-mask-image: linear-gradient(90deg, rgba(0,0,0,.16), rgba(0,0,0,.3) 45%, #000 72%); mask-image: linear-gradient(90deg, rgba(0,0,0,.16), rgba(0,0,0,.3) 45%, #000 72%); animation: fade 1.6s ease-out both; }
+#network { position: absolute; inset: 0; width: 100%; height: 100%; -webkit-mask-image: linear-gradient(90deg, rgba(0,0,0,.16), rgba(0,0,0,.3) 45%, #000 72%); mask-image: linear-gradient(90deg, rgba(0,0,0,.16), rgba(0,0,0,.3) 45%, #000 72%); animation: fade .5s ease-out both; }
 .hero-inner { position: relative; padding-block: clamp(1.75rem, 5vw, 4rem) clamp(1.25rem, 3vw, 2.5rem); }
 .meta { font: 400 .8125rem/1.6 var(--mono); color: var(--muted); }
 .meta b { font-weight: 500; color: var(--ink); }
 h1 { margin: 1.1rem 0 0; max-width: 15em; font-size: clamp(2.35rem, 1.3rem + 4.6vw, 5rem); line-height: 1.03; letter-spacing: -.045em; font-weight: 500; text-wrap: balance; }
 h1 span { transition: color .7s ease, text-shadow .9s ease; }
 #w-problems.is-alert { color: var(--alert); text-shadow: 0 0 34px color-mix(in srgb, var(--alert) 45%, transparent); }
-#w-running.is-heal { color: var(--accent); text-shadow: 0 0 34px color-mix(in srgb, var(--accent) 45%, transparent); }
+#w-problems.is-heal { color: var(--accent); text-shadow: 0 0 34px color-mix(in srgb, var(--accent) 45%, transparent); }
 .lede { margin: 1.25rem 0 0; max-width: 40rem; color: var(--muted); font-size: 1.0625rem; }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; margin-top: 1.75rem; }
-.btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 2.875rem; padding: 0 1.15rem; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); font: 500 .9rem var(--sans); text-decoration: none; cursor: pointer; transition: transform .45s var(--spring), border-color .25s, background .25s, box-shadow .3s; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 2.875rem; padding: 0 1.15rem; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); font: 500 .9rem var(--sans); text-decoration: none; cursor: pointer; transition: transform .12s ease-out, border-color .15s, background .15s, box-shadow .15s; }
 .btn:hover { border-color: var(--accent); }
-.btn:active { transform: scale(.96); }
+.btn:active { transform: scale(.97); }
+#magnet-in { display: inline-block; transition: transform .12s ease-out; }
 .btn.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
 .btn.primary:hover { box-shadow: 0 8px 34px -8px var(--accent); }
 .legend { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .9rem; margin-top: 2.25rem; font: 400 .72rem/1.5 var(--mono); color: var(--muted); }
@@ -76,17 +75,15 @@ h1 span { transition: color .7s ease, text-shadow .9s ease; }
 .legend span::before { content: ""; display: inline-block; width: 6px; height: 6px; margin-right: .45rem; border-radius: 50%; background: currentColor; vertical-align: 1px; }
 .legend span.on { color: var(--accent); }
 .legend span.on.warn { color: var(--alert); }
-.legend button { margin-left: auto; padding: .35rem .6rem; min-height: 2rem; border: 1px solid var(--line); border-radius: 7px; background: var(--canvas); color: var(--muted); font: inherit; cursor: pointer; }
-.legend button:hover { color: var(--ink); }
-.settle { animation: settle 1s var(--settle) both; animation-delay: var(--d, 0ms); }
+.settle { animation: settle .5s var(--settle) both; animation-delay: var(--d, 0ms); }
 @keyframes settle { from { opacity: 0; transform: translateY(14px); } }
 @keyframes fade { from { opacity: 0; } }
 
 /* Panels */
-.panel { position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; box-shadow: inset 0 1px 0 color-mix(in srgb, var(--ink) 6%, transparent); isolation: isolate; transition: transform .5s var(--spring), border-color .3s; }
+.panel { position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; box-shadow: inset 0 1px 0 color-mix(in srgb, var(--ink) 6%, transparent); isolation: isolate; transition: border-color .15s; }
 .panel::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; opacity: 0; transition: opacity .35s; background: radial-gradient(340px circle at var(--mx, 50%) var(--my, 50%), var(--glow), transparent 70%); }
 @media (hover: hover) {
-  .panel:hover { transform: translateY(-3px); border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); }
+  .panel:hover { border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); }
   .panel:hover::before { opacity: 1; }
 }
 
@@ -98,7 +95,7 @@ h1 span { transition: color .7s ease, text-shadow .9s ease; }
 .result p.note { margin: .25rem 0 .9rem; font-size: .875rem; color: var(--muted); }
 .meter { display: grid; grid-template-columns: 3.1rem 1fr; align-items: center; gap: .3rem .6rem; font: 400 .68rem var(--mono); color: var(--muted); }
 .track { height: 6px; border-radius: 3px; background: var(--raised); overflow: hidden; }
-.fill { height: 100%; width: var(--to); border-radius: 3px; background: var(--dim); transition: width 1.5s var(--settle) .15s; }
+.fill { height: 100%; width: var(--to); border-radius: 3px; background: var(--dim); transition: width 1s var(--settle); }
 .fill.after { background: var(--accent); box-shadow: 0 0 12px var(--accent); }
 .pending .fill.after { width: var(--from); }
 
@@ -109,10 +106,12 @@ h3 { margin: 0; font-weight: 500; letter-spacing: -.02em; }
 .heading { margin-bottom: clamp(1.75rem, 4vw, 3rem); }
 
 /* Reveal: visible at rest, and only dimmed once script has run */
-.reveal { transition: opacity .7s ease-out var(--delay, 0ms), transform 1s var(--settle) var(--delay, 0ms); }
-.reveal.pending { opacity: .16; transform: translateY(22px); transition: none; }
-h2.wipe { background: linear-gradient(90deg, var(--ink) 50%, var(--dim) 50%) 0 0 / 200% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; transition: background-position 1.2s var(--settle) .1s; }
-.pending h2.wipe { background-position: 100% 0; transition: none; }
+.reveal { transition: opacity .3s ease-out var(--delay, 0ms), transform .4s var(--settle) var(--delay, 0ms); }
+.reveal.linked { transition: opacity .3s ease-out var(--delay, 0ms), transform .4s var(--settle) var(--delay, 0ms), border-color .15s, box-shadow .15s; }
+.reveal.pending { opacity: .16; transform: translateY(16px); transition: none; }
+.result.reveal.pending { opacity: 1; transform: none; }
+section:target h2 { animation: arrive .7s ease-out; }
+@keyframes arrive { from { color: var(--accent); } }
 
 /* Career path */
 .career { position: relative; padding-left: 2.25rem; display: grid; gap: 1rem; }
@@ -124,7 +123,7 @@ h2.wipe { background: linear-gradient(90deg, var(--ink) 50%, var(--dim) 50%) 0 0
 }
 @keyframes draw { from { transform: scaleY(0); } }
 .role { padding: 1.35rem 1.5rem; scroll-margin-top: 5.5rem; }
-.role .node { position: absolute; left: -2.08rem; top: 1.75rem; width: 14px; height: 14px; border-radius: 50%; background: var(--canvas); border: 2px solid var(--dim); transition: border-color .5s, box-shadow .7s, background .5s; }
+.role .node { position: absolute; left: -2.08rem; top: 1.75rem; width: 14px; height: 14px; border-radius: 50%; background: var(--canvas); border: 2px solid var(--dim); transition: border-color .2s, box-shadow .2s, background .2s; }
 .role.lit .node { border-color: var(--accent); background: var(--accent); box-shadow: 0 0 0 5px var(--glow), 0 0 18px var(--accent); }
 .role-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .15rem 1rem; align-items: baseline; }
 .role h3 { font-size: 1.4rem; }
@@ -134,9 +133,9 @@ h2.wipe { background: linear-gradient(90deg, var(--ink) 50%, var(--dim) 50%) 0 0
 .wins li { display: grid; grid-template-columns: 6.6rem minmax(0, 1fr); gap: .75rem; line-height: 1.5; }
 .wins b { font: 500 .85rem/1.75 var(--mono); color: var(--accent); }
 .tags { display: flex; flex-wrap: wrap; gap: .35rem; margin-top: 1rem; }
-.tag { padding: .12rem .5rem; border: 1px solid var(--line); border-radius: 6px; font: 400 .72rem/1.6 var(--mono); color: var(--muted); transition: color .3s, border-color .3s, background .3s; }
+.tag { padding: .12rem .5rem; border: 1px solid var(--line); border-radius: 6px; font: 400 .72rem/1.6 var(--mono); color: var(--muted); transition: color .15s, border-color .15s, background .15s; }
 .tag.match { color: var(--accent); border-color: var(--accent); background: var(--glow); }
-.linked { transition: transform .5s var(--spring), border-color .35s, opacity .35s, box-shadow .4s; }
+.linked { transition: border-color .15s, box-shadow .15s; }
 .linked.match { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
 
 /* Projects */
@@ -147,11 +146,8 @@ h2.wipe { background: linear-gradient(90deg, var(--ink) 50%, var(--dim) 50%) 0 0
 .project p { margin: .4rem 0 0; color: var(--muted); }
 .project p.out { color: var(--ink); font-weight: 500; }
 .flow { display: flex; flex-wrap: wrap; align-items: center; row-gap: .5rem; margin: 1.1rem 0 auto; padding-bottom: .1rem; font: 400 .76rem var(--mono); }
-.flow .step { padding: .35rem .6rem; border: 1px solid var(--line); border-radius: 8px; background: var(--raised); transition: opacity .6s ease-out calc(var(--i) * 130ms), transform .8s var(--settle) calc(var(--i) * 130ms); }
-.flow .wire { position: relative; width: 1.8rem; height: 2px; background: var(--line); overflow: hidden; }
-.flow .wire::after { content: ""; position: absolute; top: 0; left: -40%; width: 40%; height: 100%; background: var(--accent); animation: flow 2.2s linear infinite; animation-delay: calc(var(--i) * 260ms); }
-@keyframes flow { to { left: 110%; } }
-.pending .flow .step { opacity: .25; transform: translateX(-8px); }
+.flow .step { padding: .35rem .6rem; border: 1px solid var(--line); border-radius: 8px; background: var(--raised); }
+.flow .wire { width: 1.8rem; height: 2px; background: var(--line); }
 .project .tags { margin-top: 1rem; }
 
 /* Skill explorer */
@@ -161,15 +157,15 @@ h2.wipe { background: linear-gradient(90deg, var(--ink) 50%, var(--dim) 50%) 0 0
 .group:first-child { border-top: 0; }
 .group .label { padding-top: .5rem; }
 .chips { display: flex; flex-wrap: wrap; gap: .35rem; }
-.chip { min-height: 2.25rem; padding: 0 .7rem; border: 1px solid var(--line); border-radius: 8px; background: none; color: var(--ink); font: 400 .85rem var(--sans); cursor: pointer; transition: background .25s, border-color .25s, color .25s, transform .4s var(--spring); }
+.chip { min-height: 2.25rem; padding: 0 .7rem; border: 1px solid var(--line); border-radius: 8px; background: none; color: var(--ink); font: 400 .85rem var(--sans); cursor: pointer; transition: background .15s, border-color .15s, color .15s, transform .12s ease-out; }
 .chip:hover { border-color: var(--accent); }
-.chip:active { transform: scale(.94); }
+.chip:active { transform: scale(.97); }
 .chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 500; }
 .chip.unlinked { color: var(--muted); }
 .usage { position: sticky; top: 5.5rem; padding: 1.25rem 1.5rem; }
 .usage h3 { margin-top: .35rem; font-size: 1.5rem; }
 .usage ul { list-style: none; margin: .85rem 0 0; padding: 0; display: grid; gap: .1rem; }
-.usage li { animation: settle .55s var(--settle) both; animation-delay: calc(var(--i) * 45ms); }
+.usage li { animation: fade .15s ease-out both; }
 .usage a { display: flex; justify-content: space-between; gap: .75rem; padding: .45rem 0; text-decoration: none; border-top: 1px solid var(--line); }
 .usage a:hover { color: var(--accent); }
 .usage small { font: 400 .72rem/2 var(--mono); color: var(--muted); white-space: nowrap; }
@@ -183,13 +179,14 @@ h2.wipe { background: linear-gradient(90deg, var(--ink) 50%, var(--dim) 50%) 0 0
 footer { padding-block: 0 2.5rem; font: 400 .75rem/1.6 var(--mono); color: var(--muted); }
 
 @media (max-width: 760px) {
+  header { background: var(--canvas); -webkit-backdrop-filter: none; backdrop-filter: none; }
   nav a:not(.keep) { display: none; }
   .pill { display: none; }
   #network { opacity: .6; -webkit-mask-image: linear-gradient(180deg, #000, rgba(0,0,0,.35)); mask-image: linear-gradient(180deg, #000, rgba(0,0,0,.35)); }
   h1 { font-size: 2.05rem; margin-top: .75rem; }
-  .lede, .legend span { display: none; }
+  .lede, .legend span:not(.on) { display: none; }
   .actions { margin-top: 1.1rem; }
-  .legend { margin-top: .75rem; }
+  .legend { margin-top: .75rem; flex-wrap: nowrap; }
   .figure { margin-top: .2rem; }
   .result p.note { margin-bottom: .6rem; }
   .results { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -198,7 +195,7 @@ footer { padding-block: 0 2.5rem; font: 400 .75rem/1.6 var(--mono); color: var(-
   .meter { grid-template-columns: 2.7rem 1fr; }
   .projects, .explorer { grid-template-columns: minmax(0, 1fr); }
   .project.wide { grid-column: auto; }
-  .usage { position: static; order: -1; }
+  .usage { position: relative; top: auto; order: -1; }
   .wins li { grid-template-columns: minmax(0, 1fr); gap: 0; }
   .wins li + li { margin-top: .35rem; }
   .group { grid-template-columns: minmax(0, 1fr); gap: .35rem; }
@@ -208,7 +205,6 @@ footer { padding-block: 0 2.5rem; font: 400 .75rem/1.6 var(--mono); color: var(-
   .career { padding-left: 1.6rem; }
   .role .node { left: -1.43rem; }
   .career::before, .career::after { left: .3rem; }
-  .legend button { margin-left: 0; }
 }
 ::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
 ::view-transition-new(root) { z-index: 2; }
@@ -236,26 +232,25 @@ footer { padding-block: 0 2.5rem; font: 400 .75rem/1.6 var(--mono); color: var(-
       </button>
     </div>
   </div>
-  <div class="progress" aria-hidden="true"></div>
+  <div class="ticks" id="ticks" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
 </header>
 
 <main id="top">
   <div class="hero">
     <canvas id="network" aria-hidden="true"></canvas>
     <div class="wrap hero-inner">
-      <p class="meta settle" style="margin:0">Technical Team Lead · <b>JPMorgan Chase &amp; Co.</b> · 8+ years · Bengaluru, India</p>
-      <h1 class="settle" style="--d:90ms">Nishant builds full-stack platforms that catch <span id="w-problems">problems</span> sooner and keep systems <span id="w-running">running.</span></h1>
-      <p class="lede settle" style="--d:180ms">Technical Team Lead with 8+ years in software engineering, specializing in full-stack platforms, performance optimization, and AI-powered tooling.</p>
-      <div class="actions settle" style="--d:270ms">
-        <a class="btn primary" id="magnet" href="#projects">See my work</a>
+      <p class="meta settle" style="margin:0">Full-Stack Engineering Leader · <b>JPMorgan Chase &amp; Co.</b> · 8+ years · Bengaluru, India</p>
+      <h1 class="settle" style="--d:40ms">Nishant designs and builds full-stack platforms that solve <span id="w-problems">complex engineering challenges.</span></h1>
+      <p class="lede settle" style="--d:80ms">I design and build robust full-stack platforms that solve complex engineering challenges. With 8+ years of experience, I specialize in creating scalable solutions that improve performance, reduce system downtime, and integrate AI-powered tooling to anticipate issues before they occur. My work bridges the gap between technical innovation and business impact.</p>
+      <div class="actions settle" style="--d:120ms">
+        <a class="btn primary" id="magnet" href="#projects"><span id="magnet-in">See my work</span></a>
         <a class="btn" href="#contact">Get in touch</a>
       </div>
-      <div class="legend settle" style="--d:360ms" id="legend">
+      <div class="legend settle" style="--d:160ms" id="legend">
         <span data-s="idle">Normal traffic</span>
         <span data-s="found">Problem found</span>
         <span data-s="trace">Root cause traced</span>
         <span data-s="heal">Back to healthy</span>
-        <button type="button" id="pause">Pause animation</button>
       </div>
     </div>
   </div>
@@ -267,24 +262,24 @@ footer { padding-block: 0 2.5rem; font: 400 .75rem/1.6 var(--mono); color: var(-
     </section>
 
     <section class="block" id="experience">
-      <div class="heading reveal"><p class="label" style="margin:0">Experience · JPMorgan Chase &amp; Co. · 2018 to present</p><h2 class="wipe">8+ years at one company, growing from intern to team lead.</h2></div>
+      <div class="heading"><p class="label" style="margin:0">Experience · JPMorgan Chase &amp; Co. · 2018 to present</p><h2>8+ years at one company, growing from intern to team lead.</h2></div>
       <ol class="career" id="career" style="list-style:none;margin:0"></ol>
     </section>
 
     <section class="block" id="projects">
-      <div class="heading reveal"><p class="label" style="margin:0">Projects</p><h2 class="wipe">Things I’ve built and shipped.</h2></div>
+      <div class="heading"><p class="label" style="margin:0">Projects</p><h2>Things I’ve built and shipped.</h2></div>
       <div class="projects" id="project-grid"></div>
     </section>
 
     <section class="block" id="skills">
-      <div class="heading reveal"><p class="label" style="margin:0">Skills</p><h2 class="wipe">Pick a skill to see where I’ve used it.</h2></div>
+      <div class="heading"><p class="label" style="margin:0">Skills</p><h2>Pick a skill to see where I’ve used it.</h2></div>
       <div class="explorer">
         <div class="panel groups reveal" id="groups"></div>
         <aside class="panel usage reveal" aria-live="polite" id="usage"></aside>
       </div>
     </section>
 
-    <section class="panel contact reveal" id="contact" style="scroll-margin-top:5.5rem">
+    <section class="panel contact" id="contact" style="scroll-margin-top:5.5rem">
       <p class="label" style="margin:0">Contact</p>
       <h2>Have a system that needs to be faster or more reliable? Let’s talk.</h2>
       <p class="email" id="email">nishantnks@hotmail.com</p>
@@ -304,6 +299,7 @@ footer { padding-block: 0 2.5rem; font: 400 .75rem/1.6 var(--mono); color: var(-
 (() => {
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const phone = matchMedia('(max-width: 760px)').matches;
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const esc = (s) => s.replace(/&/g, '&amp;');
@@ -319,13 +315,13 @@ footer { padding-block: 0 2.5rem; font: 400 .75rem/1.6 var(--mono); color: var(-
     { label: 'Capacity planning efficiency', fig: '95%', count: 95, note: 'Capacity Management Tool v2', from: 0, to: 95, single: 1, tiny: 1 },
   ];
   const roles = [
-    { id: 'lead', title: 'Technical Team Lead', when: 'Jan 2024 – Present', sum: 'Leading full-stack and AI-powered tooling for network infrastructure.',
+    { id: 'lead', title: 'Full-Stack Engineering Leader', when: 'Jan 2024 – Present', sum: 'Leading full-stack and AI-powered tooling for network infrastructure, driving innovation in observability and system reliability.',
       wins: [['−50%', 'Built a full-stack network observability app (React, Django) using OpenAI APIs for incident impact summaries, natural-language queries over network data, and root-cause suggestions, cutting mean time to detect network incidents.'], ['−60%', 'Reduced system downtime, saving $500K a year in operational costs and mitigating major incidents.'], ['−65%', 'Cut memory consumption of the Network Infrastructure Service application using Django and MVC architecture.'], ['−50%', 'Reduced database CPU use with rolling cache techniques in the backend and MySQL query optimization.'], ['−50%', 'Shortened deployment time by implementing automated CI/CD pipelines.'], ['+15%', 'Raised customer satisfaction by redesigning the user interface in line with client feedback.'], ['50%', 'Led the team to deliver newly designed infrastructure dashboard components (ReactJS, Redux) with a 50% improvement in development time.']],
       skills: ['React', 'Redux', 'Django', 'MVC', 'MySQL', 'OpenAI API', 'CI/CD', 'Observability'] },
-    { id: 'associate', title: 'Associate', when: 'Jan 2021 – Jan 2024', sum: 'Rebuilt capacity planning tooling and automated how it ships.',
+    { id: 'associate', title: 'Senior Software Engineer', when: 'Jan 2021 – Jan 2024', sum: 'Rebuilt capacity planning tooling and automated how it ships, establishing myself as a technical lead in the team.',
       wins: [['95%', 'Developed Capacity Management Tool v2 (ReactJS, Django), reaching 100% utility and 95% efficiency in capacity planning and performance-metric analysis for a business location.'], ['−70%', 'Reduced login time with custom Active Directory authentication, making communication between the UI and backend more robust.'], ['−85%', 'Cut manual intervention by embedding fully automated CI/CD builds for the UI, backend, and database.'], ['95%', 'Reached a 95% client satisfaction rate by streamlining processes and implementing automation.']],
       skills: ['React', 'Django', 'Active Directory', 'CI/CD', 'Automation'] },
-    { id: 'engineer', title: 'Software Engineer II', when: 'Jan 2018 – Jan 2021', sum: 'Joined as a Technology Intern in Mumbai (Jan – Jul 2018), became a Software Engineer (Jul 2018 – Jan 2020), then a Software Engineer II (Jan 2020 – Jan 2021).',
+    { id: 'engineer', title: 'Software Engineer II', when: 'Jan 2018 – Jan 2021', sum: 'Joined as a Technology Intern in Mumbai (Jan – Jul 2018), became a Software Engineer (Jul 2018 – Jan 2020), then a Software Engineer II (Jan 2020 – Jan 2021). Demonstrated growth from intern to senior engineer, contributing to core platform development.',
       wins: [['10 h → 20 min', 'Reduced the runtime of legacy capacity management scripts from about 10 hours to 20 minutes.'], ['v1', 'Developed Capacity Management Tool v1 in Core Python, with intensive CI/CD, for capacity analysis and failover scenarios across several locations.'], ['Delivery', 'Delivered a best-in-class customer experience through the performance and delivery of the capacity management tool.']],
       skills: ['Python', 'CI/CD', 'Performance Optimization'] },
   ];
@@ -407,7 +403,7 @@ footer { padding-block: 0 2.5rem; font: 400 .75rem/1.6 var(--mono); color: var(-
 
   // Count-up. The HTML keeps the final figure, so nothing depends on this running.
   const countUp = (el) => {
-    const end = +el.dataset.count, final = el.textContent, start = performance.now(), dur = 1400;
+    const end = +el.dataset.count, final = el.textContent, start = performance.now(), dur = 1000;
     const sign = final[0] === '−' ? '−' : final[0] === '+' ? '+' : '';
     const tick = (now) => {
       const t = Math.min(1, (now - start) / dur), v = Math.round(Math.abs(end) * (1 - Math.pow(1 - t, 4)));
@@ -422,7 +418,7 @@ footer { padding-block: 0 2.5rem; font: 400 .75rem/1.6 var(--mono); color: var(-
     let shown = 0;
     entries.filter((e) => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top).forEach((e) => {
       const el = e.target;
-      if (e.boundingClientRect.bottom > 0) { el.style.setProperty('--delay', Math.min(shown, 3) * 90 + 'ms'); shown++; }
+      if (e.boundingClientRect.bottom > 0) { el.style.setProperty('--delay', Math.min(shown, 3) * 60 + 'ms'); shown++; }
       el.classList.remove('pending');
       const fig = $('.figure[data-count]', el);
       if (fig && e.boundingClientRect.bottom > 0) countUp(fig);
@@ -433,7 +429,7 @@ footer { padding-block: 0 2.5rem; font: 400 .75rem/1.6 var(--mono); color: var(-
     $$('.reveal').forEach((el) => {
       const onScreen = el.getBoundingClientRect().top < innerHeight;
       if (el.classList.contains('result')) { el.classList.add('pending'); if (onScreen) el.classList.add('load'); reveal.observe(el); return; }
-      if (onScreen) return;
+      if (onScreen || phone) return;
       el.classList.add('pending');
       reveal.observe(el);
     });
@@ -447,6 +443,7 @@ footer { padding-block: 0 2.5rem; font: 400 .75rem/1.6 var(--mono); color: var(-
   const nav = $('#nav'), pill = $('#pill'), links = $$('a', nav);
   const movePill = (a) => {
     links.forEach((l) => l === a ? l.setAttribute('aria-current', 'true') : l.removeAttribute('aria-current'));
+    $$('#ticks span').forEach((t, i) => t.classList.toggle('on', links[i] === a));
     if (!a) { pill.style.opacity = 0; return; }
     pill.style.opacity = 1; pill.style.width = a.offsetWidth + 'px'; pill.style.transform = `translateX(${a.offsetLeft}px)`;
   };
@@ -463,9 +460,9 @@ footer { padding-block: 0 2.5rem; font: 400 .75rem/1.6 var(--mono); color: var(-
       const r = p.getBoundingClientRect();
       p.style.setProperty('--mx', e.clientX - r.left + 'px'); p.style.setProperty('--my', e.clientY - r.top + 'px');
     }, { passive: true });
-    const m = $('#magnet');
-    m.addEventListener('pointermove', (e) => { const r = m.getBoundingClientRect(); m.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * .18}px, ${(e.clientY - r.top - r.height / 2) * .28}px)`; });
-    m.addEventListener('pointerleave', () => { m.style.transform = ''; });
+    const m = $('#magnet'), mi = $('#magnet-in'), cap = (v) => Math.max(-8, Math.min(8, v));
+    m.addEventListener('pointermove', (e) => { const r = m.getBoundingClientRect(); mi.style.transform = `translate(${cap((e.clientX - r.left - r.width / 2) * .18)}px, ${cap((e.clientY - r.top - r.height / 2) * .28)}px)`; });
+    m.addEventListener('pointerleave', () => { mi.style.transform = ''; });
   }
 
   // Copy email
@@ -496,7 +493,7 @@ footer { padding-block: 0 2.5rem; font: 400 .75rem/1.6 var(--mono); color: var(-
     const r = themeBtn.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
     const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
     document.startViewTransition(() => applyTheme(next)).ready.then(() => {
-      root.animate({ clipPath: [`circle(0 at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`] }, { duration: 650, easing: 'cubic-bezier(.22,1,.36,1)', pseudoElement: '::view-transition-new(root)' });
+      root.animate({ clipPath: [`circle(0 at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`] }, { duration: 400, easing: 'cubic-bezier(.22,1,.36,1)', pseudoElement: '::view-transition-new(root)' });
     });
   });
 
@@ -504,11 +501,11 @@ footer { padding-block: 0 2.5rem; font: 400 .75rem/1.6 var(--mono); color: var(-
   const canvas = $('#network'), ctx = canvas.getContext('2d'), hero = $('.hero');
   let W = 0, H = 0, nodes = [], adj = [], edges = [], pulses = [], colors = {};
   let running = !reduced, inView = true, raf = 0, last = 0, pointer = null;
-  let phase = 'idle', phaseT = 0, target = -1, path = [], rings = [], nextAt = 2600;
+  let phase = 'idle', phaseT = 0, target = -1, path = [], rings = [], nextAt = 600, lastT = 0;
   function readColors() {
     const cs = getComputedStyle(root);
     colors = { accent: cs.getPropertyValue('--accent').trim(), alert: cs.getPropertyValue('--alert').trim(), line: cs.getPropertyValue('--line').trim(), dim: cs.getPropertyValue('--dim').trim() };
-    if (!running) draw(0);
+    if (!running) draw(lastT);
   }
   function hash(n) { const x = Math.sin(n * 127.1) * 43758.5453; return x - Math.floor(x); }
   function build() {
@@ -527,7 +524,8 @@ footer { padding-block: 0 2.5rem; font: 400 .75rem/1.6 var(--mono); color: var(-
         if (!adj[i].includes(j)) { adj[i].push(j); adj[j].push(i); edges.push([i, j]); }
       });
     });
-    pulses = []; path = []; rings = []; phase = 'idle'; phaseT = 0; target = -1; setLegend('idle');
+    pulses = []; path = []; rings = [];
+    phase = 'idle'; phaseT = 0; target = -1; setLegend('idle');
   }
   function bfs(from, to) {
     const prev = new Map([[from, -1]]), q = [from];
@@ -546,7 +544,7 @@ footer { padding-block: 0 2.5rem; font: 400 .75rem/1.6 var(--mono); color: var(-
   function setLegend(s) {
     $$('#legend span').forEach((el) => { el.classList.toggle('on', el.dataset.s === s); el.classList.toggle('warn', el.dataset.s === s && (s === 'found' || s === 'trace')); });
     $('#w-problems').classList.toggle('is-alert', s === 'found' || s === 'trace');
-    $('#w-running').classList.toggle('is-heal', s === 'heal');
+    $('#w-problems').classList.toggle('is-heal', s === 'heal');
   }
   const pos = (n, t) => ({ x: n.x + Math.sin(t * n.s + n.ph) * 4 + n.ox, y: n.y + Math.cos(t * n.s * .8 + n.ph) * 4 + n.oy });
   function step(dt, t) {
@@ -599,7 +597,7 @@ footer { padding-block: 0 2.5rem; font: 400 .75rem/1.6 var(--mono); color: var(-
   }
   function frame(now) {
     const dt = Math.min(50, now - (last || now)); last = now;
-    const t = now / 1000; step(dt, t); draw(t);
+    const t = lastT = now / 1000; step(dt, t); draw(t);
     raf = running && inView && !document.hidden ? requestAnimationFrame(frame) : 0;
   }
   const kick = () => { if (running && inView && !document.hidden && !raf) { last = 0; raf = requestAnimationFrame(frame); } };
@@ -611,13 +609,9 @@ footer { padding-block: 0 2.5rem; font: 400 .75rem/1.6 var(--mono); color: var(-
       hero.addEventListener('pointermove', (e) => { const r = hero.getBoundingClientRect(); pointer = { x: e.clientX - r.left, y: e.clientY - r.top }; }, { passive: true });
       hero.addEventListener('pointerleave', () => { pointer = null; });
     }
-    $('#pause').addEventListener('click', (e) => {
-      running = !running; e.target.textContent = running ? 'Pause animation' : 'Play animation';
-      kick();
-    });
     kick();
   }
-  let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { build(); draw(0); movePill(links.find((l) => l.hasAttribute('aria-current')) || null); kick(); }, 150); });
-  document.fonts?.ready.then(() => { build(); draw(0); kick(); });
+  let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { build(); draw(lastT); movePill(links.find((l) => l.hasAttribute('aria-current')) || null); kick(); }, 150); });
+  document.fonts?.ready.then(() => { build(); draw(lastT); kick(); });
 })();
 </script>

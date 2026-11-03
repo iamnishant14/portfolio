@@ -100,6 +100,23 @@ if (BUDGET.firstScreen) {
   const lastRow = await bottom(desktop.page.locator('#results li').last())
   expect(lastRow <= 900, `last result ends at y=${Math.round(lastRow)} on a 1440x900 screen`)
 
+  for (const [name, { page }] of [['375', phone], ['1440', desktop]]) {
+    const ids = await page.evaluate(() => [...document.querySelectorAll('main section[id]')].map((section) => section.id))
+    const lit = []
+    for (const id of ids) {
+      await page.evaluate((target) => {
+        const top = document.getElementById(target).getBoundingClientRect().top + window.scrollY
+        window.scrollTo(0, top - window.innerHeight * 0.3)
+      }, id)
+      await page.waitForTimeout(150)
+      lit.push(await page.evaluate(() => [...document.querySelectorAll('[data-ticks] span')]
+        .flatMap((tick, index) => (tick.classList.contains('scale-x-100') ? [index] : []))))
+    }
+    const inOrder = ids.length === 5 && lit.every((ticks, index) => ticks.length === 1 && ticks[0] === index)
+    expect(inOrder, `one tick lights per section, in page order, at ${name} px`)
+    await page.evaluate(() => window.scrollTo(0, 0))
+  }
+
   expect(!html.includes('opacity:0'), 'no content starts hidden in the static HTML')
 
   // Motion on, as most visitors see it

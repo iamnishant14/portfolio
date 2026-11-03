@@ -55,21 +55,7 @@ export default function Header() {
 
   return (
     <header ref={headerRef} className="no-print sticky top-0 z-40 border-b border-line bg-canvas">
-      {/* Tick row for position tracking */}
-      <div className="fixed top-16 left-0 right-0 h-0.5 z-30 bg-transparent">
-        <div className="flex h-full">
-          {['hero', 'projects', 'experience', 'skills', 'results', 'contact'].map((section) => (
-            <div
-              key={section}
-              className={`h-full flex-1 transition-colors duration-200 ${
-                active === section ? 'bg-accent' : 'bg-transparent'
-              }`}
-            />
-          ))}
-        </div>
-      </div>
-      
-      <nav aria-label="Main" className="mx-auto flex h-16 max-w-page items-center justify-between px-5 md:px-8 pt-4">
+      <nav aria-label="Main" className="mx-auto flex h-16 max-w-page items-center justify-between px-5 md:px-8">
         <Link href="/" className="flex h-11 items-center font-display text-xl font-medium tracking-tight">
           {config.name}
         </Link>
@@ -123,6 +109,18 @@ export default function Header() {
           </li>
         ))}
       </ul>
+
+      {/* One tick per section, in page order. Absolute, so it adds no height */}
+      <div data-ticks aria-hidden="true" className="pointer-events-none absolute inset-x-0 -bottom-px flex h-0.5">
+        {config.navLinks.map((link) => (
+          <span
+            key={link.title}
+            className={`h-full flex-1 origin-left bg-accent transition-transform duration-200 ${
+              isActive(link.href) ? 'scale-x-100' : 'scale-x-0'
+            }`}
+          />
+        ))}
+      </div>
     </header>
   )
 }
