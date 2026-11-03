@@ -11,6 +11,9 @@ const BUDGET = {
   maxPrintPages: 3,
   maxJsBrotliKb: 160,
   firstScreen: true,
+  // The results may run just past the first screen, to leave room for the longer summary
+  maxSecondResultPhone: 960,
+  maxLastResultDesktop: 960,
 }
 
 const OUT = 'out'
@@ -72,12 +75,13 @@ if (BUDGET.firstScreen) {
     'employer': main.getByText('JPMorgan Chase & Co.').first(),
     'résumé action': main.getByRole('button', { name: /résumé/i }).first(),
     'email action': main.getByRole('link', { name: /^email/i }).first(),
-    'second result': phone.page.locator('#results li').nth(1),
   }
   for (const [name, locator] of Object.entries(checks)) {
     const y = await bottom(locator)
     expect(y <= 812, `${name} ends at y=${Math.round(y)} on a 375x812 screen`)
   }
+  const secondResult = await bottom(phone.page.locator('#results li').nth(1))
+  expect(secondResult <= BUDGET.maxSecondResultPhone, `second result ends at y=${Math.round(secondResult)} at 375 px (budget ${BUDGET.maxSecondResultPhone})`)
   const header = phone.page.locator('header')
   expect(await header.getByRole('button', { name: /résumé/i }).isVisible(), 'résumé is in the phone header')
   expect(await header.getByRole('link', { name: 'Contact' }).isVisible(), 'contact is in the phone header')
@@ -98,7 +102,7 @@ if (BUDGET.firstScreen) {
 
   const desktop = await open(1440, 900)
   const lastRow = await bottom(desktop.page.locator('#results li').last())
-  expect(lastRow <= 900, `last result ends at y=${Math.round(lastRow)} on a 1440x900 screen`)
+  expect(lastRow <= BUDGET.maxLastResultDesktop, `last result ends at y=${Math.round(lastRow)} at 1440 px (budget ${BUDGET.maxLastResultDesktop})`)
 
   for (const [name, { page }] of [['375', phone], ['1440', desktop]]) {
     const ids = await page.evaluate(() => [...document.querySelectorAll('main section[id]')].map((section) => section.id))

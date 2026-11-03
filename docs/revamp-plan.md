@@ -172,7 +172,7 @@ Do the guide's Step 3, with these changes:
 
 | File | Work | Check |
 |---|---|---|
-| `Section.tsx` | Add `aria-labelledby`. Take the heading out of `Reveal`. Add a `rail` prop for Experience, Projects, and Skills: from `lg` up, a sticky heading column beside the body. Results stays full width | Last result ends within 900 px at 1440×900; sticky holds at 1024 and 1440 px |
+| `Section.tsx` | Add `aria-labelledby`. Take the heading out of `Reveal`. Add a `rail` prop for Experience, Projects, and Skills: from `lg` up, a sticky heading column beside the body. Results stays full width | Last result ends by y=960 at 1440 px; sticky holds at 1024 and 1440 px |
 | `Section.tsx`, `app/globals.css` | Below `lg`, make `.label-mono` stick under the header: opaque, about 32 px. Raise phone `scroll-padding-top` from 5.5rem to about 6.5rem | Page stays under 8,500 px; focus is never covered in either direction; works at 320 px |
 | `app/globals.css` | Print: static position and one column for the rail and label | 3 A4 pages; every role title and earlier company is visible |
 | `Experience.tsx`, `RoleDots.tsx` | Build the career line and dots per the guide, with `animation-timeline` inside `@supports` and `no-preference`. Keep the `<ol>`, company block, earlier roles, and role skills | The "lists earlier work" test passes; line is complete without support |

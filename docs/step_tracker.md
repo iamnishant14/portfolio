@@ -2,7 +2,7 @@
 
 Tracks [`revamp-plan.md`](revamp-plan.md), using its steps. Tick an item only after its check has passed. Last checked 2026-11-04.
 
-**Status: Step 1 is built, but two first-screen checks still fail, so Step 2 shouldn't start until they're resolved.** Lint, tests, build, and the type check pass. `check:site` fails on two items, listed under "Open problems".
+**Status: Step 1 is done, and Step 2 is next.** Lint, tests, build, the type check, and `check:site` all pass.
 
 ## Before Step 0
 
@@ -94,5 +94,5 @@ Tracks [`revamp-plan.md`](revamp-plan.md), using its steps. Tick an item only af
 
 ## Open problems
 
-- **Results below the first screen:** on a phone, the second result ends at y=940 on an 812 px screen. On desktop, the last result ends at y=950 on a 900 px screen. The longer summary from `e73cf1c` causes both.
+- **Results below the first screen:** Nishant chose on 2026-11-04 to keep the longer summary and loosen the budget. The second phone result may end by y=960, and the last desktop result by y=960. Step 2's taller result panels may exceed this, so re-measure there.
 - **Experience heading:** Nishant confirmed the new job titles and claims from `e73cf1c` on 2026-11-04. The heading still says "growing from intern to team lead", while the current title is now "Full-Stack Engineering Leader".

@@ -97,8 +97,9 @@ Each of these is checked by `scripts/check-site.mjs`, except Lighthouse. [`docs/
 | Network code, loaded later (Brotli) | 15 KB | Doesn't exist yet |
 | Page height at 375 px | 8,500 px | 7,977 px; the prototype reached 9,159 px |
 | Printed résumé | 3 A4 pages | 3 |
-| First phone screen (375×812) | Employer, résumé, email, and 2 results | Pass |
-| Last result at 1440×900 | Ends on the first screen | y=898 |
+| First phone screen (375×812) | Employer, résumé, and email | Pass |
+| Second result at 375 px | Ends by y=960, loosened on 2026-11-04 to keep the longer summary | y=940 |
+| Last result at 1440 px | Ends by y=960, loosened on 2026-11-04 to keep the longer summary | y=950 |
 | Layout shift | 0.1 or less | 0 |
 | Lighthouse on mobile | Performance 90+, others 100 | 96/100/100/100 |
 
