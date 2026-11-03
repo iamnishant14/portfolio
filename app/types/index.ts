@@ -34,6 +34,7 @@ export interface Highlight {
 }
 
 export interface Role {
+  id: string;
   title: string;
   period: string;
   summary?: string;
@@ -46,6 +47,7 @@ export interface EarlierRole {
   company: string;
   period: string;
   description: string;
+  skills: string[];
 }
 
 export interface Education {
@@ -61,9 +63,16 @@ export interface Project {
   description: string;
   outcome?: string;
   techStack: string[];
+  flow: string[];
   liveDemo?: string;
   repo?: string;
   featured?: boolean;
+}
+
+export interface SkillUse {
+  name: string;
+  type: string;
+  href: string;
 }
 
 export interface SkillGroup {

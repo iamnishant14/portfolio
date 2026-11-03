@@ -9,6 +9,7 @@ export const projects: Project[] = [
       'A full-stack platform for AI image, audio, and video generation using OpenAI APIs, built and deployed end to end.',
     outcome: 'React/Next.js front end, a Node.js middleware layer, and Django and FastAPI backend services, hosted on Railway.',
     techStack: ['React', 'Next.js', 'Node.js', 'Django', 'FastAPI', 'OpenAI API', 'Railway'],
+    flow: ['React / Next.js', 'Node.js', 'Django + FastAPI', 'OpenAI API'],
     featured: true,
   },
   {
@@ -19,6 +20,7 @@ export const projects: Project[] = [
       'A full-stack app that summarizes incident impact, answers natural-language questions about network data, and suggests root causes.',
     outcome: 'Cut mean time to detect network incidents by 50%.',
     techStack: ['React', 'Django', 'OpenAI API', 'Observability'],
+    flow: ['React', 'Django', 'OpenAI API'],
   },
   {
     id: 'capacity-management',
@@ -28,6 +30,7 @@ export const projects: Project[] = [
       'Version 1 in Core Python analyzed capacity and failover scenarios across several locations. Version 2 rebuilt it in ReactJS and Django for capacity planning and performance-metric analysis.',
     outcome: 'Reached 95% planning efficiency, and took legacy scripts from about 10 hours to 20 minutes.',
     techStack: ['Python', 'React', 'Django', 'Active Directory', 'CI/CD'],
+    flow: ['v1 Core Python', 'v2 React + Django'],
   },
   {
     id: 'network-infrastructure-service',
@@ -36,7 +39,8 @@ export const projects: Project[] = [
     description:
       'Performance work on the service application and its database, using MVC architecture, a rolling cache in the backend, and MySQL query optimization.',
     outcome: 'Cut memory use by 65% and database CPU use by 50%.',
-    techStack: ['Django', 'MVC', 'MySQL'],
+    techStack: ['Django', 'MVC', 'MySQL', 'Caching', 'Query Optimization'],
+    flow: ['Django MVC', 'Rolling cache', 'MySQL'],
   },
   {
     id: 'feed-k',
@@ -45,5 +49,6 @@ export const projects: Project[] = [
     description: 'A custom Android keyboard app with custom emoticon support.',
     outcome: 'Deployed as an APK with 3000+ active downloads.',
     techStack: ['Android'],
+    flow: ['Custom keyboard', 'Emoticons', 'APK'],
   },
 ]

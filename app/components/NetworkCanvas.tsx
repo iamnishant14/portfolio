@@ -352,5 +352,5 @@ export default function NetworkCanvas({ onState }: { onState: (state: NetworkSta
     }
   }, [onState])
 
-  return <canvas id="network-canvas" ref={canvasRef} className="network" aria-hidden="true" />
+  return <canvas id="network-canvas" ref={canvasRef} className="network no-print" aria-hidden="true" />
 }

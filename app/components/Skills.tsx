@@ -1,19 +1,23 @@
-import { awards, education, languages } from '@/data/experience'
+import { awards, earlierRoles, education, languages, roles } from '@/data/experience'
+import { projects } from '@/data/projects'
 import { skillGroups } from '@/data/skills'
+import type { SkillUse } from '@/types'
 import Reveal from './Reveal'
 import Section from './Section'
+import SkillExplorer from './SkillExplorer'
+
+const usedIn = (skill: string): SkillUse[] => [
+  ...roles.filter((role) => role.skills.includes(skill)).map((role) => ({ name: role.title, type: 'Role', href: `#${role.id}` })),
+  ...projects.filter((project) => project.techStack.includes(skill)).map((project) => ({ name: project.title, type: 'Project', href: `#${project.id}` })),
+  ...earlierRoles.filter((role) => role.skills.includes(skill)).map((role) => ({ name: `${role.title}, ${role.company}`, type: 'Earlier', href: '#experience' })),
+]
+
+const usage = Object.fromEntries(skillGroups.flatMap((group) => group.skills).map((skill) => [skill, usedIn(skill)]))
 
 export default function Skills() {
   return (
-    <Section id="skills" label="Skills" title="From the interface to the infrastructure.">
-      <dl className="divide-y divide-line border-y border-line">
-        {skillGroups.map((group) => (
-          <Reveal key={group.title} className="skill-row grid gap-1 py-3 md:grid-cols-[10rem_1fr] md:gap-6">
-            <dt className="label-mono md:pt-1">{group.title}</dt>
-            <dd className="leading-relaxed">{group.skills.join(' · ')}</dd>
-          </Reveal>
-        ))}
-      </dl>
+    <Section id="skills" label="Skills" title="Pick a skill to see where I’ve used it." rail>
+      <SkillExplorer groups={skillGroups} usage={usage} />
 
       <div className="mt-8 grid gap-8 md:grid-cols-3">
         <Reveal className="fact">

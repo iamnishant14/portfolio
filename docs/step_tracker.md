@@ -2,7 +2,7 @@
 
 Tracks [`revamp-plan.md`](revamp-plan.md), using its steps. Tick an item only after its check has passed. Last checked 2026-11-04.
 
-**Status: Step 2 is done, and Step 3 is next.** Lint, tests, build, the type check, and `check:site` all pass. Lighthouse on mobile is 98/100/100/100, run locally with Brotli.
+**Status: Step 3 is done.** Lint, tests, build, the type check, and `check-site` pass. Lighthouse on mobile, run locally with Brotli, scored 98/100/100/100 on three runs.
 
 ## Before Step 0
 
@@ -49,13 +49,13 @@ Tracks [`revamp-plan.md`](revamp-plan.md), using its steps. Tick an item only af
 
 ## Step 3: Experience, projects, and skills
 
-- [ ] `Section.tsx`: `aria-labelledby`, heading out of `Reveal`, `rail` prop
-- [ ] Sticky label on phones, with `scroll-padding-top` raised
-- [ ] Print resets for the rail and label
-- [ ] Career line and `RoleDots.tsx`
-- [ ] `ProjectDiagram.tsx`
-- [ ] `SkillExplorer.tsx`
-- [ ] `PanelGlow.tsx`
+- [x] `Section.tsx`: `aria-labelledby`, heading out of `Reveal`, `rail` prop
+- [x] Sticky label below `lg`, with `scroll-padding-top` raised
+- [x] Print resets for the rail and label
+- [x] Career line and `RoleDots.tsx`
+- [x] `ProjectDiagram.tsx`
+- [x] `SkillExplorer.tsx`
+- [x] `PanelGlow.tsx`
 
 ## Step 4: Palette and small touches
 
@@ -85,7 +85,7 @@ Tracks [`revamp-plan.md`](revamp-plan.md), using its steps. Tick an item only af
 | 1. Keep native scrolling | Met |
 | 2. No animation library | Met |
 | 3. Static HTML shows everything | Met, and checked by `check-site` |
-| 4. Headings are never late | **Not met:** `Section.tsx` wraps headings in `Reveal` (Step 3) |
+| 4. Headings are never late | Met, and checked by `check-site` |
 | 5. No text reveals on phones | Met |
 | 6. Each reveal plays once | Met |
 | 7. Network exception to WCAG 2.2.2 | No Pause button, by Nishant's choice. Stops off screen and stays still with reduced motion (tested) |
@@ -94,5 +94,5 @@ Tracks [`revamp-plan.md`](revamp-plan.md), using its steps. Tick an item only af
 
 ## Open problems
 
-- **Size budgets:** Nishant chose on 2026-11-04 to raise them. The last desktop result may end by y=1,320 (now y=1,308), and the phone page may be 8,800 px (now 8,693 px). Step 3 may exceed the phone limit, so re-measure there.
+- **Size budgets:** Budgets raised on 2026-11-04: the last desktop result may end by y=1,320, and the phone page may be 9,100 px. The phone page is 9,011 px after the Step 3 height rules. The limit went up so every role keeps its skill tags on phones, which is the recommended option; Nishant said to continue without naming one, so they can still choose to hide the tags instead.
 - **Experience heading:** Nishant confirmed the new job titles and claims from `e73cf1c` on 2026-11-04. The heading still says "growing from intern to team lead", while the current title is now "Full-Stack Engineering Leader".

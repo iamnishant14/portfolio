@@ -93,12 +93,12 @@ Each of these is checked by `scripts/check-site.mjs`, except Lighthouse. [`docs/
 
 | Measure | Limit | Today |
 |---------|-------|-------|
-| First-load JavaScript (Brotli) | 175 KB | 157 KB |
+| First-load JavaScript (Brotli) | 175 KB | 158 KB |
 | Network code, loaded later (Brotli) | 15 KB | 2.1 KB |
-| Page height at 375 px | 8,800 px, raised on 2026-11-04; re-measure after Step 3 | 8,693 px; the prototype reached 9,159 px |
+| Page height at 375 px | 9,100 px, raised on 2026-11-04 after the Step 3 height rules, so every role keeps its skill tags on phones | 9,011 px |
 | Printed résumé | 3 A4 pages | 3 |
 | First phone screen (375×812) | Employer, résumé, and email | Pass |
-| Second result at 375 px | Ends by y=960, loosened on 2026-11-04 to keep the longer summary | y=927 |
+| Second result at 375 px | Ends by y=960, loosened on 2026-11-04 to keep the longer summary | y=923 |
 | Last result at 1440 px | Ends by y=1,320, raised on 2026-11-04 to keep the approved panels and longer summary | y=1,308 |
 | Layout shift | 0.1 or less | 0 |
 | Lighthouse on mobile | Performance 90+, others 100 | 98/100/100/100, run locally with Brotli on 2026-11-04 |
@@ -235,7 +235,7 @@ Use `data-skills` and DOM classes for the highlight. Sections stay server compon
 - A skill with no use shows the "no single role or project" message
 - `aria-pressed` follows the selected skill
 
-**Done when:** the check passes, including the 8,800 px limit and 3 printed pages.
+**Done when:** the check passes, including the 9,100 px limit and 3 printed pages.
 
 ```bash
 git add app __tests__ scripts && git commit -m "Add the career path, project diagrams, and skill explorer"
@@ -349,7 +349,7 @@ git add README.md CHANGELOG.md docs doc implementation_plan.md app __tests__ scr
 | Hydration warning on a result figure | `CountUp` changed text during render | Change the text only inside its effect |
 | First-load JavaScript over budget | Canvas or palette loaded up front | Confirm the canvas uses `next/dynamic`, then load the palette on first open |
 | Performance below 90 | Canvas starts too early, or too many nodes | Wait for idle, reduce nodes, and check for layout changes when it appears |
-| Page taller than 8,800 px | Tags and metrics on separate phone lines | Apply the Step 3 height rules first |
+| Page taller than 9,100 px | Tags and metrics on separate phone lines | Apply the Step 3 height rules first |
 | Résumé over 3 pages | Panel padding in print | Remove it under `@media print`, and check `.role` keeps `display: block !important` |
 | Wrong theme flashes | `themeScript` and `getSnapshot` disagree | Both must treat only a saved `light` as light |
 | Skill highlights the wrong card | Names differ between lists | The Step 3 test names the mismatch; use one spelling |

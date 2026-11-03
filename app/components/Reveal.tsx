@@ -39,11 +39,14 @@ export default function Reveal({
   as = 'div',
   className = '',
   playOnLoad = false,
+  ...rest
 }: {
   children: React.ReactNode
   as?: 'div' | 'li'
   className?: string
   playOnLoad?: boolean
+  id?: string
+  'data-skills'?: string
 }) {
   const ref = useRef<HTMLElement>(null)
   const Tag = as as 'div'
@@ -67,5 +70,5 @@ export default function Reveal({
     }
   }, [playOnLoad])
 
-  return <Tag ref={ref as React.RefObject<HTMLDivElement>} className={`reveal ${className}`}>{children}</Tag>
+  return <Tag ref={ref as React.RefObject<HTMLDivElement>} className={`reveal ${className}`} {...rest}>{children}</Tag>
 }

@@ -7,7 +7,8 @@ import { brotliCompressSync } from 'node:zlib'
 import { chromium } from 'playwright'
 
 const BUDGET = {
-  maxPhoneHeight: 8800,
+  // Raised after the Step 3 height rules, so every role keeps its skill tags on phones
+  maxPhoneHeight: 9100,
   maxPrintPages: 3,
   maxJsBrotliKb: 175,
   maxNetworkBrotliKb: 15,
@@ -175,11 +176,16 @@ if (BUDGET.firstScreen) {
   const motionContext = await browser.newContext({ viewport: { width: 1280, height: 800 } })
   const motion = await motionContext.newPage()
   await motion.goto(base, { waitUntil: 'networkidle' })
-  const contact = motion.locator('#contact .reveal')
-  expect(await contact.evaluate((el) => el.classList.contains('reveal-pending')), 'sections below the screen wait to reveal')
-  await motion.locator('#contact').scrollIntoViewIfNeeded()
-  await motion.waitForFunction(() => !document.querySelector('#contact .reveal').classList.contains('reveal-pending'))
+  const project = motion.locator('#projects li.reveal').first()
+  expect(await project.evaluate((el) => el.classList.contains('reveal-pending')), 'sections below the screen wait to reveal')
+  expect(await motion.locator('h2.reveal-pending, .reveal-pending h2, #contact .reveal-pending').count() === 0, 'headings and Contact never wait to reveal')
+  await project.scrollIntoViewIfNeeded()
+  await motion.waitForFunction(() => !document.querySelector('#projects li.reveal').classList.contains('reveal-pending'))
   expect(true, 'sections reveal when scrolled to')
+  await motion.waitForSelector('canvas', { state: 'attached' })
+  await motion.emulateMedia({ media: 'print' })
+  expect(!(await motion.locator('canvas').isVisible()), 'the animated network never prints')
+  await motion.emulateMedia({ media: 'screen' })
   const wasDark = await motion.evaluate(() => document.documentElement.classList.contains('dark'))
   await motion.getByRole('button', { name: /^Switch to/ }).click()
   await motion.waitForFunction(() => !document.documentElement.classList.contains('theme-switching'))

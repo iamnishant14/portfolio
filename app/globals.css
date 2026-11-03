@@ -45,7 +45,13 @@ html.dark {
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 5.5rem;
+  scroll-padding-top: 6.5rem;
+}
+
+@media (min-width: 1024px) {
+  html {
+    scroll-padding-top: 5.5rem;
+  }
 }
 
 body {
@@ -189,6 +195,171 @@ body {
     @apply text-accent;
     text-shadow: 0 0 34px rgb(var(--accent) / 0.45);
   }
+  /* Where am I: the label sticks under the header on small screens, and the whole heading on wide ones */
+  .section-heading {
+    display: contents;
+  }
+  .section-label {
+    @apply sticky z-10 -mx-5 bg-canvas px-5 py-2 md:-mx-8 md:px-8;
+    top: 65px;
+    margin-top: 0;
+  }
+  .section-title {
+    @apply pt-2 md:pt-6;
+  }
+  @media (min-width: 1024px) {
+    .section-heading {
+      display: block;
+    }
+    .section-label {
+      @apply static mx-0 bg-transparent px-0 py-0;
+    }
+    .section-inner {
+      @apply pt-20;
+    }
+    .section-title {
+      @apply pt-0;
+    }
+    .section-rail {
+      @apply grid gap-x-12;
+      grid-template-columns: 15rem minmax(0, 1fr);
+    }
+    .section-rail .section-heading {
+      @apply sticky self-start;
+      top: 6rem;
+    }
+    .section-rail .section-title {
+      @apply text-3xl;
+    }
+    .section-rail .section-body {
+      @apply mt-0;
+    }
+  }
+  .career {
+    @apply relative grid gap-3 pl-6 md:gap-4 md:pl-9;
+  }
+  .career::before,
+  .career::after {
+    content: '';
+    @apply absolute bottom-2 left-1 top-2 w-0.5 rounded-sm md:left-2.5;
+  }
+  .career::before {
+    @apply bg-line;
+  }
+  .career::after {
+    background: linear-gradient(rgb(var(--accent)), rgb(var(--accent) / 0.5));
+    transform-origin: top;
+  }
+  .role.panel {
+    @apply p-4 md:p-6;
+  }
+  .node {
+    @apply absolute h-3.5 w-3.5 rounded-full border-2 border-dim bg-canvas;
+    left: -1.53rem;
+    top: 1.45rem;
+    transition: border-color 200ms ease-out, background-color 200ms ease-out, box-shadow 200ms ease-out;
+  }
+  @media (min-width: 768px) {
+    .node {
+      left: -2.07rem;
+      top: 1.85rem;
+    }
+  }
+  .role.lit .node {
+    @apply border-accent bg-accent;
+    box-shadow: 0 0 0 5px rgb(var(--glow)), 0 0 18px rgb(var(--accent));
+  }
+  .tags {
+    @apply mt-3 flex flex-wrap gap-1.5;
+  }
+  .tag {
+    @apply rounded-md border border-line px-2 py-0.5 font-mono text-xs text-muted;
+    transition: color 150ms ease-out, border-color 150ms ease-out, background-color 150ms ease-out;
+  }
+  .tag.match {
+    @apply border-accent text-accent;
+    background: rgb(var(--glow));
+  }
+  .panel.match {
+    @apply border-accent;
+    box-shadow: 0 0 0 1px rgb(var(--accent));
+  }
+  .earlier.match {
+    @apply border-l-2 border-l-accent pl-3;
+  }
+  .project.panel {
+    @apply min-w-0 p-4 md:p-6;
+  }
+  /* The diagram already shows the stack, so phones keep only tags that match the selected skill */
+  @media screen and (max-width: 767px) {
+    .project .tag:not(.match) {
+      display: none;
+    }
+    .project .tags:not(:has(.match)) {
+      display: none;
+    }
+  }
+  .flow {
+    @apply mt-3 flex flex-wrap items-center gap-y-2 font-mono text-xs;
+  }
+  .flow-part {
+    @apply inline-flex items-center;
+  }
+  .step {
+    @apply inline-flex items-center gap-1.5 rounded-lg border border-line bg-raised px-2 py-1 md:py-1.5;
+  }
+  .step-number {
+    @apply text-muted;
+  }
+  .wire {
+    @apply h-0.5 w-5 bg-rule;
+  }
+  .explorer {
+    @apply grid items-start gap-3.5 md:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)];
+  }
+  .groups {
+    @apply px-4 py-1 md:px-5;
+  }
+  .group {
+    @apply grid gap-1 border-t border-line py-2 md:gap-1.5 md:py-3;
+  }
+  .group:first-child {
+    @apply border-t-0;
+  }
+  .group-title {
+    @apply font-normal;
+  }
+  .chips {
+    @apply flex flex-wrap gap-1 md:gap-1.5;
+  }
+  .chip {
+    @apply min-h-7 rounded-lg border border-line px-2 text-sm text-ink hover:border-accent md:min-h-9 md:px-2.5;
+    transition: background-color 150ms ease-out, border-color 150ms ease-out, color 150ms ease-out, transform 120ms ease-out;
+  }
+  .chip:active {
+    transform: scale(0.97);
+  }
+  .chip[aria-pressed='true'] {
+    @apply border-accent bg-accent font-medium text-on-accent;
+  }
+  .chip-unlinked {
+    @apply text-muted;
+  }
+  .usage {
+    @apply order-first p-4 md:sticky md:top-24 md:order-none md:p-5;
+  }
+  .usage-skill {
+    @apply mt-1 text-2xl font-medium tracking-tight;
+  }
+  .usage-status {
+    @apply mt-2 text-sm text-muted;
+  }
+  .usage-list a {
+    @apply mt-1 flex min-h-9 items-center justify-between gap-3 border-t border-line py-1 hover:text-accent md:mt-2 md:min-h-11 md:py-2;
+  }
+  .usage-list small {
+    @apply whitespace-nowrap font-mono text-xs text-muted;
+  }
   .results {
     @apply grid grid-cols-2 gap-3.5 md:grid-cols-3;
   }
@@ -208,7 +379,7 @@ body {
     line-height: 1.1;
   }
   .note {
-    @apply mb-2.5 mt-1 text-sm text-muted md:mb-3.5;
+    @apply mb-2 mt-1 text-sm text-muted md:mb-3.5;
   }
   .meter {
     @apply grid items-center gap-x-2.5 gap-y-1 font-mono text-[0.68rem] text-muted;
@@ -242,6 +413,28 @@ body {
 
 .settle {
   animation: settle var(--dur-hero) var(--settle) var(--settle-delay, 0ms) both;
+}
+
+/* Keeps the panel's hover alongside the reveal's own transition */
+.panel.reveal:not(.reveal-pending) {
+  transition: opacity var(--dur-fade) ease-out var(--reveal-delay, 0ms),
+    transform var(--dur-reveal) var(--settle) var(--reveal-delay, 0ms), border-color 150ms ease-out, box-shadow 150ms ease-out;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .career::after {
+      animation: draw linear both;
+      animation-timeline: view();
+      animation-range: entry 30% cover 72%;
+    }
+  }
+}
+
+@keyframes draw {
+  from {
+    transform: scaleY(0);
+  }
 }
 
 /* Results stay readable. Only their bars move. */
@@ -361,6 +554,75 @@ section:target h2 {
   section {
     border-color: transparent !important;
   }
+  .panel,
+  .panel.match {
+    border: 0;
+    background: none;
+    box-shadow: none;
+    padding: 0 !important;
+  }
+  .panel::before,
+  .career::before,
+  .career::after {
+    display: none;
+  }
+  .career {
+    display: block;
+    padding-left: 0;
+    margin-top: 0.5rem !important;
+  }
+  .section-rail,
+  .section-heading {
+    display: block !important;
+  }
+  .section-heading,
+  .section-label {
+    position: static !important;
+    margin-inline: 0;
+    padding: 0;
+    background: none;
+  }
+  .section-title {
+    padding-top: 0 !important;
+  }
+  .groups {
+    padding: 0;
+  }
+  .explorer {
+    display: block;
+  }
+  .group {
+    display: block;
+    border: 0;
+    padding: 0.15rem 0;
+  }
+  .group-title {
+    display: inline;
+    margin-right: 0.5rem;
+  }
+  .chips {
+    display: inline;
+  }
+  .chip,
+  .chip[aria-pressed='true'] {
+    display: inline;
+    min-height: 0;
+    border: 0;
+    background: none;
+    padding: 0 0.5rem 0 0;
+    font-weight: 400;
+    color: rgb(var(--ink));
+  }
+  .tags {
+    margin-top: 0.35rem;
+    gap: 0.5rem;
+  }
+  .tag {
+    border: 0;
+    background: none;
+    padding: 0;
+    color: rgb(var(--muted));
+  }
   .section-inner {
     padding-top: 0.5rem !important;
     padding-bottom: 0.5rem !important;
@@ -392,7 +654,8 @@ section:target h2 {
   .fact {
     break-inside: avoid;
   }
-  #contact .section-title {
+  #contact .section-title,
+  #skills .section-title {
     display: none;
   }
   #contact a[href^='http']::after {

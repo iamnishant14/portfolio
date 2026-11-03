@@ -70,6 +70,7 @@ export const impact: ImpactMetric[] = [
 
 export const roles: Role[] = [
   {
+    id: 'lead',
     title: 'Full-Stack Engineering Leader',
     period: 'Jan 2024 – Present',
     summary: 'Leading full-stack and AI-powered tooling for network infrastructure, driving innovation in observability and system reliability.',
@@ -88,6 +89,7 @@ export const roles: Role[] = [
     skills: ['React', 'Redux', 'Django', 'MVC', 'MySQL', 'OpenAI API', 'CI/CD', 'Observability'],
   },
   {
+    id: 'associate',
     title: 'Senior Software Engineer',
     period: 'Jan 2021 – Jan 2024',
     summary: 'Rebuilt capacity planning tooling and automated how it ships, establishing myself as a technical lead in the team.',
@@ -100,6 +102,7 @@ export const roles: Role[] = [
     skills: ['React', 'Django', 'Active Directory', 'CI/CD', 'Automation'],
   },
   {
+    id: 'engineer',
     title: 'Software Engineer II',
     period: 'Jan 2018 – Jan 2021',
     summary: 'Joined as a Technology Intern in Mumbai (Jan – Jul 2018), became a Software Engineer (Jul 2018 – Jan 2020), then a Software Engineer II (Jan 2020 – Jan 2021). Demonstrated growth from intern to senior engineer, contributing to core platform development.',
@@ -108,7 +111,7 @@ export const roles: Role[] = [
       { text: 'Developed Capacity Management Tool v1 in Core Python, with intensive CI/CD, for capacity analysis and failover scenarios across several locations.' },
       { text: 'Delivered a best-in-class customer experience through the performance and delivery of the capacity management tool.' },
     ],
-    skills: ['Core Python', 'CI/CD', 'Performance Optimization'],
+    skills: ['Python', 'CI/CD', 'Performance Optimization'],
   },
 ]
 
@@ -118,12 +121,14 @@ export const earlierRoles: EarlierRole[] = [
     company: 'GPSDesk Infotech Pvt. Ltd.',
     period: 'May 2017 – Jul 2017',
     description: 'Built an Android SDK for an analytics app from scratch, with strict design constraints and a modular structure.',
+    skills: ['Android', 'Android SDK'],
   },
   {
     title: 'Android Developer',
     company: 'TruCar.in',
     period: 'Mar 2017 – Apr 2017',
     description: 'Developed and enhanced the company’s Android app.',
+    skills: ['Android'],
   },
 ]
 
