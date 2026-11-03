@@ -6,41 +6,65 @@ export const company = {
   period: '2018 – Present',
 }
 
+// `before` and `after` only draw the bars, on one scale per panel. They aren't measurements, so never show them as text.
 export const impact: ImpactMetric[] = [
   {
     label: 'Time to detect incidents',
     change: '−50%',
     detail: 'OpenAI-powered observability app',
-  },
-  {
-    label: 'System downtime',
-    change: '−60%',
-    detail: '$500K saved each year',
+    before: 100,
+    after: 50,
+    count: -50,
+    wide: true,
   },
   {
     label: 'Application memory use',
     change: '−65%',
     detail: 'Network Infrastructure Service',
+    before: 100,
+    after: 35,
+    count: -65,
   },
   {
     label: 'Database CPU use',
     change: '−50%',
     detail: 'Rolling cache, query optimization',
+    before: 100,
+    after: 50,
+    count: -50,
+  },
+  {
+    label: 'System downtime',
+    change: '−60%',
+    detail: '$500K saved each year',
+    before: 100,
+    after: 40,
+    count: -60,
+    wide: true,
   },
   {
     label: 'Legacy script runtime',
     change: '10 h → 20 min',
     detail: 'Capacity management scripts',
+    before: 100,
+    after: 3.3,
   },
   {
     label: 'Customer satisfaction',
     change: '+15%',
     detail: 'Interface redesigned around client feedback',
+    before: 87,
+    after: 100,
+    count: 15,
   },
   {
     label: 'Capacity planning efficiency',
     change: '95%',
     detail: 'Capacity Management Tool v2',
+    before: 0,
+    after: 95,
+    count: 95,
+    single: true,
   },
 ]
 

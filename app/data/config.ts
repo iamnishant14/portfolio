@@ -5,6 +5,7 @@ export const config: SiteConfig = {
   role: 'Full-Stack Engineering Leader',
   location: 'Bengaluru, India',
   headline: 'designs and builds full-stack platforms that solve complex engineering challenges.',
+  headlineFocus: 'complex engineering challenges.',
   summary:
     'I design and build robust full-stack platforms that solve complex engineering challenges. With 8+ years of experience, I specialize in creating scalable solutions that improve performance, reduce system downtime, and integrate AI-powered tooling to anticipate issues before they occur. My work bridges the gap between technical innovation and business impact.',
   email: 'nishantnks@hotmail.com',

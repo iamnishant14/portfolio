@@ -38,10 +38,12 @@ export default function Reveal({
   children,
   as = 'div',
   className = '',
+  playOnLoad = false,
 }: {
   children: React.ReactNode
   as?: 'div' | 'li'
   className?: string
+  playOnLoad?: boolean
 }) {
   const ref = useRef<HTMLElement>(null)
   const Tag = as as 'div'
@@ -50,7 +52,11 @@ export default function Reveal({
     const element = ref.current
     if (!element) return
     if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return
-    if (element.getBoundingClientRect().top < window.innerHeight) return
+    // Phones skip text reveals. `playOnLoad` still runs there, because its blocks only move their bars.
+    if (!playOnLoad) {
+      if (window.matchMedia?.('(max-width: 767px)').matches) return
+      if (element.getBoundingClientRect().top < window.innerHeight) return
+    }
 
     element.classList.add('reveal-pending')
     const current = getObserver()
@@ -59,7 +65,7 @@ export default function Reveal({
       current.unobserve(element)
       element.classList.remove('reveal-pending')
     }
-  }, [])
+  }, [playOnLoad])
 
   return <Tag ref={ref as React.RefObject<HTMLDivElement>} className={`reveal ${className}`}>{children}</Tag>
 }

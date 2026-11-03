@@ -9,6 +9,7 @@ export interface SiteConfig {
   role: string;
   location: string;
   headline: string;
+  headlineFocus: string;
   summary: string;
   email: string;
   siteUrl: string;
@@ -20,6 +21,11 @@ export interface ImpactMetric {
   label: string;
   change: string;
   detail: string;
+  before: number;
+  after: number;
+  count?: number;
+  wide?: boolean;
+  single?: boolean;
 }
 
 export interface Highlight {

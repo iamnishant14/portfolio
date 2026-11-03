@@ -48,6 +48,19 @@ describe('home page', () => {
     impact.forEach((item, index) => expect(rows[index]).toHaveTextContent(item.label))
   })
 
+  it('keeps every final figure in the page', () => {
+    const { container } = render(<Home />)
+    impact.forEach((item) => expect(container.querySelector('#results')).toHaveTextContent(item.change))
+  })
+
+  it('never shows the drawn bar values as text', () => {
+    const { container } = render(<Home />)
+    const results = container.querySelector('#results')!.cloneNode(true) as HTMLElement
+    results.querySelectorAll('[aria-hidden="true"]').forEach((element) => element.remove())
+    expect(results.textContent).not.toMatch(/Before|After|Level|3\.3|87/)
+    expect(container.querySelector('.meter')).toHaveAttribute('aria-hidden', 'true')
+  })
+
   it('gives every role a summary, highlights, and skills', () => {
     roles.forEach((role) => {
       expect(role.summary).toBeTruthy()

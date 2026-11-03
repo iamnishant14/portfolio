@@ -2,7 +2,7 @@
 
 Tracks [`revamp-plan.md`](revamp-plan.md), using its steps. Tick an item only after its check has passed. Last checked 2026-11-04.
 
-**Status: Step 1 is done, and Step 2 is next.** Lint, tests, build, the type check, and `check:site` all pass.
+**Status: Step 2 is done, and Step 3 is next.** Lint, tests, build, the type check, and `check:site` all pass. Lighthouse on mobile is 98/100/100/100, run locally with Brotli.
 
 ## Before Step 0
 
@@ -41,11 +41,11 @@ Tracks [`revamp-plan.md`](revamp-plan.md), using its steps. Tick an item only af
 
 ## Step 2: Hero, network, and results
 
-- [ ] `NetworkCanvas.tsx`, `NetworkFallback.tsx`, `HeroNetwork.tsx`
-- [ ] Phone legend shows the current state
-- [ ] `CountUp.tsx`
-- [ ] Result panels and bars
-- [ ] `Reveal.tsx`: add `playOnLoad`, and no hidden state below `md`
+- [x] `NetworkCanvas.tsx`, `NetworkFallback.tsx`, `HeroNetwork.tsx` (2.1 KB Brotli, loaded later)
+- [x] Phone legend shows the current state
+- [x] `CountUp.tsx`
+- [x] Result panels and bars
+- [x] `Reveal.tsx`: add `playOnLoad`, and no hidden state below `md`
 
 ## Step 3: Experience, projects, and skills
 
@@ -86,13 +86,13 @@ Tracks [`revamp-plan.md`](revamp-plan.md), using its steps. Tick an item only af
 | 2. No animation library | Met |
 | 3. Static HTML shows everything | Met, and checked by `check-site` |
 | 4. Headings are never late | **Not met:** `Section.tsx` wraps headings in `Reveal` (Step 3) |
-| 5. No text reveals on phones | **Not met:** `Reveal.tsx` has no width check (Step 2) |
+| 5. No text reveals on phones | Met |
 | 6. Each reveal plays once | Met |
-| 7. Network exception to WCAG 2.2.2 | No Pause button, by Nishant's choice. Must stop off screen and stay still with reduced motion (Step 2) |
+| 7. Network exception to WCAG 2.2.2 | No Pause button, by Nishant's choice. Stops off screen and stays still with reduced motion (tested) |
 | 8. Animate only `transform` and `opacity`, plus color | Not audited |
 | 9. Add files by name | Ongoing |
 
 ## Open problems
 
-- **Results below the first screen:** Nishant chose on 2026-11-04 to keep the longer summary and loosen the budget. The second phone result may end by y=960, and the last desktop result by y=960. Step 2's taller result panels may exceed this, so re-measure there.
+- **Size budgets:** Nishant chose on 2026-11-04 to raise them. The last desktop result may end by y=1,320 (now y=1,308), and the phone page may be 8,800 px (now 8,693 px). Step 3 may exceed the phone limit, so re-measure there.
 - **Experience heading:** Nishant confirmed the new job titles and claims from `e73cf1c` on 2026-11-04. The heading still says "growing from intern to team lead", while the current title is now "Full-Stack Engineering Leader".

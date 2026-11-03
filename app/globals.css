@@ -135,8 +135,96 @@ body {
     transition: opacity var(--dur-base) var(--settle), transform var(--dur-base) var(--settle);
   }
   .hero-title {
-    font-size: clamp(2rem, 1.35rem + 3.2vw, 4.25rem);
-    line-height: 1.08;
+    font-size: clamp(2.05rem, 1.3rem + 4.6vw, 5rem);
+    font-weight: 500;
+    letter-spacing: -0.045em;
+    line-height: 1.03;
+  }
+  .network {
+    @apply pointer-events-none absolute inset-0 h-full w-full;
+    -webkit-mask-image: linear-gradient(90deg, rgb(0 0 0 / 0.16), rgb(0 0 0 / 0.3) 45%, #000 72%);
+    mask-image: linear-gradient(90deg, rgb(0 0 0 / 0.16), rgb(0 0 0 / 0.3) 45%, #000 72%);
+  }
+  @media (max-width: 767px) {
+    .network {
+      opacity: 0.6;
+      -webkit-mask-image: linear-gradient(180deg, #000, rgb(0 0 0 / 0.35));
+      mask-image: linear-gradient(180deg, #000, rgb(0 0 0 / 0.35));
+    }
+    .legend {
+      @apply mt-3 flex-nowrap;
+    }
+    .legend span:not(.on) {
+      display: none;
+    }
+  }
+  canvas.network {
+    animation: fade-in var(--dur-hero) ease-out both;
+  }
+  .legend {
+    @apply mt-6 flex flex-wrap items-center gap-x-3.5 gap-y-1 font-mono text-xs text-muted;
+  }
+  .legend span {
+    transition: color 400ms ease-out;
+  }
+  .legend span::before {
+    content: '';
+    @apply mr-2 inline-block h-1.5 w-1.5 rounded-full align-[1px];
+    background: currentColor;
+  }
+  .legend span.on {
+    @apply text-accent;
+  }
+  .legend span.on.warn {
+    @apply text-alert;
+  }
+  #w-problems {
+    transition: color 700ms ease-out, text-shadow 900ms ease-out;
+  }
+  #w-problems.is-alert {
+    @apply text-alert;
+    text-shadow: 0 0 34px rgb(var(--alert) / 0.45);
+  }
+  #w-problems.is-heal {
+    @apply text-accent;
+    text-shadow: 0 0 34px rgb(var(--accent) / 0.45);
+  }
+  .results {
+    @apply grid grid-cols-2 gap-3.5 md:grid-cols-3;
+  }
+  .result {
+    @apply min-w-0 p-4 md:px-5 md:pb-5 md:pt-4;
+  }
+  .result-span {
+    @apply col-span-2 md:col-span-1;
+  }
+  .result-wide {
+    @apply md:col-span-2;
+  }
+  .figure {
+    @apply mt-1 font-medium tabular-nums;
+    font-size: clamp(1.8rem, 1.3rem + 1.7vw, 2.75rem);
+    letter-spacing: -0.04em;
+    line-height: 1.1;
+  }
+  .note {
+    @apply mb-2.5 mt-1 text-sm text-muted md:mb-3.5;
+  }
+  .meter {
+    @apply grid items-center gap-x-2.5 gap-y-1 font-mono text-[0.68rem] text-muted;
+    grid-template-columns: 2.7rem 1fr;
+  }
+  .track {
+    @apply h-1.5 overflow-hidden rounded-sm bg-raised;
+  }
+  .fill {
+    @apply h-full rounded-sm bg-dim;
+    width: var(--to);
+    transition: width var(--dur-explain) var(--settle);
+  }
+  .fill-after {
+    @apply bg-accent;
+    box-shadow: 0 0 12px rgb(var(--accent));
   }
 }
 
@@ -154,6 +242,26 @@ body {
 
 .settle {
   animation: settle var(--dur-hero) var(--settle) var(--settle-delay, 0ms) both;
+}
+
+/* Results stay readable. Only their bars move. */
+.result.reveal-pending {
+  opacity: 1;
+  transform: none;
+}
+
+.reveal-pending .fill {
+  transition: none;
+}
+
+.reveal-pending .fill-after {
+  width: var(--from);
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
 }
 
 @keyframes settle {
@@ -205,6 +313,9 @@ section:target h2 {
     animation-delay: 0ms !important;
     transition-duration: 0.01ms !important;
     transition-delay: 0ms !important;
+  }
+  .legend {
+    display: none;
   }
   /* Color only, so it still shows where a link landed */
   section:target h2 {

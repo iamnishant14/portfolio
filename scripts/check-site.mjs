@@ -1,19 +1,20 @@
 // Measures the built site in out/ and fails if it misses a budget.
 // Run `npm run build` first. Set PW_CHANNEL=chrome to use installed Chrome.
 import { createServer } from 'node:http'
-import { readFileSync, existsSync, statSync } from 'node:fs'
+import { readFileSync, readdirSync, existsSync, statSync } from 'node:fs'
 import { extname, join } from 'node:path'
 import { brotliCompressSync } from 'node:zlib'
 import { chromium } from 'playwright'
 
 const BUDGET = {
-  maxPhoneHeight: 8500,
+  maxPhoneHeight: 8800,
   maxPrintPages: 3,
-  maxJsBrotliKb: 160,
+  maxJsBrotliKb: 175,
+  maxNetworkBrotliKb: 15,
   firstScreen: true,
-  // The results may run just past the first screen, to leave room for the longer summary
+  // The result panels run past the first screen, to leave room for the longer summary
   maxSecondResultPhone: 960,
-  maxLastResultDesktop: 960,
+  maxLastResultDesktop: 1320,
 }
 
 const OUT = 'out'
@@ -49,6 +50,17 @@ expect(jsKb <= BUDGET.maxJsBrotliKb, `first-load JS is ${jsKb} KB Brotli (budget
 expect(!/\d{10}/.test(html.replace(/<script[\s\S]*?<\/script>/g, '').replace(/<[^>]*>/g, ' ')), 'no 10-digit number in the page text')
 expect(!existsSync(join(OUT, 'NishantResume.pdf')), 'private résumé is not published')
 
+const chunkDir = join(OUT, '_next/static/chunks')
+const networkChunks = readdirSync(chunkDir, { recursive: true })
+  .filter((file) => String(file).endsWith('.js'))
+  .map((file) => readFileSync(join(chunkDir, String(file))))
+  .filter((source) => source.includes('network-canvas'))
+const networkKb = networkChunks.reduce((sum, source) => sum + brotliCompressSync(source).length, 0) / 1024
+expect(networkChunks.length > 0 && networkKb <= BUDGET.maxNetworkBrotliKb, `network code is ${networkKb.toFixed(1)} KB Brotli, loaded later (budget ${BUDGET.maxNetworkBrotliKb})`)
+
+const figures = [...readFileSync('app/data/experience.ts', 'utf8').matchAll(/^\s*change: '([^']+)'/gm)].map((match) => match[1])
+expect(figures.length > 0 && figures.every((figure) => html.includes(figure)), `static HTML holds every result figure (${figures.length} checked)`)
+
 const browser = await chromium.launch({ channel: process.env.PW_CHANNEL })
 const open = async (width, height) => {
   const context = await browser.newContext({ viewport: { width, height }, reducedMotion: 'reduce' })
@@ -67,6 +79,8 @@ const phoneHeight = await phone.page.evaluate(() => document.documentElement.scr
 expect(phoneHeight <= BUDGET.maxPhoneHeight, `page is ${phoneHeight} px tall at 375 px (budget ${BUDGET.maxPhoneHeight})`)
 expect((await overflow(phone.page)) === 0, 'no sideways scrolling at 375 px')
 expect(phone.errors.length === 0, `no console errors ${phone.errors.join(' | ')}`)
+expect(await phone.page.locator('canvas').count() === 0, 'no canvas with reduced motion')
+expect(await phone.page.locator('svg.network-fallback').count() === 1, 'the still network shows with reduced motion')
 
 if (BUDGET.firstScreen) {
   const bottom = async (locator) => (await locator.boundingBox()).y + (await locator.boundingBox()).height
