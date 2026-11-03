@@ -1,6 +1,6 @@
 # Portfolio – Nishant
 
-Personal portfolio and interactive résumé for Nishant, Technical Team Lead. It is a single page with measured impact, work experience, projects, skills, and contact details.
+Personal portfolio and interactive résumé for Nishant, Full-Stack Engineering Leader. It is a single page with measured impact, work experience, projects, skills, and contact details.
 
 ## Tech stack
 

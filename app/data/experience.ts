@@ -46,9 +46,9 @@ export const impact: ImpactMetric[] = [
 
 export const roles: Role[] = [
   {
-    title: 'Technical Team Lead',
+    title: 'Full-Stack Engineering Leader',
     period: 'Jan 2024 – Present',
-    summary: 'Leading full-stack and AI-powered tooling for network infrastructure.',
+    summary: 'Leading full-stack and AI-powered tooling for network infrastructure, driving innovation in observability and system reliability.',
     highlights: [
       {
         metric: '−50%',
@@ -64,9 +64,9 @@ export const roles: Role[] = [
     skills: ['React', 'Redux', 'Django', 'MVC', 'MySQL', 'OpenAI API', 'CI/CD', 'Observability'],
   },
   {
-    title: 'Associate',
+    title: 'Senior Software Engineer',
     period: 'Jan 2021 – Jan 2024',
-    summary: 'Rebuilt capacity planning tooling and automated how it ships.',
+    summary: 'Rebuilt capacity planning tooling and automated how it ships, establishing myself as a technical lead in the team.',
     highlights: [
       { metric: '95%', text: 'Developed Capacity Management Tool v2 (ReactJS, Django), reaching 100% utility and 95% efficiency in capacity planning and performance-metric analysis for a business location.' },
       { metric: '−70%', text: 'Reduced login time with custom Active Directory authentication, making communication between the UI and backend more robust.' },
@@ -78,7 +78,7 @@ export const roles: Role[] = [
   {
     title: 'Software Engineer II',
     period: 'Jan 2018 – Jan 2021',
-    summary: 'Joined as a Technology Intern in Mumbai (Jan – Jul 2018), became a Software Engineer (Jul 2018 – Jan 2020), then a Software Engineer II (Jan 2020 – Jan 2021).',
+    summary: 'Joined as a Technology Intern in Mumbai (Jan – Jul 2018), became a Software Engineer (Jul 2018 – Jan 2020), then a Software Engineer II (Jan 2020 – Jan 2021). Demonstrated growth from intern to senior engineer, contributing to core platform development.',
     highlights: [
       { metric: '10 h → 20 min', text: 'Reduced the runtime of legacy capacity management scripts from about 10 hours to 20 minutes.' },
       { text: 'Developed Capacity Management Tool v1 in Core Python, with intensive CI/CD, for capacity analysis and failover scenarios across several locations.' },
