@@ -106,7 +106,7 @@ The site's public address is `siteUrl` in `app/data/config.ts`. Sharing images, 
 
 The build fetches fonts from Google Fonts, so the build machine needs internet access. The result is plain static files in `out/`.
 
-Vercel is connected to this repository. Each push to `main` builds a production deployment, and other branches get previews. Recent builds haven't reached `iamnishant14.vercel.app`, as the [deployment guide](docs/Deploy.md) explains. The [deployment guide](docs/Deploy.md) has the settings.
+Vercel is connected to this repository. Each push to `main` builds a production deployment, and other branches get previews. Check that `iamnishant14.vercel.app` updated after each merge, because some earlier builds didn't reach it. The [deployment guide](docs/Deploy.md) has the check and the settings.
 
 ## Documentation
 

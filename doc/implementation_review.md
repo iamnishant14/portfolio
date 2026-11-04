@@ -1,10 +1,10 @@
 # Implementation Review
 
-First reviewed 2026-11-02 against the plans and `NishantResume.pdf`. Updated the same day after the fixes and first redesign, and on 2026-11-03 for the second redesign. The original findings are in the git history of this file.
+First reviewed 2026-11-02 against the plans and `NishantResume.pdf`. Updated the same day after the fixes and first redesign, on 2026-11-03 for the second redesign, and on 2026-11-04 for the Control Room release. The original findings are in the git history of this file.
 
 ## Status
 
-**The site is live at <https://iamnishant14.vercel.app>.** `npm run build`, `npm run lint`, `npm test`, and `tsc` all pass, and `npm audit --omit=dev` reported no vulnerabilities when last run. The second redesign is merged in PR #5, but the live address still serves the deployment from `045ec05`. Nishant asked to replace that look, and the [Control Room guide](redesign/control-room.md) is the plan.
+**The site is live at <https://iamnishant14.vercel.app>.** `npm run build`, `npm run lint`, `npm test`, and `tsc` all pass, and `npm audit --omit=dev` reported no vulnerabilities when last run. The [Control Room redesign](redesign/control-room.md) is merged in PR #6, and the live address serves that build, `a01ee38`. The second redesign, merged in PR #5, never reached the live address.
 
 ## Decisions made
 
@@ -21,7 +21,7 @@ First reviewed 2026-11-02 against the plans and `NishantResume.pdf`. Updated the
 | Experience detail | Every résumé bullet shows on screen | Requested by Nishant; this replaced the print-only bullets in the spec and raised the phone page budget to 8,500 px |
 | Visual direction | Control Room | Replaces the Annual Report; built and verified across Steps 0–5 |
 | Contact form | Removed | Confirmed by Nishant; visitors use the email link or copy button |
-| Next look | Control Room | Built with automated checks passing; real Safari, a phone, and screen readers are still untested, and Firefox is skipped for now |
+| Current look | Control Room | Live since 2026-11-04, with automated checks passing; real Safari, a phone, and screen readers are still untested, and Firefox is skipped for now |
 | Animation | CSS instead of Framer Motion | Saves 38 KB; softened on 2026-11-03 at Nishant's request |
 | Hosting | Vercel | Chosen by Nishant after Cloudflare's setup kept creating a Worker |
 | Site address | `iamnishant14.vercel.app` | Chosen by Nishant to match the GitHub username; a custom domain can replace it |
@@ -31,8 +31,7 @@ First reviewed 2026-11-02 against the plans and `NishantResume.pdf`. Updated the
 ### Needs your input
 
 - **Project links and images** for AI Desk and Feed K.
-- **Control Room prototype.** Nishant asked for changes, and they're still needed before building.
-- **Live address.** Find out why new `main` builds aren't reaching `iamnishant14.vercel.app`.
+- **Live address.** It updated for `a01ee38`, but earlier `main` builds didn't reach `iamnishant14.vercel.app`, and the cause isn't confirmed. Check the address after the next merge.
 - **Résumé questions.** The Associate end date, and what the 97th percentile was for.
 
 Formspree is dropped, because the redesign removes the form.

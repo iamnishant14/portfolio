@@ -2,7 +2,7 @@
 
 Written 2026-11-03 against `main` at `e810c90`. This guide replaces the "Annual Report" look described in [`spec.md`](spec.md). Résumé content, the browser checks, and the CSS motion approach all carry over.
 
-**Status: Step 0 is done, and Step 1 is next.** Nishant approved the prototype on 2026-11-04, with one change: the network runs continuously, with no Pause button. See section 3.
+**Status: live since 2026-11-04.** Steps 0–4 are done and merged in [PR #6](https://github.com/iamnishant14/portfolio/pull/6) as `a01ee38`. Step 5's manual checks and Step 6's real-people test are still open; the [tracker](../../docs/step_tracker.md) lists them. Nishant approved the prototype on 2026-11-04, with one change: the network runs continuously, with no Pause button. See section 3.
 
 Follow this guide together with [`docs/revamp-plan.md`](../../docs/revamp-plan.md), which changes specific values and steps. Where the two differ, the plan wins.
 
@@ -321,7 +321,7 @@ git add README.md CHANGELOG.md docs doc implementation_plan.md app __tests__ scr
 
 ### Step 6: Release
 
-**Merging alone won't update the live site right now.** `iamnishant14.vercel.app` is still on the deployment from commit `045ec05`, even though newer `main` builds, up to `e810c90`, are marked ready. Those newer builds didn't receive the address. The cause isn't confirmed, so check it first:
+**Points 1–4 are done.** `iamnishant14.vercel.app` moved to `a01ee38` on 2026-11-04, and the check in point 4 passes. Before that, it stayed on `045ec05` even though newer `main` builds, up to `e810c90`, were marked ready. The cause isn't confirmed, so these steps stay as the record for the next release:
 
 1. In Vercel, open **Settings → Environments → Production**, and confirm that production domains are assigned automatically. A past rollback can also pin the address, so check **Deployments** too.
 2. Push the branch when Nishant asks, and open a PR into `main`:

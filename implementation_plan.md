@@ -2,7 +2,7 @@
 
 Last updated 2026-11-04. The Control Room redesign is implemented across Steps 0–5.
 
-**The live address is behind `main`.** `iamnishant14.vercel.app` still serves the deployment from `045ec05`, so the design this plan describes isn't what visitors see. [Step 6 of the guide](doc/redesign/control-room.md#step-6-release) covers the release and verification.
+**The Control Room redesign is live.** [PR #6](https://github.com/iamnishant14/portfolio/pull/6) merged as `a01ee38`, and `iamnishant14.vercel.app` serves that build. The real-people test in [Step 6 of the guide](doc/redesign/control-room.md#step-6-release) is still to do.
 
 ## Overview
 

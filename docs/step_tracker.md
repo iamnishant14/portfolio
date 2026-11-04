@@ -2,7 +2,7 @@
 
 Tracks [`revamp-plan.md`](revamp-plan.md), using its steps. Tick an item only after its check has passed. Last checked 2026-11-04.
 
-**Status: Step 4 is done, and Step 5 is in progress.** Lint, tests, build, the type check, and `check-site` pass. Lighthouse on mobile and desktop, run locally with Brotli, is recorded in the guide's section 4. The rest of Step 5 needs real Safari, a physical phone, the real reduced-motion setting, and screen readers.
+**Status: released on 2026-11-04, with Step 5's manual checks and the Step 6 test still open.** Lint, tests, build, the type check, and `check-site` pass. Lighthouse on mobile and desktop, run locally with Brotli, is recorded in the guide's section 4. The rest of Step 5 needs real Safari, a physical phone, the real reduced-motion setting, and screen readers.
 
 ## Before Step 0
 
@@ -75,6 +75,7 @@ Tracks [`revamp-plan.md`](revamp-plan.md), using its steps. Tick an item only af
 
 ## Step 6: Release and test for fatigue
 
+- [x] Merged in PR #6 as `a01ee38`, and `iamnishant14.vercel.app` serves that build (page, résumé file, and palette checked on the live site, 2026-11-04)
 - [ ] 3 to 5 person test, with the plan's three added tasks
 - [ ] Decide whether the `<details>` fallback is needed
 
