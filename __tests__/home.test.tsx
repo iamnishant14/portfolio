@@ -53,6 +53,10 @@ describe('home page', () => {
     impact.forEach((item) => expect(container.querySelector('#results')).toHaveTextContent(item.change))
   })
 
+  it('only counts up to percentages, because the counter adds a % sign', () => {
+    impact.filter((item) => item.count !== undefined).forEach((item) => expect(item.change).toMatch(/%$/))
+  })
+
   it('never shows the drawn bar values as text', () => {
     const { container } = render(<Home />)
     const results = container.querySelector('#results')!.cloneNode(true) as HTMLElement

@@ -67,4 +67,33 @@ describe('useTheme', () => {
     expect(localStorage.getItem('theme')).toBe('light')
     expect(document.documentElement).not.toHaveClass('dark')
   })
+
+  describe('when storage fails', () => {
+    const fail = () => {
+      throw new DOMException('denied', 'SecurityError')
+    }
+    const togglesBothWays = () => {
+      renderToggle()
+      const button = screen.getByRole('button')
+      // The unsaved choice outlives a single render, so this starts from whatever the last test left
+      const start = button.textContent as string
+      fireEvent.click(button)
+      expect(button).not.toHaveTextContent(start)
+      fireEvent.click(button)
+      expect(button).toHaveTextContent(start)
+    }
+
+    afterEach(() => jest.restoreAllMocks())
+
+    it('toggles both ways when only saving fails, as with full storage', () => {
+      jest.spyOn(Storage.prototype, 'setItem').mockImplementation(fail)
+      togglesBothWays()
+    })
+
+    it('toggles both ways when reading fails too, as with blocked storage', () => {
+      jest.spyOn(Storage.prototype, 'getItem').mockImplementation(fail)
+      jest.spyOn(Storage.prototype, 'setItem').mockImplementation(fail)
+      togglesBothWays()
+    })
+  })
 })

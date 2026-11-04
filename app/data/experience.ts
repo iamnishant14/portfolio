@@ -48,7 +48,6 @@ export const impact: ImpactMetric[] = [
     detail: 'Capacity management scripts optimization',
     before: 100,
     after: 3.3,
-    count: 20,
   },
   {
     label: 'Customer satisfaction',

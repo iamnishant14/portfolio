@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
+import { usePathname } from 'next/navigation'
 import { FaBars, FaMoon, FaSun, FaTimes } from 'react-icons/fa'
 import { useTheme } from '@/hooks/useTheme'
 import { config } from '@/data/config'
@@ -18,7 +19,9 @@ export default function Header() {
   const menuButtonRef = useRef<HTMLButtonElement>(null)
   const linksRef = useRef<HTMLUListElement>(null)
   const pillRef = useRef<HTMLSpanElement>(null)
+  const pathname = usePathname()
 
+  // The header outlives page changes, so it looks for the sections again on each page
   useEffect(() => {
     const sections = config.navLinks
       .map((link) => document.getElementById(link.href.split('#')[1]))
@@ -34,7 +37,7 @@ export default function Header() {
     )
     sections.forEach((section) => observer.observe(section))
     return () => observer.disconnect()
-  }, [])
+  }, [pathname])
 
   // One pill slides between links, measured because link widths differ
   useEffect(() => {
