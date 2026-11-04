@@ -124,7 +124,7 @@ CSS does all the animation, using the tokens `--dur-fast` 150 ms, `--dur-base` 2
 
 ## 4. Rules for every step
 
-1. **Never publish private data.** The phone number and `NishantResume.pdf` stay out of the site and out of git. The internal project name stays off the site.
+1. **Never publish private data.** The phone number and `NishantResume.pdf` stay out of the site and out of git. This spec also kept the internal project name off the site, until Nishant chose to publish it on 2026-11-04.
 2. **Never run `git push --mirror`.** Local checkpoint refs contain the private résumé.
 3. **Never run a bare `git add -A` or `git add .`.** `reports/` and `research_notes/` are untracked on purpose. Use the exact commands below.
 4. **Commit with the linked email.** Vercel blocks deployments from other addresses. `git config user.email` must print `nishantnks@hotmail.com`.

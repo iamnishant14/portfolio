@@ -13,8 +13,8 @@ First reviewed 2026-11-02 against the plans and `NishantResume.pdf`. Updated the
 | Next.js or Vite | Next.js with static export | Most complete code, pre-rendered pages, and no server |
 | Radial skill charts | Replaced by grouped skills | Self-rated percentages are not evidence of skill |
 | Blog | Removed until there are posts | An empty page looks unfinished |
-| Résumé PDF | The private PDF stays out of the repo; a clean one generated from the site is published | The private one contains contact details and the internal project name |
-| Public details | Email and JPMorgan Chase figures stay on the site | Confirmed by Nishant; the internal project name stays out |
+| Résumé PDF | The private PDF stays out of the repo; a separately made 1-page version is published | The private one contains contact details |
+| Public details | Email, JPMorgan Chase figures, and the internal project name stay on the site | Confirmed by Nishant on 2026-11-04; the phone number stays off |
 | License | MIT for the whole repository, including the content in `app/data/` | Chosen by Nishant |
 | Job history | LinkedIn's dates, except the Associate end date stays Jan 2024 | The résumé PDF has older dates and should be updated to match |
 | Early roles | Technology Intern, Software Engineer, and Software Engineer II share one entry | The résumé has no separate details for them; nothing was invented |

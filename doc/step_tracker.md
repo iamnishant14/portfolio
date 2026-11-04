@@ -14,10 +14,10 @@ The site serves three purposes: a freelancing showcase, a job-ready résumé, an
 | 2 | Scaffold | Upgrade to Next.js 16 and React 19 | ✅ | Production audit is clean |
 | 3 | Layout | Header, footer, and page layout | ✅ | Includes a mobile menu and section tracking |
 | 4 | Design | Theme tokens, dark and light modes, fonts | ✅ | First visit is dark; a saved choice wins |
-| 5 | Content | Load résumé details into data files | ✅ | Internal project name left out |
+| 5 | Content | Load résumé details into data files | ✅ | Phone number left out; internal project name published by Nishant's choice |
 | 6 | Résumé | Hero, results table, experience | ✅ | Results are now animated panels |
 | 7 | Résumé | Skills, education, languages | ✅ | Charts replaced by grouped skills |
-| 8 | Résumé | Download as PDF | ✅ | Generated from the site with `npm run make:resume`; no phone number |
+| 8 | Résumé | Download as PDF | ✅ | Separately made 1-page résumé; no phone number |
 | 9 | Projects | Project list | ✅ | Five projects |
 | 10 | Projects | Add links and images | ⏳ | AI Desk and Feed K |
 | 11 | Contact | Form with labels, validation, and spam field | ❌ | Removed by the redesign; replaced by a copy email button |

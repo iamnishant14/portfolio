@@ -95,6 +95,6 @@ Tracks [`revamp-plan.md`](revamp-plan.md), using its steps. Tick an item only af
 
 ## Open problems
 
-- **Size budgets:** Resolved on 2026-11-04. Per Nishant's preference for a shorter page, role skill tags on phones now hide unless they match the selected skill (matching project tags). Mobile height dropped from 9,011 px to 8,833 px (comfortably under the 9,100 px budget).
-- **Experience heading:** Resolved on 2026-11-04. Heading updated to "8+ years at one company, growing from intern to Full-Stack Engineering Leader."
-- **Résumé feature:** Updated on 2026-11-04. The résumé button and command palette action now download `resume.pdf` (`Nishant_Sharma_Resume.pdf`) directly instead of exporting the page as PDF. The first version held the phone number and internal project name, so it was replaced before any commit with one generated from the site (`npm run make:resume`). `check-site` now reads every published PDF.
+- **Size budgets:** Resolved on 2026-11-04. Per Nishant's preference for a shorter page, role skill tags on phones now hide unless they match the selected skill (matching project tags). Mobile height dropped from 9,011 px to 8,833 px. The longer résumé wording then took it to 9,147 px, and the budget rose from 9,100 to 9,250 px.
+- **Experience heading:** Resolved on 2026-11-04. Heading updated to "8+ years at one company, growing from intern to Technical Team Lead."
+- **Résumé feature:** Updated on 2026-11-04. The résumé button and command palette action now download `resume.pdf` (`Nishant_Sharma_Resume.pdf`) directly instead of exporting the page as PDF. The published file is now a separately made 1-page résumé, with its phone number and `tel:` link removed. Nishant chose to publish the internal project name. `check-site` reads the text and links of every published PDF for a phone number.

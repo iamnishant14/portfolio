@@ -6,8 +6,11 @@ All notable changes to this project are documented in this file. Each release is
 - Rebuilt the look as a calm network operations screen: an animated network hero, animated results, a career line that follows scrolling, project diagrams, and a skill explorer.
 - Added a command palette, opened with ⌘K or Ctrl+K or the header's Search button.
 - Changed the résumé button and command palette to download the résumé PDF directly (`Nishant_Sharma_Resume.pdf`).
-- Optimized mobile page height to 8,833 px by hiding unselected role skill tags on small screens.
-- Updated experience heading to reflect the current role: "8+ years at one company, growing from intern to Full-Stack Engineering Leader."
+- Replaced the published résumé with a 1-page version, without a phone number.
+- Changed the current title to Technical Team Lead, and the previous one to Associate, and moved the role and project text closer to the résumé's wording.
+- Named the internal network observability project on the site and in the résumé.
+- Hid unselected role skill tags on small screens to shorten the phone page.
+- Updated experience heading to reflect the current role: "8+ years at one company, growing from intern to Technical Team Lead."
 - Turning on reduced motion now stops motion on a page that's already open.
 - Redesigned the site: new colors and fonts, key details on the first screen, and a results table in place of the impact panel.
 - First visits now follow the visitor's system theme, then dark.
