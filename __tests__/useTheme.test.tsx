@@ -67,4 +67,22 @@ describe('useTheme', () => {
     expect(localStorage.getItem('theme')).toBe('light')
     expect(document.documentElement).not.toHaveClass('dark')
   })
+
+  it('still works, and toggles both ways, when the browser blocks storage', () => {
+    const blocked = () => {
+      throw new DOMException('denied', 'SecurityError')
+    }
+    const read = jest.spyOn(Storage.prototype, 'getItem').mockImplementation(blocked)
+    const write = jest.spyOn(Storage.prototype, 'setItem').mockImplementation(blocked)
+    renderToggle()
+    const button = screen.getByRole('button')
+    // The unsaved choice outlives a single render, so this starts from whatever the last test left
+    const start = button.textContent
+    fireEvent.click(button)
+    expect(button).not.toHaveTextContent(start as string)
+    fireEvent.click(button)
+    expect(button).toHaveTextContent(start as string)
+    read.mockRestore()
+    write.mockRestore()
+  })
 })

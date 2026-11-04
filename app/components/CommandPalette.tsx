@@ -1,6 +1,7 @@
 "use client"
 
 import { useEffect, useRef, useState } from 'react'
+import { useRouter } from 'next/navigation'
 import { config } from '@/data/config'
 import { earlierRoles, roles } from '@/data/experience'
 import { projects } from '@/data/projects'
@@ -16,12 +17,10 @@ interface Command {
   staysOpen?: boolean
 }
 
-const goTo = (id: string) => {
-  const target = document.getElementById(id)
-  if (!target) return
+const jumpTo = (target: HTMLElement) => {
   // Setting the same hash again does nothing, so scroll by hand
-  if (window.location.hash === `#${id}`) target.scrollIntoView()
-  else window.location.hash = id
+  if (window.location.hash === `#${target.id}`) target.scrollIntoView()
+  else window.location.hash = target.id
 }
 
 const openInNewTab = (href: string) => window.open(href, '_blank', 'noopener,noreferrer')
@@ -29,11 +28,19 @@ const openInNewTab = (href: string) => window.open(href, '_blank', 'noopener,nor
 export default function CommandPalette({ open, onClose }: { open: boolean; onClose: () => void }) {
   const { theme, toggleTheme } = useTheme()
   const { status, copy, reset } = useCopyEmail()
+  const router = useRouter()
   const [query, setQuery] = useState('')
   const [activeIndex, setActiveIndex] = useState(0)
   const dialogRef = useRef<HTMLDialogElement>(null)
   const inputRef = useRef<HTMLInputElement>(null)
   const listRef = useRef<HTMLUListElement>(null)
+
+  const goTo = (id: string) => {
+    const target = document.getElementById(id)
+    // shortcut: from the 404 page a picked skill isn't kept, only its section opens; pass it in the URL if that matters
+    if (target) jumpTo(target)
+    else router.push(`/#${id}`)
+  }
 
   useEffect(() => {
     const dialog = dialogRef.current

@@ -8,6 +8,8 @@ import { skillGroups } from '@/data/skills'
 
 expect.extend(toHaveNoViolations)
 
+jest.mock('next/navigation', () => ({ useRouter: () => ({ push: jest.fn() }) }))
+
 // jsdom has no modal dialog or scrolling, so these stand in for the browser. check-site tests the real one.
 beforeAll(() => {
   Element.prototype.scrollIntoView = () => {}

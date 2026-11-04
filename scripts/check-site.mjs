@@ -26,8 +26,8 @@ const server = createServer((req, res) => {
   let file = join(OUT, path)
   if (existsSync(file) && statSync(file).isDirectory()) file = join(file, 'index.html')
   if (!existsSync(file)) {
-    res.writeHead(404)
-    return res.end()
+    res.writeHead(404, { 'Content-Type': TYPES['.html'] })
+    return res.end(readFileSync(join(OUT, '404.html')))
   }
   res.writeHead(200, { 'Content-Type': TYPES[extname(file)] ?? 'application/octet-stream' })
   res.end(readFileSync(file))
@@ -336,6 +336,36 @@ const missing = await phone.page.evaluate((names) => {
   return names.filter((name) => !visible.some((text) => text.includes(name)))
 }, printNames)
 expect(printNames.length > 0 && missing.length === 0, `every role and earlier company is visible in print (${printNames.length} checked) ${missing.join(' | ')}`)
+
+// Blocked storage throws on access, as it does with a browser's strictest privacy settings
+const blockedContext = await browser.newContext({ reducedMotion: 'reduce' })
+const blocked = await blockedContext.newPage()
+const blockedErrors = []
+blocked.on('pageerror', (error) => blockedErrors.push(error.message))
+await blocked.addInitScript(() => {
+  Object.defineProperty(window, 'localStorage', {
+    get() {
+      throw new DOMException('denied', 'SecurityError')
+    },
+  })
+})
+await blocked.goto(base, { waitUntil: 'networkidle' })
+expect(blockedErrors.length === 0 && (await blocked.locator('#experience').count()) === 1, `the page works with storage blocked ${blockedErrors.join(' | ')}`)
+const blockedToggle = blocked.getByRole('button', { name: 'Switch to light mode' })
+await blockedToggle.click()
+expect(await blocked.getByRole('button', { name: 'Switch to dark mode' }).count() === 1, 'the theme switches with storage blocked')
+await blockedContext.close()
+
+// Search on the 404 page has no sections to jump to, so it goes to the home page
+const missingContext = await browser.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' })
+const missingPage = await missingContext.newPage()
+await missingPage.goto(new URL('/no-such-page', base).href, { waitUntil: 'networkidle' })
+await missingPage.getByRole('button', { name: 'Search' }).click()
+await missingPage.getByRole('combobox').fill('Experience')
+await missingPage.keyboard.press('Enter')
+await missingPage.waitForURL('**/#experience')
+expect(await missingPage.locator('#experience').count() === 1, 'search on the 404 page opens the section on the home page')
+await missingContext.close()
 
 await browser.close()
 server.close()
