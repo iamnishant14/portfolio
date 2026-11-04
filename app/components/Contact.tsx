@@ -5,7 +5,7 @@ import Section from './Section'
 
 export default function Contact() {
   return (
-    <Section id="contact" label="Contact" title="Have a system that needs to be faster or more reliable? Let’s talk.">
+    <Section id="contact" label="Contact" title="Exploring high-scale distributed systems, AI observability, or technical leadership? Let’s connect.">
       <p className="contact-email break-all font-display text-2xl md:text-3xl">{config.email}</p>
       <div className="no-print mt-5 flex flex-wrap items-center gap-3">
         <a href={`mailto:${config.email}`} className="btn-primary">
