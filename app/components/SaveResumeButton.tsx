@@ -10,7 +10,7 @@ export default function SaveResumeButton({ compact = false }: { compact?: boolea
         href={FILE}
         download={FILE_NAME}
         aria-label="Download résumé"
-        className="flex h-11 items-center rounded-md px-2 text-sm font-medium text-ink transition-colors hover:text-accent"
+        className="flex h-11 items-center rounded-md px-2 max-[359px]:px-1 text-sm font-medium text-ink transition-colors hover:text-accent"
       >
         Résumé
       </a>

@@ -130,13 +130,13 @@ body {
     @apply btn border border-rule text-ink hover:border-accent hover:text-accent;
   }
   .icon-btn {
-    @apply flex h-11 w-11 items-center justify-center rounded-md text-muted transition-colors hover:bg-raised hover:text-ink;
+    @apply flex h-11 w-11 items-center justify-center rounded-md text-muted transition-colors hover:bg-raised hover:text-ink max-[359px]:w-9;
   }
   .label-mono {
     @apply font-mono text-xs uppercase tracking-[0.14em] text-muted;
   }
   .nav-link {
-    @apply relative flex h-11 items-center px-2 text-sm font-medium text-muted transition-colors hover:text-ink md:px-3;
+    @apply relative flex h-11 items-center px-2 text-sm font-medium text-muted transition-colors hover:text-ink max-[359px]:px-1 md:px-3;
   }
   .nav-link[aria-current='true'] {
     @apply text-ink;

@@ -76,7 +76,7 @@ export default function Header() {
   return (
     <header ref={headerRef} className="no-print sticky top-0 z-40 border-b border-line bg-canvas md:bg-canvas/70 md:backdrop-blur-md">
       <nav aria-label="Main" className="mx-auto flex h-16 max-w-page items-center justify-between px-5 md:px-8">
-        <Link href="/" className="flex h-11 items-center font-display text-xl font-medium tracking-tight">
+        <Link href="/" className="flex h-11 items-center font-display text-xl font-medium tracking-tight max-[359px]:text-lg">
           {config.name}
         </Link>
 

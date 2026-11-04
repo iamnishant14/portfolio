@@ -151,7 +151,16 @@ if (BUDGET.firstScreen) {
   expect(await phone.page.getByRole('button', { name: 'Open menu' }).evaluate((el) => el === document.activeElement), 'Escape returns focus to the menu button')
 
   const narrow = await open(320, 640)
-  expect((await overflow(narrow.page)) === 0, 'no sideways scrolling at 320 px')
+  const overflowing = (page) => page.evaluate(() => [...document.querySelectorAll('body *')]
+    .filter((el) => !el.closest('svg') && el.checkVisibility() && el.getBoundingClientRect().right > document.documentElement.clientWidth + 0.5)
+    .map((el) => (el.textContent || '').trim().slice(0, 24) || el.tagName)
+    .slice(0, 5)
+    .join(' | '))
+  expect((await overflow(narrow.page)) === 0, `no sideways scrolling at 320 px ${await overflowing(narrow.page)}`)
+  // Text measures slightly wider on some systems, so the page needs room to spare
+  await narrow.page.addStyleTag({ content: '*{letter-spacing:0.4px !important}' })
+  await narrow.page.waitForTimeout(50)
+  expect((await overflow(narrow.page)) === 0, `no sideways scrolling at 320 px with slightly wider text ${await overflowing(narrow.page)}`)
 
   const desktop = await open(1440, 900)
   const lastRow = await bottom(desktop.page.locator('#results li').last())
