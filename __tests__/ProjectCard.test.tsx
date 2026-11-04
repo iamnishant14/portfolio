@@ -8,6 +8,7 @@ const project: Project = {
   kind: 'Personal project',
   description: 'A demo project',
   techStack: ['React'],
+  flow: ['Front end', 'Back end'],
 }
 
 describe('ProjectCard', () => {
@@ -17,6 +18,11 @@ describe('ProjectCard', () => {
     expect(screen.getByText('React')).toBeInTheDocument()
     expect(screen.getByRole('link', { name: 'Source' })).toHaveAttribute('href', 'https://example.com/repo')
     expect(screen.queryByRole('link', { name: /Live demo/ })).not.toBeInTheDocument()
+  })
+
+  it('labels the diagram with every step', () => {
+    render(<ProjectCard project={project} />)
+    expect(screen.getByRole('img')).toHaveAttribute('aria-label', 'Built with Front end, then Back end')
   })
 
   it('shows no links when a project has none', () => {

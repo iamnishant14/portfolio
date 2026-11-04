@@ -37,7 +37,7 @@ describe('home page', () => {
     const { container } = render(<Home />)
     const hero = container.querySelector('section')!
     expect(hero).toHaveTextContent(company.name)
-    expect(within(hero).getByRole('button', { name: /résumé/i })).toBeInTheDocument()
+    expect(within(hero).getByRole('link', { name: /résumé/i })).toBeInTheDocument()
     expect(within(hero).getByRole('link', { name: 'Email me' })).toHaveAttribute('href', `mailto:${config.email}`)
   })
 
@@ -46,6 +46,19 @@ describe('home page', () => {
     const rows = container.querySelectorAll('#results li')
     expect(rows).toHaveLength(impact.length)
     impact.forEach((item, index) => expect(rows[index]).toHaveTextContent(item.label))
+  })
+
+  it('keeps every final figure in the page', () => {
+    const { container } = render(<Home />)
+    impact.forEach((item) => expect(container.querySelector('#results')).toHaveTextContent(item.change))
+  })
+
+  it('never shows the drawn bar values as text', () => {
+    const { container } = render(<Home />)
+    const results = container.querySelector('#results')!.cloneNode(true) as HTMLElement
+    results.querySelectorAll('[aria-hidden="true"]').forEach((element) => element.remove())
+    expect(results.textContent).not.toMatch(/Before|After|Level|3\.3|87/)
+    expect(container.querySelector('.meter')).toHaveAttribute('aria-hidden', 'true')
   })
 
   it('gives every role a summary, highlights, and skills', () => {

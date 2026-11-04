@@ -1,5 +1,7 @@
 # Portfolio Redesign: Implementation Spec
 
+**The look in this spec is being replaced.** Nishant found it plain and old, so the [Control Room guide](control-room.md) is the current plan.
+
 Written 2026-11-02 against `main` at `045ec05`. The reasoning and sources are in `reports/Portfolio redesign and UX plan.md`.
 
 Follow the steps in order. Every code change is in a patch in `doc/redesign/patches/`, so there is no code to retype. Each step ends with a pass check, and you don't move on until it passes.
@@ -14,7 +16,7 @@ On 2026-11-03 Nishant asked for every résumé detail to be shown and for softer
 - **Budgets:** the page may be 8,500 px tall at 375 px (it is 7,977 px), and the results table has 7 rows.
 - **Projects and skills:** there are five projects, and every résumé skill is listed.
 - **Motion:** each block reveals on its own, 90 ms apart, over 700 ms (fade) and 1,000 ms (movement). The hero and results now ease in on load, and the theme crossfade takes 450 ms.
-- **Status:** Step 0 is merged in PR #4. Steps 1–3 and Step 4's doc edits are on this branch and aren't merged. The real-people test in Step 4 hasn't been done.
+- **Status:** Step 0 is merged in PR #4. Steps 1–3 and Step 4's doc edits are merged in PR #5. The real-people test in Step 4 hasn't been done.
 
 ## 1. Goal
 

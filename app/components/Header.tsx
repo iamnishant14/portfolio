@@ -5,6 +5,7 @@ import Link from 'next/link'
 import { FaBars, FaMoon, FaSun, FaTimes } from 'react-icons/fa'
 import { useTheme } from '@/hooks/useTheme'
 import { config } from '@/data/config'
+import CommandPaletteButton from './CommandPaletteButton'
 import SaveResumeButton from './SaveResumeButton'
 
 const isContact = (href: string) => href === '/#contact'
@@ -15,6 +16,8 @@ export default function Header() {
   const [active, setActive] = useState('')
   const headerRef = useRef<HTMLElement>(null)
   const menuButtonRef = useRef<HTMLButtonElement>(null)
+  const linksRef = useRef<HTMLUListElement>(null)
+  const pillRef = useRef<HTMLSpanElement>(null)
 
   useEffect(() => {
     const sections = config.navLinks
@@ -32,6 +35,23 @@ export default function Header() {
     sections.forEach((section) => observer.observe(section))
     return () => observer.disconnect()
   }, [])
+
+  // One pill slides between links, measured because link widths differ
+  useEffect(() => {
+    const movePill = () => {
+      const pill = pillRef.current
+      if (!pill) return
+      const link = linksRef.current?.querySelector<HTMLElement>('[aria-current="true"]')
+      pill.style.opacity = link ? '1' : '0'
+      if (!link) return
+      pill.style.width = `${link.offsetWidth}px`
+      pill.style.transform = `translateX(${link.offsetLeft}px)`
+    }
+    movePill()
+    document.fonts?.ready.then(movePill)
+    window.addEventListener('resize', movePill)
+    return () => window.removeEventListener('resize', movePill)
+  }, [active])
 
   useEffect(() => {
     if (!menuOpen) return
@@ -54,15 +74,16 @@ export default function Header() {
   const isActive = (href: string) => href.split('#')[1] === active
 
   return (
-    <header ref={headerRef} className="no-print sticky top-0 z-40 border-b border-line bg-canvas">
+    <header ref={headerRef} className="no-print sticky top-0 z-40 border-b border-line bg-canvas md:bg-canvas/70 md:backdrop-blur-md">
       <nav aria-label="Main" className="mx-auto flex h-16 max-w-page items-center justify-between px-5 md:px-8">
-        <Link href="/" className="flex h-11 items-center font-display text-xl font-medium tracking-tight">
+        <Link href="/" className="flex h-11 items-center font-display text-xl font-medium tracking-tight max-[359px]:text-lg">
           {config.name}
         </Link>
 
-        <div className="flex items-center">
+        <div className="relative flex items-center">
           {/* One list, so Contact stays visible on phones without a duplicate link */}
-          <ul className="flex items-center gap-1">
+          <span ref={pillRef} className="nav-pill" aria-hidden="true" />
+          <ul ref={linksRef} className="relative flex items-center gap-1">
             {config.navLinks.map((link) => (
               <li key={link.title} className={isContact(link.href) ? undefined : 'hidden md:block'}>
                 <a
@@ -76,8 +97,12 @@ export default function Header() {
             ))}
           </ul>
           <SaveResumeButton compact />
+          <CommandPaletteButton />
           <button
-            onClick={toggleTheme}
+            onClick={(event) => {
+              const box = event.currentTarget.getBoundingClientRect()
+              toggleTheme({ x: box.left + box.width / 2, y: box.top + box.height / 2 })
+            }}
             aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
             className="icon-btn"
           >
@@ -109,6 +134,18 @@ export default function Header() {
           </li>
         ))}
       </ul>
+
+      {/* One tick per section, in page order. Absolute, so it adds no height */}
+      <div data-ticks aria-hidden="true" className="pointer-events-none absolute inset-x-0 -bottom-px flex h-0.5">
+        {config.navLinks.map((link) => (
+          <span
+            key={link.title}
+            className={`h-full flex-1 origin-left bg-accent transition-transform duration-200 ${
+              isActive(link.href) ? 'scale-x-100' : 'scale-x-0'
+            }`}
+          />
+        ))}
+      </div>
     </header>
   )
 }

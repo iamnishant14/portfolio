@@ -1,16 +1,18 @@
 # Portfolio – Nishant
 
-Personal portfolio and interactive résumé for Nishant, Technical Team Lead. It is a single page with measured impact, work experience, projects, skills, and contact details.
+Personal portfolio and interactive résumé for Nishant, Full-Stack Engineering Leader. It is a single page styled as a calm network operations "Control Room", highlighting measured engineering impact, career trajectory, architecture diagrams, an interactive skill explorer, and contact details.
 
 ## Tech stack
 
 | Layer | Technology |
 |-------|------------|
 | Framework | Next.js 16 (App Router, static export), React 19, TypeScript |
-| Styling | Tailwind CSS 3 with CSS variable color tokens |
-| Animation | CSS, with one shared `IntersectionObserver` for scroll reveals |
+| Styling | Tailwind CSS 3 with Control Room CSS variable color tokens |
+| Typography | Geist and Geist Mono via `next/font/google` |
+| Motion | CSS transitions & animations (CSS `animation-timeline`), zero animation libraries |
+| Visuals | Canvas-based network visualization, project architecture flows |
 | Icons | React Icons |
-| Testing | Jest and React Testing Library, plus Playwright checks on the built site |
+| Testing | Jest, React Testing Library, `jest-axe`, and Playwright site verification |
 | Linting | ESLint 9 with `eslint-config-next` |
 
 ## Getting Started
@@ -43,6 +45,7 @@ Open your browser at `http://localhost:3000`.
 | `npm test` | Runs the Jest tests, including accessibility checks |
 | `npm run check:site` | Checks the built site in a browser: page size, first screen, menu, motion, theme, and printed pages (run `npm run build` first) |
 | `npm run make:og` | Regenerates the social sharing image |
+| `npm run make:resume` | Regenerates `public/resume.pdf` from the site's print layout (run `npm run build` first) |
 
 `next start` is not available because the site is a static export.
 
@@ -87,7 +90,7 @@ The site has no form. Visitors can use the email link or copy the address with *
 
 ## Motion
 
-Blocks below the screen fade in as they're reached, 90 ms apart, and the top of the page eases in on load. Content stays visible if JavaScript fails, and visitors who turn off animation see everything instantly.
+Blocks below the screen reveal as they're reached (300 ms fade, 400 ms transform), and the hero network runs calmly above. Animations respect `prefers-reduced-motion` and are stopped automatically off-screen. Static HTML holds all content so nothing is hidden without JavaScript.
 
 ## Site address
 
@@ -95,15 +98,15 @@ The site's public address is `siteUrl` in `app/data/config.ts`. Sharing images, 
 
 ## Résumé PDF
 
-"Save résumé as PDF" opens the browser's print dialog, and the print styles in `app/globals.css` lay the page out as a light résumé.
+"Download résumé" downloads `public/resume.pdf` as `Nishant_Sharma_Resume.pdf`. The print stylesheet in `app/globals.css` also formats the page into a 3-page A4 document, and `npm run make:resume` generates the PDF from that layout. Run it after any content change, and commit the new file. `npm run check:site` fails if the PDF is missing a current role.
 
-`NishantResume.pdf` is ignored by git because it contains private contact details. Do not place it in `public/`, because anything there is published.
+`NishantResume.pdf` is ignored by git because it contains private contact details. Do not place it in `public/`, because anything there is published. `npm run check:site` reads every published PDF and fails on a phone number or the internal project name.
 
 ## Deployment
 
 The build fetches fonts from Google Fonts, so the build machine needs internet access. The result is plain static files in `out/`.
 
-Vercel is connected to this repository. Each push to `main` updates `iamnishant14.vercel.app`, and other branches get previews. The [deployment guide](docs/Deploy.md) has the settings.
+Vercel is connected to this repository. Each push to `main` builds a production deployment, and other branches get previews. Recent builds haven't reached `iamnishant14.vercel.app`, as the [deployment guide](docs/Deploy.md) explains. The [deployment guide](docs/Deploy.md) has the settings.
 
 ## Documentation
 
@@ -116,6 +119,7 @@ Vercel is connected to this repository. Each push to `main` updates `iamnishant1
 - [Next steps](docs/Next-Steps.md)
 - [Launch plan](doc/launch_plan.md)
 - [Implementation plan](implementation_plan.md)
+- [Control Room redesign guide](doc/redesign/control-room.md)
 - [Implementation review](doc/implementation_review.md)
 - [Step tracker](doc/step_tracker.md)
 - [Planning materials](doc/planning_materials.md)

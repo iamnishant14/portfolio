@@ -1,6 +1,8 @@
 # Implementation Plan
 
-Last updated 2026-11-03. This plan replaces the original Vite plan and matches the code on the `redesign-content-motion` branch, which isn't merged yet. The live site still runs the earlier design until it is.
+Last updated 2026-11-04. The Control Room redesign is implemented across Steps 0–5.
+
+**The live address is behind `main`.** `iamnishant14.vercel.app` still serves the deployment from `045ec05`, so the design this plan describes isn't what visitors see. [Step 6 of the guide](doc/redesign/control-room.md#step-6-release) covers the release and verification.
 
 ## Overview
 
@@ -11,16 +13,16 @@ The site is a single-page portfolio and interactive résumé built with Next.js 
 | Decision | Choice | Why |
 |----------|--------|-----|
 | Framework | Next.js 16 App Router with `output: 'export'` | Pre-rendered pages for SEO, free static hosting, no server to maintain |
-| Page structure | One page with anchored sections | Recruiters and clients can scan everything without changing pages |
+| Page structure | One page with anchored sections and sticky rail headings | Recruiters and clients can scan everything without changing pages |
 | Content | TypeScript files in `app/data/` | Type-checked and simple for a small amount of content |
-| Styling | Tailwind CSS with CSS variable tokens | Light and dark themes share the same class names |
-| Theme | Saved choice, then the visitor's system setting, then dark | An inline script applies it before first paint, so the wrong theme never flashes |
-| Motion | CSS, with one shared `IntersectionObserver` | Removes 38 KB of Framer Motion. Blocks reveal one at a time, 90 ms apart, with a 700 ms fade and 1,000 ms movement. Content is never hidden without JavaScript or with reduced motion on |
-| Résumé PDF | Browser print with a print stylesheet | Needs no separate file, and the private résumé PDF stays unpublished |
+| Styling | Tailwind CSS with Control Room CSS variable tokens | Modern operations screen aesthetic; Geist and Geist Mono typography |
+| Theme | Dark by default, saved choice wins; circular theme wipe | Modern aesthetic; script applies it before first paint |
+| Motion | CSS reveals (300 ms fade, 400 ms transform), scroll-timeline, living network hero | Removes all heavy animation libraries. Content is never hidden without JavaScript or with reduced motion on |
+| Résumé PDF | `public/resume.pdf` downloadable directly | Fast, reliable download for recruiters and clients without print popups |
 | Contact | Visible email address and a copy button, with no form | Fewer steps for visitors, and no outside service |
-| Experience detail | Every résumé bullet is shown on screen and in print | Nishant asked for no position to be left empty |
+| Experience detail | Full résumé detail with skill tags; role tags hidden on phone unless matched | Keeps phone page compact (8,833 px) while showing full context on desktop |
 | Early job history | Technology Intern, Software Engineer, and Software Engineer II share one entry | The résumé lists all of that work under one role, so splitting it would mean guessing |
-| Section links | Plain `<a href="/#section">` anchors | Next's `Link` hash scrolling conflicted with CSS smooth scrolling |
+| Section links | Plain `<a href="/#section">` anchors with 5-segment tick cues | Next's `Link` hash scrolling conflicted with CSS smooth scrolling |
 
 ## Files
 
@@ -45,7 +47,7 @@ The site is a single-page portfolio and interactive résumé built with Next.js 
 | `app/components/Skills.tsx` | Skills, education, languages |
 | `app/components/Contact.tsx`, `CopyEmail.tsx` | Contact details and copy button |
 | `app/components/Section.tsx`, `Reveal.tsx` | Section layout and scroll animation |
-| `app/components/SaveResumeButton.tsx` | Opens the print dialog |
+| `app/components/SaveResumeButton.tsx` | Downloads the résumé PDF |
 | `app/components/Footer.tsx` | Copyright and social links |
 | `__tests__/` | Jest tests |
 | `scripts/check-site.mjs` | Browser checks on the built site |
@@ -104,7 +106,7 @@ It also checks the first phone screen, the menu, section reveals, the theme butt
 
 ### Needs your input
 
-1. Review the `redesign-content-motion` preview and merge it. CI hasn't been confirmed on this branch.
+1. Give the changes wanted to the Control Room prototype, then follow the [step-by-step guide](doc/redesign/control-room.md).
 2. Add links and images for AI Desk and Feed K.
 3. Answer the open résumé questions: the Associate end date, and what the 97th percentile was for.
 

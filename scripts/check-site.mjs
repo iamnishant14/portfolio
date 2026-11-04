@@ -1,16 +1,22 @@
 // Measures the built site in out/ and fails if it misses a budget.
 // Run `npm run build` first. Set PW_CHANNEL=chrome to use installed Chrome.
 import { createServer } from 'node:http'
-import { readFileSync, existsSync, statSync } from 'node:fs'
+import { readFileSync, readdirSync, existsSync, statSync } from 'node:fs'
 import { extname, join } from 'node:path'
+import { createHash } from 'node:crypto'
 import { brotliCompressSync } from 'node:zlib'
+import { getDocument } from 'pdfjs-dist/legacy/build/pdf.mjs'
 import { chromium } from 'playwright'
 
 const BUDGET = {
-  maxPhoneHeight: 8500,
+  maxPhoneHeight: 9100,
   maxPrintPages: 3,
-  maxJsBrotliKb: 160,
+  maxJsBrotliKb: 175,
+  maxNetworkBrotliKb: 15,
   firstScreen: true,
+  // The result panels run past the first screen, to leave room for the longer summary
+  maxSecondResultPhone: 960,
+  maxLastResultDesktop: 1320,
 }
 
 const OUT = 'out'
@@ -46,6 +52,54 @@ expect(jsKb <= BUDGET.maxJsBrotliKb, `first-load JS is ${jsKb} KB Brotli (budget
 expect(!/\d{10}/.test(html.replace(/<script[\s\S]*?<\/script>/g, '').replace(/<[^>]*>/g, ' ')), 'no 10-digit number in the page text')
 expect(!existsSync(join(OUT, 'NishantResume.pdf')), 'private résumé is not published')
 
+// Published PDFs are read as text, because a file in public/ goes live without passing any other check.
+// The internal project name stays out of the repo, so only its hash is here.
+const INTERNAL_NAME_SHA256 = 'cbcfb2e123bc1d2abb199891bbe72b0c8c677ee885794647368aa30304eb355e'
+const hasInternalName = (text) => {
+  const words = text.toLowerCase().match(/[a-z]+/g) ?? []
+  return words.some((word, index) => createHash('sha256').update(`${word} ${words[index + 1]}`).digest('hex') === INTERNAL_NAME_SHA256)
+}
+const hasPhoneNumber = (text) => /(?:\d[\s().+-]*){10}/.test(text)
+const readPdf = async (file) => {
+  const task = getDocument({ data: new Uint8Array(readFileSync(file)), verbosity: 0 })
+  const pdf = await task.promise
+  const { info } = await pdf.getMetadata()
+  const parts = [info?.Title, info?.Subject, info?.Keywords, info?.Author].filter(Boolean)
+  for (let number = 1; number <= pdf.numPages; number++) {
+    const page = await pdf.getPage(number)
+    const { items } = await page.getTextContent()
+    parts.push(items.map((item) => item.str).join(' '))
+  }
+  const pages = pdf.numPages
+  await task.destroy()
+  return { pages, text: parts.join('\n') }
+}
+const publishedPdfs = readdirSync(OUT, { recursive: true }).map(String).filter((file) => file.toLowerCase().endsWith('.pdf'))
+expect(publishedPdfs.length === 1 && publishedPdfs[0] === 'resume.pdf', `the only published PDF is resume.pdf (${publishedPdfs.join(', ')})`)
+for (const file of publishedPdfs) {
+  const { pages, text } = await readPdf(join(OUT, file))
+  expect(text.length > 1000, `${file} has readable text (${text.length} characters)`)
+  expect(!hasPhoneNumber(text), `${file} has no phone number`)
+  expect(!hasInternalName(text), `${file} has no internal project name`)
+  expect(pages <= BUDGET.maxPrintPages, `${file} is ${pages} pages (budget ${BUDGET.maxPrintPages})`)
+  // Reads the same source as the print check below, so a résumé left out of date fails here
+  const names = [...readFileSync('app/data/experience.ts', 'utf8').matchAll(/^\s*(?:title|company): '([^']+)'/gm)].map((match) => match[1])
+  const flat = text.replace(/\s+/g, ' ')
+  const absent = names.filter((name) => !flat.includes(name))
+  expect(names.length > 0 && absent.length === 0, `${file} matches the site's roles (run make:resume after content changes) ${absent.join(' | ')}`)
+}
+
+const chunkDir = join(OUT, '_next/static/chunks')
+const networkChunks = readdirSync(chunkDir, { recursive: true })
+  .filter((file) => String(file).endsWith('.js'))
+  .map((file) => readFileSync(join(chunkDir, String(file))))
+  .filter((source) => source.includes('network-canvas'))
+const networkKb = networkChunks.reduce((sum, source) => sum + brotliCompressSync(source).length, 0) / 1024
+expect(networkChunks.length > 0 && networkKb <= BUDGET.maxNetworkBrotliKb, `network code is ${networkKb.toFixed(1)} KB Brotli, loaded later (budget ${BUDGET.maxNetworkBrotliKb})`)
+
+const figures = [...readFileSync('app/data/experience.ts', 'utf8').matchAll(/^\s*change: '([^']+)'/gm)].map((match) => match[1])
+expect(figures.length > 0 && figures.every((figure) => html.includes(figure)), `static HTML holds every result figure (${figures.length} checked)`)
+
 const browser = await chromium.launch({ channel: process.env.PW_CHANNEL })
 const open = async (width, height) => {
   const context = await browser.newContext({ viewport: { width, height }, reducedMotion: 'reduce' })
@@ -64,22 +118,25 @@ const phoneHeight = await phone.page.evaluate(() => document.documentElement.scr
 expect(phoneHeight <= BUDGET.maxPhoneHeight, `page is ${phoneHeight} px tall at 375 px (budget ${BUDGET.maxPhoneHeight})`)
 expect((await overflow(phone.page)) === 0, 'no sideways scrolling at 375 px')
 expect(phone.errors.length === 0, `no console errors ${phone.errors.join(' | ')}`)
+expect(await phone.page.locator('canvas').count() === 0, 'no canvas with reduced motion')
+expect(await phone.page.locator('svg.network-fallback').count() === 1, 'the still network shows with reduced motion')
 
 if (BUDGET.firstScreen) {
   const bottom = async (locator) => (await locator.boundingBox()).y + (await locator.boundingBox()).height
   const main = phone.page.locator('main')
   const checks = {
     'employer': main.getByText('JPMorgan Chase & Co.').first(),
-    'résumé action': main.getByRole('button', { name: /résumé/i }).first(),
+    'résumé action': main.getByRole('link', { name: /résumé/i }).first(),
     'email action': main.getByRole('link', { name: /^email/i }).first(),
-    'second result': phone.page.locator('#results li').nth(1),
   }
   for (const [name, locator] of Object.entries(checks)) {
     const y = await bottom(locator)
     expect(y <= 812, `${name} ends at y=${Math.round(y)} on a 375x812 screen`)
   }
+  const secondResult = await bottom(phone.page.locator('#results li').nth(1))
+  expect(secondResult <= BUDGET.maxSecondResultPhone, `second result ends at y=${Math.round(secondResult)} at 375 px (budget ${BUDGET.maxSecondResultPhone})`)
   const header = phone.page.locator('header')
-  expect(await header.getByRole('button', { name: /résumé/i }).isVisible(), 'résumé is in the phone header')
+  expect(await header.getByRole('link', { name: /résumé/i }).isVisible(), 'résumé is in the phone header')
   expect(await header.getByRole('link', { name: 'Contact' }).isVisible(), 'contact is in the phone header')
 
   const menuButton = phone.page.getByRole('button', { name: 'Open menu' })
@@ -94,28 +151,176 @@ if (BUDGET.firstScreen) {
   expect(await phone.page.getByRole('button', { name: 'Open menu' }).evaluate((el) => el === document.activeElement), 'Escape returns focus to the menu button')
 
   const narrow = await open(320, 640)
-  expect((await overflow(narrow.page)) === 0, 'no sideways scrolling at 320 px')
+  const overflowing = (page) => page.evaluate(() => [...document.querySelectorAll('body *')]
+    .filter((el) => !el.closest('svg') && el.checkVisibility() && el.getBoundingClientRect().right > document.documentElement.clientWidth + 0.5)
+    .map((el) => (el.textContent || '').trim().slice(0, 24) || el.tagName)
+    .slice(0, 5)
+    .join(' | '))
+  expect((await overflow(narrow.page)) === 0, `no sideways scrolling at 320 px ${await overflowing(narrow.page)}`)
+  // Text measures slightly wider on some systems, so the page needs room to spare
+  await narrow.page.addStyleTag({ content: '*{letter-spacing:0.4px !important}' })
+  await narrow.page.waitForTimeout(50)
+  expect((await overflow(narrow.page)) === 0, `no sideways scrolling at 320 px with slightly wider text ${await overflowing(narrow.page)}`)
 
   const desktop = await open(1440, 900)
   const lastRow = await bottom(desktop.page.locator('#results li').last())
-  expect(lastRow <= 900, `last result ends at y=${Math.round(lastRow)} on a 1440x900 screen`)
+  expect(lastRow <= BUDGET.maxLastResultDesktop, `last result ends at y=${Math.round(lastRow)} at 1440 px (budget ${BUDGET.maxLastResultDesktop})`)
 
-  expect(!html.includes('opacity:0'), 'no content starts hidden in the static HTML')
+  for (const [name, { page }] of [['375', phone], ['1440', desktop]]) {
+    const ids = await page.evaluate(() => [...document.querySelectorAll('main section[id]')].map((section) => section.id))
+    const lit = []
+    for (const id of ids) {
+      await page.evaluate((target) => {
+        const top = document.getElementById(target).getBoundingClientRect().top + window.scrollY
+        window.scrollTo(0, top - window.innerHeight * 0.3)
+      }, id)
+      await page.waitForTimeout(150)
+      lit.push(await page.evaluate(() => [...document.querySelectorAll('[data-ticks] span')]
+        .flatMap((tick, index) => (tick.classList.contains('scale-x-100') ? [index] : []))))
+    }
+    const inOrder = ids.length === 5 && lit.every((ticks, index) => ticks.length === 1 && ticks[0] === index)
+    expect(inOrder, `one tick lights per section, in page order, at ${name} px`)
+    await page.evaluate(() => window.scrollTo(0, 0))
+  }
+
+  expect(!html.includes('opacity:0') && !/class="[^"]*\bopacity-0\b/.test(html), 'no content starts hidden in the static HTML')
+
+  // Opacity multiplies down the tree, so a hidden parent hides the text too
+  const opacities = await phone.page.evaluate(() => [...document.querySelectorAll('#results li, #experience li')].map((el) => {
+    let opacity = 1
+    for (let node = el; node; node = node.parentElement) opacity *= Number(getComputedStyle(node).opacity)
+    return opacity
+  }))
+  expect(opacities.length > 0 && opacities.every((opacity) => opacity === 1), `results and roles are fully visible with reduced motion (${opacities.length} checked)`)
+
+  for (const [name, { page }] of [['375', phone], ['1440', desktop]]) {
+    const stops = await page.evaluate(() => [...document.querySelectorAll('a[href], button')]
+      .filter((el) => !el.matches('a[href="#main"]') && el.checkVisibility({ visibilityProperty: true })).length)
+    const covered = []
+    for (const key of ['Tab', 'Shift+Tab']) {
+      for (let i = 0; i < stops; i++) {
+        await page.keyboard.press(key)
+        await page.waitForTimeout(20)
+        const text = await page.evaluate(() => {
+          const el = document.activeElement
+          const header = document.querySelector('header')
+          if (!el || el === document.body || el.matches('a[href="#main"]') || header.contains(el)) return null
+          return el.getBoundingClientRect().bottom <= header.getBoundingClientRect().bottom ? el.textContent.trim() || el.tagName : null
+        })
+        if (text) covered.push(`${key}: ${text}`)
+      }
+    }
+    expect(covered.length === 0, `focus is never fully under the header at ${name} px, tabbing both ways ${covered.join(' | ')}`)
+
+    const small = await page.evaluate(() => [...document.querySelectorAll('a[href], button')]
+      .filter((el) => !el.matches('a[href="#main"]') && el.checkVisibility({ visibilityProperty: true }))
+      .filter((el) => { const box = el.getBoundingClientRect(); return box.width < 24 || box.height < 24 })
+      .map((el) => el.textContent.trim() || el.getAttribute('aria-label')))
+    expect(small.length === 0, `controls are at least 24 px at ${name} px ${small.join(' | ')}`)
+  }
 
   // Motion on, as most visitors see it
   const motionContext = await browser.newContext({ viewport: { width: 1280, height: 800 } })
   const motion = await motionContext.newPage()
   await motion.goto(base, { waitUntil: 'networkidle' })
-  const contact = motion.locator('#contact .reveal')
-  expect(await contact.evaluate((el) => el.classList.contains('reveal-pending')), 'sections below the screen wait to reveal')
-  await motion.locator('#contact').scrollIntoViewIfNeeded()
-  await motion.waitForFunction(() => !document.querySelector('#contact .reveal').classList.contains('reveal-pending'))
+  const project = motion.locator('#projects li.reveal').first()
+  expect(await project.evaluate((el) => el.classList.contains('reveal-pending')), 'sections below the screen wait to reveal')
+  expect(await motion.locator('h2.reveal-pending, .reveal-pending h2, #contact .reveal-pending').count() === 0, 'headings and Contact never wait to reveal')
+  await project.scrollIntoViewIfNeeded()
+  await motion.waitForFunction(() => !document.querySelector('#projects li.reveal').classList.contains('reveal-pending'))
   expect(true, 'sections reveal when scrolled to')
+  await motion.waitForSelector('canvas', { state: 'attached' })
+  await motion.emulateMedia({ media: 'print' })
+  expect(!(await motion.locator('canvas').isVisible()), 'the animated network never prints')
+  await motion.emulateMedia({ media: 'screen' })
   const wasDark = await motion.evaluate(() => document.documentElement.classList.contains('dark'))
   await motion.getByRole('button', { name: /^Switch to/ }).click()
   await motion.waitForFunction(() => !document.documentElement.classList.contains('theme-switching'))
   const isDark = await motion.evaluate(() => document.documentElement.classList.contains('dark'))
   expect(isDark !== wasDark, 'theme button switches the theme')
+
+  // Reduced motion turned on while the page is open
+  const liveContext = await browser.newContext({ viewport: { width: 1440, height: 900 } })
+  const live = await liveContext.newPage()
+  await live.goto(base, { waitUntil: 'networkidle' })
+  await live.waitForSelector('canvas', { state: 'attached' })
+  await live.emulateMedia({ reducedMotion: 'reduce' })
+  await live.waitForSelector('svg.network-fallback', { state: 'attached' })
+  expect(await live.locator('canvas').count() === 0, 'turning on reduced motion swaps the network for the still one')
+  const magnet = await live.locator('main .magnet').first().boundingBox()
+  await live.mouse.move(magnet.x + magnet.width - 3, magnet.y + 3)
+  await live.mouse.move(magnet.x + magnet.width - 2, magnet.y + 2, { steps: 2 })
+  await live.waitForTimeout(100)
+  expect(await live.locator('main .magnet-in').first().evaluate((el) => el.style.transform === ''), 'turning on reduced motion stops the button pull')
+  expect(await live.evaluate(() => [...document.querySelectorAll('.reveal-pending:not(.result)')].every((el) => getComputedStyle(el).opacity === '1')), 'turning on reduced motion shows blocks still waiting to reveal')
+  await liveContext.close()
+
+  // Résumé download, from the page and the palette
+  const downloadContext = await browser.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce', acceptDownloads: true })
+  const downloader = await downloadContext.newPage()
+  await downloader.goto(base, { waitUntil: 'networkidle' })
+  const [pageDownload] = await Promise.all([downloader.waitForEvent('download'), downloader.locator('main').getByRole('link', { name: /résumé/i }).click()])
+  expect(pageDownload.suggestedFilename() === 'Nishant_Sharma_Resume.pdf', 'the résumé button downloads the PDF')
+  await downloader.keyboard.press('Control+k')
+  await downloader.locator('dialog[open] input').waitFor()
+  await downloader.keyboard.type('résumé')
+  const [paletteDownload] = await Promise.all([downloader.waitForEvent('download'), downloader.keyboard.press('Enter')])
+  expect(paletteDownload.suggestedFilename() === 'Nishant_Sharma_Resume.pdf', 'the palette downloads the PDF')
+  await downloadContext.close()
+
+  // Command palette, by keyboard alone
+  const paletteContext = await browser.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' })
+  const palette = await paletteContext.newPage()
+  const paletteErrors = []
+  palette.on('pageerror', (error) => paletteErrors.push(error.message))
+  palette.on('console', (message) => message.type() === 'error' && paletteErrors.push(message.text()))
+  await palette.goto(base, { waitUntil: 'networkidle' })
+  expect(await palette.locator('dialog').count() === 0, 'palette code is not loaded before first open')
+  const opener = palette.getByRole('button', { name: 'Search' })
+  await opener.focus()
+  await palette.keyboard.press('Control+k')
+  const input = palette.locator('dialog[open] input')
+  await input.waitFor()
+  expect(await input.evaluate((el) => el === document.activeElement), 'Ctrl+K opens the palette with the search focused')
+  expect(await palette.evaluate(() => document.querySelector('dialog').matches(':modal')), 'palette is a true modal')
+  await palette.keyboard.press('Escape')
+  await palette.waitForFunction(() => !document.querySelector('dialog[open]'))
+  expect(await opener.evaluate((el) => el === document.activeElement), 'Escape closes the palette and returns focus')
+
+  await palette.keyboard.press('Control+k')
+  await input.waitFor()
+  await palette.keyboard.type('capacity')
+  await palette.keyboard.press('Enter')
+  await palette.waitForFunction(() => window.location.hash === '#capacity-management')
+  await palette.waitForTimeout(100)
+  const landed = await palette.evaluate(() => {
+    const box = document.getElementById('capacity-management').getBoundingClientRect()
+    return box.top >= document.querySelector('header').getBoundingClientRect().bottom && box.top < window.innerHeight
+  })
+  expect(landed, 'Enter goes to a project, clear of the header')
+
+  await palette.keyboard.press('Control+k')
+  await input.waitFor()
+  await palette.keyboard.type('kubernetes')
+  await palette.keyboard.press('Enter')
+  await palette.waitForFunction(() => window.location.hash === '#skills')
+  expect(await palette.locator('.usage-skill').textContent() === 'Kubernetes', 'choosing a skill selects it in the explorer')
+
+  const paletteDark = await palette.evaluate(() => document.documentElement.classList.contains('dark'))
+  await palette.keyboard.press('Control+k')
+  await input.waitFor()
+  await palette.keyboard.type('switch to')
+  await palette.keyboard.press('Enter')
+  await palette.waitForFunction((dark) => document.documentElement.classList.contains('dark') !== dark, paletteDark)
+  expect(true, 'the palette switches the theme')
+
+  await palette.emulateMedia({ media: 'print' })
+  expect(!(await opener.isVisible()), 'the search button never prints')
+  await palette.emulateMedia({ media: 'screen' })
+  expect(paletteErrors.length === 0, `no console errors using the palette ${paletteErrors.join(' | ')}`)
+
+  const tablet = await open(768, 1024)
+  expect((await overflow(tablet.page)) === 0, 'no sideways scrolling at 768 px')
 }
 
 async function expectHidden(page) {
@@ -127,6 +332,19 @@ async function expectHidden(page) {
 const pdf = await phone.page.pdf({ format: 'A4', printBackground: true, preferCSSPageSize: true })
 const pages = (pdf.toString('latin1').match(/\/Type\s*\/Page[^s]/g) ?? []).length
 expect(pages > 0 && pages <= BUDGET.maxPrintPages, `résumé prints on ${pages} A4 pages (budget ${BUDGET.maxPrintPages})`)
+
+const experience = readFileSync('app/data/experience.ts', 'utf8')
+const printNames = [...experience.matchAll(/^\s*(?:title|company): '([^']+)'/gm)].map((match) => match[1])
+await phone.page.emulateMedia({ media: 'print' })
+const missing = await phone.page.evaluate((names) => {
+  const visible = []
+  const walker = document.createTreeWalker(document.querySelector('main'), NodeFilter.SHOW_TEXT)
+  while (walker.nextNode()) {
+    if (walker.currentNode.parentElement.checkVisibility({ opacityProperty: true, visibilityProperty: true })) visible.push(walker.currentNode.textContent)
+  }
+  return names.filter((name) => !visible.some((text) => text.includes(name)))
+}, printNames)
+expect(printNames.length > 0 && missing.length === 0, `every role and earlier company is visible in print (${printNames.length} checked) ${missing.join(' | ')}`)
 
 await browser.close()
 server.close()

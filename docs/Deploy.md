@@ -8,8 +8,12 @@ The Vercel project `nishant` is connected to the GitHub repository and builds th
 
 | Event | Result |
 |-------|--------|
-| Push to `main` | Updates the live site at `iamnishant14.vercel.app` |
+| Push to `main` | Builds a production deployment, which should update `iamnishant14.vercel.app` |
 | Push to any other branch | Deploys a preview, which requires signing in to Vercel to view |
+
+### Known problem: the live address is behind
+
+As of 2026-11-03, `iamnishant14.vercel.app` still serves the deployment from `045ec05`, while newer `main` builds are ready but didn't receive the address. The cause isn't confirmed. Check that production domains are assigned automatically under **Settings → Environments → Production**, and look for a past rollback under **Deployments**. Promoting a deployment to production also moves the address, so that publishes whatever it contains.
 
 ### Project settings
 

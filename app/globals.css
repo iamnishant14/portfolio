@@ -3,43 +3,61 @@
 @tailwind utilities;
 
 :root {
-  --canvas: 250 248 244;
-  --surface: 241 237 229;
-  --raised: 233 228 218;
-  --line: 221 214 201;
-  --rule: 140 133 120;
-  --ink: 28 26 23;
-  --muted: 95 90 82;
-  --accent: 143 47 30;
+  --canvas: 244 247 248;
+  --surface: 255 255 255;
+  --raised: 232 238 240;
+  --line: 211 220 224;
+  --dim: 169 182 189;
+  --rule: 116 131 141;
+  --ink: 14 26 34;
+  --muted: 79 97 109;
+  --accent: 10 111 100;
   --on-accent: 255 255 255;
+  --alert: 138 87 0;
+  --dot: 79 97 109 / 0.13;
+  --glow: 10 111 100 / 0.09;
   --dur-fast: 180ms;
   --dur-base: 320ms;
-  --dur-fade: 700ms;
-  --dur-reveal: 1000ms;
-  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fade: 300ms;
+  --dur-reveal: 400ms;
+  --dur-hero: 500ms;
+  --dur-explain: 1000ms;
+  --settle: cubic-bezier(0.22, 1, 0.36, 1);
   color-scheme: light;
 }
 
 html.dark {
-  --canvas: 20 19 15;
-  --surface: 31 29 24;
-  --raised: 42 39 32;
-  --line: 55 52 44;
-  --rule: 111 106 95;
-  --ink: 237 233 225;
-  --muted: 168 162 150;
-  --accent: 232 160 127;
-  --on-accent: 20 19 15;
+  --canvas: 10 15 20;
+  --surface: 17 24 32;
+  --raised: 24 34 44;
+  --line: 36 49 60;
+  --dim: 74 90 103;
+  --rule: 98 113 125;
+  --ink: 232 238 242;
+  --muted: 147 164 177;
+  --accent: 45 212 191;
+  --on-accent: 6 33 30;
+  --alert: 245 184 75;
+  --dot: 147 164 177 / 0.11;
+  --glow: 45 212 191 / 0.13;
   color-scheme: dark;
 }
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 5.5rem;
+  scroll-padding-top: 6.5rem;
+}
+
+@media (min-width: 1024px) {
+  html {
+    scroll-padding-top: 5.5rem;
+  }
 }
 
 body {
   @apply bg-canvas text-ink font-sans antialiased;
+  background-image: radial-gradient(rgb(var(--dot)) 1px, transparent 1px);
+  background-size: 26px 26px;
 }
 
 :focus-visible {
@@ -56,10 +74,54 @@ body {
   .btn {
     @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-md px-4 text-sm font-semibold;
     transition: color var(--dur-fast) ease-out, background-color var(--dur-fast) ease-out,
-      border-color var(--dur-fast) ease-out, transform var(--dur-fast) var(--ease-out);
+      border-color var(--dur-fast) ease-out, transform 120ms ease-out;
   }
   .btn:active {
     transform: scale(0.97);
+  }
+  .magnet-in {
+    @apply inline-flex items-center gap-2;
+    transition: transform 120ms ease-out;
+  }
+  .palette-button {
+    @apply hidden h-11 items-center gap-2 rounded-md px-3 text-sm font-medium text-muted transition-colors hover:bg-raised hover:text-ink md:flex;
+  }
+  .palette {
+    @apply w-full rounded-2xl border border-line bg-surface p-0 text-ink;
+    max-width: min(36rem, calc(100vw - 2rem));
+    margin: 12vh auto auto;
+  }
+  .palette::backdrop {
+    background: rgb(var(--canvas) / 0.7);
+  }
+  .palette-input {
+    @apply w-full border-b border-line bg-transparent px-4 py-3.5 text-base text-ink placeholder:text-muted;
+  }
+  /* The usual outline is cut off by the dialog's edge, so the underline shows focus */
+  input.palette-input:focus-visible {
+    outline: none;
+    border-bottom-color: rgb(var(--accent));
+  }
+  .palette-list {
+    @apply overflow-y-auto p-2;
+    max-height: min(24rem, 55vh);
+    overscroll-behavior: contain;
+  }
+  .palette-option {
+    @apply flex min-h-11 cursor-pointer items-center justify-between gap-4 rounded-lg px-3 py-2 text-sm;
+  }
+  .palette-option[aria-selected='true'] {
+    @apply bg-raised;
+    box-shadow: inset 2px 0 0 rgb(var(--accent));
+  }
+  .palette-option small {
+    @apply whitespace-nowrap font-mono text-xs text-muted;
+  }
+  .palette-empty {
+    @apply px-5 pb-2 text-sm text-muted;
+  }
+  .palette-status {
+    @apply border-t border-line px-4 py-2 font-mono text-xs text-muted;
   }
   .btn-primary {
     @apply btn bg-accent text-on-accent hover:bg-accent/85;
@@ -68,31 +130,45 @@ body {
     @apply btn border border-rule text-ink hover:border-accent hover:text-accent;
   }
   .icon-btn {
-    @apply flex h-11 w-11 items-center justify-center rounded-md text-muted transition-colors hover:bg-raised hover:text-ink;
+    @apply flex h-11 w-11 items-center justify-center rounded-md text-muted transition-colors hover:bg-raised hover:text-ink max-[359px]:w-9;
   }
   .label-mono {
     @apply font-mono text-xs uppercase tracking-[0.14em] text-muted;
   }
   .nav-link {
-    @apply relative flex h-11 items-center px-2 text-sm font-medium text-muted transition-colors hover:text-ink md:px-3;
+    @apply relative flex h-11 items-center px-2 text-sm font-medium text-muted transition-colors hover:text-ink max-[359px]:px-1 md:px-3;
   }
   .nav-link[aria-current='true'] {
     @apply text-ink;
   }
-  .nav-link::after {
+  .nav-pill {
+    @apply absolute left-0 top-1 hidden rounded-md bg-raised opacity-0 md:block;
+    height: 2.25rem;
+    transition: transform 200ms var(--settle), width 200ms var(--settle), opacity 200ms ease-out;
+  }
+  .panel {
+    @apply relative rounded-2xl border border-line bg-surface;
+    box-shadow: inset 0 1px 0 rgb(var(--ink) / 0.06);
+    isolation: isolate;
+    transition: border-color 150ms ease-out;
+  }
+  .panel::before {
     content: '';
     position: absolute;
-    left: 0.5rem;
-    right: 0.5rem;
-    bottom: 0.5rem;
-    height: 1px;
-    background: rgb(var(--accent));
-    transform: scaleX(0);
-    transform-origin: left;
-    transition: transform var(--dur-base) var(--ease-out);
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    opacity: 0;
+    transition: opacity 150ms ease-out;
+    background: radial-gradient(340px circle at var(--mx, 50%) var(--my, 50%), rgb(var(--glow)), transparent 70%);
   }
-  .nav-link[aria-current='true']::after {
-    transform: scaleX(1);
+  @media (hover: hover) {
+    .panel:hover {
+      border-color: rgb(var(--accent) / 0.45);
+    }
+    .panel:hover::before {
+      opacity: 1;
+    }
   }
   .mobile-menu {
     @apply absolute inset-x-0 top-full border-b border-line bg-canvas px-5 py-2;
@@ -106,28 +182,325 @@ body {
     visibility: visible;
     opacity: 1;
     transform: none;
-    transition: opacity var(--dur-base) var(--ease-out), transform var(--dur-base) var(--ease-out);
+    transition: opacity var(--dur-base) var(--settle), transform var(--dur-base) var(--settle);
   }
   .hero-title {
-    font-size: clamp(2rem, 1.35rem + 3.2vw, 4.25rem);
-    line-height: 1.08;
+    font-size: clamp(2.05rem, 1.3rem + 4.6vw, 5rem);
+    font-weight: 500;
+    letter-spacing: -0.045em;
+    line-height: 1.03;
+  }
+  .network {
+    @apply pointer-events-none absolute inset-0 h-full w-full;
+    -webkit-mask-image: linear-gradient(90deg, rgb(0 0 0 / 0.16), rgb(0 0 0 / 0.3) 45%, #000 72%);
+    mask-image: linear-gradient(90deg, rgb(0 0 0 / 0.16), rgb(0 0 0 / 0.3) 45%, #000 72%);
+  }
+  @media (max-width: 767px) {
+    .network {
+      opacity: 0.6;
+      -webkit-mask-image: linear-gradient(180deg, #000, rgb(0 0 0 / 0.35));
+      mask-image: linear-gradient(180deg, #000, rgb(0 0 0 / 0.35));
+    }
+    .legend {
+      @apply mt-3 flex-nowrap;
+    }
+    .legend span:not(.on) {
+      display: none;
+    }
+  }
+  canvas.network {
+    animation: fade-in var(--dur-hero) ease-out both;
+  }
+  .legend {
+    @apply mt-6 flex flex-wrap items-center gap-x-3.5 gap-y-1 font-mono text-xs text-muted;
+  }
+  .legend span {
+    transition: color 400ms ease-out;
+  }
+  .legend span::before {
+    content: '';
+    @apply mr-2 inline-block h-1.5 w-1.5 rounded-full align-[1px];
+    background: currentColor;
+  }
+  .legend span.on {
+    @apply text-accent;
+  }
+  .legend span.on.warn {
+    @apply text-alert;
+  }
+  #w-problems {
+    transition: color 700ms ease-out, text-shadow 900ms ease-out;
+  }
+  #w-problems.is-alert {
+    @apply text-alert;
+    text-shadow: 0 0 34px rgb(var(--alert) / 0.45);
+  }
+  #w-problems.is-heal {
+    @apply text-accent;
+    text-shadow: 0 0 34px rgb(var(--accent) / 0.45);
+  }
+  /* Where am I: the label sticks under the header on small screens, and the whole heading on wide ones */
+  .section-heading {
+    display: contents;
+  }
+  .section-label {
+    @apply sticky z-10 -mx-5 bg-canvas px-5 py-2 md:-mx-8 md:px-8;
+    top: 65px;
+    margin-top: 0;
+  }
+  .section-title {
+    @apply pt-2 md:pt-6;
+  }
+  @media (min-width: 1024px) {
+    .section-heading {
+      display: block;
+    }
+    .section-label {
+      @apply static mx-0 bg-transparent px-0 py-0;
+    }
+    .section-inner {
+      @apply pt-20;
+    }
+    .section-title {
+      @apply pt-0;
+    }
+    .section-rail {
+      @apply grid gap-x-12;
+      grid-template-columns: 15rem minmax(0, 1fr);
+    }
+    .section-rail .section-heading {
+      @apply sticky self-start;
+      top: 6rem;
+    }
+    .section-rail .section-title {
+      @apply text-3xl;
+    }
+    .section-rail .section-body {
+      @apply mt-0;
+    }
+  }
+  .career {
+    @apply relative grid gap-3 pl-6 md:gap-4 md:pl-9;
+  }
+  .career::before,
+  .career::after {
+    content: '';
+    @apply absolute bottom-2 left-1 top-2 w-0.5 rounded-sm md:left-2.5;
+  }
+  .career::before {
+    @apply bg-line;
+  }
+  .career::after {
+    background: linear-gradient(rgb(var(--accent)), rgb(var(--accent) / 0.5));
+    transform-origin: top;
+  }
+  .role.panel {
+    @apply p-4 md:p-6;
+  }
+  .node {
+    @apply absolute h-3.5 w-3.5 rounded-full border-2 border-dim bg-canvas;
+    left: -1.53rem;
+    top: 1.45rem;
+    transition: border-color 200ms ease-out, background-color 200ms ease-out, box-shadow 200ms ease-out;
+  }
+  @media (min-width: 768px) {
+    .node {
+      left: -2.07rem;
+      top: 1.85rem;
+    }
+  }
+  .role.lit .node {
+    @apply border-accent bg-accent;
+    box-shadow: 0 0 0 5px rgb(var(--glow)), 0 0 18px rgb(var(--accent));
+  }
+  .tags {
+    @apply mt-3 flex flex-wrap gap-1.5;
+  }
+  .tag {
+    @apply rounded-md border border-line px-2 py-0.5 font-mono text-xs text-muted;
+    transition: color 150ms ease-out, border-color 150ms ease-out, background-color 150ms ease-out;
+  }
+  .tag.match {
+    @apply border-accent text-accent;
+    background: rgb(var(--glow));
+  }
+  .panel.match {
+    @apply border-accent;
+    box-shadow: 0 0 0 1px rgb(var(--accent));
+  }
+  .earlier.match {
+    @apply border-l-2 border-l-accent pl-3;
+  }
+  .project.panel {
+    @apply min-w-0 p-4 md:p-6;
+  }
+  /* On phones, hide project and role tags unless they match the selected skill to keep the page compact */
+  @media screen and (max-width: 767px) {
+    .project .tag:not(.match),
+    .role .tag:not(.match) {
+      display: none;
+    }
+    .project .tags:not(:has(.match)),
+    .role .tags:not(:has(.match)) {
+      display: none;
+    }
+  }
+  .flow {
+    @apply mt-3 flex flex-wrap items-center gap-y-2 font-mono text-xs;
+  }
+  .flow-part {
+    @apply inline-flex items-center;
+  }
+  .step {
+    @apply inline-flex items-center gap-1.5 rounded-lg border border-line bg-raised px-2 py-1 md:py-1.5;
+  }
+  .step-number {
+    @apply text-muted;
+  }
+  .wire {
+    @apply h-0.5 w-5 bg-rule;
+  }
+  .explorer {
+    @apply grid items-start gap-3.5 md:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)];
+  }
+  .groups {
+    @apply px-4 py-1 md:px-5;
+  }
+  .group {
+    @apply grid gap-1 border-t border-line py-2 md:gap-1.5 md:py-3;
+  }
+  .group:first-child {
+    @apply border-t-0;
+  }
+  .group-title {
+    @apply font-normal;
+  }
+  .chips {
+    @apply flex flex-wrap gap-1 md:gap-1.5;
+  }
+  .chip {
+    @apply min-h-7 rounded-lg border border-line px-2 text-sm text-ink hover:border-accent md:min-h-9 md:px-2.5;
+    transition: background-color 150ms ease-out, border-color 150ms ease-out, color 150ms ease-out, transform 120ms ease-out;
+  }
+  .chip:active {
+    transform: scale(0.97);
+  }
+  .chip[aria-pressed='true'] {
+    @apply border-accent bg-accent font-medium text-on-accent;
+  }
+  .chip-unlinked {
+    @apply text-muted;
+  }
+  .usage {
+    @apply order-first p-4 md:sticky md:top-24 md:order-none md:p-5;
+  }
+  .usage-skill {
+    @apply mt-1 text-2xl font-medium tracking-tight;
+  }
+  .usage-status {
+    @apply mt-2 text-sm text-muted;
+  }
+  .usage-list a {
+    @apply mt-1 flex min-h-9 items-center justify-between gap-3 border-t border-line py-1 hover:text-accent md:mt-2 md:min-h-11 md:py-2;
+  }
+  .usage-list small {
+    @apply whitespace-nowrap font-mono text-xs text-muted;
+  }
+  .results {
+    @apply grid grid-cols-2 gap-3.5 md:grid-cols-3;
+  }
+  .result {
+    @apply min-w-0 p-4 md:px-5 md:pb-5 md:pt-4;
+  }
+  .result-span {
+    @apply col-span-2 md:col-span-1;
+  }
+  .result-wide {
+    @apply md:col-span-2;
+  }
+  .figure {
+    @apply mt-1 font-medium tabular-nums;
+    font-size: clamp(1.8rem, 1.3rem + 1.7vw, 2.75rem);
+    letter-spacing: -0.04em;
+    line-height: 1.1;
+  }
+  .note {
+    @apply mb-2 mt-1 text-sm text-muted md:mb-3.5;
+  }
+  .meter {
+    @apply grid items-center gap-x-2.5 gap-y-1 font-mono text-[0.68rem] text-muted;
+    grid-template-columns: 2.7rem 1fr;
+  }
+  .track {
+    @apply h-1.5 overflow-hidden rounded-sm bg-raised;
+  }
+  .fill {
+    @apply h-full rounded-sm bg-dim;
+    width: var(--to);
+    transition: width var(--dur-explain) var(--settle);
+  }
+  .fill-after {
+    @apply bg-accent;
+    box-shadow: 0 0 12px rgb(var(--accent));
   }
 }
 
 /* Opacity finishes before the movement does, so blocks ease to rest rather than stop. */
 .reveal {
   transition: opacity var(--dur-fade) ease-out var(--reveal-delay, 0ms),
-    transform var(--dur-reveal) var(--ease-out) var(--reveal-delay, 0ms);
+    transform var(--dur-reveal) var(--settle) var(--reveal-delay, 0ms);
 }
 
 .reveal-pending {
   opacity: 0;
-  transform: translateY(20px);
+  transform: translateY(16px);
   transition: none;
 }
 
 .settle {
-  animation: settle var(--dur-reveal) var(--ease-out) var(--settle-delay, 0ms) both;
+  animation: settle var(--dur-hero) var(--settle) var(--settle-delay, 0ms) both;
+}
+
+/* Keeps the panel's hover alongside the reveal's own transition */
+.panel.reveal:not(.reveal-pending) {
+  transition: opacity var(--dur-fade) ease-out var(--reveal-delay, 0ms),
+    transform var(--dur-reveal) var(--settle) var(--reveal-delay, 0ms), border-color 150ms ease-out, box-shadow 150ms ease-out;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .career::after {
+      animation: draw linear both;
+      animation-timeline: view();
+      animation-range: entry 30% cover 72%;
+    }
+  }
+}
+
+@keyframes draw {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+/* Results stay readable. Only their bars move. */
+.result.reveal-pending {
+  opacity: 1;
+  transform: none;
+}
+
+.reveal-pending .fill {
+  transition: none;
+}
+
+.reveal-pending .fill-after {
+  width: var(--from);
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
 }
 
 @keyframes settle {
@@ -137,7 +510,18 @@ body {
   }
 }
 
-/* Theme crossfade */
+/* Marks where a nav link landed */
+section:target h2 {
+  animation: arrive 700ms ease-out;
+}
+
+@keyframes arrive {
+  from {
+    color: rgb(var(--accent));
+  }
+}
+
+/* Theme wipe. The script animates the new view's clip-path from the toggle. */
 .theme-switching,
 .theme-switching * {
   transition: none !important;
@@ -145,8 +529,12 @@ body {
 
 ::view-transition-old(root),
 ::view-transition-new(root) {
-  animation-duration: 450ms;
-  animation-timing-function: ease-in-out;
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-new(root) {
+  z-index: 2;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -156,12 +544,30 @@ body {
   .settle {
     animation: none;
   }
+  .btn:active,
+  .chip:active {
+    transform: none;
+  }
+  /* Blocks already waiting when the setting is turned on stop waiting */
+  .reveal-pending {
+    opacity: 1;
+    transform: none;
+  }
   *,
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
+    animation-delay: 0ms !important;
     transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+  }
+  .legend {
+    display: none;
+  }
+  /* Color only, so it still shows where a link landed */
+  section:target h2 {
+    animation-duration: 700ms !important;
   }
 }
 
@@ -175,15 +581,20 @@ body {
   html.dark {
     --canvas: 255 255 255;
     --surface: 255 255 255;
-    --raised: 233 228 218;
-    --line: 221 214 201;
-    --rule: 140 133 120;
-    --ink: 28 26 23;
-    --muted: 95 90 82;
-    --accent: 143 47 30;
+    --raised: 232 238 240;
+    --line: 211 220 224;
+    --dim: 169 182 189;
+    --rule: 116 131 141;
+    --ink: 14 26 34;
+    --muted: 79 97 109;
+    --accent: 10 111 100;
     --on-accent: 255 255 255;
+    --alert: 138 87 0;
     color-scheme: light;
     font-size: 12px;
+  }
+  body {
+    background-image: none;
   }
   .no-print {
     display: none !important;
@@ -197,6 +608,75 @@ body {
   }
   section {
     border-color: transparent !important;
+  }
+  .panel,
+  .panel.match {
+    border: 0;
+    background: none;
+    box-shadow: none;
+    padding: 0 !important;
+  }
+  .panel::before,
+  .career::before,
+  .career::after {
+    display: none;
+  }
+  .career {
+    display: block;
+    padding-left: 0;
+    margin-top: 0.5rem !important;
+  }
+  .section-rail,
+  .section-heading {
+    display: block !important;
+  }
+  .section-heading,
+  .section-label {
+    position: static !important;
+    margin-inline: 0;
+    padding: 0;
+    background: none;
+  }
+  .section-title {
+    padding-top: 0 !important;
+  }
+  .groups {
+    padding: 0;
+  }
+  .explorer {
+    display: block;
+  }
+  .group {
+    display: block;
+    border: 0;
+    padding: 0.15rem 0;
+  }
+  .group-title {
+    display: inline;
+    margin-right: 0.5rem;
+  }
+  .chips {
+    display: inline;
+  }
+  .chip,
+  .chip[aria-pressed='true'] {
+    display: inline;
+    min-height: 0;
+    border: 0;
+    background: none;
+    padding: 0 0.5rem 0 0;
+    font-weight: 400;
+    color: rgb(var(--ink));
+  }
+  .tags {
+    margin-top: 0.35rem;
+    gap: 0.5rem;
+  }
+  .tag {
+    border: 0;
+    background: none;
+    padding: 0;
+    color: rgb(var(--muted));
   }
   .section-inner {
     padding-top: 0.5rem !important;
@@ -229,7 +709,8 @@ body {
   .fact {
     break-inside: avoid;
   }
-  #contact .section-title {
+  #contact .section-title,
+  #skills .section-title {
     display: none;
   }
   #contact a[href^='http']::after {
