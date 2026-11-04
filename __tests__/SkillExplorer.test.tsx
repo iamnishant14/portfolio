@@ -46,7 +46,7 @@ describe('skill explorer', () => {
   it('links each use to its role or project', () => {
     render(<Home />)
     fireEvent.click(screen.getByRole('button', { name: 'Redux' }))
-    expect(screen.getByRole('link', { name: /Full-Stack Engineering Leader/ })).toHaveAttribute('href', '#lead')
+    expect(screen.getByRole('link', { name: /Technical Team Lead/ })).toHaveAttribute('href', '#lead')
   })
 })
 

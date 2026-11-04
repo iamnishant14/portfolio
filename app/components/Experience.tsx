@@ -5,7 +5,7 @@ import Section from './Section'
 
 export default function Experience() {
   return (
-    <Section id="experience" label="Experience" title="8+ years at one company, growing from intern to Full-Stack Engineering Leader." rail>
+    <Section id="experience" label="Experience" title="8+ years at one company, growing from intern to Technical Team Lead." rail>
       <Reveal>
         <p className="font-display text-xl font-medium">{company.name}</p>
         <p className="mt-1 text-sm text-muted">
