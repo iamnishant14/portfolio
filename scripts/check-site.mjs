@@ -365,6 +365,8 @@ await missingPage.getByRole('combobox').fill('Experience')
 await missingPage.keyboard.press('Enter')
 await missingPage.waitForURL('**/#experience')
 expect(await missingPage.locator('#experience').count() === 1, 'search on the 404 page opens the section on the home page')
+await missingPage.waitForFunction(() => document.querySelectorAll('[data-ticks] .scale-x-100').length === 1, null, { timeout: 3000 }).catch(() => {})
+expect(await missingPage.locator('[data-ticks] .scale-x-100').count() === 1, 'the header follows sections after leaving the 404 page')
 await missingContext.close()
 
 await browser.close()

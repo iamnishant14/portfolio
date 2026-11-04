@@ -68,21 +68,32 @@ describe('useTheme', () => {
     expect(document.documentElement).not.toHaveClass('dark')
   })
 
-  it('still works, and toggles both ways, when the browser blocks storage', () => {
-    const blocked = () => {
+  describe('when storage fails', () => {
+    const fail = () => {
       throw new DOMException('denied', 'SecurityError')
     }
-    const read = jest.spyOn(Storage.prototype, 'getItem').mockImplementation(blocked)
-    const write = jest.spyOn(Storage.prototype, 'setItem').mockImplementation(blocked)
-    renderToggle()
-    const button = screen.getByRole('button')
-    // The unsaved choice outlives a single render, so this starts from whatever the last test left
-    const start = button.textContent
-    fireEvent.click(button)
-    expect(button).not.toHaveTextContent(start as string)
-    fireEvent.click(button)
-    expect(button).toHaveTextContent(start as string)
-    read.mockRestore()
-    write.mockRestore()
+    const togglesBothWays = () => {
+      renderToggle()
+      const button = screen.getByRole('button')
+      // The unsaved choice outlives a single render, so this starts from whatever the last test left
+      const start = button.textContent as string
+      fireEvent.click(button)
+      expect(button).not.toHaveTextContent(start)
+      fireEvent.click(button)
+      expect(button).toHaveTextContent(start)
+    }
+
+    afterEach(() => jest.restoreAllMocks())
+
+    it('toggles both ways when only saving fails, as with full storage', () => {
+      jest.spyOn(Storage.prototype, 'setItem').mockImplementation(fail)
+      togglesBothWays()
+    })
+
+    it('toggles both ways when reading fails too, as with blocked storage', () => {
+      jest.spyOn(Storage.prototype, 'getItem').mockImplementation(fail)
+      jest.spyOn(Storage.prototype, 'setItem').mockImplementation(fail)
+      togglesBothWays()
+    })
   })
 })

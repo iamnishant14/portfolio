@@ -22,15 +22,16 @@ function subscribe(listener: () => void) {
   }
 }
 
-// Storage throws when the browser blocks it, so the choice then lasts only until reload
-let unsavedTheme: Theme = 'dark'
+// Set when saving fails, because storage is blocked or full. The choice then lasts only until reload.
+let unsavedTheme: Theme | null = null
 
 // Dark is part of the identity, so only a saved choice changes it
 function getSnapshot(): Theme {
+  if (unsavedTheme) return unsavedTheme
   try {
     return localStorage.getItem('theme') === 'light' ? 'light' : 'dark'
   } catch {
-    return unsavedTheme
+    return 'dark'
   }
 }
 
@@ -49,10 +50,12 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
     const next: Theme = theme === 'light' ? 'dark' : 'light'
     const root = document.documentElement
     const apply = () => {
-      unsavedTheme = next
       try {
         localStorage.setItem('theme', next)
-      } catch {}
+        unsavedTheme = null
+      } catch {
+        unsavedTheme = next
+      }
       root.classList.toggle('dark', next === 'dark')
       listeners.forEach((listener) => listener())
     }
