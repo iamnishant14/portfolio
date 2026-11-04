@@ -15,7 +15,7 @@ const BUDGET = {
   firstScreen: true,
   // The result panels run past the first screen, to leave room for the longer summary
   maxSecondResultPhone: 960,
-  maxLastResultDesktop: 1350,
+  maxLastResultDesktop: 1320,
 }
 
 const OUT = 'out'
