@@ -19,7 +19,14 @@ export default function Experience() {
             <span className="node no-print" aria-hidden="true" />
             <article>
               <div className="flex flex-col gap-1 md:flex-row md:items-baseline md:justify-between md:gap-6">
-                <h3 className="font-display text-2xl font-medium tracking-tight">{role.title}</h3>
+                <div className="flex items-center gap-2.5">
+                  <h3 className="font-display text-2xl font-medium tracking-tight">{role.title}</h3>
+                  {role.id === 'lead' && (
+                    <span className="inline-flex items-center rounded border border-line bg-raised px-2 py-0.5 text-xs font-semibold text-accent">
+                      Current
+                    </span>
+                  )}
+                </div>
                 <p className="whitespace-nowrap font-mono text-sm text-muted">{role.period}</p>
               </div>
               {role.summary && <p className="mt-2 text-muted">{role.summary}</p>}
