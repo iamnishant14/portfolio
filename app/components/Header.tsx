@@ -82,7 +82,7 @@ export default function Header() {
         <Link href="/" className="flex h-11 items-center gap-2.5 font-display text-xl font-bold tracking-tight max-[359px]:text-lg">
           <span>{config.name}</span>
           <span className="hidden sm:inline-flex items-center rounded px-2 py-0.5 text-xs font-semibold text-muted bg-raised border border-line">
-            Lead
+            Lead Software Engineer
           </span>
         </Link>
 
