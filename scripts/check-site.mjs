@@ -3,11 +3,12 @@
 import { createServer } from 'node:http'
 import { readFileSync, readdirSync, existsSync, statSync } from 'node:fs'
 import { extname, join } from 'node:path'
+import { createHash } from 'node:crypto'
 import { brotliCompressSync } from 'node:zlib'
+import { getDocument } from 'pdfjs-dist/legacy/build/pdf.mjs'
 import { chromium } from 'playwright'
 
 const BUDGET = {
-  // Raised after the Step 3 height rules, so every role keeps its skill tags on phones
   maxPhoneHeight: 9100,
   maxPrintPages: 3,
   maxJsBrotliKb: 175,
@@ -51,6 +52,43 @@ expect(jsKb <= BUDGET.maxJsBrotliKb, `first-load JS is ${jsKb} KB Brotli (budget
 expect(!/\d{10}/.test(html.replace(/<script[\s\S]*?<\/script>/g, '').replace(/<[^>]*>/g, ' ')), 'no 10-digit number in the page text')
 expect(!existsSync(join(OUT, 'NishantResume.pdf')), 'private résumé is not published')
 
+// Published PDFs are read as text, because a file in public/ goes live without passing any other check.
+// The internal project name stays out of the repo, so only its hash is here.
+const INTERNAL_NAME_SHA256 = 'cbcfb2e123bc1d2abb199891bbe72b0c8c677ee885794647368aa30304eb355e'
+const hasInternalName = (text) => {
+  const words = text.toLowerCase().match(/[a-z]+/g) ?? []
+  return words.some((word, index) => createHash('sha256').update(`${word} ${words[index + 1]}`).digest('hex') === INTERNAL_NAME_SHA256)
+}
+const hasPhoneNumber = (text) => /(?:\d[\s().+-]*){10}/.test(text)
+const readPdf = async (file) => {
+  const task = getDocument({ data: new Uint8Array(readFileSync(file)), verbosity: 0 })
+  const pdf = await task.promise
+  const { info } = await pdf.getMetadata()
+  const parts = [info?.Title, info?.Subject, info?.Keywords, info?.Author].filter(Boolean)
+  for (let number = 1; number <= pdf.numPages; number++) {
+    const page = await pdf.getPage(number)
+    const { items } = await page.getTextContent()
+    parts.push(items.map((item) => item.str).join(' '))
+  }
+  const pages = pdf.numPages
+  await task.destroy()
+  return { pages, text: parts.join('\n') }
+}
+const publishedPdfs = readdirSync(OUT, { recursive: true }).map(String).filter((file) => file.toLowerCase().endsWith('.pdf'))
+expect(publishedPdfs.length === 1 && publishedPdfs[0] === 'resume.pdf', `the only published PDF is resume.pdf (${publishedPdfs.join(', ')})`)
+for (const file of publishedPdfs) {
+  const { pages, text } = await readPdf(join(OUT, file))
+  expect(text.length > 1000, `${file} has readable text (${text.length} characters)`)
+  expect(!hasPhoneNumber(text), `${file} has no phone number`)
+  expect(!hasInternalName(text), `${file} has no internal project name`)
+  expect(pages <= BUDGET.maxPrintPages, `${file} is ${pages} pages (budget ${BUDGET.maxPrintPages})`)
+  // Reads the same source as the print check below, so a résumé left out of date fails here
+  const names = [...readFileSync('app/data/experience.ts', 'utf8').matchAll(/^\s*(?:title|company): '([^']+)'/gm)].map((match) => match[1])
+  const flat = text.replace(/\s+/g, ' ')
+  const absent = names.filter((name) => !flat.includes(name))
+  expect(names.length > 0 && absent.length === 0, `${file} matches the site's roles (run make:resume after content changes) ${absent.join(' | ')}`)
+}
+
 const chunkDir = join(OUT, '_next/static/chunks')
 const networkChunks = readdirSync(chunkDir, { recursive: true })
   .filter((file) => String(file).endsWith('.js'))
@@ -88,7 +126,7 @@ if (BUDGET.firstScreen) {
   const main = phone.page.locator('main')
   const checks = {
     'employer': main.getByText('JPMorgan Chase & Co.').first(),
-    'résumé action': main.getByRole('button', { name: /résumé/i }).first(),
+    'résumé action': main.getByRole('link', { name: /résumé/i }).first(),
     'email action': main.getByRole('link', { name: /^email/i }).first(),
   }
   for (const [name, locator] of Object.entries(checks)) {
@@ -98,7 +136,7 @@ if (BUDGET.firstScreen) {
   const secondResult = await bottom(phone.page.locator('#results li').nth(1))
   expect(secondResult <= BUDGET.maxSecondResultPhone, `second result ends at y=${Math.round(secondResult)} at 375 px (budget ${BUDGET.maxSecondResultPhone})`)
   const header = phone.page.locator('header')
-  expect(await header.getByRole('button', { name: /résumé/i }).isVisible(), 'résumé is in the phone header')
+  expect(await header.getByRole('link', { name: /résumé/i }).isVisible(), 'résumé is in the phone header')
   expect(await header.getByRole('link', { name: 'Contact' }).isVisible(), 'contact is in the phone header')
 
   const menuButton = phone.page.getByRole('button', { name: 'Open menu' })
@@ -207,6 +245,19 @@ if (BUDGET.firstScreen) {
   expect(await live.locator('main .magnet-in').first().evaluate((el) => el.style.transform === ''), 'turning on reduced motion stops the button pull')
   expect(await live.evaluate(() => [...document.querySelectorAll('.reveal-pending:not(.result)')].every((el) => getComputedStyle(el).opacity === '1')), 'turning on reduced motion shows blocks still waiting to reveal')
   await liveContext.close()
+
+  // Résumé download, from the page and the palette
+  const downloadContext = await browser.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce', acceptDownloads: true })
+  const downloader = await downloadContext.newPage()
+  await downloader.goto(base, { waitUntil: 'networkidle' })
+  const [pageDownload] = await Promise.all([downloader.waitForEvent('download'), downloader.locator('main').getByRole('link', { name: /résumé/i }).click()])
+  expect(pageDownload.suggestedFilename() === 'Nishant_Sharma_Resume.pdf', 'the résumé button downloads the PDF')
+  await downloader.keyboard.press('Control+k')
+  await downloader.locator('dialog[open] input').waitFor()
+  await downloader.keyboard.type('résumé')
+  const [paletteDownload] = await Promise.all([downloader.waitForEvent('download'), downloader.keyboard.press('Enter')])
+  expect(paletteDownload.suggestedFilename() === 'Nishant_Sharma_Resume.pdf', 'the palette downloads the PDF')
+  await downloadContext.close()
 
   // Command palette, by keyboard alone
   const paletteContext = await browser.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' })

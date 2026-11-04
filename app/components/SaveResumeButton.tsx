@@ -1,26 +1,27 @@
-"use client"
-
 import { FaFilePdf } from 'react-icons/fa'
+
+const FILE = '/resume.pdf'
+const FILE_NAME = 'Nishant_Sharma_Resume.pdf'
 
 export default function SaveResumeButton({ compact = false }: { compact?: boolean }) {
   if (compact) {
     return (
-      <button
-        type="button"
-        onClick={() => window.print()}
-        aria-label="Save résumé as PDF"
+      <a
+        href={FILE}
+        download={FILE_NAME}
+        aria-label="Download résumé"
         className="flex h-11 items-center rounded-md px-2 text-sm font-medium text-ink transition-colors hover:text-accent"
       >
         Résumé
-      </button>
+      </a>
     )
   }
   return (
-    <button type="button" onClick={() => window.print()} className="btn-primary magnet">
+    <a href={FILE} download={FILE_NAME} className="btn-primary magnet">
       <span className="magnet-in">
         <FaFilePdf aria-hidden />
-        Save résumé as PDF
+        Download résumé
       </span>
-    </button>
+    </a>
   )
 }

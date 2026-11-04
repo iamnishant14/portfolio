@@ -95,13 +95,15 @@ Each of these is checked by `scripts/check-site.mjs`, except Lighthouse. [`docs/
 |---------|-------|-------|
 | First-load JavaScript (Brotli) | 175 KB | 159 KB |
 | Network code, loaded later (Brotli) | 15 KB | 2.1 KB |
-| Page height at 375 px | 9,100 px, raised on 2026-11-04 after the Step 3 height rules, so every role keeps its skill tags on phones | 9,011 px |
+| Page height at 375 px | 9,100 px, raised on 2026-11-04 after the Step 3 height rules | 8,833 px, after Nishant chose to hide unmatched role tags on phones |
 | Printed résumé | 3 A4 pages | 3 |
 | First phone screen (375×812) | Employer, résumé, and email | Pass |
 | Second result at 375 px | Ends by y=960, loosened on 2026-11-04 to keep the longer summary | y=923 |
 | Last result at 1440 px | Ends by y=1,320, raised on 2026-11-04 to keep the approved panels and longer summary | y=1,308 |
 | Layout shift | 0.1 or less | 0 |
-| Lighthouse on mobile | Performance 90+, others 100 | 98/100/100/100, run locally with Brotli on 2026-11-04 |
+| Lighthouse on mobile | Performance 90+, others 100 | 98/100/100/100, three local runs with Brotli on 2026-11-04 |
+| Lighthouse on desktop | Performance 90+, others 100 | 100/100/100/100, three local runs with Brotli on 2026-11-04 |
+| Published PDFs | Only `resume.pdf`, 3 pages, with no phone number or internal project name, and every current role | Pass |
 
 ## 5. Steps
 
@@ -256,7 +258,7 @@ git add app __tests__ scripts && git commit -m "Add the career path, project dia
 | Projects | `projects` | Go to `#id` |
 | Skills | `skillGroups` | Go to `#skills` and select it, through a `select-skill` custom event |
 | Copy email | `config.email` | Copy and confirm |
-| Save résumé | | Close, then `window.print()` |
+| Download résumé | `public/resume.pdf` | Close, then download |
 | Switch theme | `useTheme` | Toggle |
 | LinkedIn, GitHub | `config.social` | Open in a new tab |
 

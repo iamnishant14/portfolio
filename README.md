@@ -43,6 +43,7 @@ Open your browser at `http://localhost:3000`.
 | `npm test` | Runs the Jest tests, including accessibility checks |
 | `npm run check:site` | Checks the built site in a browser: page size, first screen, menu, motion, theme, and printed pages (run `npm run build` first) |
 | `npm run make:og` | Regenerates the social sharing image |
+| `npm run make:resume` | Regenerates `public/resume.pdf` from the site's print layout (run `npm run build` first) |
 
 `next start` is not available because the site is a static export.
 
@@ -95,9 +96,9 @@ The site's public address is `siteUrl` in `app/data/config.ts`. Sharing images, 
 
 ## Résumé PDF
 
-"Save résumé as PDF" opens the browser's print dialog, and the print styles in `app/globals.css` lay the page out as a light résumé.
+"Download résumé" downloads `public/resume.pdf`. `npm run make:resume` generates that file from the built site, using the print styles in `app/globals.css`, so it holds only what the site shows. Run it after any content change, and commit the new file. `npm run check:site` fails if the PDF is missing a current role.
 
-`NishantResume.pdf` is ignored by git because it contains private contact details. Do not place it in `public/`, because anything there is published.
+`NishantResume.pdf` is ignored by git because it contains private contact details. Do not place it in `public/`, because anything there is published. `npm run check:site` reads every published PDF and fails on a phone number or the internal project name.
 
 ## Deployment
 

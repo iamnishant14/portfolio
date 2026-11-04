@@ -22,11 +22,13 @@ Results for the redesign, run on a local build rather than the live site:
 
 | Check | Date | Result |
 |-------|------|--------|
-| Lighthouse accessibility, mobile | 2026-11-03, with the full résumé content | 100 |
-| Lighthouse accessibility, desktop | 2026-11-02, before the full résumé content | 100 |
-| axe in a browser, both themes at 1440 and 375 px | 2026-11-02, before the full résumé content | No violations |
-| Calculated contrast of text colors on the page background | 2026-11-02 | Lowest is 5.40:1 in light and 5.87:1 in dark, above the 4.5:1 AA minimum |
+| Lighthouse accessibility, mobile and desktop | 2026-11-04, three runs each | 100 |
+| axe in Chrome, both themes at 1440, 1024, 768, and 375 px, on the page, with a skill selected, and with the palette open | 2026-11-04, before the résumé download | No violations |
+| axe in Playwright's WebKit 27.2, both themes at 1440 px | 2026-11-04, before the résumé download | No violations |
+| Calculated contrast of text colors on the page background | 2026-11-02, before the Control Room colors | Lowest is 5.40:1 in light and 5.87:1 in dark, above the 4.5:1 AA minimum |
 
-Not tested: a physical phone, a screen reader, Safari, Firefox, or a full keyboard walkthrough.
+The hero network runs continuously with no Pause button, by Nishant's choice, so the page doesn't meet WCAG 2.2.2. It stops off screen, and reduced motion replaces it with a still picture, including on a page that's already open (tested with Chrome's emulation).
+
+Not tested: a physical phone, a screen reader, real Safari, Firefox, the real system reduced-motion setting, or a full keyboard walkthrough.
 
 To test the light theme, reload the page with it selected. Running axe straight after switching themes can report false contrast failures while colors are changing.

@@ -58,7 +58,18 @@ export default function CommandPalette({ open, onClose }: { open: boolean; onClo
       run: () => goTo(link.href.split('#')[1]),
     })),
     { label: 'Copy email', type: 'Action', run: copy, staysOpen: true },
-    { label: 'Save résumé as PDF', type: 'Action', run: () => window.print() },
+    {
+      label: 'Download résumé',
+      type: 'Action',
+      run: () => {
+        const link = document.createElement('a')
+        link.href = '/resume.pdf'
+        link.download = 'Nishant_Sharma_Resume.pdf'
+        document.body.appendChild(link)
+        link.click()
+        document.body.removeChild(link)
+      },
+    },
     {
       label: `Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`,
       type: 'Action',

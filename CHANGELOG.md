@@ -3,6 +3,10 @@
 All notable changes to this project are documented in this file. Each release is grouped by *major*, *minor*, and *patch* updates.
 
 ## [Unreleased]
+- Rebuilt the look as a calm network operations screen: an animated network hero, animated results, a career line that follows scrolling, project diagrams, and a skill explorer.
+- Added a command palette, opened with ⌘K or Ctrl+K or the header's Search button.
+- Changed the résumé button to download a PDF generated from the site, and added checks that read every published PDF for private details.
+- Turning on reduced motion now stops motion on a page that's already open.
 - Redesigned the site: new colors and fonts, key details on the first screen, and a results table in place of the impact panel.
 - First visits now follow the visitor's system theme, then dark.
 - Showed every résumé detail for each role, with the skills used in it.

@@ -334,12 +334,14 @@ body {
   .project.panel {
     @apply min-w-0 p-4 md:p-6;
   }
-  /* The diagram already shows the stack, so phones keep only tags that match the selected skill */
+  /* On phones, hide project and role tags unless they match the selected skill to keep the page compact */
   @media screen and (max-width: 767px) {
-    .project .tag:not(.match) {
+    .project .tag:not(.match),
+    .role .tag:not(.match) {
       display: none;
     }
-    .project .tags:not(:has(.match)) {
+    .project .tags:not(:has(.match)),
+    .role .tags:not(:has(.match)) {
       display: none;
     }
   }

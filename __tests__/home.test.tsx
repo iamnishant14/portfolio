@@ -37,7 +37,7 @@ describe('home page', () => {
     const { container } = render(<Home />)
     const hero = container.querySelector('section')!
     expect(hero).toHaveTextContent(company.name)
-    expect(within(hero).getByRole('button', { name: /résumé/i })).toBeInTheDocument()
+    expect(within(hero).getByRole('link', { name: /résumé/i })).toBeInTheDocument()
     expect(within(hero).getByRole('link', { name: 'Email me' })).toHaveAttribute('href', `mailto:${config.email}`)
   })
 

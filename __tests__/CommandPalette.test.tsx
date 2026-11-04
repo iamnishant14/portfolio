@@ -11,6 +11,7 @@ expect.extend(toHaveNoViolations)
 // jsdom has no modal dialog or scrolling, so these stand in for the browser. check-site tests the real one.
 beforeAll(() => {
   Element.prototype.scrollIntoView = () => {}
+  HTMLAnchorElement.prototype.click = () => {}
   HTMLDialogElement.prototype.showModal = function () {
     this.setAttribute('open', '')
   }
@@ -79,14 +80,17 @@ describe('CommandPalette', () => {
   })
 
   it('runs an action and closes', async () => {
-    const print = jest.spyOn(window, 'print').mockImplementation(() => {})
+    let clicked = false
+    const clickSpy = jest.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(() => {
+      clicked = true
+    })
     setup()
     const input = await openWithKeyboard()
     fireEvent.change(input, { target: { value: 'résumé' } })
     fireEvent.keyDown(input, { key: 'Enter' })
-    expect(print).toHaveBeenCalledTimes(1)
+    expect(clicked).toBe(true)
     expect(input.closest('dialog')).not.toHaveAttribute('open')
-    print.mockRestore()
+    clickSpy.mockRestore()
   })
 
   it('copies the email, confirms, and stays open', async () => {
@@ -120,7 +124,6 @@ describe('CommandPalette', () => {
   })
 
   it('clears the search as soon as a command runs, ready for an immediate reopen', async () => {
-    const print = jest.spyOn(window, 'print').mockImplementation(() => {})
     setup()
     const input = await openWithKeyboard()
     fireEvent.change(input, { target: { value: 'résumé' } })
@@ -131,7 +134,6 @@ describe('CommandPalette', () => {
     fireEvent.keyDown(input, { key: 'Enter' })
     expect(input).toHaveValue('')
     close.mockRestore()
-    print.mockRestore()
   })
 
   it('has no accessibility violations while open', async () => {

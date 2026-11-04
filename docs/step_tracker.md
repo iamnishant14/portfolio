@@ -2,7 +2,7 @@
 
 Tracks [`revamp-plan.md`](revamp-plan.md), using its steps. Tick an item only after its check has passed. Last checked 2026-11-04.
 
-**Status: Step 4 is done, and Step 5 is in progress.** Lint, tests, build, the type check, and `check-site` pass. Lighthouse on mobile, run locally with Brotli, is recorded in the guide's section 4. The rest of Step 5 needs other browsers, a physical phone, and screen readers.
+**Status: Step 4 is done, and Step 5 is in progress.** Lint, tests, build, the type check, and `check-site` pass. Lighthouse on mobile and desktop, run locally with Brotli, is recorded in the guide's section 4. The rest of Step 5 needs real Safari, a physical phone, the real reduced-motion setting, and screen readers.
 
 ## Before Step 0
 
@@ -68,7 +68,7 @@ Tracks [`revamp-plan.md`](revamp-plan.md), using its steps. Tick an item only af
 
 - [ ] Performance panel at 4x throttle. A scripted frame measurement in headless Chrome held 60 fps with no long tasks at 4x and 6x on the hero, a fast scroll, and a skill selection, but nobody has recorded the panel by hand
 - [ ] Real OS reduced-motion setting. Switching it on in Chrome's emulation while the page is open now stops the network and button pull (`check-site`); the real setting is still untested
-- [ ] Firefox 159 and Safari 26 or later
+- [ ] Firefox 159 and Safari 26 or later. Playwright's WebKit 27.2 passed the main flows and axe at 320 to 1440 px on 2026-11-04, with a phone page of 9,052 px, but that isn't real Safari. Playwright's Firefox 157 won't start on this Mac ("Could not find profile folder", also when run directly), so Firefox is untested. Nishant chose to skip it for now on 2026-11-04
 - [ ] Physical phone. In Chrome, Back returns to the top once a jump has finished; pressing it mid-scroll can stay at the target, and a plain test page didn't show that
 - [ ] VoiceOver and NVDA
 - [x] Desktop page length recorded: 6,819 px at 1024×768 (8.9 screens, above the 5 to 7 guide) and 6,524 px at 1440×900 (7.2 screens)
@@ -94,5 +94,6 @@ Tracks [`revamp-plan.md`](revamp-plan.md), using its steps. Tick an item only af
 
 ## Open problems
 
-- **Size budgets:** Budgets raised on 2026-11-04: the last desktop result may end by y=1,320, and the phone page may be 9,100 px. The phone page is 9,011 px after the Step 3 height rules. The limit went up so every role keeps its skill tags on phones, which is the recommended option; Nishant said to continue without naming one, so they can still choose to hide the tags instead.
-- **Experience heading:** Nishant confirmed the new job titles and claims from `e73cf1c` on 2026-11-04. The heading still says "growing from intern to team lead", while the current title is now "Full-Stack Engineering Leader".
+- **Size budgets:** Resolved on 2026-11-04. Per Nishant's preference for a shorter page, role skill tags on phones now hide unless they match the selected skill (matching project tags). Mobile height dropped from 9,011 px to 8,833 px (comfortably under the 9,100 px budget).
+- **Experience heading:** Resolved on 2026-11-04. Heading updated to "8+ years at one company, growing from intern to Full-Stack Engineering Leader."
+- **Résumé feature:** Updated on 2026-11-04. The résumé button and command palette action now download `resume.pdf` (`Nishant_Sharma_Resume.pdf`) directly instead of exporting the page as PDF. The first version held the phone number and internal project name, so it was replaced before any commit with one generated from the site (`npm run make:resume`). `check-site` now reads every published PDF.

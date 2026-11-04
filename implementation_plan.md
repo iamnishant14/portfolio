@@ -18,7 +18,7 @@ The site is a single-page portfolio and interactive résumé built with Next.js 
 | Styling | Tailwind CSS with CSS variable tokens | Light and dark themes share the same class names |
 | Theme | Saved choice, then the visitor's system setting, then dark | An inline script applies it before first paint, so the wrong theme never flashes |
 | Motion | CSS, with one shared `IntersectionObserver` | Removes 38 KB of Framer Motion. Blocks reveal one at a time, 90 ms apart, with a 700 ms fade and 1,000 ms movement. Content is never hidden without JavaScript or with reduced motion on |
-| Résumé PDF | Browser print with a print stylesheet | Needs no separate file, and the private résumé PDF stays unpublished |
+| Résumé PDF | `public/resume.pdf`, generated from the site's print layout | Holds only what the site shows, and the private résumé PDF stays unpublished |
 | Contact | Visible email address and a copy button, with no form | Fewer steps for visitors, and no outside service |
 | Experience detail | Every résumé bullet is shown on screen and in print | Nishant asked for no position to be left empty |
 | Early job history | Technology Intern, Software Engineer, and Software Engineer II share one entry | The résumé lists all of that work under one role, so splitting it would mean guessing |
@@ -47,7 +47,7 @@ The site is a single-page portfolio and interactive résumé built with Next.js 
 | `app/components/Skills.tsx` | Skills, education, languages |
 | `app/components/Contact.tsx`, `CopyEmail.tsx` | Contact details and copy button |
 | `app/components/Section.tsx`, `Reveal.tsx` | Section layout and scroll animation |
-| `app/components/SaveResumeButton.tsx` | Opens the print dialog |
+| `app/components/SaveResumeButton.tsx` | Downloads the résumé PDF |
 | `app/components/Footer.tsx` | Copyright and social links |
 | `__tests__/` | Jest tests |
 | `scripts/check-site.mjs` | Browser checks on the built site |
