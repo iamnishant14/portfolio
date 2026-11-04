@@ -1,6 +1,6 @@
 # Portfolio – Nishant
 
-Personal portfolio and interactive résumé for Nishant, Full-Stack Engineering Leader. It is a single page styled as a calm network operations "Control Room", highlighting measured engineering impact, career trajectory, architecture diagrams, an interactive skill explorer, and contact details.
+Personal portfolio and interactive résumé for Nishant, Technical Team Lead. It is a single page styled as a calm network operations "Control Room", highlighting measured engineering impact, career trajectory, architecture diagrams, an interactive skill explorer, and contact details.
 
 ## Tech stack
 
@@ -45,7 +45,7 @@ Open your browser at `http://localhost:3000`.
 | `npm test` | Runs the Jest tests, including accessibility checks |
 | `npm run check:site` | Checks the built site in a browser: page size, first screen, menu, motion, theme, and printed pages (run `npm run build` first) |
 | `npm run make:og` | Regenerates the social sharing image |
-| `npm run make:resume` | Regenerates `public/resume.pdf` from the site's print layout (run `npm run build` first) |
+| `npm run make:resume` | Replaces `public/resume.pdf` with the site's 3-page print layout (run `npm run build` first). This overwrites the current 1-page résumé |
 
 `next start` is not available because the site is a static export.
 
@@ -98,9 +98,11 @@ The site's public address is `siteUrl` in `app/data/config.ts`. Sharing images, 
 
 ## Résumé PDF
 
-"Download résumé" downloads `public/resume.pdf` as `Nishant_Sharma_Resume.pdf`. The print stylesheet in `app/globals.css` also formats the page into a 3-page A4 document, and `npm run make:resume` generates the PDF from that layout. Run it after any content change, and commit the new file. `npm run check:site` fails if the PDF is missing a current role.
+"Download résumé" downloads `public/resume.pdf` as `Nishant_Sharma_Resume.pdf`. That file is a 1-page résumé made separately from the site, so update it by hand when the content changes. `npm run check:site` fails if it's missing one of the roles listed in the script, and that list also needs updating by hand.
 
-`NishantResume.pdf` is ignored by git because it contains private contact details. Do not place it in `public/`, because anything there is published. `npm run check:site` reads every published PDF and fails on a phone number or the internal project name.
+The print stylesheet in `app/globals.css` formats the page into a 3-page A4 document. `npm run make:resume` writes that layout over `public/resume.pdf`, so run it only to replace the 1-page version.
+
+`NishantResume.pdf` is ignored by git because it contains private contact details. Do not place it in `public/`, because anything there is published. `npm run check:site` reads the text and links of every published PDF, and fails on a phone number.
 
 ## Deployment
 

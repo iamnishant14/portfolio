@@ -20,7 +20,7 @@ The site is a single-page portfolio and interactive résumé built with Next.js 
 | Motion | CSS reveals (300 ms fade, 400 ms transform), scroll-timeline, living network hero | Removes all heavy animation libraries. Content is never hidden without JavaScript or with reduced motion on |
 | Résumé PDF | `public/resume.pdf` downloadable directly | Fast, reliable download for recruiters and clients without print popups |
 | Contact | Visible email address and a copy button, with no form | Fewer steps for visitors, and no outside service |
-| Experience detail | Full résumé detail with skill tags; role tags hidden on phone unless matched | Keeps phone page compact (8,833 px) while showing full context on desktop |
+| Experience detail | Full résumé detail with skill tags; role tags hidden on phone unless matched | Keeps phone page compact (9,147 px) while showing full context on desktop |
 | Early job history | Technology Intern, Software Engineer, and Software Engineer II share one entry | The résumé lists all of that work under one role, so splitting it would mean guessing |
 | Section links | Plain `<a href="/#section">` anchors with 5-segment tick cues | Next's `Link` hash scrolling conflicted with CSS smooth scrolling |
 

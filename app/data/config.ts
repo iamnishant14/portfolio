@@ -2,12 +2,12 @@ import type { SiteConfig } from "@/types";
 
 export const config: SiteConfig = {
   name: 'Nishant',
-  role: 'Full-Stack Engineering Leader',
+  role: 'Technical Team Lead',
   location: 'Bengaluru, India',
-  headline: 'designs and builds full-stack platforms that solve complex engineering challenges.',
-  headlineFocus: 'complex engineering challenges.',
+  headline: 'builds full-stack platforms, AI-powered observability, and automation solutions.',
+  headlineFocus: 'AI-powered observability, and automation solutions.',
   summary:
-    'I design and build robust full-stack platforms that solve complex engineering challenges. With 8+ years of experience, I specialize in creating scalable solutions that improve performance, reduce system downtime, and integrate AI-powered tooling to anticipate issues before they occur. My work bridges the gap between technical innovation and business impact.',
+    'Technical Team Lead with 8+ years in software engineering, specializing in full-stack platforms, performance optimization, and AI-powered tooling. Built an OpenAI-integrated network observability application that cut incident MTTD by 50%, reduced system downtime by 60% (saving $500K annually), and optimized memory consumption by 65%.',
   email: 'nishantnks@hotmail.com',
   siteUrl: process.env.NEXT_PUBLIC_SITE_URL || 'https://iamnishant14.vercel.app',
   social: [

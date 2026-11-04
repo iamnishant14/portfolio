@@ -49,6 +49,5 @@ The hero text comes from `app/data/config.ts`. Change `headline`, `summary`, or 
 
 * All fields are plain text. Markdown isn't rendered.
 * Don't add a phone number. A test checks that the home page doesn't publish one.
-* Don't add the internal project name from the résumé.
-* Anything in `public/` is published, so don't put private files there. `npm run check:site` reads every published PDF for a phone number and the internal project name.
-* After changing content, run `npm run build` and then `npm run make:resume`, and commit the new `public/resume.pdf`.
+* Anything in `public/` is published, so don't put private files there. `npm run check:site` reads the text and links of every published PDF for a phone number.
+* `public/resume.pdf` is a 1-page résumé made separately from the site. After changing content, update it by hand, along with the role list in `scripts/check-site.mjs`. `npm run make:resume` overwrites it with the 3-page print layout.
