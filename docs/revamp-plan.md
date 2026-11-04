@@ -2,7 +2,7 @@
 
 Updated 2026-11-04 from web research. It adds to [`doc/redesign/control-room.md`](../doc/redesign/control-room.md), "the guide", and doesn't replace it. Follow the guide's Steps 0 to 6 and apply the changes below at each step. Where the two differ, this plan wins once Nishant approves it.
 
-**Status: in progress.** Nishant approved the prototype on 2026-11-04, so Step 0 is done and Step 1 is next. The tick row is built. See [`step_tracker.md`](step_tracker.md). Most of this hasn't been built, nothing has been tested with recruiters, and most code patterns haven't been run.
+**Status: live since 2026-11-04.** Steps 0–4 are built and merged in [PR #6](https://github.com/iamnishant14/portfolio/pull/6) as `a01ee38`. Step 5's manual checks are still open, and nothing has been tested with recruiters. See [`step_tracker.md`](step_tracker.md).
 
 Evidence and sources: `reports/Portfolio revamp motion and scroll plan.md` in the main `portfolio` folder.
 

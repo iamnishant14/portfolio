@@ -11,9 +11,11 @@ The Vercel project `nishant` is connected to the GitHub repository and builds th
 | Push to `main` | Builds a production deployment, which should update `iamnishant14.vercel.app` |
 | Push to any other branch | Deploys a preview, which requires signing in to Vercel to view |
 
-### Known problem: the live address is behind
+### Check the live address after each merge
 
-As of 2026-11-03, `iamnishant14.vercel.app` still serves the deployment from `045ec05`, while newer `main` builds are ready but didn't receive the address. The cause isn't confirmed. Check that production domains are assigned automatically under **Settings → Environments → Production**, and look for a past rollback under **Deployments**. Promoting a deployment to production also moves the address, so that publishes whatever it contains.
+Builds from `ff29296` and `e810c90` were ready but never received `iamnishant14.vercel.app`, which stayed on `045ec05`. The address moved to `a01ee38` on 2026-11-04, about 3 minutes after that build was ready. The cause of the earlier gap isn't confirmed, and neither is whether the move was automatic, so it could happen again.
+
+After a merge, open the newest production build under **Deployments**, and confirm `iamnishant14.vercel.app` is listed under its domains. If it isn't, check that production domains are assigned automatically under **Settings → Environments → Production**, and look for a past rollback under **Deployments**. Promoting a deployment to production also moves the address, so that publishes whatever it contains.
 
 ### Project settings
 
