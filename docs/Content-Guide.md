@@ -17,8 +17,8 @@ All user-visible content lives in `app/data/`, typed by the shared types in `app
 
 Each entry in `roles` in `app/data/experience.ts` needs a `title`, `period`, `summary`, at least one item in `highlights`, and at least one item in `skills`. A test fails if a role is left empty.
 
-* `impact` fills the **Measured results** table at the top of the page. A desktop check fails if the table runs past the first screen, so remove a row if you add one and it no longer fits.
-* Use only details from the résumé. Don't estimate figures.
+* `impact` fills the **Measured results** panels near the top of the page with animated metric counters and scales.
+* Use only details from the résumé. Don't estimate figures. The `before` and `after` fields in `impact` are visual scale endpoints only, never rendered as raw numbers.
 * Technology Intern, Software Engineer, and Software Engineer II share one entry, because the résumé lists all of that work under one role from 2018 to 2021. The entry's `summary` gives each title and its dates.
 
 ## Adding a New Project

@@ -13,15 +13,15 @@ First reviewed 2026-11-02 against the plans and `NishantResume.pdf`. Updated the
 | Next.js or Vite | Next.js with static export | Most complete code, pre-rendered pages, and no server |
 | Radial skill charts | Replaced by grouped skills | Self-rated percentages are not evidence of skill |
 | Blog | Removed until there are posts | An empty page looks unfinished |
-| Résumé PDF | Kept out of the repo | It contains private contact details |
+| Résumé PDF | The private PDF stays out of the repo; a clean one generated from the site is published | The private one contains contact details and the internal project name |
 | Public details | Email and JPMorgan Chase figures stay on the site | Confirmed by Nishant; the internal project name stays out |
 | License | MIT for the whole repository, including the content in `app/data/` | Chosen by Nishant |
 | Job history | LinkedIn's dates, except the Associate end date stays Jan 2024 | The résumé PDF has older dates and should be updated to match |
 | Early roles | Technology Intern, Software Engineer, and Software Engineer II share one entry | The résumé has no separate details for them; nothing was invented |
 | Experience detail | Every résumé bullet shows on screen | Requested by Nishant; this replaced the print-only bullets in the spec and raised the phone page budget to 8,500 px |
-| Visual direction | "The Annual Report" | Confirmed by Nishant from the spec; the preview still needs review |
+| Visual direction | Control Room | Replaces the Annual Report; built and verified across Steps 0–5 |
 | Contact form | Removed | Confirmed by Nishant; visitors use the email link or copy button |
-| Next look | Control Room replaces the Annual Report | Nishant found the Annual Report plain and old; the prototype isn't approved yet |
+| Next look | Control Room | Built with automated checks passing; real Safari, a phone, and screen readers are still untested, and Firefox is skipped for now |
 | Animation | CSS instead of Framer Motion | Saves 38 KB; softened on 2026-11-03 at Nishant's request |
 | Hosting | Vercel | Chosen by Nishant after Cloudflare's setup kept creating a Worker |
 | Site address | `iamnishant14.vercel.app` | Chosen by Nishant to match the GitHub username; a custom domain can replace it |

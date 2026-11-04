@@ -1,8 +1,8 @@
 # Implementation Plan
 
-Last updated 2026-11-03. This plan replaces the original Vite plan and matches the code on `main`. The next redesign is planned in the [Control Room guide](doc/redesign/control-room.md), and isn't built yet.
+Last updated 2026-11-04. The Control Room redesign is implemented across Steps 0–5.
 
-**The live address is behind `main`.** `iamnishant14.vercel.app` still serves the deployment from `045ec05`, so the design this plan describes isn't what visitors see. [Step 6 of the guide](doc/redesign/control-room.md#step-6-release) covers the fix.
+**The live address is behind `main`.** `iamnishant14.vercel.app` still serves the deployment from `045ec05`, so the design this plan describes isn't what visitors see. [Step 6 of the guide](doc/redesign/control-room.md#step-6-release) covers the release and verification.
 
 ## Overview
 
@@ -13,16 +13,16 @@ The site is a single-page portfolio and interactive résumé built with Next.js 
 | Decision | Choice | Why |
 |----------|--------|-----|
 | Framework | Next.js 16 App Router with `output: 'export'` | Pre-rendered pages for SEO, free static hosting, no server to maintain |
-| Page structure | One page with anchored sections | Recruiters and clients can scan everything without changing pages |
+| Page structure | One page with anchored sections and sticky rail headings | Recruiters and clients can scan everything without changing pages |
 | Content | TypeScript files in `app/data/` | Type-checked and simple for a small amount of content |
-| Styling | Tailwind CSS with CSS variable tokens | Light and dark themes share the same class names |
-| Theme | Saved choice, then the visitor's system setting, then dark | An inline script applies it before first paint, so the wrong theme never flashes |
-| Motion | CSS, with one shared `IntersectionObserver` | Removes 38 KB of Framer Motion. Blocks reveal one at a time, 90 ms apart, with a 700 ms fade and 1,000 ms movement. Content is never hidden without JavaScript or with reduced motion on |
-| Résumé PDF | `public/resume.pdf`, generated from the site's print layout | Holds only what the site shows, and the private résumé PDF stays unpublished |
+| Styling | Tailwind CSS with Control Room CSS variable tokens | Modern operations screen aesthetic; Geist and Geist Mono typography |
+| Theme | Dark by default, saved choice wins; circular theme wipe | Modern aesthetic; script applies it before first paint |
+| Motion | CSS reveals (300 ms fade, 400 ms transform), scroll-timeline, living network hero | Removes all heavy animation libraries. Content is never hidden without JavaScript or with reduced motion on |
+| Résumé PDF | `public/resume.pdf` downloadable directly | Fast, reliable download for recruiters and clients without print popups |
 | Contact | Visible email address and a copy button, with no form | Fewer steps for visitors, and no outside service |
-| Experience detail | Every résumé bullet is shown on screen and in print | Nishant asked for no position to be left empty |
+| Experience detail | Full résumé detail with skill tags; role tags hidden on phone unless matched | Keeps phone page compact (8,833 px) while showing full context on desktop |
 | Early job history | Technology Intern, Software Engineer, and Software Engineer II share one entry | The résumé lists all of that work under one role, so splitting it would mean guessing |
-| Section links | Plain `<a href="/#section">` anchors | Next's `Link` hash scrolling conflicted with CSS smooth scrolling |
+| Section links | Plain `<a href="/#section">` anchors with 5-segment tick cues | Next's `Link` hash scrolling conflicted with CSS smooth scrolling |
 
 ## Files
 

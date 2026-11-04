@@ -1,16 +1,18 @@
 # Portfolio – Nishant
 
-Personal portfolio and interactive résumé for Nishant, Full-Stack Engineering Leader. It is a single page with measured impact, work experience, projects, skills, and contact details.
+Personal portfolio and interactive résumé for Nishant, Full-Stack Engineering Leader. It is a single page styled as a calm network operations "Control Room", highlighting measured engineering impact, career trajectory, architecture diagrams, an interactive skill explorer, and contact details.
 
 ## Tech stack
 
 | Layer | Technology |
 |-------|------------|
 | Framework | Next.js 16 (App Router, static export), React 19, TypeScript |
-| Styling | Tailwind CSS 3 with CSS variable color tokens |
-| Animation | CSS, with one shared `IntersectionObserver` for scroll reveals |
+| Styling | Tailwind CSS 3 with Control Room CSS variable color tokens |
+| Typography | Geist and Geist Mono via `next/font/google` |
+| Motion | CSS transitions & animations (CSS `animation-timeline`), zero animation libraries |
+| Visuals | Canvas-based network visualization, project architecture flows |
 | Icons | React Icons |
-| Testing | Jest and React Testing Library, plus Playwright checks on the built site |
+| Testing | Jest, React Testing Library, `jest-axe`, and Playwright site verification |
 | Linting | ESLint 9 with `eslint-config-next` |
 
 ## Getting Started
@@ -88,7 +90,7 @@ The site has no form. Visitors can use the email link or copy the address with *
 
 ## Motion
 
-Blocks below the screen fade in as they're reached, 90 ms apart, and the top of the page eases in on load. Content stays visible if JavaScript fails, and visitors who turn off animation see everything instantly.
+Blocks below the screen reveal as they're reached (300 ms fade, 400 ms transform), and the hero network runs calmly above. Animations respect `prefers-reduced-motion` and are stopped automatically off-screen. Static HTML holds all content so nothing is hidden without JavaScript.
 
 ## Site address
 
@@ -96,7 +98,7 @@ The site's public address is `siteUrl` in `app/data/config.ts`. Sharing images, 
 
 ## Résumé PDF
 
-"Download résumé" downloads `public/resume.pdf`. `npm run make:resume` generates that file from the built site, using the print styles in `app/globals.css`, so it holds only what the site shows. Run it after any content change, and commit the new file. `npm run check:site` fails if the PDF is missing a current role.
+"Download résumé" downloads `public/resume.pdf` as `Nishant_Sharma_Resume.pdf`. The print stylesheet in `app/globals.css` also formats the page into a 3-page A4 document, and `npm run make:resume` generates the PDF from that layout. Run it after any content change, and commit the new file. `npm run check:site` fails if the PDF is missing a current role.
 
 `NishantResume.pdf` is ignored by git because it contains private contact details. Do not place it in `public/`, because anything there is published. `npm run check:site` reads every published PDF and fails on a phone number or the internal project name.
 

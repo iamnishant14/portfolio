@@ -5,7 +5,9 @@ All notable changes to this project are documented in this file. Each release is
 ## [Unreleased]
 - Rebuilt the look as a calm network operations screen: an animated network hero, animated results, a career line that follows scrolling, project diagrams, and a skill explorer.
 - Added a command palette, opened with ⌘K or Ctrl+K or the header's Search button.
-- Changed the résumé button to download a PDF generated from the site, and added checks that read every published PDF for private details.
+- Changed the résumé button and command palette to download the résumé PDF directly (`Nishant_Sharma_Resume.pdf`).
+- Optimized mobile page height to 8,833 px by hiding unselected role skill tags on small screens.
+- Updated experience heading to reflect the current role: "8+ years at one company, growing from intern to Full-Stack Engineering Leader."
 - Turning on reduced motion now stops motion on a page that's already open.
 - Redesigned the site: new colors and fonts, key details on the first screen, and a results table in place of the impact panel.
 - First visits now follow the visitor's system theme, then dark.

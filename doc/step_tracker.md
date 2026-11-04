@@ -42,10 +42,10 @@ The site serves three purposes: a freelancing showcase, a job-ready résumé, an
 | 30 | Redesign | Update the docs | ✅ | Merged in PR #5 |
 | 31 | Redesign | Test with 3–5 people, a screen reader, Safari, and Firefox | 🔲 | Moved to Step 6 of the Control Room guide |
 | 32 | Deploy | Get new `main` builds onto `iamnishant14.vercel.app` | ⏳ | Live address is still on `045ec05`; cause not confirmed |
-| 33 | Control Room | Step 0: approve the prototype | ⏳ | Needs Nishant's list of changes |
-| 34 | Control Room | Step 1: colors, fonts, theme, and header | 🔲 | [Guide](redesign/control-room.md) |
-| 35 | Control Room | Step 2: living network and animated results | 🔲 | |
-| 36 | Control Room | Step 3: career path, project diagrams, and skill explorer | 🔲 | |
-| 37 | Control Room | Step 4: command palette and small touches | 🔲 | |
-| 38 | Control Room | Step 5: polish and docs | 🔲 | |
-| 39 | Control Room | Step 6: release and real-people test | 🔲 | |
+| 33 | Control Room | Step 0: approve the prototype | ✅ | Approved by Nishant with continuous network |
+| 34 | Control Room | Step 1: colors, fonts, theme, and header | ✅ | Tokens, Geist fonts, circular wipe, 5 ticks |
+| 35 | Control Room | Step 2: living network and animated results | ✅ | Canvas hero, CountUp, Result bars |
+| 36 | Control Room | Step 3: career path, project diagrams, and skill explorer | ✅ | Sticky rail, RoleDots, diagrams, explorer |
+| 37 | Control Room | Step 4: command palette and small touches | ✅ | Ctrl+K palette, résumé download, shorter page |
+| 38 | Control Room | Step 5: polish and docs | ✅ | Performance, axe, screenshots, doc updates |
+| 39 | Control Room | Step 6: release and real-people test | ⏳ | Ready for PR, Vercel release, and user review |
