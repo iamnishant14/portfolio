@@ -13,7 +13,9 @@ The Vercel project `nishant` is connected to the GitHub repository and builds th
 
 ### Check the live address after each merge
 
-Builds from `ff29296` and `e810c90` were ready but never received `iamnishant14.vercel.app`, which stayed on `045ec05`. It later moved to `a01ee38`, and then to `c82b44d`, which was promoted by hand on 2026-11-04. Automatic assignment is on, so the setting doesn't explain the gap. A past rollback might, because Vercel's docs say a rollback stops automatic assignment until a deployment is promoted. That isn't confirmed. The next merge will show whether the address now updates by itself, so don't promote it before checking.
+Builds from `ff29296` and `e810c90` were ready but never received `iamnishant14.vercel.app`, which stayed on `045ec05`. It later moved to `a01ee38`, and then to `c82b44d`, which was promoted by hand on 2026-11-04. Those builds showed **Running Checks** in the dashboard, although no Deployment Checks are listed, no rolling release is set up, and the API reported them as `READY`.
+
+The build from merging `ffe5b0d` also hadn't received the address after about 2.5 minutes, and later disappeared from Vercel with no known cause. A new production build of the same commit, started through Vercel's API, received the address in under a second without being promoted. Automatic assignment is on. The cause of the gap isn't confirmed, and builds started by a merge haven't yet been seen to move the address by themselves, so don't promote the next one before checking.
 
 After a merge, open the newest production build under **Deployments**, and confirm `iamnishant14.vercel.app` is listed under its domains. If it isn't, check that production domains are assigned automatically under **Settings → Environments → Production**, and look for a past rollback under **Deployments**. Promoting a deployment to production also moves the address, so that publishes whatever it contains.
 
