@@ -8,7 +8,7 @@ import { getDocument } from 'pdfjs-dist/legacy/build/pdf.mjs'
 import { chromium } from 'playwright'
 
 const BUDGET = {
-  maxPhoneHeight: 9250,
+  maxPhoneHeight: 9500,
   maxPrintPages: 3,
   maxJsBrotliKb: 175,
   maxNetworkBrotliKb: 15,

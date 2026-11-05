@@ -5,7 +5,7 @@ import Section from './Section'
 
 export default function Projects() {
   return (
-    <Section id="projects" label="Projects" title="Things I’ve built and shipped." rail>
+    <Section id="projects" label="Projects" title="Flagship systems, AI-driven observability, and production platforms." rail>
       <ul className="grid gap-3.5 md:grid-cols-2">
         {projects.map((project) => (
           <Reveal

@@ -8,7 +8,12 @@ export default function ProjectCard({ project }: { project: Project }) {
       <p className="label-mono">{project.kind}</p>
       <h3 className="mt-2 font-display text-2xl font-medium tracking-tight">{project.title}</h3>
       <p className="mt-2 leading-normal text-muted md:leading-relaxed">{project.description}</p>
-      {project.outcome && <p className="mt-2 font-medium leading-normal md:leading-relaxed">{project.outcome}</p>}
+      {project.outcome && (
+        <div className="mt-2.5 flex items-start gap-2 rounded-md border border-line bg-raised/50 px-2.5 py-1.5 text-xs font-medium text-ink">
+          <span className="mt-1 inline-block h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
+          <span className="leading-snug">{project.outcome}</span>
+        </div>
+      )}
       <ProjectDiagram flow={project.flow} />
       <div className="tags">
         {project.techStack.map((skill) => (
