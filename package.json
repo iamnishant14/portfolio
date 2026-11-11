@@ -1,0 +1,43 @@
+{
+  "name": "portfolio",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "preview": "npx serve out",
+    "lint": "eslint .",
+    "test": "jest",
+    "check:site": "node scripts/check-site.mjs",
+    "make:og": "node scripts/make-og.mjs",
+    "make:resume": "node scripts/make-resume.mjs"
+  },
+  "dependencies": {
+    "autoprefixer": "^10.4.0",
+    "next": "^16.4.3",
+    "postcss": "^8.4.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-icons": "^5.7.0",
+    "tailwindcss": "^3.3.0"
+  },
+  "devDependencies": {
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/jest-dom": "^6.9.1",
+    "@testing-library/react": "^16.3.3",
+    "@types/jest": "^29.5.12",
+    "@types/jest-axe": "^3.5.9",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^16.4.3",
+    "eslint-config-prettier": "^10.1.8",
+    "jest": "^29.7.0",
+    "jest-axe": "^10.0.0",
+    "jest-environment-jsdom": "^29.7.0",
+    "pdfjs-dist": "^6.5.438",
+    "playwright": "^1.64.1",
+    "turbo": "^2.11.10",
+    "typescript": "^5.4.0"
+  }
+}

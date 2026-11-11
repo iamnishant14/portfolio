@@ -1,0 +1,185 @@
+diff --git a/__tests__/useTheme.test.tsx b/__tests__/useTheme.test.tsx
+index de31eef..7ee6005 100644
+--- a/__tests__/useTheme.test.tsx
++++ b/__tests__/useTheme.test.tsx
+@@ -25,6 +25,33 @@ describe('useTheme', () => {
+     expect(document.documentElement).toHaveClass('dark')
+   })
+ 
++  describe('when the system prefers light', () => {
++    beforeEach(() => {
++      window.matchMedia = jest.fn().mockReturnValue({
++        matches: true,
++        addEventListener: jest.fn(),
++        removeEventListener: jest.fn(),
++      })
++    })
++
++    afterEach(() => {
++      // @ts-expect-error jsdom has no matchMedia by default
++      delete window.matchMedia
++    })
++
++    it('follows the system on a first visit', () => {
++      renderToggle()
++      expect(screen.getByRole('button')).toHaveTextContent('light')
++      expect(document.documentElement).not.toHaveClass('dark')
++    })
++
++    it('lets a saved choice win', () => {
++      localStorage.setItem('theme', 'dark')
++      renderToggle()
++      expect(screen.getByRole('button')).toHaveTextContent('dark')
++    })
++  })
++
+   it('keeps a saved theme on load', () => {
+     localStorage.setItem('theme', 'light')
+     renderToggle()
+diff --git a/app/globals.css b/app/globals.css
+index ddff294..85dbcb7 100644
+--- a/app/globals.css
++++ b/app/globals.css
+@@ -3,28 +3,28 @@
+ @tailwind utilities;
+ 
+ :root {
+-  --canvas: 245 248 247;
+-  --surface: 255 255 255;
+-  --raised: 234 240 238;
+-  --line: 208 219 216;
+-  --rule: 111 133 137;
+-  --ink: 15 28 30;
+-  --muted: 79 98 102;
+-  --accent: 15 118 110;
++  --canvas: 250 248 244;
++  --surface: 241 237 229;
++  --raised: 233 228 218;
++  --line: 221 214 201;
++  --rule: 140 133 120;
++  --ink: 28 26 23;
++  --muted: 95 90 82;
++  --accent: 143 47 30;
+   --on-accent: 255 255 255;
+   color-scheme: light;
+ }
+ 
+ html.dark {
+-  --canvas: 11 17 19;
+-  --surface: 17 25 28;
+-  --raised: 26 37 41;
+-  --line: 40 54 59;
+-  --rule: 97 120 126;
+-  --ink: 233 240 239;
+-  --muted: 150 169 168;
+-  --accent: 45 212 191;
+-  --on-accent: 6 28 26;
++  --canvas: 20 19 15;
++  --surface: 31 29 24;
++  --raised: 42 39 32;
++  --line: 55 52 44;
++  --rule: 111 106 95;
++  --ink: 237 233 225;
++  --muted: 168 162 150;
++  --accent: 232 160 127;
++  --on-accent: 20 19 15;
+   color-scheme: dark;
+ }
+ 
+diff --git a/app/hooks/useTheme.tsx b/app/hooks/useTheme.tsx
+index 0ea22a4..49baa3f 100644
+--- a/app/hooks/useTheme.tsx
++++ b/app/hooks/useTheme.tsx
+@@ -13,18 +13,25 @@ const ThemeContext = createContext<ThemeContextProps | undefined>(undefined)
+ 
+ const listeners = new Set<() => void>()
+ 
++const LIGHT_QUERY = '(prefers-color-scheme: light)'
++
+ function subscribe(listener: () => void) {
++  const system = window.matchMedia?.(LIGHT_QUERY)
+   listeners.add(listener)
+   window.addEventListener('storage', listener)
++  system?.addEventListener('change', listener)
+   return () => {
+     listeners.delete(listener)
+     window.removeEventListener('storage', listener)
++    system?.removeEventListener('change', listener)
+   }
+ }
+ 
+-// Dark is the default; only an explicit saved choice switches to light
++// A saved choice wins; otherwise follow the system, and dark if it has no preference
+ function getSnapshot(): Theme {
+-  return localStorage.getItem('theme') === 'light' ? 'light' : 'dark'
++  const saved = localStorage.getItem('theme')
++  if (saved === 'light' || saved === 'dark') return saved
++  return window.matchMedia?.(LIGHT_QUERY).matches ? 'light' : 'dark'
+ }
+ 
+ function getServerSnapshot(): Theme {
+diff --git a/app/layout.tsx b/app/layout.tsx
+index dbebb96..bae777e 100644
+--- a/app/layout.tsx
++++ b/app/layout.tsx
+@@ -1,15 +1,15 @@
+ import './globals.css'
+ import type { Metadata } from 'next'
+-import { Bricolage_Grotesque, Instrument_Sans, JetBrains_Mono } from 'next/font/google'
++import { Instrument_Sans, JetBrains_Mono, Newsreader } from 'next/font/google'
+ import Header from '@/components/Header'
+ import Footer from '@/components/Footer'
+ import { ThemeProvider } from '@/hooks/useTheme'
+ import { config } from '@/data/config'
+ import { company } from '@/data/experience'
+ 
+-const display = Bricolage_Grotesque({ subsets: ['latin'], variable: '--font-display' })
++const display = Newsreader({ subsets: ['latin'], variable: '--font-display' })
+ const body = Instrument_Sans({ subsets: ['latin'], variable: '--font-body' })
+-const mono = JetBrains_Mono({ subsets: ['latin'], variable: '--font-mono' })
++const mono = JetBrains_Mono({ subsets: ['latin'], variable: '--font-mono', preload: false })
+ 
+ const title = `${config.name} – ${config.role}`
+ const description = `${config.role} at ${company.name}. ${config.summary}`
+@@ -25,8 +25,8 @@ export const metadata: Metadata = {
+   twitter: { card: 'summary_large_image', title, description, images },
+ }
+ 
+-// Runs before first paint so a saved light theme never flashes dark
+-const themeScript = `try{if(localStorage.getItem('theme')==='light')document.documentElement.classList.remove('dark')}catch(e){}`
++// Runs before first paint so the visitor's saved or system theme never flashes the wrong one
++const themeScript = `try{var t=localStorage.getItem('theme');if(t==='light'||(t!=='dark'&&matchMedia('(prefers-color-scheme: light)').matches))document.documentElement.classList.remove('dark')}catch(e){}`
+ 
+ export default function RootLayout({
+   children,
+diff --git a/public/favicon.svg b/public/favicon.svg
+index d0d116f..c2719fe 100644
+--- a/public/favicon.svg
++++ b/public/favicon.svg
+@@ -1,4 +1,4 @@
+ <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+-  <rect width="32" height="32" rx="7" fill="#0B1113"/>
+-  <path d="M8 24V8h3.6l8.8 10.2V8H24v16h-3.6l-8.8-10.2V24z" fill="#2DD4BF"/>
++  <rect width="32" height="32" rx="7" fill="#14130F"/>
++  <path d="M8 24V8h3.6l8.8 10.2V8H24v16h-3.6l-8.8-10.2V24z" fill="#E8A07F"/>
+ </svg>
+diff --git a/scripts/make-og.mjs b/scripts/make-og.mjs
+new file mode 100644
+index 0000000..75b1caa
+--- /dev/null
++++ b/scripts/make-og.mjs
+@@ -0,0 +1,14 @@
++// Regenerates public/og.png. Set PW_CHANNEL=chrome to use installed Chrome.
++import { chromium } from 'playwright'
++
++const html = `<!doctype html><body style="margin:0;width:1200px;height:630px;box-sizing:border-box;padding:80px;background:#14130F;color:#EDE9E1;display:flex;flex-direction:column;justify-content:space-between">
++<div style="font:500 24px ui-monospace,Menlo,monospace;color:#A8A296">Technical Team Lead · JPMorgan Chase &amp; Co.</div>
++<div style="font:400 76px/1.08 Georgia,serif;letter-spacing:-0.01em">Nishant builds full-stack platforms that catch problems sooner.</div>
++<div style="width:96px;height:4px;background:#E8A07F"></div>
++</body>`
++
++const browser = await chromium.launch({ channel: process.env.PW_CHANNEL })
++const page = await browser.newPage({ viewport: { width: 1200, height: 630 } })
++await page.setContent(html)
++await page.screenshot({ path: 'public/og.png' })
++await browser.close()
