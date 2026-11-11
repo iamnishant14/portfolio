@@ -23,6 +23,15 @@
   --dur-hero: 500ms;
   --dur-explain: 1000ms;
   --settle: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-spring: 600ms cubic-bezier(0.34, 1.56, 0.64, 1);
+  --dur-cinematic: 800ms cubic-bezier(0.22, 1, 0.36, 1);
+  --glow-soft: 30 35 42 / 0.04;
+  --glow-strong: 30 35 42 / 0.12;
+  --gradient-accent: linear-gradient(135deg, rgb(var(--accent)), rgb(var(--accent) / 0.7));
+  --gradient-text: linear-gradient(135deg, rgb(var(--accent)), rgb(var(--alert)));
+  --glass-blur: 8px;
+  --glass-bg: rgb(var(--surface) / 0.6);
+  --glass-border: rgb(var(--line) / 0.3);
   color-scheme: light;
 }
 
@@ -40,7 +49,21 @@ html.dark {
   --alert: 245 184 75;
   --dot: 148 156 166 / 0.07;
   --glow: 255 255 255 / 0.08;
+  --glow-soft: 255 255 255 / 0.03;
+  --glow-strong: 255 255 255 / 0.06;
+  --gradient-accent: linear-gradient(135deg, rgb(var(--accent)), rgb(var(--accent) / 0.5));
+  --gradient-text: linear-gradient(135deg, rgb(var(--accent)), rgb(var(--alert)));
+  --glass-blur: 12px;
+  --glass-bg: rgb(var(--surface) / 0.4);
+  --glass-border: rgb(var(--line) / 0.15);
   color-scheme: dark;
+}
+
+/* Glass card - backdrop-filter with CSS variables works in classes, not inline styles */
+.glass-card {
+  backdrop-filter: blur(var(--glass-blur));
+  background-color: var(--glass-bg);
+  border: 1px solid var(--glass-border);
 }
 
 html {
@@ -146,11 +169,94 @@ body {
     height: 2.25rem;
     transition: transform 200ms var(--settle), width 200ms var(--settle), opacity 200ms ease-out;
   }
+  /* Active nav underline animation (Enhancement #8) */
+  .nav-link::after {
+    content: '';
+    @apply absolute bottom-0 h-[2px] rounded-full bg-accent;
+    left: 50%;
+    right: 50%;
+    transition: left 250ms var(--settle), right 250ms var(--settle);
+  }
+  .nav-link[aria-current='true']::after {
+    left: 4px;
+    right: 4px;
+  }
+  /* Service card (Enhancement #5) */
+  .service-card {
+    @apply relative rounded-2xl border border-line bg-surface p-5 md:p-6;
+    box-shadow: inset 0 1px 0 rgb(var(--ink) / 0.06);
+    transition: border-color 150ms ease-out, box-shadow 150ms ease-out, transform 150ms var(--settle);
+  }
+  .service-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    opacity: 0;
+    transition: opacity 200ms ease-out;
+    background: radial-gradient(300px circle at var(--mx, 50%) var(--my, 50%), rgb(var(--accent) / 0.06), transparent 60%);
+    pointer-events: none;
+  }
+  @media (hover: hover) {
+    .service-card:hover {
+      border-color: rgb(var(--accent) / 0.35);
+      box-shadow: 0 8px 32px rgb(var(--glow-soft)), inset 0 1px 0 rgb(var(--ink) / 0.06);
+      transform: translateY(-2px);
+    }
+    .service-card:hover::before {
+      opacity: 1;
+    }
+  }
+  .service-card-icon {
+    @apply mb-3 flex h-11 w-11 items-center justify-center rounded-xl bg-raised text-accent;
+    transition: background-color 150ms ease-out, transform 150ms var(--settle);
+  }
+  @media (hover: hover) {
+    .service-card:hover .service-card-icon {
+      background-color: rgb(var(--accent) / 0.12);
+      transform: scale(1.05);
+    }
+  }
+  html.dark .service-card-icon {
+    @apply bg-raised;
+  }
   .panel {
     @apply relative rounded-2xl border border-line bg-surface;
     box-shadow: inset 0 1px 0 rgb(var(--ink) / 0.06);
     isolation: isolate;
     transition: border-color 150ms ease-out;
+  }
+  /* Result card dashboard style (Source #3) */
+  .result-card {
+    @apply relative rounded-2xl border border-line bg-surface p-4 md:p-5;
+    box-shadow: inset 0 1px 0 rgb(var(--ink) / 0.06);
+    transition: border-color 150ms ease-out, box-shadow 150ms ease-out, transform 150ms var(--settle);
+  }
+  .result-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    opacity: 0;
+    transition: opacity 200ms ease-out;
+    background: radial-gradient(300px circle at var(--mx, 50%) var(--my, 50%), rgb(var(--accent) / 0.08), transparent 60%);
+    pointer-events: none;
+  }
+  @media (hover: hover) {
+    .result-card:hover {
+      border-color: rgb(var(--accent) / 0.4);
+      box-shadow: 0 8px 32px rgb(var(--glow));
+      transform: translateY(-2px);
+    }
+    .result-card:hover::before {
+      opacity: 1;
+    }
+  }
+  /* Result card with gradient accent bar */
+  .result-card--accent::after {
+    content: '';
+    @apply absolute left-0 top-0 h-1 w-full rounded-t-2xl;
+    background: linear-gradient(90deg, rgb(var(--accent)), rgb(var(--accent) / 0.5));
   }
   .panel::before {
     content: '';
@@ -160,7 +266,7 @@ body {
     border-radius: inherit;
     opacity: 0;
     transition: opacity 150ms ease-out;
-    background: radial-gradient(340px circle at var(--mx, 50%) var(--my, 50%), rgb(var(--glow)), transparent 70%);
+    background: radial-gradient(340px circle at var(--mx, 50%) var(--my, 50%), var(--gradient-accent), transparent 70%);
   }
   @media (hover: hover) {
     .panel:hover {
@@ -189,6 +295,33 @@ body {
     font-weight: 500;
     letter-spacing: -0.045em;
     line-height: 1.03;
+  }
+  /* Cinematic hero enhancements (Sources #1, #7, #9) */
+  .hero-ambient {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 80% 60% at 50% 40%, rgb(var(--accent) / 0.06), transparent 70%);
+    pointer-events: none;
+    transition: opacity 600ms var(--settle);
+  }
+  html.dark .hero-ambient {
+    background: radial-gradient(ellipse 80% 60% at 50% 40%, rgb(var(--accent) / 0.03), transparent 70%);
+  }
+  /* Scroll indicator (Source #9) */
+  .scroll-indicator {
+    @apply absolute bottom-6 left-1/2 flex -translate-x-1/2 flex-col items-center gap-1.5;
+  }
+  .scroll-indicator__text {
+    @apply font-mono text-[0.65rem] uppercase tracking-[0.16em] text-muted;
+  }
+  .scroll-indicator__chevron {
+    @apply block h-5 w-5 animate-[bounce_2s_ease-in-out_infinite] text-muted;
+  }
+  .scroll-indicator--fade {
+    opacity: 0;
+    transform: translate(-50%, 8px);
+    pointer-events: none;
+    transition: opacity 400ms ease-out, transform 400ms var(--settle);
   }
   .network {
     @apply pointer-events-none absolute inset-0 h-full w-full;
@@ -229,14 +362,12 @@ body {
     @apply text-alert;
   }
   #w-problems {
-    transition: color 700ms ease-out, text-shadow 900ms ease-out;
+    transition: text-shadow 900ms ease-out;
   }
   #w-problems.is-alert {
-    @apply text-alert;
     text-shadow: 0 0 34px rgb(var(--alert) / 0.45);
   }
   #w-problems.is-heal {
-    @apply text-accent;
     text-shadow: 0 0 34px rgb(var(--accent) / 0.45);
   }
   /* Where am I: the label sticks under the header on small screens, and the whole heading on wide ones */
@@ -297,6 +428,19 @@ body {
   .role.panel {
     @apply p-4 md:p-6;
   }
+  /* Phase 2: Enhanced experience timeline glow (Source #4) */
+  .role {
+    position: relative;
+    transition: transform 150ms var(--settle), box-shadow 150ms ease-out;
+  }
+  @media (hover: hover) {
+    .role:hover {
+      transform: translateY(-2px);
+    }
+    .role:hover .panel {
+      box-shadow: 0 8px 32px rgb(var(--glow));
+    }
+  }
   .node {
     @apply absolute h-3.5 w-3.5 rounded-full border-2 border-dim bg-canvas;
     left: -1.53rem;
@@ -307,6 +451,16 @@ body {
     .node {
       left: -2.07rem;
       top: 1.85rem;
+    }
+  }
+  /* Phase 2: Pulse animation on active role dot */
+  @keyframes node-pulse {
+    0%, 100% { box-shadow: 0 0 0 5px rgb(var(--glow)), 0 0 18px rgb(var(--accent)); }
+    50% { box-shadow: 0 0 0 8px rgb(var(--glow-soft)), 0 0 28px rgb(var(--accent)); }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .role.lit .node {
+      animation: node-pulse 3s ease-in-out infinite;
     }
   }
   .role.lit .node {
@@ -324,6 +478,13 @@ body {
     @apply border-accent text-accent;
     background: rgb(var(--glow));
   }
+  /* Small tag variant for services (Enhancement #5) */
+  .tag--sm {
+    @apply rounded bg-accent/10 px-1.5 py-0.5 text-[0.65rem] font-medium text-accent;
+  }
+  html.dark .tag--sm {
+    @apply bg-accent/15;
+  }
   .panel.match {
     @apply border-accent;
     box-shadow: 0 0 0 1px rgb(var(--accent));
@@ -333,6 +494,46 @@ body {
   }
   .project.panel {
     @apply min-w-0 p-4 md:p-6;
+  }
+  /* Phase 2: Gradient border + cursor-following glow on project cards (Sources #2, #4, #8) */
+  .project-card {
+    position: relative;
+  }
+  .project-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: radial-gradient(280px circle at var(--mx, 50%) var(--my, 50%), rgb(var(--accent) / 0.35), transparent 60%);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    opacity: 0;
+    transition: opacity 200ms ease-out;
+    pointer-events: none;
+    z-index: 1;
+  }
+  @media (hover: hover) {
+    .project-card:hover::before {
+      opacity: 1;
+    }
+    .project-card:hover {
+      box-shadow: 0 16px 48px rgb(var(--glow-strong));
+    }
+  }
+  /* Featured project subtle gold accent */
+  .project-card--featured::after {
+    content: '';
+    @apply absolute left-0 top-0 h-0.5 w-full rounded-t-2xl;
+    background: linear-gradient(90deg, rgb(var(--accent)), rgb(var(--alert)), rgb(var(--accent)));
+    opacity: 0.6;
+  }
+  @media (hover: hover) {
+    .project-card--featured:hover::after {
+      opacity: 1;
+      box-shadow: 0 0 12px rgb(var(--alert) / 0.3);
+    }
   }
   /* On phones, hide project and role tags unless they match the selected skill to keep the page compact */
   @media screen and (max-width: 767px) {
@@ -387,6 +588,32 @@ body {
   }
   .chip[aria-pressed='true'] {
     @apply border-accent bg-accent font-medium text-on-accent;
+  }
+  /* Scroll progress bar (Enhancement #8) */
+  .scroll-progress {
+    @apply fixed left-0 top-0 z-50 h-[3px] bg-accent;
+    transform-origin: left;
+    transform: scaleX(calc(var(--progress, 0)));
+    transition: transform 80ms linear;
+  }
+  /* Gradient variant (Enhancement #8) */
+  .scroll-progress--gradient {
+    background: linear-gradient(90deg, rgb(var(--accent)), rgb(var(--alert)));
+    box-shadow: 0 0 8px rgb(var(--accent) / 0.3);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .scroll-progress {
+        animation: scroll-fill linear both;
+        animation-timeline: view();
+        animation-range: cover 0% cover 100%;
+        transform: none;
+      }
+    }
+  }
+  @keyframes scroll-fill {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
   }
   .chip-unlinked {
     @apply text-muted;

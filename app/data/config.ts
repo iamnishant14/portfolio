@@ -17,6 +17,7 @@ export const config: SiteConfig = {
   navLinks: [
     { title: 'Results', href: '/#results' },
     { title: 'Experience', href: '/#experience' },
+    { title: 'Services', href: '/#services' },
     { title: 'Projects', href: '/#projects' },
     { title: 'Skills', href: '/#skills' },
     { title: 'Contact', href: '/#contact' },

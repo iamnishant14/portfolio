@@ -78,3 +78,40 @@ Revamp the portfolio UI and UX for Nishant Sharma (Technical Team Lead & Senior 
 - Which design archetype resonates most with your personal brand: the deep technical **Observability Control Room**, the high-end **Swiss Editorial Executive**, the sleek **Spatial Dark Glass**, or the tactile **Systems Terminal**?
 - Do you prefer a single primary accent color (e.g. Electric Teal `#2DD4BF`), or a theme switcher allowing viewers/recruiters to flip between accent palettes (Teal, Amber, Indigo, Cyberpunk)?
 - Should the hero visual feature an interactive dynamic network topology (highlighting distributed systems), or a cleaner typographic/spatial data layout?
+
+---
+
+## Instagram Inspiration Enhancements (New Phase)
+
+**Source:** 9 Instagram links analyzed on 2026-11-11  
+**Plan Document:** `doc/implementation/instagram-implementation-plan.md`  
+**Status:** 📋 Plan Complete — 6 enhancements pending implementation  
+**Estimated effort:** ~18-26 hours
+
+### Completed (Phase 1 — Already Implemented)
+- [x] **#5: Services Section** — "What I Build" cards with hover effects
+- [x] **#8: Scroll Progress Bar** — Gradient progress + active nav underline
+
+### Pending (Phases 2 & 3 — All Not Started)
+| # | Enhancement | Source Links | Est. Hours | Priority |
+|---|-------------|-------------|------------|----------|
+| 1 | Cinematic Scroll Hero | #1, #6, #7 | 3-4 | P3-High |
+| 2 | Flip Career Card | #8 | 2-3 | P2-Med |
+| 3 | Achievements Carousel | #8 | 2-3 | P2-Med |
+| 4 | Prompt Gallery + Modal | #2 | 5-7 | P3-Med |
+| 6 | Data Viz (Sparkline + Donut) | #5, #8 | 3-4 | P2-High |
+| 7 | Generative Art Canvas | #4, #6, #9 | 3-4 | P3-Med |
+
+### Recommended Implementation Order
+1. **#6 Data Viz** (Sparkline + DonutChart) — 3-4h — Lowest risk, reusable SVG
+2. **#2 Flip Career Card** (CareerCard.tsx) — 2-3h — Self-contained, integrates into Hero
+3. **#3 Achievements Carousel** — 2-3h — New section, extends ResultsLedger area
+4. **#4 Prompt Gallery** (PromptGallery + DesignConceptModal) — 5-7h — Largest component
+5. **#1 Cinematic Hero** (modify Hero.tsx) — 3-4h — Largest single file change
+6. **#7 Generative Art Canvas** (OrganicCanvas) — 3-4h — Canvas rendering, cross-browser testing
+
+### Key Decisions
+- **No new external dependencies** — All use existing framer-motion, react-icons, react-intersection-observer
+- **Bundle budget:** ~26 KB additional JS → total ~180 KB (under 200 KB target)
+- **Page height impact:** ~+1,000 px → estimated 9,000 px (under 10,000 px target)
+- **All components follow existing patterns:** TypeScript, functional components, Tailwind + CSS variables

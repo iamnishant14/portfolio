@@ -39,12 +39,14 @@ export default function Reveal({
   as = 'div',
   className = '',
   playOnLoad = false,
+  delay = 0,
   ...rest
 }: {
   children: React.ReactNode
   as?: 'div' | 'li'
   className?: string
   playOnLoad?: boolean
+  delay?: number
   id?: string
   'data-skills'?: string
 }) {
@@ -70,5 +72,5 @@ export default function Reveal({
     }
   }, [playOnLoad])
 
-  return <Tag ref={ref as React.RefObject<HTMLDivElement>} className={`reveal ${className}`} {...rest}>{children}</Tag>
+  return <Tag ref={ref as React.RefObject<HTMLDivElement>} className={`reveal ${className}`} style={delay > 0 ? { '--reveal-delay': `${delay}ms` } as React.CSSProperties : undefined} {...rest}>{children}</Tag>
 }
