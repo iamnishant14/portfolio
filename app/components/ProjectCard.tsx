@@ -5,16 +5,17 @@ import { FaArrowRight, FaCode, FaStar } from 'react-icons/fa'
 import type { Project } from '@/types'
 import ProjectDiagram from './ProjectDiagram'
 
-export default function ProjectCard({ project }: { project: Project }) {
+export default function ProjectCard({ project, interactiveMode = false }: { project: Project; interactiveMode?: boolean }) {
   const cardRef = useRef<HTMLDivElement>(null)
   const innerRef = useRef<HTMLDivElement>(null)
   const [transform, setTransform] = useState('')
   const [hovered, setHovered] = useState(false)
   const [mousePos, setMousePos] = useState({ x: 50, y: 50 })
+  const [expanded, setExpanded] = useState(false)
 
   // 3D tilt + cursor-following glow (Sources #2, #4, #8 — @himanshubuilds, @developer.jot, @sl_tech_journal)
   useEffect(() => {
-    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false) return
+    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return
     if (!window.matchMedia?.('(hover: hover)')?.matches) return
 
     const card = cardRef.current
@@ -46,10 +47,34 @@ export default function ProjectCard({ project }: { project: Project }) {
     }
   }, [])
 
+  // Listen for skill-selection micro-interactions
+  useEffect(() => {
+    const handleSkillSelect = (event: Event) => {
+      const skill = (event as CustomEvent<string>).detail
+      const card = cardRef.current
+      if (!card) return
+      const cardSkills = card.dataset.skills
+      if (!cardSkills) return
+      const matches = cardSkills.split('|').includes(skill)
+      if (matches) {
+        card.style.animation = 'skill-match-glow 600ms ease-out, project-scale-up 400ms ease-out, slide-in-match 300ms ease-out'
+        card.classList.add('match')
+        setTimeout(() => {
+          card.style.animation = ''
+        }, 1000)
+      }
+    }
+    window.addEventListener('skill-selected', handleSkillSelect)
+    return () => window.removeEventListener('skill-selected', handleSkillSelect)
+  }, [])
+
+  // Calculate story progress from outcome (if available)
+  const storyProgress = project.outcome ? 100 : 0
+
   return (
     <article
       ref={cardRef}
-      className={`group project-card flex h-full flex-col ${project.featured ? 'project-card--featured' : ''}`}
+      className={`group project-card flex h-full flex-col ${project.featured ? 'project-card--featured' : ''} ${interactiveMode ? 'project-card--interactive' : ''} ${expanded ? 'expanded' : ''}`}
       style={{
         transform,
         transition: 'transform 150ms ease-out',
@@ -57,6 +82,7 @@ export default function ProjectCard({ project }: { project: Project }) {
       }}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
+      onClick={() => project.featured && setExpanded(!expanded)}
     >
       <div
         ref={innerRef}
@@ -69,6 +95,17 @@ export default function ProjectCard({ project }: { project: Project }) {
           '--my': `${mousePos.y}%`,
         } as React.CSSProperties}
       >
+        {/* Story-style hover overlay — Instagram-like metric teaser */}
+        {project.outcome && (
+          <div className="project-card__story-overlay" aria-hidden={!hovered && !expanded}>
+            <div className="project-card__story-metric">{project.outcome.split(' ')[0]}</div>
+            <div className="project-card__story-label">Key outcome</div>
+            <div className="project-card__story-bar">
+              <div className="project-card__story-bar__fill" style={{ '--story-progress': `${storyProgress}%` } as React.CSSProperties} />
+            </div>
+          </div>
+        )}
+        
         {project.featured && (
           <span className="inline-flex items-center gap-1 rounded-full border border-accent/30 bg-accent/10 px-2 py-0.5 text-[0.6rem] font-semibold uppercase tracking-widest text-accent">
             <FaStar className="h-2.5 w-2.5" />
