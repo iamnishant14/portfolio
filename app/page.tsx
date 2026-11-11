@@ -11,7 +11,7 @@ import PanelGlow from '@/components/PanelGlow'
 import ScrollProgressBar from '@/components/ScrollProgressBar'
 import FirstVisitHint from '@/components/FirstVisitHint'
 import MissionComplete from '@/components/MissionComplete'
-import SocialProof from '@/components/SocialProof'
+
 
 export default function Home() {
   const [interactiveMode, setInteractiveMode] = useState(false)
@@ -34,7 +34,7 @@ export default function Home() {
   return (
     <div className={interactiveMode ? 'interactive-mode' : ''}>
       <ScrollProgressBar />
-      <SocialProof />
+
       <Hero interactiveMode={interactiveMode} />
       <ResultsLedger />
       <Experience />

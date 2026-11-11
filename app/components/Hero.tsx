@@ -8,12 +8,19 @@ import HeroNetwork from './HeroNetwork'
 import NetworkFallback from './NetworkFallback'
 import SaveResumeButton from './SaveResumeButton'
 
-export default function Hero() {
+export default function Hero({ interactiveMode = false }: { interactiveMode?: boolean }) {
   const [lead] = config.headline.split(config.headlineFocus)
   const heroRef = useRef<HTMLDivElement>(null)
   const scrollIndicatorRef = useRef<HTMLDivElement>(null)
   const [scrollY, setScrollY] = useState(0)
   const [isScrolledPast, setIsScrolledPast] = useState(false)
+  const [dismissed, setDismissed] = useState(false)
+
+  // Check if scroll indicator was dismissed
+  useEffect(() => {
+    const dismissed = localStorage.getItem('scroll-indicator-dismissed')
+    if (dismissed) setDismissed(true)
+  }, [])
 
   // Parallax effect on hero text + scroll indicator visibility (cinematic scrolling pattern)
   useEffect(() => {
@@ -35,8 +42,13 @@ export default function Hero() {
     return () => window.removeEventListener('scroll', handleScroll)
   }, [])
 
+  const handleDismissScrollIndicator = () => {
+    setDismissed(true)
+    localStorage.setItem('scroll-indicator-dismissed', 'true')
+  }
+
   return (
-    <section ref={heroRef} className="relative overflow-hidden">
+    <section ref={heroRef} className={`relative overflow-hidden ${interactiveMode ? 'interactive-mode--hero' : ''}`}>
       <HeroNetwork fallback={<NetworkFallback />}>
         {/* Ambient gradient overlay for cinematic effect */}
         <div className="hero-ambient" />
@@ -60,24 +72,33 @@ export default function Hero() {
           <p className="settle [--settle-delay:80ms] mt-4 hidden max-w-3xl leading-relaxed text-muted md:block print:block">{config.summary}</p>
           <div className="settle [--settle-delay:120ms] no-print mt-6 flex flex-wrap items-center gap-3">
             <SaveResumeButton />
-            <a href={`mailto:${config.email}`} className="btn-ghost">
+            <a href={`mailto:${config.email}`} className="btn-secondary">
               <FaEnvelope aria-hidden />
               Email me
             </a>
-            <a href="#projects" className="hidden px-2 py-3 text-sm font-medium text-accent hover:underline md:inline">
+            <a href="#projects" className="md:hidden px-2 py-3 text-sm font-medium text-accent hover:underline">
               See projects
             </a>
           </div>
         </div>
 
-        {/* Scroll indicator with bouncing chevron */}
-        <div
-          ref={scrollIndicatorRef}
-          className={`scroll-indicator ${isScrolledPast ? 'scroll-indicator--fade' : ''}`}
-        >
-          <span className="scroll-indicator__text">Scroll</span>
-          <FaCaretDown className="scroll-indicator__chevron" aria-hidden />
-        </div>
+        {/* Scroll indicator with bouncing chevron — dismissible */}
+        {!dismissed && (
+          <div
+            ref={scrollIndicatorRef}
+            className={`scroll-indicator ${isScrolledPast ? 'scroll-indicator--fade' : ''}`}
+          >
+            <span className="scroll-indicator__text">Scroll</span>
+            <FaCaretDown className="scroll-indicator__chevron" aria-hidden />
+            <button
+              className="scroll-indicator__dismiss"
+              onClick={handleDismissScrollIndicator}
+              aria-label="Dismiss scroll indicator"
+            >
+              ×
+            </button>
+          </div>
+        )}
       </HeroNetwork>
     </section>
   )

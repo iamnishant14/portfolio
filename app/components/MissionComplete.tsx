@@ -20,6 +20,8 @@ export default function MissionComplete() {
       const pageHeight = document.documentElement.scrollHeight
       if (scrollBottom >= pageHeight - 100) {
         setVisible(true)
+        // Dismiss the first-visit hint to prevent overlap
+        localStorage.setItem('portfolio-first-visit-hint-dismissed', '1')
       } else {
         setVisible(false)
       }
