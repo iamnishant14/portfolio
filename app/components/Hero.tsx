@@ -3,7 +3,9 @@ import { DownloadIcon, MailIcon } from './icons'
 
 /**
  * Full-height hero, text anchored bottom-left. The field sits on the right from
- * 900px and above the text below that. Until step 6 it is the still glow.
+ * 900px and above the text below that. The still glow shows until the 3D field
+ * (app/components/Field.tsx) draws its first frame, and stays on devices that
+ * do not get the field.
  */
 export function Hero() {
   const [years, path] = person.yearsLine.split(' · ')

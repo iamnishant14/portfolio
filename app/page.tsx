@@ -1,5 +1,6 @@
 import { Contact } from './components/Contact'
 import { Experience } from './components/Experience'
+import { Field } from './components/Field'
 import { Footer } from './components/Footer'
 import { Header } from './components/Header'
 import { Hero } from './components/Hero'
@@ -16,6 +17,7 @@ export default function Home() {
       >
         Skip to content
       </a>
+      <Field />
       <Header />
       <main id="main">
         <Hero />

@@ -67,8 +67,8 @@
     caret-color: var(--color-accent);
   }
 
+  /* No background here: the 3D field's canvas sits behind body (Field.tsx). */
   body {
-    background: var(--color-bg);
     font-family: var(--font-sans);
     line-height: 1.6;
     -webkit-font-smoothing: antialiased;
@@ -205,10 +205,12 @@
   }
 
   /*
-   * Still image of the field: the no-WebGL fallback, and the hero until step 6.
+   * Still image of the field: the hero's glow until the live field draws its
+   * first frame, and for good on devices without it (app/field/tier.ts).
    * A cyan top and violet base, as the field colours nodes by height.
    */
   .field-still {
+    transition: opacity 700ms ease;
     background:
       radial-gradient(
         closest-side at 50% 42%,
@@ -220,6 +222,20 @@
         color-mix(in oklab, var(--color-violet) 40%, transparent),
         transparent 78%
       );
+  }
+
+  /* The live field fades in over the glow once its first frame is drawn. */
+  .field-canvas {
+    opacity: 0;
+    transition: opacity 900ms ease;
+  }
+
+  [data-field='live'] .field-canvas {
+    opacity: 1;
+  }
+
+  [data-field='live'] .field-still {
+    opacity: 0;
   }
 
   /*
