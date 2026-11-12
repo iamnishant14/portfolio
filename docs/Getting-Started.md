@@ -29,18 +29,28 @@ The static files are emitted to the `out/` directory.
 ```bash
 npm test
 ```
-All tests should pass, including the automated [accessibility checks](Accessibility.md).
+All tests should pass. Run them after `npm run build` as well, because the private-data test scans `out/` when it exists.
+
+## Type Check
+```bash
+npm run build
+npm run typecheck
+```
+The build creates `next-env.d.ts`, which the type check needs.
 
 ## Browser Checks
 ```bash
 npm run build
 npx playwright install chromium
-npm run check:site
+npm run e2e
 ```
-These check the built site in a real browser. To use installed Chrome instead, set `PW_CHANNEL=chrome`.
+These load the built site in a real browser at 390, 768 and 1280 px, in both themes and with reduced motion. The [Accessibility guide](Accessibility.md) lists what they cover.
 
 ## Linting
 ```bash
 npm run lint
 ```
-Fix any linting issues before committing.
+Fix any linting issues before committing. `npm run format` fixes formatting.
+
+## Design Work
+Read [DESIGN.md](../DESIGN.md) before changing the look, and update it in the same commit. For a larger redesign, follow the [Unified Design Plan](design-playbook.md).

@@ -2,6 +2,8 @@
 
 Drafted 2026-11-12. This plan replaces the site with a new build. It reuses no existing components, styles, hooks or tests. If approved, it replaces `overhaul-plan.md` in this folder.
 
+**Status (2026-11-12):** built and live. It merged as pull request 15. The cursor ring from step 5 was removed afterwards in pull request 16. The reusable version of this process is the [Unified Design Plan](../design-playbook.md).
+
 ## What carries over
 
 Only content and assets carry over, not code:

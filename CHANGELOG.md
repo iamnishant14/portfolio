@@ -3,6 +3,9 @@
 All notable changes to this project are documented in this file. Each release is grouped by *major*, *minor*, and *patch* updates.
 
 ## [Unreleased]
+- Rebuilt the site from scratch as Signal: a dark page with a live 3D field of network nodes that morphs into a shape for each section. Next.js 16, Tailwind CSS 4, React Three Fiber, GSAP and Lenis. All content moved to `content/site.ts`.
+- Removed the cursor ring that followed the mouse on desktop.
+- Added the Unified Design Plan (`docs/design-playbook.md`), and updated the README, `PRODUCT.md` and the guides in `docs/` to describe Signal.
 - Rebuilt the look as a personal portfolio in a monochrome poster style: the full name as the headline, a flip ID card, a milestones reel, selected work as a ruled list, and a periodic table of skills. The animated network stays as a faint hero backdrop.
 - Changed the fonts to Big Shoulders, Instrument Sans, and JetBrains Mono, and added one blue signal colour.
 - Added GSAP ScrollTrigger for the pinned milestones reel on wide screens. It loads on demand, and phones and reduced motion get a swipeable strip.
