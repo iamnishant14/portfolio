@@ -22,7 +22,6 @@
   --font-mono: var(--font-jetbrains), ui-monospace, monospace;
 
   --radius-card: 14px;
-  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 
   --breakpoint-wide: 56.25rem; /* 900px, in rem so it sorts after md */
 }
