@@ -1,19 +1,17 @@
 # Next Steps for Publishing and Maintenance
 
-The site is live at <https://iamnishant14.vercel.app>. The [launch plan](../doc/launch_plan.md) has the full details and decisions.
+The Signal design is live at <https://iamnishant14.vercel.app>. The [rebuild plan](redesign/rebuild-3d-plan.md) has the decisions, and the [Unified Design Plan](design-playbook.md) has the process for the next redesign.
 
 ## 1. Test on a Real Phone
-Check navigation, the theme toggle, how the transitions feel, copying the email, and saving the résumé.
+Check the 3D field, scrolling, the theme switch, the email button and the résumé download.
 
-## 2. Finish Testing the Redesign
-The Control Room redesign is live. Run the test with 3–5 people in [Step 6 of the guide](../doc/redesign/control-room.md#step-6-release), and finish the manual checks in the [tracker](step_tracker.md).
+## 2. Close the Known Gaps
+* Add a skip link, and add an automated axe run (see the [Accessibility guide](Accessibility.md)).
+* Page JavaScript is 174 KB gzip against a 120 KB target. Next.js and React are about 171 KB of it, so either change the target or accept the gap.
+* CI does not run the Playwright tests. Add `npm run e2e` to `.github/workflows/ci.yml`.
 
 ## 3. Add the Remaining Details
-* Add a photo.
 * Add links and images for AI Desk and Feed K.
 
-## 4. Tag the Redesign
-`v0.1.0` is already tagged. The redesign merged as `a01ee38`, so tag that commit with the next version, and move the `CHANGELOG.md` entries out of Unreleased.
-
-## 5. Add a Status Badge
-Add a CI status badge to `README.md`.
+## 4. Tag the Release
+Tag the Signal merge (`09c3bd0`) with the next version, and move the `CHANGELOG.md` entries out of Unreleased.

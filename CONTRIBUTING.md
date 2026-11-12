@@ -31,7 +31,7 @@ Open your browser to `http://localhost:3000` and you should see the site.
 npm test
 ```
 
-The project uses **Jest** and **React Testing Library**.  All tests should pass before you submit a pull request.
+The project uses **Jest** for unit tests and **Playwright** for browser smoke tests (`npm run build`, then `npm run e2e`).  All tests should pass before you submit a pull request.
 
 ### Lint the code
 
@@ -51,24 +51,26 @@ This runs **ESLint** with the configuration bundled by `eslint-config-next`.  Fi
 1. Push your branch to GitHub.
 2. Open a pull request against `main`.
 3. Provide a clear description of the change and any relevant context.
-4. The CI workflow will automatically run lint, tests, a build, a type check, and browser checks.  Please ensure all checks pass.
+4. The CI workflow will automatically run lint, a build, a type check, and the Jest tests.  Run `npm run e2e` yourself, because CI does not run the browser tests.  Please ensure all checks pass.
 5. After review, the PR can be merged.
 
 ## Code style & conventions
 
 * **TypeScript** is the default language; use type‑checked code.
-* **React** components live under `app/components/`.
+* **React** components live under `app/components/`, the 3D field under `app/field/`, and the motion code under `app/motion/`.
+* All content lives in `content/site.ts`.
 * All styling is done with **Tailwind CSS** and CSS variables defined in `app/globals.css`.
+* The look is specified in `DESIGN.md`.  Update it in the same commit as any design change.
+* For a larger redesign, follow the [Unified Design Plan](docs/design-playbook.md).
 * Prefer functional components and hooks over class components.
-* Tests live in `__tests__/`, e.g. `__tests__/ProjectCard.test.tsx`.
+* Unit tests live in `__tests__/`, e.g. `__tests__/field.test.ts`.  Browser tests live in `e2e/`.
 
 ## Adding Tests
 
 When adding new features, please write at least one unit or integration test that:
 
-* Mounts the component using `@testing-library/react`.
-* Interacts with the UI the same way a real user would.
-* Asserts that the component renders correctly and behaves as expected.
+* Covers pure logic (content, device tiers, geometry) with a Jest test in `__tests__/`.
+* Covers what a visitor sees with a Playwright test in `e2e/`, interacting with the page the same way a real user would.
 
 ## Issues & Feature Requests
 
