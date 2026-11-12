@@ -1,71 +1,102 @@
-import { company, earlierRoles, roles } from '@/data/experience'
-import Reveal from './Reveal'
-import RoleDots from './RoleDots'
-import Section from './Section'
+import { earlierRoles, education, employer, languages, recognition, roles } from '@/content/site'
+import type { Highlight } from '@/content/types'
+import { Pills, Section } from './Section'
 
-export default function Experience() {
+/** One employer, three roles on a timeline, then the shorter facts below. */
+export function Experience() {
   return (
-    <Section id="experience" label="Experience" title="Eight years at JPMorgan Chase, from Technology Intern to Technical Team Lead.">
-      <Reveal>
-        <p className="text-xl font-semibold">{company.name}</p>
-        <p className="mt-1 text-sm text-muted">
-          {company.location} · {company.period}
+    <Section id="experience" title="Experience">
+      <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 border-b border-line pb-5">
+        <h3 className="text-xl font-semibold">{employer.name}</h3>
+        <p className="text-ink-muted">
+          {employer.location} · <span className="type-meta">{employer.period}</span>
         </p>
-      </Reveal>
+      </div>
 
-      <ol className="career mt-6">
+      <ol className="relative mt-10 ml-[5px] border-l border-line">
         {roles.map((role) => (
-          <Reveal as="li" key={role.id} id={role.id} data-skills={role.skills.join('|')} className="role">
-            <span className="node no-print" aria-hidden="true" />
-            <article>
-              <div className="flex flex-col gap-1 md:flex-row md:items-baseline md:justify-between md:gap-6">
-                <div className="flex items-center gap-2.5">
-                  <h3 className="role-title">{role.title}</h3>
-                  {role.id === 'lead' && (
-                    <span className="inline-flex items-center rounded border border-line bg-raised px-2 py-0.5 text-xs font-semibold text-signal">
-                      Current
-                    </span>
-                  )}
-                </div>
-                <p className="whitespace-nowrap font-mono text-sm text-muted">{role.period}</p>
-              </div>
-              {role.summary && <p className="mt-2 text-muted">{role.summary}</p>}
-              <ul className="mt-3 space-y-2 md:mt-4 md:space-y-3">
-                {role.highlights.map((item) => (
-                  <li key={item.text} className="md:grid md:grid-cols-[7.5rem_1fr] md:gap-x-4">
-                    {item.metric && (
-                      <span className="mr-2 whitespace-nowrap font-mono text-sm font-medium leading-relaxed text-signal tabular-nums">{item.metric}</span>
-                    )}
-                    <span className={`leading-normal md:leading-relaxed ${item.metric ? '' : 'md:col-start-2'}`}>{item.text}</span>
+          <li key={role.id} className="relative pb-14 pl-7 last:pb-2 md:pl-10">
+            <span
+              aria-hidden="true"
+              className="absolute top-[0.45rem] -left-[6px] size-[11px] rounded-full border-2 border-bg bg-accent"
+            />
+            <p className="type-meta text-ink-muted">{role.period}</p>
+            <h4 className="mt-1.5 font-display text-[clamp(1.4rem,3vw,1.9rem)] leading-none font-bold tracking-[-0.02em] [font-stretch:115%]">
+              {role.title}
+            </h4>
+            <p className="mt-3 max-w-[62ch] text-ink-muted">{role.summary}</p>
+
+            <ul className="mt-6 grid max-w-[72ch] gap-3.5">
+              {role.highlights.map((h: Highlight) => (
+                <li
+                  key={h.text}
+                  className="grid gap-x-5 gap-y-1 md:grid-cols-[minmax(0,7.5rem)_minmax(0,1fr)]"
+                >
+                  <span className="type-meta pt-[0.15rem] text-[0.85rem] font-medium text-accent">
+                    {h.metric ?? ''}
+                  </span>
+                  <span>{h.text}</span>
+                </li>
+              ))}
+            </ul>
+
+            <div className="mt-6">
+              <Pills items={role.skills} label={`${role.title} skills`} />
+            </div>
+          </li>
+        ))}
+      </ol>
+
+      <div className="mt-16 grid gap-x-12 gap-y-12 border-t border-line pt-10 md:grid-cols-2 wide:grid-cols-[minmax(0,6fr)_minmax(0,5fr)]">
+        <div>
+          <h3 className="text-lg font-semibold">Before JPMorgan</h3>
+          <ul className="mt-5 grid gap-6">
+            {earlierRoles.map((r) => (
+              <li key={r.company}>
+                <p className="type-meta text-ink-muted">{r.period}</p>
+                <p className="mt-1 font-semibold">
+                  {r.title} <span className="font-normal text-ink-muted">at {r.company}</span>
+                </p>
+                <p className="mt-1 max-w-[56ch] text-ink-muted">{r.description}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div className="grid content-start gap-10">
+          <div>
+            <h3 className="text-lg font-semibold">Education</h3>
+            <ul className="mt-5 grid gap-5">
+              {education.map((e) => (
+                <li key={e.degree}>
+                  <p className="type-meta text-ink-muted">{e.period}</p>
+                  <p className="mt-1 font-semibold">{e.degree}</p>
+                  <p className="text-ink-muted">{e.school}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div className="grid gap-10 sm:grid-cols-2">
+            <div>
+              <h3 className="text-lg font-semibold">Languages</h3>
+              <ul className="mt-4 grid gap-1">
+                {languages.map((l) => (
+                  <li key={l.name}>
+                    {l.name} <span className="text-ink-muted">· {l.level}</span>
                   </li>
                 ))}
               </ul>
-              <div className="tags">
-                {role.skills.map((skill) => (
-                  <span key={skill} className="tag" data-skill={skill}>{skill}</span>
+            </div>
+            <div>
+              <h3 className="text-lg font-semibold">Recognition</h3>
+              <ul className="mt-4 grid gap-1">
+                {recognition.map((r) => (
+                  <li key={r}>{r}</li>
                 ))}
-              </div>
-            </article>
-          </Reveal>
-        ))}
-      </ol>
-      <RoleDots />
-
-      <div className="mt-8 md:mt-10">
-        <h3 className="label-mono">Earlier</h3>
-        <ul className="mt-3 divide-y divide-line border-y border-line">
-          {earlierRoles.map((role) => (
-            <Reveal as="li" key={role.company} data-skills={role.skills.join('|')} className="earlier role py-4">
-              <div className="flex flex-col gap-1 md:flex-row md:items-baseline md:justify-between md:gap-6">
-                <p className="font-semibold">
-                  {role.title} · {role.company}
-                </p>
-                <p className="whitespace-nowrap font-mono text-sm text-muted">{role.period}</p>
-              </div>
-              <p className="mt-1 leading-normal text-muted md:leading-relaxed">{role.description}</p>
-            </Reveal>
-          ))}
-        </ul>
+              </ul>
+            </div>
+          </div>
+        </div>
       </div>
     </Section>
   )

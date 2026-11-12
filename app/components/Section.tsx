@@ -1,27 +1,38 @@
-interface SectionProps {
-  id: string;
-  /** The heading, set large */
-  label: string;
-  /** One sentence beside the heading */
-  title: string;
-  /** For the closing section, where the heading is the call to action */
-  big?: boolean;
-  children: React.ReactNode;
+import type { ReactNode } from 'react'
+
+type Props = {
+  id: string
+  title: string
+  /** One or two plain sentences under the title. */
+  intro?: string
+  children: ReactNode
 }
 
-// Headings never reveal, because they're how people find their place
-export default function Section({ id, label, title, big = false, children }: SectionProps) {
+/** Page section: a display title, an optional intro, then content. No eyebrow labels. */
+export function Section({ id, title, intro, children }: Props) {
   return (
-    <section id={id} aria-labelledby={`${id}-title`} className="border-t border-line">
-      <div className="section-inner mx-auto max-w-page px-5 md:px-8">
-        <div className="sec-head">
-          <h2 id={`${id}-title`} className={`sec-title ${big ? 'sec-title-big' : ''}`}>
-            {label}
-          </h2>
-          <p className="sec-lede">{title}</p>
-        </div>
-        <div className="section-body">{children}</div>
-      </div>
+    <section
+      id={id}
+      aria-labelledby={`${id}-title`}
+      className="mx-auto max-w-[1280px] px-(--gutter) py-20 md:py-28"
+    >
+      <h2 id={`${id}-title`} className="type-section">
+        {title}
+      </h2>
+      {intro ? <p className="mt-5 max-w-[52ch] text-ink-muted">{intro}</p> : null}
+      <div className="mt-12 md:mt-16">{children}</div>
     </section>
+  )
+}
+
+export function Pills({ items, label }: { items: readonly string[]; label: string }) {
+  return (
+    <ul aria-label={label} className="flex flex-wrap gap-2">
+      {items.map((item) => (
+        <li key={item} className="pill">
+          {item}
+        </li>
+      ))}
+    </ul>
   )
 }

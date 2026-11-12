@@ -1,25 +1,33 @@
-import Hero from '@/components/Hero'
-import ResultsLedger from '@/components/ResultsLedger'
-import MilestonesReel from '@/components/MilestonesReel'
-import Experience from '@/components/Experience'
-import Projects from '@/components/Projects'
-import Skills from '@/components/Skills'
-import Contact from '@/components/Contact'
-import PanelGlow from '@/components/PanelGlow'
-import ScrollProgressBar from '@/components/ScrollProgressBar'
+import { Contact } from './components/Contact'
+import { Experience } from './components/Experience'
+import { Field } from './components/Field'
+import { Footer } from './components/Footer'
+import { Header } from './components/Header'
+import { Hero } from './components/Hero'
+import { Motion } from './components/Motion'
+import { Skills } from './components/Skills'
+import { Work } from './components/Work'
 
 export default function Home() {
   return (
     <>
-      <ScrollProgressBar />
-      <Hero />
-      <ResultsLedger />
-      <MilestonesReel />
-      <Experience />
-      <Projects />
-      <Skills />
-      <Contact />
-      <PanelGlow />
+      <a
+        href="#main"
+        className="sr-only z-30 rounded-full bg-cyan px-4 py-2 font-semibold text-on-accent focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
+      >
+        Skip to content
+      </a>
+      <Field />
+      <Header />
+      <main id="main">
+        <Hero />
+        <Work />
+        <Experience />
+        <Skills />
+        <Contact />
+      </main>
+      <Footer />
+      <Motion />
     </>
   )
 }

@@ -7,3 +7,7 @@ out
 coverage
 # Contains private contact details; publish a redacted copy instead
 NishantResume.pdf
+
+# Playwright output
+test-results
+playwright-report

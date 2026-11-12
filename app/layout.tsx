@@ -1,64 +1,70 @@
+import type { Metadata, Viewport } from 'next'
+import Script from 'next/script'
+import type { ReactNode } from 'react'
+import { person } from '@/content/site'
+import { body, display, mono } from './fonts'
+import 'lenis/dist/lenis.css'
 import './globals.css'
-import type { Metadata } from 'next'
-import { Big_Shoulders, Instrument_Sans, JetBrains_Mono } from 'next/font/google'
-import Header from '@/components/Header'
-import Footer from '@/components/Footer'
-import ErrorBoundary from '@/components/ErrorBoundary'
-import { ThemeProvider } from '@/hooks/useTheme'
-import { config } from '@/data/config'
-import { company } from '@/data/experience'
 
-const body = Instrument_Sans({ subsets: ['latin'], weight: ['400', '500', '600'], variable: '--font-body' })
-const mono = JetBrains_Mono({ subsets: ['latin'], weight: ['400', '500'], variable: '--font-mono', preload: false })
-// The poster face for the name and section headings
-const poster = Big_Shoulders({ subsets: ['latin'], weight: ['700', '900'], variable: '--font-poster' })
+const name = `${person.firstName} ${person.lastName}`
+const title = `${name}: ${person.role}`
+const description = `${person.roleLine}. ${person.lede}`
 
-const title = `${config.name} ${config.lastName} – ${config.role}`
-const description = `${config.role} at ${company.name}. ${config.summary}`
-
-const images = ['/og.png']
-
-export const metadata: Metadata = {
-  title,
-  description,
-  metadataBase: new URL(config.siteUrl),
-  icons: { icon: '/favicon.svg' },
-  openGraph: { title, description, type: 'profile', images },
-  twitter: { card: 'summary_large_image', title, description, images },
+/** public/og.png: the hero with the live field, 1200 × 630 (DESIGN.md). */
+const ogImage = {
+  url: '/og.png',
+  width: 1200,
+  height: 630,
+  alt: `${name}, ${person.role}, over a glowing network of cyan and violet nodes`,
 }
 
-// Runs before first paint so a saved light theme never flashes dark. First visits are always dark.
-const themeScript = `try{if(localStorage.getItem('theme')==='light')document.documentElement.classList.remove('dark')}catch(e){}`
+export const metadata: Metadata = {
+  metadataBase: new URL(person.siteUrl),
+  title,
+  description,
+  alternates: { canonical: '/' },
+  icons: { icon: { url: '/favicon.svg', type: 'image/svg+xml' } },
+  openGraph: {
+    type: 'website',
+    url: '/',
+    siteName: name,
+    title,
+    description,
+    locale: 'en_US',
+    images: [ogImage],
+  },
+  twitter: { card: 'summary_large_image', title, description, images: [ogImage] },
+}
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode
-}) {
+export const viewport: Viewport = {
+  themeColor: [
+    { media: '(prefers-color-scheme: dark)', color: '#0b0b0f' },
+    { media: '(prefers-color-scheme: light)', color: '#f5f5f8' },
+  ],
+  colorScheme: 'dark light',
+}
+
+/**
+ * Runs before first paint. Applies a saved theme choice (ThemeToggle.tsx) so
+ * the page never flashes the other theme. Then, when motion is allowed, it
+ * flags <html> so CSS can hold the hero name and intro lines for the intro
+ * (globals.css). If the
+ * motion bundle never runs, the flag clears itself after 2.5s.
+ */
+const motionFlag = `(function(){try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}try{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;var d=document.documentElement;d.setAttribute('data-motion','');setTimeout(function(){d.removeAttribute('data-motion')},2500)}catch(e){}})()`
+
+export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html
       lang="en"
-      className={`dark ${body.variable} ${mono.variable} ${poster.variable}`}
-      data-scroll-behavior="smooth"
+      className={`${display.variable} ${body.variable} ${mono.variable}`}
       suppressHydrationWarning
     >
-      <head>
-        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
-      </head>
       <body>
-        <a
-          href="#main"
-          className="no-print sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-accent focus:px-4 focus:py-2 focus:text-on-accent"
-        >
-          Skip to content
-        </a>
-        <ThemeProvider>
-          <ErrorBoundary>
-            <Header />
-            <main id="main">{children}</main>
-            <Footer />
-          </ErrorBoundary>
-        </ThemeProvider>
+        <Script id="motion-flag" strategy="beforeInteractive">
+          {motionFlag}
+        </Script>
+        {children}
       </body>
     </html>
   )

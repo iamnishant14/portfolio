@@ -1,0 +1,13 @@
+out
+.next
+node_modules
+.omc
+package-lock.json
+next-env.d.ts
+*.md
+*.html
+*.yml
+doc
+docs
+tasks
+public
