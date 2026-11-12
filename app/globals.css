@@ -1,0 +1,48 @@
+@import 'tailwindcss';
+
+/* Tokens from DESIGN.md. Dark is the only theme until step 7. */
+@theme {
+  --color-bg: #0b0b0f;
+  --color-bg-raised: #14141b;
+  --color-ink: #ecedf3;
+  --color-ink-muted: #a3a5b8;
+  --color-line: #26262f;
+  --color-cyan: #3fe0ff;
+  --color-cyan-hover: #7bebff;
+  --color-violet: #8b6cff;
+  --color-on-accent: #06121a;
+
+  --font-display: var(--font-anybody), system-ui, sans-serif;
+  --font-sans: var(--font-hanken), system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+
+  --radius-card: 14px;
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+:root {
+  --gutter: clamp(16px, 4vw, 48px);
+  color-scheme: dark;
+}
+
+html {
+  background: var(--color-bg);
+  color: var(--color-ink);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font-sans);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--color-violet);
+  color: var(--color-ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-cyan);
+  outline-offset: 3px;
+}
