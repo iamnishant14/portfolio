@@ -104,6 +104,19 @@ It also checks the first phone screen, the menu, section reveals, the theme butt
 
 ## Remaining work
 
+### New audit findings (2026-11-11)
+
+A comprehensive codebase audit was completed on 2026-11-11 identifying **3 critical bugs** and **12 additional issues** across the codebase. See [audit-findings-2026-11-11.md](../review/audit-findings-2026-11-11.md) for full details.
+
+Key findings:
+- **MissionComplete double-render** — banner never shows correctly (P0)
+- **Projects ignores interactiveMode** — interactive mode broken for Projects section (P0)
+- **ScrollProgressBar ignores width prop** — dead code + duplicate scroll calculation (P0)
+- **Double SocialProof** — badge appears twice on desktop (P1)
+- **"See projects" hidden on mobile** — mobile navigation gap (P1)
+
+**Recommendation:** Fix all P0 + P1 issues (~50 minutes) before Phase 3 implementation.
+
 ### Needs your input
 
 1. Give the changes wanted to the Control Room prototype, then follow the [step-by-step guide](doc/redesign/control-room.md).

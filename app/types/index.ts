@@ -6,8 +6,14 @@ export interface NavLink {
 
 export interface SiteConfig {
   name: string;
+  lastName: string;
   role: string;
   location: string;
+  tagline: [string, string];
+  lede: string;
+  heroStats: { value: string; label: string }[];
+  /** Site-relative path to a portrait in public/. The ID card shows initials without it. */
+  portrait?: string;
   headline: string;
   headlineFocus: string;
   summary: string;
@@ -67,6 +73,13 @@ export interface Project {
   liveDemo?: string;
   repo?: string;
   featured?: boolean;
+}
+
+export interface Milestone {
+  year: string;
+  title: string;
+  text: string;
+  tag: string;
 }
 
 export interface SkillUse {

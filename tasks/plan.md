@@ -79,6 +79,34 @@ Revamp the portfolio UI and UX for Nishant Sharma (Technical Team Lead & Senior 
 - Do you prefer a single primary accent color (e.g. Electric Teal `#2DD4BF`), or a theme switcher allowing viewers/recruiters to flip between accent palettes (Teal, Amber, Indigo, Cyberpunk)?
 - Should the hero visual feature an interactive dynamic network topology (highlighting distributed systems), or a cleaner typographic/spatial data layout?
 
+## Audit Findings (2026-11-11)
+
+A comprehensive codebase audit was completed on 2026-11-11. See [doc/review/audit-findings-2026-11-11.md](../review/audit-findings-2026-11-11.md) for full details.
+
+### Critical bugs identified (must fix before Phase 3)
+
+| # | Issue | Impact | Files |
+|---|-------|--------|-------|
+| 1 | MissionComplete double-render — banner never shows correctly | P0 | `app/page.tsx` |
+| 2 | Projects ignores interactiveMode — interactive mode broken for Projects | P0 | `app/page.tsx`, `Projects.tsx`, `ProjectCard.tsx` |
+| 3 | ScrollProgressBar ignores width prop — dead code + duplicate calculation | P0 | `app/page.tsx`, `ScrollProgressBar.tsx` |
+
+### UX issues (should fix before Phase 3)
+
+| # | Issue | Impact | Files |
+|---|-------|--------|-------|
+| 4 | Double SocialProof — badge appears twice on desktop | P1 | `app/page.tsx`, `Header.tsx` |
+| 5 | "See projects" link hidden on mobile | P1 | `app/page.tsx` |
+| 6 | FirstVisitHint and MissionComplete could overlap | P1 | `FirstVisitHint.tsx`, `MissionComplete.tsx` |
+| 7 | ScrollProgressBar uses transform but CSS defines width transition | P1 | `ScrollProgressBar.tsx`, `globals.css` |
+
+### Recommended priority order
+
+1. **Fix all 3 P0 bugs** (~25 minutes) — These prevent key features from working
+2. **Fix all 4 P1 UX issues** (~25 minutes) — These degrade the experience
+3. **Then proceed with Phase 3 polish** (PanelGlow, focus trapping, interactive mode hint, etc.)
+4. **Then implement Instagram enhancements** (6 items, ~20-25 hours)
+
 ---
 
 ## Instagram Inspiration Enhancements (New Phase)

@@ -1,6 +1,6 @@
 # Portfolio – Nishant
 
-Personal portfolio and interactive résumé for Nishant, Technical Team Lead. It is a single page styled as a calm network operations "Control Room", highlighting measured engineering impact, career trajectory, architecture diagrams, an interactive skill explorer, and contact details.
+Personal portfolio and interactive résumé for Nishant, Technical Team Lead. It is a single page in a monochrome poster style: the name as the headline, a flip ID card, measured results, a milestones reel, experience, selected work, a periodic table of skills, and contact details.
 
 ## Tech stack
 
@@ -8,8 +8,8 @@ Personal portfolio and interactive résumé for Nishant, Technical Team Lead. It
 |-------|------------|
 | Framework | Next.js 16 (App Router, static export), React 19, TypeScript |
 | Styling | Tailwind CSS 3 with Control Room CSS variable color tokens |
-| Typography | Geist and Geist Mono via `next/font/google` |
-| Motion | CSS transitions & animations (CSS `animation-timeline`), zero animation libraries |
+| Typography | Big Shoulders (headings), Instrument Sans (body), and JetBrains Mono (labels) via `next/font/google` |
+| Motion | CSS transitions and animations. GSAP ScrollTrigger pins the milestones reel on wide screens, and loads only then |
 | Visuals | Canvas-based network visualization, project architecture flows |
 | Icons | React Icons |
 | Testing | Jest, React Testing Library, `jest-axe`, and Playwright site verification |
@@ -77,10 +77,10 @@ All text lives in `app/data/`:
 
 | File | Content |
 |------|---------|
-| `config.ts` | Name, role, headline, summary, email, site address, social links, navigation |
-| `experience.ts` | Measured results, company, roles, earlier work, education, awards, languages |
+| `config.ts` | Name, role, hero tagline, lede and stats, optional `portrait` for the ID card, summary, email, site address, social links, navigation |
+| `experience.ts` | Measured results, company, roles, earlier work, education, awards, languages, milestones |
 | `projects.ts` | Projects, including optional `liveDemo` and `repo` links |
-| `skills.ts` | Skill groups |
+| `skills.ts` | Skill groups, tile symbols, and tile families |
 
 The [Content Guide](docs/Content-Guide.md) explains how to edit roles, results, and projects.
 

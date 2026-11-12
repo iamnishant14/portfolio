@@ -1,23 +1,26 @@
 interface SectionProps {
   id: string;
+  /** The heading, set large */
   label: string;
+  /** One sentence beside the heading */
   title: string;
-  rail?: boolean;
+  /** For the closing section, where the heading is the call to action */
+  big?: boolean;
   children: React.ReactNode;
 }
 
-// Headings never reveal, because they're how people find their place. `rail` keeps them beside the body on wide screens.
-export default function Section({ id, label, title, rail = false, children }: SectionProps) {
+// Headings never reveal, because they're how people find their place
+export default function Section({ id, label, title, big = false, children }: SectionProps) {
   return (
     <section id={id} aria-labelledby={`${id}-title`} className="border-t border-line">
-      <div className={`section-inner mx-auto max-w-page px-5 pb-10 md:px-8 md:pb-20 ${rail ? 'section-rail' : ''}`}>
-        <div className="section-heading">
-          <p className="section-label label-mono">{label}</p>
-          <h2 id={`${id}-title`} className="section-title mt-1 max-w-3xl text-balance font-display text-3xl font-medium tracking-tight md:text-5xl">
-            {title}
+      <div className="section-inner mx-auto max-w-page px-5 md:px-8">
+        <div className="sec-head">
+          <h2 id={`${id}-title`} className={`sec-title ${big ? 'sec-title-big' : ''}`}>
+            {label}
           </h2>
+          <p className="sec-lede">{title}</p>
         </div>
-        <div className="section-body mt-5 md:mt-12">{children}</div>
+        <div className="section-body">{children}</div>
       </div>
     </section>
   )

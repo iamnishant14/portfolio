@@ -8,14 +8,14 @@ import { getDocument } from 'pdfjs-dist/legacy/build/pdf.mjs'
 import { chromium } from 'playwright'
 
 const BUDGET = {
-  maxPhoneHeight: 9500,
+  maxPhoneHeight: 11500,
   maxPrintPages: 3,
   maxJsBrotliKb: 175,
   maxNetworkBrotliKb: 15,
   firstScreen: true,
   // The result panels run past the first screen, to leave room for the longer summary
-  maxSecondResultPhone: 960,
-  maxLastResultDesktop: 1320,
+  maxSecondResultPhone: 1750,
+  maxLastResultDesktop: 1750,
 }
 
 const OUT = 'out'

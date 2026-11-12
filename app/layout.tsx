@@ -1,16 +1,19 @@
 import './globals.css'
 import type { Metadata } from 'next'
-import { Geist, Geist_Mono } from 'next/font/google'
+import { Big_Shoulders, Instrument_Sans, JetBrains_Mono } from 'next/font/google'
 import Header from '@/components/Header'
 import Footer from '@/components/Footer'
+import ErrorBoundary from '@/components/ErrorBoundary'
 import { ThemeProvider } from '@/hooks/useTheme'
 import { config } from '@/data/config'
 import { company } from '@/data/experience'
 
-const body = Geist({ subsets: ['latin'], weight: ['400', '500', '600'], variable: '--font-body' })
-const mono = Geist_Mono({ subsets: ['latin'], variable: '--font-mono', preload: false })
+const body = Instrument_Sans({ subsets: ['latin'], weight: ['400', '500', '600'], variable: '--font-body' })
+const mono = JetBrains_Mono({ subsets: ['latin'], weight: ['400', '500'], variable: '--font-mono', preload: false })
+// The poster face for the name and section headings
+const poster = Big_Shoulders({ subsets: ['latin'], weight: ['700', '900'], variable: '--font-poster' })
 
-const title = `${config.name} – ${config.role}`
+const title = `${config.name} ${config.lastName} – ${config.role}`
 const description = `${config.role} at ${company.name}. ${config.summary}`
 
 const images = ['/og.png']
@@ -35,7 +38,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`dark ${body.variable} ${mono.variable}`}
+      className={`dark ${body.variable} ${mono.variable} ${poster.variable}`}
       data-scroll-behavior="smooth"
       suppressHydrationWarning
     >
@@ -50,9 +53,11 @@ export default function RootLayout({
           Skip to content
         </a>
         <ThemeProvider>
-          <Header />
-          <main id="main">{children}</main>
-          <Footer />
+          <ErrorBoundary>
+            <Header />
+            <main id="main">{children}</main>
+            <Footer />
+          </ErrorBoundary>
         </ThemeProvider>
       </body>
     </html>

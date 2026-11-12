@@ -2,8 +2,17 @@ import type { SiteConfig } from "@/types";
 
 export const config: SiteConfig = {
   name: 'Nishant',
+  lastName: 'Sharma',
   role: 'Technical Team Lead',
   location: 'Bengaluru, India',
+  // The hero headline: the name, then these two lines
+  tagline: ['builds systems', 'that stay up.'],
+  lede: 'Technical Team Lead at JPMorgan Chase & Co. in Bengaluru. I build network observability and capacity tools, and lead the team that ships them.',
+  heroStats: [
+    { value: '8+', label: 'Years at JPMorgan Chase' },
+    { value: '−60%', label: 'System downtime' },
+    { value: '$500K', label: 'Saved a year' },
+  ],
   headline: 'architects high-scale platforms, AI-driven observability, and resilient enterprise systems.',
   headlineFocus: 'AI-driven observability, and resilient enterprise systems.',
   summary:
@@ -15,11 +24,10 @@ export const config: SiteConfig = {
     { label: 'GitHub', href: 'https://github.com/iamnishant14' },
   ],
   navLinks: [
-    { title: 'Results', href: '/#results' },
-    { title: 'Experience', href: '/#experience' },
-    { title: 'Services', href: '/#services' },
-    { title: 'Projects', href: '/#projects' },
-    { title: 'Skills', href: '/#skills' },
-    { title: 'Contact', href: '/#contact' },
+    { title: 'Results', href: '#results' },
+    { title: 'Experience', href: '#experience' },
+    { title: 'Projects', href: '#projects' },
+    { title: 'Skills', href: '#skills' },
+    { title: 'Contact', href: '#contact' },
   ],
 }

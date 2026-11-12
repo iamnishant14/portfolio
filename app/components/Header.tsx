@@ -9,7 +9,7 @@ import { config } from '@/data/config'
 import CommandPaletteButton from './CommandPaletteButton'
 import SaveResumeButton from './SaveResumeButton'
 
-const isContact = (href: string) => href === '/#contact'
+const isContact = (href: string) => href.endsWith('#contact')
 
 export default function Header() {
   const { theme, toggleTheme } = useTheme()
@@ -79,11 +79,10 @@ export default function Header() {
   return (
     <header ref={headerRef} className="no-print sticky top-0 z-40 border-b border-line bg-canvas md:bg-canvas/70 md:backdrop-blur-md">
       <nav aria-label="Main" className="mx-auto flex h-16 max-w-page items-center justify-between px-5 md:px-8">
-        <Link href="/" className="flex h-11 items-center gap-2.5 font-display text-xl font-bold tracking-tight max-[359px]:text-lg">
-          <span>{config.name}</span>
-          <span className="hidden sm:inline-flex items-center rounded px-2 py-0.5 text-xs font-semibold text-muted bg-raised border border-line">
-            Lead Software Engineer
-          </span>
+        <Link href="/" aria-label={`${config.name} ${config.lastName}`} className="logo flex h-11 items-center">
+          {/* Initials on phones, so Contact and Résumé still fit beside it */}
+          <span className="sm:hidden">{config.name[0]}{config.lastName[0]}</span>
+          <span className="hidden sm:inline">{config.name} {config.lastName}</span>
         </Link>
 
         <div className="relative flex items-center">
@@ -133,7 +132,7 @@ export default function Header() {
             <a
               href={link.href}
               onClick={() => setMenuOpen(false)}
-              className="block py-3 font-medium text-ink hover:text-accent"
+              className="block py-3 font-medium text-ink hover:text-signal"
             >
               {link.title}
             </a>
@@ -146,7 +145,7 @@ export default function Header() {
         {config.navLinks.map((link) => (
           <span
             key={link.title}
-            className={`h-full flex-1 origin-left bg-accent transition-transform duration-200 ${
+            className={`h-full flex-1 origin-left bg-signal transition-transform duration-200 ${
               isActive(link.href) ? 'scale-x-100' : 'scale-x-0'
             }`}
           />

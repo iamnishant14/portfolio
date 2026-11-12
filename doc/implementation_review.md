@@ -79,3 +79,47 @@ Formspree is dropped, because the redesign removes the form.
 **Second redesign, on 2026-11-03:** lint, 28 tests, the type check, the build, and all 23 browser checks passed on a local build. One mobile Lighthouse run scored 96/100/100/100. Animation timing was sampled in Chrome, including a fix for blocks arriving together after a jump to a section. Nobody has judged the motion by eye, dark mode wasn't re-checked by eye, and axe wasn't re-run in a browser after the content was added. Safari and Firefox are also untested.
 
 Vercel's plan terms and Plausible's pricing are from memory and should be confirmed on their sites.
+
+## Audit 2026-11-11 — New Findings
+
+A full codebase audit was performed on 2026-11-11 covering all components, data files, CSS, tests, and plans. See [doc/review/audit-findings-2026-11-11.md](review/audit-findings-2026-11-11.md) for the complete report.
+
+### Summary of new findings
+
+| # | Finding | Severity | Status |
+|---|---------|----------|--------|
+| 1 | MissionComplete double-render in page.tsx | P0 Critical | Documented |
+| 2 | Projects section ignores interactiveMode prop | P0 Critical | Documented |
+| 3 | ScrollProgressBar ignores width prop (dead code) | P0 Critical | Documented |
+| 4 | Double SocialProof — appears in header AND page body | P1 UX | Documented |
+| 5 | "See projects" link hidden on mobile | P1 UX | Documented |
+| 6 | FirstVisitHint and MissionComplete could overlap | P1 UX | Documented |
+| 7 | ScrollProgressBar uses transform but CSS defines width transition | P1 UX | Documented |
+| 8 | PanelGlow runs global pointermove listener constantly | P2 Polish | Documented |
+| 9 | Interactive mode (⌘I) hidden from users | P2 Polish | Documented |
+| 10 | Mobile menu lacks focus trapping | P2 Polish | Documented |
+| 11 | No interactive-mode class on root element | P2 Polish | Documented |
+| 12 | Footer hidden in print — social links unavailable | P2 Polish | Documented |
+| 13 | No error boundary | P3 Resilience | Documented |
+| 14 | HeroNetwork uses requestIdleCallback without fallback | P3 Compatibility | Documented |
+| 15 | No custom 404 page matching Control Room aesthetic | P3 Professionalism | Documented |
+| 16 | headlineFocus split edge case (empty string) | P3 Edge case | Documented |
+
+### Test status (from audit)
+
+- **9 of 10 test suites pass** (60 of 61 tests)
+- **FAIL: CommandPalette.test.tsx** — `window.print` not implemented in jsdom. Fixable by mocking.
+- **PASS: accessibility.test.tsx** — Previously failing, now passing.
+
+### What's working great (no changes needed)
+
+1. Living Network hero (canvas-based node network with BFS fault tracing)
+2. Skills Matrix (periodic table) — interactive skill selection
+3. CommandPalette (⌘K) — full navigation
+4. Results panels with animated bars — CountUp animation
+5. Accessibility — skip-to-content, aria-labels, landmarks
+6. Print styles — 3 A4 pages, light-mode résumé
+7. CSS-only animations — ~38KB saved vs Framer Motion
+8. Data-driven architecture — all content in `app/data/`
+9. Respects `prefers-reduced-motion`
+10. Progressive enhancement — static HTML holds all content

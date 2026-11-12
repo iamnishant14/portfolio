@@ -1,4 +1,4 @@
-import type { EarlierRole, Education, ImpactMetric, Role } from "@/types";
+import type { EarlierRole, Education, ImpactMetric, Milestone, Role } from "@/types";
 
 export const company = {
   name: 'JPMorgan Chase & Co.',
@@ -150,4 +150,15 @@ export const awards = ['97th percentile in Algorithms']
 export const languages = [
   { name: 'English', level: 'Proficient' },
   { name: 'Hindi', level: 'Native' },
+]
+
+// The career at a glance. Every entry restates a role or degree above.
+export const milestones: Milestone[] = [
+  { year: '2012', title: 'Started a BCA', text: 'Bachelor of Computer Applications at Birla Institute of Technology, 2012 – 2015.', tag: 'Education' },
+  { year: '2015', title: 'MCA at NIT Durgapur', text: 'Master of Computer Applications, Computer Programming, 2015 – 2018.', tag: 'Education' },
+  { year: '2017', title: 'First shipped code', text: 'Built an Android SDK for an analytics app at GPSDesk Infotech, after work on the TruCar.in Android app.', tag: 'Android' },
+  { year: '2018', title: 'Joined JPMorgan Chase', text: 'Started as a Technology Intern in Mumbai in January, and became a Software Engineer in July.', tag: 'JPMorgan Chase' },
+  { year: '2020', title: 'Software Engineer II', text: 'Re-architected capacity batch processing, cutting a script from about 10 hours to 20 minutes.', tag: 'Promotion' },
+  { year: '2021', title: 'Associate', text: 'Architected Capacity Management Tool v2 in React and Django, with custom Active Directory sign-in.', tag: 'Promotion' },
+  { year: '2024', title: 'Technical Team Lead', text: 'Leading the squad behind Blast Radius, the AI network observability platform that cut MTTD by 50%.', tag: 'Leadership' },
 ]
