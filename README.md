@@ -67,7 +67,6 @@ portfolio/
 ├── content/           # All site content (site.ts) and its types
 ├── __tests__/         # Jest tests
 ├── e2e/               # Playwright smoke tests
-├── doc/               # Planning documents from earlier designs
 ├── docs/              # How-to guides, the design plan and the rebuild plan
 ├── public/            # Favicon, share image and résumé PDF
 ├── scripts/           # PDF text reader used by the tests
@@ -127,15 +126,6 @@ Vercel is connected to this repository. Each push to `main` builds a production 
 - [Accessibility](docs/Accessibility.md)
 - [Contributing](CONTRIBUTING.md)
 - [Next steps](docs/Next-Steps.md)
-
-Earlier designs (kept for history):
-
-- [Launch plan](doc/launch_plan.md)
-- [Implementation plan](implementation_plan.md)
-- [Control Room redesign guide](doc/redesign/control-room.md)
-- [Implementation review](doc/implementation_review.md)
-- [Step tracker](doc/step_tracker.md)
-- [Planning materials](doc/planning_materials.md)
 
 ## License
 

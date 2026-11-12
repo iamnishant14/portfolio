@@ -1,6 +1,6 @@
 # Portfolio Rebuild Plan: 3D and Motion
 
-Drafted 2026-11-12. This plan replaces the site with a new build. It reuses no existing components, styles, hooks or tests. If approved, it replaces `overhaul-plan.md` in this folder.
+Drafted 2026-11-12. This plan replaces the site with a new build. It reuses no existing components, styles, hooks or tests.
 
 **Status (2026-11-12):** built and live. It merged as pull request 15. The cursor ring from step 5 was removed afterwards in pull request 16. The reusable version of this process is the [Unified Design Plan](../design-playbook.md).
 
@@ -124,4 +124,4 @@ There is one canvas for the whole page, fixed behind the content. The 3D has a j
 - Concept: the "Signal" node field. Approved.
 - Palette: dark first with a cyan-to-violet accent. The light theme comes second.
 - Hero: 3D only, no portrait photo.
-- The work-chapters changes get committed on `overhaul/work-chapters` so nothing is lost. The rebuild starts on its own branch.
+- The rebuild starts on its own branch, `rebuild/signal`.
