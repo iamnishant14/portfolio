@@ -1,6 +1,7 @@
 "use client"
 
 import { useEffect, useState } from 'react'
+import { skillKinds, skillSymbols } from '@/data/skills'
 import type { SkillGroup, SkillUse } from '@/types'
 import Reveal from './Reveal'
 
@@ -11,11 +12,18 @@ const countText = (uses: SkillUse[]) => {
   return `Used in ${uses.length} ${uses.length === 1 ? 'place' : 'places'} on this page.`
 }
 
-export default function SkillExplorer({ groups, usage }: { groups: SkillGroup[]; usage: Record<string, SkillUse[]> }) {
+const LEGEND = [
+  { kind: 'build', label: 'Languages and frameworks' },
+  { kind: 'data', label: 'AI and data' },
+  { kind: 'ops', label: 'Delivery and operations' },
+]
+
+export default function SkillExplorer({ groups, usage, onSkillSelect }: { groups: SkillGroup[]; usage: Record<string, SkillUse[]>; onSkillSelect?: (skill: string) => void }) {
   const [selected, setSelected] = useState(FIRST_SKILL)
-  // The opening example fills the panel only, so cards aren't outlined before anyone picks a skill
+  // The opening example fills the panel only, so rows aren't marked before anyone picks a skill
   const [picked, setPicked] = useState(false)
   const uses = usage[selected] ?? []
+  const tiles = groups.flatMap((group) => group.skills.map((skill) => ({ skill, group: group.title })))
 
   // The command palette picks a skill through this event
   useEffect(() => {
@@ -37,34 +45,50 @@ export default function SkillExplorer({ groups, usage }: { groups: SkillGroup[];
     })
   }, [picked, selected])
 
+  const handleSkillClick = (skill: string) => {
+    setSelected(skill)
+    setPicked(true)
+    onSkillSelect?.(skill)
+  }
+
   return (
     <div className="explorer">
-      <Reveal className="panel groups">
-        {groups.map((group) => (
-          <div key={group.title} className="group skill-row">
-            <h3 className="label-mono group-title">{group.title}</h3>
-            <div className="chips">
-              {group.skills.map((skill) => (
-                <button
-                  key={skill}
-                  type="button"
-                  aria-pressed={skill === selected}
-                  className={`chip ${usage[skill]?.length ? '' : 'chip-unlinked'}`}
-                  onClick={() => {
-                    setSelected(skill)
-                    setPicked(true)
-                  }}
-                >
-                  {skill}
-                </button>
-              ))}
-            </div>
-          </div>
-        ))}
+      <Reveal className="skill-row">
+        <div className="ptable">
+          {tiles.map(({ skill, group }, index) => {
+            const count = usage[skill]?.length ?? 0
+            return (
+              <button
+                key={skill}
+                type="button"
+                aria-pressed={skill === selected}
+                aria-label={skill}
+                title={`${skill} · ${group}`}
+                className={`el el-${skillKinds[group] ?? 'build'} ${count ? '' : 'el-unlinked'}`}
+                onClick={() => handleSkillClick(skill)}
+              >
+                <span className="el-top">
+                  <span>{String(index + 1).padStart(2, '0')}</span>
+                  <span>{count ? `×${count}` : '–'}</span>
+                </span>
+                <span className="el-symbol">{skillSymbols[skill] ?? skill.slice(0, 2)}</span>
+                <span className="el-name">{skill}</span>
+              </button>
+            )
+          })}
+        </div>
+        <ul className="ptable-legend no-print">
+          {LEGEND.map((item) => (
+            <li key={item.kind}>
+              <i className={`el-${item.kind}`} aria-hidden="true" />
+              {item.label}
+            </li>
+          ))}
+          <li>×N is how many roles and projects here use it</li>
+        </ul>
       </Reveal>
 
       <Reveal as="div" className="panel usage no-print">
-        <p className="label-mono">Where it’s used</p>
         <p className="usage-skill">{selected}</p>
         {/* Always mounted, so a change is announced once, without reading every link */}
         <p role="status" className="usage-status">{`${selected}. ${countText(uses)}`}</p>

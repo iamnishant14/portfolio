@@ -5,9 +5,9 @@ import Section from './Section'
 
 export default function Contact() {
   return (
-    <Section id="contact" label="Contact" title="Exploring high-scale distributed systems, AI observability, or technical leadership? Let’s connect.">
-      <p className="contact-email break-all font-display text-2xl md:text-3xl">{config.email}</p>
-      <div className="no-print mt-5 flex flex-wrap items-center gap-3">
+    <Section id="contact" label="Let's talk." title="Hiring for technical leadership, or building something in observability or distributed systems? Write to me." big>
+      <p className="contact-email">{config.email}</p>
+      <div className="no-print mt-6 flex flex-wrap items-center gap-3">
         <a href={`mailto:${config.email}`} className="btn-primary">
           <FaEnvelope aria-hidden />
           Email me
@@ -21,7 +21,7 @@ export default function Contact() {
               href={link.href}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-11 items-center gap-2 font-medium text-muted transition-colors hover:text-accent"
+              className="social-link inline-flex min-h-11 items-center gap-2 font-medium text-muted transition-colors hover:text-signal"
             >
               {link.label}
               <FaArrowRight aria-hidden className="text-xs" />

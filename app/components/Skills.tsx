@@ -16,10 +16,10 @@ const usage = Object.fromEntries(skillGroups.flatMap((group) => group.skills).ma
 
 export default function Skills() {
   return (
-    <Section id="skills" label="Skills" title="Pick a skill to see where I’ve used it." rail>
+    <Section id="skills" label="Elements" title="The tools I reach for, set out like a periodic table. Pick one to see where I've used it.">
       <SkillExplorer groups={skillGroups} usage={usage} />
 
-      <div className="mt-8 grid gap-8 md:grid-cols-3">
+      <div className="facts">
         <Reveal className="fact">
           <h3 className="label-mono">Education</h3>
           <ul className="mt-3 space-y-3">

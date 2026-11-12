@@ -1,33 +1,43 @@
 import { FaEnvelope } from 'react-icons/fa'
 import { config } from '@/data/config'
-import { company } from '@/data/experience'
 import HeroNetwork from './HeroNetwork'
+import IdCard from './IdCard'
 import NetworkFallback from './NetworkFallback'
 import SaveResumeButton from './SaveResumeButton'
 
 export default function Hero() {
-  const [lead] = config.headline.split(config.headlineFocus)
+  const [first, second] = config.tagline
 
   return (
     <HeroNetwork fallback={<NetworkFallback />}>
-      <p className="settle font-mono text-sm leading-relaxed text-muted">
-        {config.role} · <span className="text-ink">{company.name}</span> · 8+ years · {config.location}
-      </p>
-      <h1 className="settle [--settle-delay:40ms] hero-title mt-4 max-w-5xl text-balance font-display">
-        {config.name} {lead}
-        <span id="w-problems">{config.headlineFocus}</span>
-      </h1>
-      {/* On phones the summary moves below the results, so results reach the first screen */}
-      <p className="settle [--settle-delay:80ms] mt-4 hidden max-w-3xl leading-relaxed text-muted md:block print:block">{config.summary}</p>
-      <div className="settle [--settle-delay:120ms] no-print mt-6 flex flex-wrap items-center gap-3">
-        <SaveResumeButton />
-        <a href={`mailto:${config.email}`} className="btn-ghost">
-          <FaEnvelope aria-hidden />
-          Email me
-        </a>
-        <a href="#projects" className="hidden px-2 py-3 text-sm font-medium text-accent hover:underline md:inline">
-          See projects
-        </a>
+      <div className="hero-grid">
+        <div className="hero-copy">
+          {/* The spaces keep the name readable as one sentence once the lines stack */}
+          <h1 className="hero-title">
+            <span className="hero-line settle">{config.name}</span>{' '}
+            <span className="hero-line hero-outline settle [--settle-delay:60ms]">{config.lastName}</span>{' '}
+            <span className="hero-line settle [--settle-delay:120ms]">{first}</span>{' '}
+            <span id="w-problems" className="hero-line settle [--settle-delay:180ms]">{second}</span>
+          </h1>
+          <p className="hero-lede settle [--settle-delay:240ms]">{config.lede}</p>
+          <div className="settle [--settle-delay:300ms] no-print mt-6 flex flex-wrap items-center gap-3">
+            <SaveResumeButton />
+            <a href={`mailto:${config.email}`} className="btn-secondary">
+              <FaEnvelope aria-hidden />
+              Email me
+            </a>
+          </div>
+          <dl className="hero-stats settle [--settle-delay:360ms] no-print">
+            {config.heroStats.map((stat) => (
+              <div key={stat.label}>
+                <dt>{stat.label}</dt>
+                <dd>{stat.value}</dd>
+              </div>
+            ))}
+          </dl>
+          <p className="hidden print:block">{config.summary}</p>
+        </div>
+        <IdCard />
       </div>
     </HeroNetwork>
   )

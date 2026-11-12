@@ -1,29 +1,43 @@
 // Measures the built site in out/ and fails if it misses a budget.
 // Run `npm run build` first. Set PW_CHANNEL=chrome to use installed Chrome.
+import { once } from 'node:events'
 import { createServer } from 'node:http'
 import { readFileSync, readdirSync, existsSync, statSync } from 'node:fs'
-import { extname, join } from 'node:path'
+import { extname, join, resolve, sep } from 'node:path'
 import { brotliCompressSync } from 'node:zlib'
 import { getDocument } from 'pdfjs-dist/legacy/build/pdf.mjs'
 import { chromium } from 'playwright'
 
 const BUDGET = {
-  maxPhoneHeight: 9500,
+  maxPhoneHeight: 11500,
   maxPrintPages: 3,
   maxJsBrotliKb: 175,
   maxNetworkBrotliKb: 15,
   firstScreen: true,
   // The result panels run past the first screen, to leave room for the longer summary
-  maxSecondResultPhone: 960,
-  maxLastResultDesktop: 1320,
+  maxSecondResultPhone: 1750,
+  maxLastResultDesktop: 1750,
 }
 
 const OUT = 'out'
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.woff2': 'font/woff2', '.txt': 'text/plain', '.xml': 'application/xml' }
 
+const ROOT = resolve(OUT)
+
 const server = createServer((req, res) => {
-  const path = decodeURIComponent(req.url.split('?')[0])
-  let file = join(OUT, path)
+  let path
+  try {
+    path = decodeURIComponent(req.url.split('?')[0])
+  } catch {
+    res.writeHead(400)
+    return res.end()
+  }
+  let file = resolve(ROOT, `.${path}`)
+  // Serve only files inside out/, so a request like /../.ssh/id_rsa can't read the rest of the disk
+  if (file !== ROOT && !file.startsWith(ROOT + sep)) {
+    res.writeHead(403)
+    return res.end()
+  }
   if (existsSync(file) && statSync(file).isDirectory()) file = join(file, 'index.html')
   if (!existsSync(file)) {
     res.writeHead(404, { 'Content-Type': TYPES['.html'] })
@@ -31,8 +45,10 @@ const server = createServer((req, res) => {
   }
   res.writeHead(200, { 'Content-Type': TYPES[extname(file)] ?? 'application/octet-stream' })
   res.end(readFileSync(file))
-}).listen(0)
-const base = `http://localhost:${server.address().port}/`
+  // Listen on this machine only, not on the local network
+}).listen(0, '127.0.0.1')
+await once(server, 'listening')
+const base = `http://127.0.0.1:${server.address().port}/`
 
 const failures = []
 const expect = (ok, message) => {

@@ -39,12 +39,16 @@ export default function Reveal({
   as = 'div',
   className = '',
   playOnLoad = false,
+  delay = 0,
+  power = false,
   ...rest
 }: {
   children: React.ReactNode
   as?: 'div' | 'li'
   className?: string
   playOnLoad?: boolean
+  delay?: number
+  power?: boolean
   id?: string
   'data-skills'?: string
 }) {
@@ -62,13 +66,17 @@ export default function Reveal({
     }
 
     element.classList.add('reveal-pending')
+    if (power) {
+      element.classList.add('reveal-power')
+    }
     const current = getObserver()
     current.observe(element)
     return () => {
       current.unobserve(element)
       element.classList.remove('reveal-pending')
+      element.classList.remove('reveal-power')
     }
-  }, [playOnLoad])
+  }, [playOnLoad, power])
 
-  return <Tag ref={ref as React.RefObject<HTMLDivElement>} className={`reveal ${className}`} {...rest}>{children}</Tag>
+  return <Tag ref={ref as React.RefObject<HTMLDivElement>} className={`reveal ${className}`} style={delay > 0 ? { '--reveal-delay': `${delay}ms` } as React.CSSProperties : undefined} {...rest}>{children}</Tag>
 }

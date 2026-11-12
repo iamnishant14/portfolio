@@ -3,6 +3,13 @@
 All notable changes to this project are documented in this file. Each release is grouped by *major*, *minor*, and *patch* updates.
 
 ## [Unreleased]
+- Rebuilt the look as a personal portfolio in a monochrome poster style: the full name as the headline, a flip ID card, a milestones reel, selected work as a ruled list, and a periodic table of skills. The animated network stays as a faint hero backdrop.
+- Changed the fonts to Big Shoulders, Instrument Sans, and JetBrains Mono, and added one blue signal colour.
+- Added GSAP ScrollTrigger for the pinned milestones reel on wide screens. It loads on demand, and phones and reduced motion get a swipeable strip.
+- Removed achievements and card facts that weren't in the résumé, the Design Directions gallery, interactive mode, the first-visit hint, the Mission Complete banner, the sparklines, and the donut chart.
+- Fixed sideways scrolling, the dimmed hero text, the clipped header badge, the header role that disagreed with the hero, the hidden Contact link on phones, and six lint errors.
+- Stopped publishing `themes-prototype.html`; it stays in `doc/redesign/`.
+- Raised three `check:site` budgets for the taller hero: phone page height 11,500 px, second result on a phone y=1,750, last result on desktop y=1,750.
 - Rebuilt the look as a calm network operations screen: an animated network hero, animated results, a career line that follows scrolling, project diagrams, and a skill explorer.
 - Added a command palette, opened with ⌘K or Ctrl+K or the header's Search button.
 - Changed the résumé button and command palette to download the résumé PDF directly (`Nishant_Sharma_Resume.pdf`).

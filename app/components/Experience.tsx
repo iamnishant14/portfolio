@@ -5,9 +5,9 @@ import Section from './Section'
 
 export default function Experience() {
   return (
-    <Section id="experience" label="Experience" title="8+ years of engineering leadership at JPMorgan Chase, scaling from Intern to Technical Team Lead." rail>
+    <Section id="experience" label="Experience" title="Eight years at JPMorgan Chase, from Technology Intern to Technical Team Lead.">
       <Reveal>
-        <p className="font-display text-xl font-medium">{company.name}</p>
+        <p className="text-xl font-semibold">{company.name}</p>
         <p className="mt-1 text-sm text-muted">
           {company.location} · {company.period}
         </p>
@@ -15,14 +15,14 @@ export default function Experience() {
 
       <ol className="career mt-6">
         {roles.map((role) => (
-          <Reveal as="li" key={role.id} id={role.id} data-skills={role.skills.join('|')} className="panel role">
+          <Reveal as="li" key={role.id} id={role.id} data-skills={role.skills.join('|')} className="role">
             <span className="node no-print" aria-hidden="true" />
             <article>
               <div className="flex flex-col gap-1 md:flex-row md:items-baseline md:justify-between md:gap-6">
                 <div className="flex items-center gap-2.5">
-                  <h3 className="font-display text-2xl font-medium tracking-tight">{role.title}</h3>
+                  <h3 className="role-title">{role.title}</h3>
                   {role.id === 'lead' && (
-                    <span className="inline-flex items-center rounded border border-line bg-raised px-2 py-0.5 text-xs font-semibold text-accent">
+                    <span className="inline-flex items-center rounded border border-line bg-raised px-2 py-0.5 text-xs font-semibold text-signal">
                       Current
                     </span>
                   )}
@@ -34,7 +34,7 @@ export default function Experience() {
                 {role.highlights.map((item) => (
                   <li key={item.text} className="md:grid md:grid-cols-[7.5rem_1fr] md:gap-x-4">
                     {item.metric && (
-                      <span className="mr-2 whitespace-nowrap font-mono text-sm font-medium leading-relaxed text-accent tabular-nums">{item.metric}</span>
+                      <span className="mr-2 whitespace-nowrap font-mono text-sm font-medium leading-relaxed text-signal tabular-nums">{item.metric}</span>
                     )}
                     <span className={`leading-normal md:leading-relaxed ${item.metric ? '' : 'md:col-start-2'}`}>{item.text}</span>
                   </li>
