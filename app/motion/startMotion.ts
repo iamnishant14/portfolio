@@ -20,7 +20,7 @@ const QUERIES = {
  *
  * Always: scroll triggers that keep `scrollState` current for the 3D field.
  * With motion allowed: Lenis, the name intro, title reveals.
- * With a fine pointer on a wide screen as well: magnetic buttons and a cursor ring.
+ * With a fine pointer on a wide screen as well: magnetic buttons.
  *
  * Content is visible by default. The inline script in layout.tsx hides only the
  * hero name and intro lines, and only when motion is allowed (see globals.css).
@@ -211,7 +211,7 @@ function revealTitles() {
   }
 }
 
-/** Magnetic buttons and a cursor ring. Desktop with a fine pointer only. */
+/** Magnetic buttons. Desktop with a fine pointer only. */
 function pointerEffects() {
   const cleanups: Array<() => void> = []
 
@@ -234,40 +234,6 @@ function pointerEffects() {
       button.removeEventListener('pointerleave', leave)
     })
   }
-
-  const ring = document.createElement('div')
-  ring.className = 'cursor-ring'
-  ring.setAttribute('aria-hidden', 'true')
-  document.body.append(ring)
-
-  const ringX = gsap.quickTo(ring, 'x', { duration: 0.35, ease: 'power3.out' })
-  const ringY = gsap.quickTo(ring, 'y', { duration: 0.35, ease: 'power3.out' })
-  let shown = false
-
-  const onMove = (event: PointerEvent) => {
-    if (event.pointerType !== 'mouse') return
-    if (!shown) {
-      gsap.set(ring, { x: event.clientX, y: event.clientY })
-      gsap.to(ring, { autoAlpha: 1, duration: 0.2 })
-      shown = true
-    }
-    ringX(event.clientX)
-    ringY(event.clientY)
-    const active = (event.target as Element).closest('a, button, [role="button"]')
-    ring.classList.toggle('is-active', Boolean(active))
-  }
-  const onLeave = () => {
-    gsap.to(ring, { autoAlpha: 0, duration: 0.2 })
-    shown = false
-  }
-
-  window.addEventListener('pointermove', onMove)
-  document.documentElement.addEventListener('pointerleave', onLeave)
-  cleanups.push(() => {
-    window.removeEventListener('pointermove', onMove)
-    document.documentElement.removeEventListener('pointerleave', onLeave)
-    ring.remove()
-  })
 
   return () => cleanups.forEach((cleanup) => cleanup())
 }

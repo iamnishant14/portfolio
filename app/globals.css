@@ -244,33 +244,6 @@
   [data-field='live'] .field-still {
     opacity: 0;
   }
-
-  /*
-   * Desktop cursor ring (Motion.tsx). Follows the pointer; the native cursor
-   * stays. Grows over links and buttons.
-   */
-  .cursor-ring {
-    position: fixed;
-    top: 0;
-    left: 0;
-    z-index: 50;
-    width: 28px;
-    height: 28px;
-    margin: -14px 0 0 -14px;
-    border: 1px solid var(--color-accent);
-    border-radius: 999px;
-    pointer-events: none;
-    visibility: hidden;
-    opacity: 0;
-    transition:
-      scale 220ms var(--ease-out-expo),
-      border-color 220ms ease;
-  }
-
-  .cursor-ring.is-active {
-    scale: 1.6;
-    border-color: var(--color-violet);
-  }
 }
 
 /*
