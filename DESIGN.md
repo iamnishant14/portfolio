@@ -17,14 +17,28 @@ Strategy: restrained. Near-black ground, light ink, and one accent pair that liv
 | `--ink` | `#ECEDF3` | Headings and body text |
 | `--ink-muted` | `#A3A5B8` | Secondary text, nav links (about 8:1 on `--bg`) |
 | `--line` | `#26262F` | Borders and dividers |
-| `--cyan` | `#3FE0FF` | Primary button, focus ring, top of the field |
+| `--cyan` | `#3FE0FF` | Primary button fill, top of the field |
 | `--violet` | `#8B6CFF` | Selection, hover borders, bottom of the field |
+| `--accent` | `#3FE0FF` | Accent used as text: links, metrics, timeline dots, focus ring |
 | `--on-accent` | `#06121A` | Text on a cyan button |
 
 Rules:
 - The cyan-to-violet blend appears only in the field (vertex colours by height). Never as gradient text or gradient buttons.
 - Cyan is the single call-to-action colour. One filled cyan button per view.
-- Light theme comes later. It keeps the same accents on an off-white ground and has its own tokens.
+
+### Light theme
+
+The light theme follows `prefers-color-scheme: light` unless `data-theme="dark"` is set on `<html>`. `data-theme="light"` forces it. The cyan button fill stays the same. Cyan text on a light ground fails contrast, so `--accent` switches to a deep teal.
+
+| Token | Light value | Contrast on `--bg` |
+|---|---|---|
+| `--bg` | `#F5F5F8` | |
+| `--bg-raised` | `#FFFFFF` | |
+| `--ink` | `#101018` | about 17:1 |
+| `--ink-muted` | `#4B4D60` | about 7.6:1 |
+| `--line` | `#DCDCE5` | |
+| `--violet` | `#6A4BF0` | |
+| `--accent` | `#006B85` | about 5.6:1 |
 
 ## Type
 

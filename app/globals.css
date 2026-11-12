@@ -1,6 +1,9 @@
 @import 'tailwindcss';
 
-/* Tokens from DESIGN.md. Dark is the only theme until step 7. */
+/*
+ * Tokens from DESIGN.md. Dark is the default. Light follows the system setting
+ * until the theme switch lands (step 7), which sets data-theme on <html>.
+ */
 @theme {
   --color-bg: #0b0b0f;
   --color-bg-raised: #14141b;
@@ -11,6 +14,8 @@
   --color-cyan-hover: #7bebff;
   --color-violet: #8b6cff;
   --color-on-accent: #06121a;
+  /* Accent for text, links and focus rings. Equals cyan on dark. */
+  --color-accent: #3fe0ff;
 
   --font-display: var(--font-anybody), system-ui, sans-serif;
   --font-sans: var(--font-hanken), system-ui, sans-serif;
@@ -18,31 +23,201 @@
 
   --radius-card: 14px;
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --breakpoint-wide: 56.25rem; /* 900px, in rem so it sorts after md */
 }
 
-:root {
-  --gutter: clamp(16px, 4vw, 48px);
-  color-scheme: dark;
+@layer base {
+  :root {
+    --gutter: clamp(16px, 4vw, 48px);
+    --header-h: 64px;
+    color-scheme: dark;
+  }
+
+  @media (prefers-color-scheme: light) {
+    :root:not([data-theme='dark']) {
+      --color-bg: #f5f5f8;
+      --color-bg-raised: #ffffff;
+      --color-ink: #101018;
+      --color-ink-muted: #4b4d60;
+      --color-line: #dcdce5;
+      --color-violet: #6a4bf0;
+      --color-accent: #006b85;
+      color-scheme: light;
+    }
+  }
+
+  :root[data-theme='light'] {
+    --color-bg: #f5f5f8;
+    --color-bg-raised: #ffffff;
+    --color-ink: #101018;
+    --color-ink-muted: #4b4d60;
+    --color-line: #dcdce5;
+    --color-violet: #6a4bf0;
+    --color-accent: #006b85;
+    color-scheme: light;
+  }
+
+  html {
+    background: var(--color-bg);
+    color: var(--color-ink);
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: calc(var(--header-h) + 16px);
+    scrollbar-color: var(--color-line) var(--color-bg);
+    caret-color: var(--color-accent);
+  }
+
+  body {
+    background: var(--color-bg);
+    font-family: var(--font-sans);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  a {
+    text-underline-offset: 0.22em;
+    text-decoration-thickness: 1px;
+  }
+
+  ::selection {
+    background: color-mix(in oklab, var(--color-violet) 45%, transparent);
+    color: var(--color-ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+  }
 }
 
-html {
-  background: var(--color-bg);
-  color: var(--color-ink);
-  -webkit-text-size-adjust: 100%;
-}
+@layer components {
+  /* Display type. Width axis 125 for the name, 115 for titles (DESIGN.md). */
+  .type-name {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-stretch: 125%;
+    font-size: clamp(3.4rem, 13vw, 6rem);
+    line-height: 0.9;
+    letter-spacing: -0.02em;
+  }
 
-body {
-  font-family: var(--font-sans);
-  line-height: 1.6;
-  -webkit-font-smoothing: antialiased;
-}
+  .type-section {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-stretch: 115%;
+    font-size: clamp(2rem, 6vw, 3.6rem);
+    line-height: 0.95;
+    letter-spacing: -0.02em;
+  }
 
-::selection {
-  background: var(--color-violet);
-  color: var(--color-ink);
-}
+  .type-title {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-stretch: 115%;
+    font-size: clamp(1.6rem, 3.6vw, 2.5rem);
+    line-height: 1;
+    letter-spacing: -0.02em;
+  }
 
-:focus-visible {
-  outline: 2px solid var(--color-cyan);
-  outline-offset: 3px;
+  .type-meta {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    height: 48px;
+    padding-inline: 22px;
+    border-radius: 999px;
+    font-weight: 600;
+    white-space: nowrap;
+    transition:
+      background-color 220ms ease,
+      border-color 220ms ease,
+      color 220ms ease,
+      transform 120ms ease;
+  }
+
+  .btn:active {
+    transform: scale(0.97);
+  }
+
+  .btn svg {
+    width: 20px;
+    height: 20px;
+    flex: none;
+  }
+
+  .btn-primary {
+    background: var(--color-cyan);
+    color: var(--color-on-accent);
+  }
+
+  .btn-primary:hover {
+    background: var(--color-cyan-hover);
+  }
+
+  .btn-ghost {
+    border: 1px solid var(--color-line);
+    background: color-mix(in oklab, var(--color-bg) 60%, transparent);
+    color: var(--color-ink);
+  }
+
+  .btn-ghost:hover {
+    border-color: var(--color-violet);
+  }
+
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    height: 30px;
+    padding-inline: 12px;
+    border: 1px solid var(--color-line);
+    border-radius: 999px;
+    font-size: 0.85rem;
+    color: var(--color-ink-muted);
+  }
+
+  .link {
+    color: var(--color-ink);
+    text-decoration: underline;
+    text-decoration-color: var(--color-line);
+    transition: text-decoration-color 200ms ease;
+  }
+
+  .link:hover {
+    text-decoration-color: var(--color-violet);
+  }
+
+  /*
+   * Still image of the field: the no-WebGL fallback, and the hero until step 6.
+   * A cyan top and violet base, as the field colours nodes by height.
+   */
+  .field-still {
+    background:
+      radial-gradient(
+        closest-side at 50% 42%,
+        color-mix(in oklab, var(--color-cyan) 34%, transparent),
+        transparent 72%
+      ),
+      radial-gradient(
+        closest-side at 54% 64%,
+        color-mix(in oklab, var(--color-violet) 40%, transparent),
+        transparent 78%
+      );
+  }
 }

@@ -1,24 +1,29 @@
-// Scaffold page. Step 4 replaces it with the full static page.
-import { person } from '@/content/site'
+import { Contact } from './components/Contact'
+import { Experience } from './components/Experience'
+import { Footer } from './components/Footer'
+import { Header } from './components/Header'
+import { Hero } from './components/Hero'
+import { Skills } from './components/Skills'
+import { Work } from './components/Work'
 
 export default function Home() {
   return (
-    <main className="flex min-h-svh flex-col justify-end gap-6 px-[var(--gutter)] pb-20">
-      <h1 className="font-display text-[clamp(3.4rem,13vw,6rem)] leading-[0.9] font-bold tracking-[-0.02em] [font-stretch:125%]">
-        {person.firstName}
-        <br />
-        {person.lastName}
-      </h1>
-      <p className="max-w-[34ch] text-[clamp(1.05rem,2.2vw,1.35rem)] text-ink-muted">
-        {person.roleLine}
-      </p>
+    <>
       <a
-        href={person.resume.href}
-        download={person.resume.downloadName}
-        className="inline-flex h-12 w-fit items-center rounded-full bg-cyan px-6 font-semibold text-on-accent transition-colors duration-200 hover:bg-cyan-hover"
+        href="#main"
+        className="sr-only z-30 rounded-full bg-cyan px-4 py-2 font-semibold text-on-accent focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
       >
-        Download résumé
+        Skip to content
       </a>
-    </main>
+      <Header />
+      <main id="main">
+        <Hero />
+        <Work />
+        <Experience />
+        <Skills />
+        <Contact />
+      </main>
+      <Footer />
+    </>
   )
 }
