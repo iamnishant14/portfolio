@@ -7,7 +7,8 @@
     "build": "next build",
     "preview": "npx serve out",
     "lint": "eslint .",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "test": "jest"
   },
   "dependencies": {
     "next": "^16.4.6",
@@ -16,13 +17,17 @@
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4.3.5",
+    "@types/jest": "^30.0.0",
     "@types/node": "^24.0.0",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
     "eslint": "^9.39.5",
     "eslint-config-next": "^16.4.6",
     "eslint-config-prettier": "^10.1.8",
+    "jest": "^30.5.2",
+    "pdfjs-dist": "^4.10.38",
     "tailwindcss": "^4.3.5",
+    "ts-node": "^10.9.2",
     "typescript": "^5.9.0"
   }
 }

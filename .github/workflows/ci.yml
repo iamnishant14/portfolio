@@ -16,7 +16,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          # Matches Vercel's build. The PDF check's reader needs 22.13 or later.
+          # Matches Vercel's build. The tests' PDF reader (pdfjs-dist) needs 22.13 or later.
           node-version: '24'
           cache: npm
       - run: npm ci
@@ -24,3 +24,5 @@ jobs:
       - run: npm run build
       # After the build, which generates next-env.d.ts
       - run: npm run typecheck
+      # After the build, so the leak tests also scan out/
+      - run: npm test
