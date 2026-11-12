@@ -182,11 +182,13 @@ function introName() {
     .to(chars, {
       yPercent: 0,
       fontVariationSettings: '"wdth" 125',
-      duration: 0.9,
-      stagger: 0.038,
+      duration: 0.75,
+      stagger: 0.03,
       clearProps: 'fontVariationSettings',
     })
-    .to(lines, { autoAlpha: 1, y: 0, duration: 0.7, stagger: 0.09, clearProps: 'transform' }, 0.65)
+    // The whole sequence ends by 1.2s: 13 letters finish at 1.11s, the last
+    // of the four lines at 0.4 + 3 × 0.07 + 0.55 = 1.16s.
+    .to(lines, { autoAlpha: 1, y: 0, duration: 0.55, stagger: 0.07, clearProps: 'transform' }, 0.4)
 }
 
 /** Section titles rise line by line from a mask as they enter. */

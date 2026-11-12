@@ -28,7 +28,7 @@ Rules:
 
 ### Light theme
 
-The light theme follows `prefers-color-scheme: light` unless `data-theme="dark"` is set on `<html>`. `data-theme="light"` forces it. The cyan button fill stays the same. Cyan text on a light ground fails contrast, so `--accent` switches to a deep teal.
+The light theme follows `prefers-color-scheme: light` unless `data-theme="dark"` is set on `<html>`. `data-theme="light"` forces it. The theme switch in the header sets `data-theme` and saves the choice in `localStorage` (`theme`); an inline script applies a saved choice before first paint, so the page never flashes the other theme. The cyan button fill stays the same. Cyan text on a light ground fails contrast, so `--accent` switches to a deep teal.
 
 | Token | Light value | Contrast on `--bg` |
 |---|---|---|
@@ -69,14 +69,16 @@ Self-host all three faces in the build (`next/font/google`), with `display: swap
 
 - **Primary button:** filled cyan, dark text, 48px tall, pill. Hover lightens to `#7BEBFF`. Press scales to 0.97.
 - **Ghost button:** 1px `--line` border on a 60% `--bg` fill so it reads over the field. Hover border turns violet.
-- **Nav:** muted links, the résumé link as an outlined pill. Phones show only the mark and the résumé pill.
+- **Nav:** muted links, the résumé link as an outlined pill, then the theme switch. Phones show only the mark, the résumé pill and the theme switch.
+- **Theme switch:** a 40px round outlined button. It shows a sun in the dark theme and a moon in the light theme, and its label names the theme it switches to. Hover border turns violet.
 - **Icons:** inline 24px stroke SVG at stroke width 2 (lucide style). No emoji or unicode symbols as icons.
 - **Focus:** 2px cyan outline, 3px offset, on every interactive element.
 
 ## Motion
 
-- **Authored moment:** the name. Letters rise from below their line while the width axis opens from 50 to 125. 900ms each, 38ms stagger, `cubic-bezier(.16,1,.3,1)`. Plays once on load.
-- **Follow-on:** role, lede, buttons and meta fade up 12px, 700ms, starting at 650ms, 90ms apart.
+- **Authored moment:** the name. Letters rise from below their line while the width axis opens from 50 to 125. 750ms each, 30ms stagger, `cubic-bezier(.16,1,.3,1)`. Plays once on load.
+- **Follow-on:** role, lede, buttons and meta fade up 12px, 550ms, starting at 400ms, 70ms apart. The whole load sequence ends by 1.2s.
+- **Hover:** colour and border changes only, 200 to 220ms, and only on devices that hover (`@media (hover: hover)`), so a tap never leaves a hover state stuck. Buttons press to 97% on `:active`.
 - **Field:** slow spin (0.08 rad/s) in the hero, nodes twinkle, pulses travel the links. Nodes near the cursor are pulled toward it and brighten. On scroll the field drifts up out of the hero, then morphs into each section's shape (see 3D field).
 - **Section titles:** each `h2` rises line by line from a mask as it enters (800ms, 80ms per line). No other section reveals; body text never fades in.
 - **Selected work:** from 900px each project's title column sticks while its description scrolls past. This is CSS `position: sticky`, so it works without JavaScript.

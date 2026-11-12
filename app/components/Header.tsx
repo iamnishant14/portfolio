@@ -1,6 +1,7 @@
 import { nav, person } from '@/content/site'
+import { ThemeToggle } from './ThemeToggle'
 
-/** Sticky bar. Phones show only the mark and the résumé pill (DESIGN.md). */
+/** Sticky bar. Phones show only the mark, the résumé pill and the theme switch (DESIGN.md). */
 export function Header() {
   return (
     <header className="sticky top-0 z-20 border-b border-line bg-bg">
@@ -12,7 +13,7 @@ export function Header() {
         >
           NS
         </a>
-        <nav aria-label="Sections" className="flex items-center gap-7">
+        <nav aria-label="Sections" className="flex items-center gap-3 md:gap-7">
           <ul className="hidden items-center gap-7 md:flex">
             {nav.map((item) => (
               <li key={item.href}>
@@ -32,6 +33,7 @@ export function Header() {
           >
             Résumé
           </a>
+          <ThemeToggle />
         </nav>
       </div>
     </header>

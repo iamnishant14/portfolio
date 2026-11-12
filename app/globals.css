@@ -2,7 +2,7 @@
 
 /*
  * Tokens from DESIGN.md. Dark is the default. Light follows the system setting
- * until the theme switch lands (step 7), which sets data-theme on <html>.
+ * unless the theme switch (ThemeToggle.tsx) has set data-theme on <html>.
  */
 @theme {
   --color-bg: #0b0b0f;
@@ -168,8 +168,11 @@
     color: var(--color-on-accent);
   }
 
-  .btn-primary:hover {
-    background: var(--color-cyan-hover);
+  /* Hover only where a pointer hovers, so taps never leave it stuck. */
+  @media (hover: hover) {
+    .btn-primary:hover {
+      background: var(--color-cyan-hover);
+    }
   }
 
   .btn-ghost {
@@ -178,8 +181,10 @@
     color: var(--color-ink);
   }
 
-  .btn-ghost:hover {
-    border-color: var(--color-violet);
+  @media (hover: hover) {
+    .btn-ghost:hover {
+      border-color: var(--color-violet);
+    }
   }
 
   .pill {
@@ -200,8 +205,10 @@
     transition: text-decoration-color 200ms ease;
   }
 
-  .link:hover {
-    text-decoration-color: var(--color-violet);
+  @media (hover: hover) {
+    .link:hover {
+      text-decoration-color: var(--color-violet);
+    }
   }
 
   /*
