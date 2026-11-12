@@ -77,7 +77,7 @@ Self-host all three faces in the build (`next/font/google`), with `display: swap
 ## Motion
 
 - **Authored moment:** the name. Letters rise from below their line while the width axis opens from 50 to 125. 750ms each, 30ms stagger, `cubic-bezier(.16,1,.3,1)`. Plays once on load.
-- **Follow-on:** role, lede, buttons and meta fade up 12px, 550ms, starting at 400ms, 70ms apart. The whole load sequence ends by 1.2s.
+- **Follow-on:** role, buttons and meta fade up 12px, 550ms, starting at 400ms, 70ms apart. The whole load sequence ends by 1.2s. The lede shows at once: it is the largest text on a phone, so holding it would delay the page's largest paint.
 - **Hover:** colour and border changes only, 200 to 220ms, and only on devices that hover (`@media (hover: hover)`), so a tap never leaves a hover state stuck. Buttons press to 97% on `:active`.
 - **Field:** slow spin (0.08 rad/s) in the hero, nodes twinkle, pulses travel the links. Nodes near the cursor are pulled toward it and brighten. On scroll the field drifts up out of the hero, then morphs into each section's shape (see 3D field).
 - **Section titles:** each `h2` rises line by line from a mask as it enters (800ms, 80ms per line). No other section reveals; body text never fades in.
@@ -97,7 +97,8 @@ Self-host all three faces in the build (`next/font/google`), with `display: swap
 - **Placement:** right of the text from 900px, above it on tablets and phones. Shapes sit to the right from 900px and fade to 35% behind text on narrow screens.
 - **Cursor:** fine pointers pull nearby nodes toward the cursor in screen space and lean the field slightly. Touch does nothing.
 - **Light theme:** light-theme colours with normal blending and no bloom, since additive glow vanishes on a light ground.
-- **Budget:** the 3D chunk loads after hydration, when the browser is idle, and stays under 260 KB gzip. Device pixel ratio capped at 1.5. The render loop stops while the tab is hidden.
+- **Budget:** the 3D chunk loads after hydration, when the browser is idle, and stays under 260 KB gzip. The canvas starts with its loop stopped and compiles its shaders with `compileAsync` before the first frame, so shader setup never blocks the page in one long task. Device pixel ratio capped at 1.5. The render loop stops while the tab is hidden.
+- **Reduced motion:** the field still draws, but holds the sphere: no spin, morphs, twinkle, pulses or cursor pull. It renders on demand and redraws only on scroll.
 - **Fallback:** the still glow sits under the canvas and fades out once the first frame draws (`data-field="live"` on `<html>`).
 - The canvas is `aria-hidden` and ignores pointer events. All content is real HTML above it.
 - **Code:** `app/components/Field.tsx` picks the tier and loads `app/field/Scene.tsx` (React Three Fiber, postprocessing for bloom; no drei). The scene reads `app/motion/scrollState.ts` each frame.

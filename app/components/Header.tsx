@@ -8,7 +8,7 @@ export function Header() {
       <div className="mx-auto flex h-(--header-h) max-w-[1280px] items-center justify-between gap-6 px-(--gutter)">
         <a
           href="#top"
-          aria-label={`${person.firstName} ${person.lastName}, home`}
+          aria-label={`NS, ${person.firstName} ${person.lastName}, home`}
           className="font-display text-xl font-bold tracking-[-0.02em] [font-stretch:125%]"
         >
           NS

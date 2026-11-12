@@ -35,9 +35,7 @@ export function Hero() {
           {person.role} <span className="font-normal text-ink-muted">{where}</span>
         </p>
 
-        <p data-intro className="mt-3.5 max-w-[46ch] text-ink-muted">
-          {person.lede}
-        </p>
+        <p className="mt-3.5 max-w-[46ch] text-ink-muted">{person.lede}</p>
 
         <div data-intro className="mt-9 flex flex-wrap gap-3">
           <a

@@ -242,7 +242,7 @@ function behindEmailButton(aspect: number): [number, number] | null {
 const ease = (rate: number, dt: number) => 1 - Math.exp(-rate * dt)
 
 function Network({ tier, reduced, light }: { tier: Tier; reduced: boolean; light: boolean }) {
-  const { gl, size, invalidate, setFrameloop } = useThree()
+  const { gl, camera, size, invalidate, setFrameloop } = useThree()
   const settings = TIERS[tier]
 
   const field = useMemo(() => {
@@ -360,24 +360,39 @@ function Network({ tier, reduced, light }: { tier: Tier; reduced: boolean; light
     }
   }, [])
 
-  // Stop the loop while the tab is hidden. Reduced motion renders on demand.
+  // The canvas starts with its loop stopped. Shaders compile first through
+  // compileAsync, which links them off the main thread where the browser
+  // supports it, so the first frame does not block the page for a long task.
+  // Then the loop starts. It stops while the tab is hidden; reduced motion
+  // renders on demand.
   useEffect(() => {
     const running = reduced ? 'demand' : 'always'
+    let ready = false
+    let alive = true
+    const start = () => {
+      if (!alive || !ready || document.hidden) return
+      setFrameloop(running)
+      invalidate()
+    }
+    gl.compileAsync(field.group, camera)
+      .catch(() => undefined)
+      .then(() => {
+        ready = true
+        start()
+      })
     const onVisibility = () => {
       if (document.hidden) setFrameloop('never')
-      else {
-        setFrameloop(running)
-        invalidate()
-      }
+      else start()
     }
     const onScroll = () => invalidate()
     document.addEventListener('visibilitychange', onVisibility)
     if (reduced) addEventListener('scroll', onScroll, { passive: true })
     return () => {
+      alive = false
       document.removeEventListener('visibilitychange', onVisibility)
       removeEventListener('scroll', onScroll)
     }
-  }, [reduced, setFrameloop, invalidate])
+  }, [reduced, setFrameloop, invalidate, gl, camera, field])
 
   useFrame((frame, delta) => {
     const m = motion.current
@@ -514,7 +529,7 @@ export default function Scene({ tier }: { tier: Tier }) {
   return (
     <Canvas
       dpr={[1, 1.5]}
-      frameloop={reduced ? 'demand' : 'always'}
+      frameloop="never"
       camera={{ fov: 40, position: [0, 0, 9], near: 0.1, far: 100 }}
       gl={{ antialias: false, alpha: false, powerPreference: 'high-performance' }}
       events={undefined}
