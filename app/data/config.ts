@@ -13,10 +13,10 @@ export const config: SiteConfig = {
     { value: '−60%', label: 'System downtime' },
     { value: '$500K', label: 'Saved a year' },
   ],
-  headline: 'architects high-scale platforms, AI-driven observability, and resilient enterprise systems.',
-  headlineFocus: 'AI-driven observability, and resilient enterprise systems.',
+  headline: 'builds full-stack platforms, AI-powered observability, and automation.',
+  headlineFocus: 'AI-powered observability, and automation.',
   summary:
-    'Technical Team Lead with 8+ years architecting mission-critical platforms, high-throughput microservices, and AI-powered infrastructure at JPMorgan Chase. Engineered an OpenAI-integrated observability platform cutting MTTD by 50%, reduced system downtime by 60% ($500K annual savings), and optimized application memory footprint by 65%.',
+    'Technical Team Lead with 8+ years in software engineering, specializing in full-stack platforms, performance optimization, and AI-powered tooling. Built an OpenAI-integrated network observability application that cut incident MTTD by 50%, reduced system downtime by 60% (saving $500K annually), and cut application memory consumption by 65%.',
   email: 'nishantnks@hotmail.com',
   siteUrl: process.env.NEXT_PUBLIC_SITE_URL || 'https://iamnishant14.vercel.app',
   social: [
