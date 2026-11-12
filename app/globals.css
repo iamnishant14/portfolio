@@ -149,11 +149,12 @@
       background-color 220ms ease,
       border-color 220ms ease,
       color 220ms ease,
-      transform 120ms ease;
+      scale 120ms ease;
   }
 
+  /* scale, not transform, so the press composes with the magnetic offset. */
   .btn:active {
-    transform: scale(0.97);
+    scale: 0.97;
   }
 
   .btn svg {
@@ -220,4 +221,41 @@
         transparent 78%
       );
   }
+
+  /*
+   * Desktop cursor ring (Motion.tsx). Follows the pointer; the native cursor
+   * stays. Grows over links and buttons.
+   */
+  .cursor-ring {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 50;
+    width: 28px;
+    height: 28px;
+    margin: -14px 0 0 -14px;
+    border: 1px solid var(--color-accent);
+    border-radius: 999px;
+    pointer-events: none;
+    visibility: hidden;
+    opacity: 0;
+    transition:
+      scale 220ms var(--ease-out-expo),
+      border-color 220ms ease;
+  }
+
+  .cursor-ring.is-active {
+    scale: 1.6;
+    border-color: var(--color-violet);
+  }
+}
+
+/*
+ * Set before first paint by the inline script in layout.tsx, only when motion
+ * is allowed. Holds the hero name and intro lines until the intro plays.
+ * Cleared by Motion.tsx, or after 2.5s if it never runs.
+ */
+[data-motion] #hero-name,
+[data-motion] [data-intro] {
+  visibility: hidden;
 }

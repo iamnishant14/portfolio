@@ -26,13 +26,18 @@ export function Hero() {
           <span className="block">{person.lastName}</span>
         </h1>
 
-        <p className="mt-7 max-w-[34ch] text-[clamp(1.05rem,2.2vw,1.35rem)] leading-snug font-semibold">
+        <p
+          data-intro
+          className="mt-7 max-w-[34ch] text-[clamp(1.05rem,2.2vw,1.35rem)] leading-snug font-semibold"
+        >
           {person.role} <span className="font-normal text-ink-muted">{where}</span>
         </p>
 
-        <p className="mt-3.5 max-w-[46ch] text-ink-muted">{person.lede}</p>
+        <p data-intro className="mt-3.5 max-w-[46ch] text-ink-muted">
+          {person.lede}
+        </p>
 
-        <div className="mt-9 flex flex-wrap gap-3">
+        <div data-intro className="mt-9 flex flex-wrap gap-3">
           <a
             href={person.resume.href}
             download={person.resume.downloadName}
@@ -47,7 +52,7 @@ export function Hero() {
           </a>
         </div>
 
-        <p className="mt-9 flex flex-wrap gap-x-5 gap-y-1 text-sm text-ink-muted">
+        <p data-intro className="mt-9 flex flex-wrap gap-x-5 gap-y-1 text-sm text-ink-muted">
           <span>{years}</span>
           <span>{path}</span>
         </p>

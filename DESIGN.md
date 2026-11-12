@@ -78,8 +78,14 @@ Self-host all three faces in the build (`next/font/google`), with `display: swap
 - **Authored moment:** the name. Letters rise from below their line while the width axis opens from 50 to 125. 900ms each, 38ms stagger, `cubic-bezier(.16,1,.3,1)`. Plays once on load.
 - **Follow-on:** role, lede, buttons and meta fade up 12px, 700ms, starting at 650ms, 90ms apart.
 - **Field:** slow spin (0.08 rad/s), leans toward the cursor with 4% easing per frame, nodes twinkle, pulses travel the links. On scroll the field drifts up and its links dim.
+- **Section titles:** each `h2` rises line by line from a mask as it enters (800ms, 80ms per line). No other section reveals; body text never fades in.
+- **Selected work:** from 900px each project's title column sticks while its description scrolls past. This is CSS `position: sticky`, so it works without JavaScript.
+- **Scroll:** Lenis smooth scroll on the GSAP ticker, so ScrollTrigger and the field share one clock. In-page links scroll smoothly and then move focus to the target, as a native jump does.
+- **Pointer (desktop only):** with a fine pointer at 900px and wider, buttons drift up to 8px toward the cursor (400ms ease-out), and a 28px accent ring trails the cursor and grows over links and buttons. The native cursor stays.
 - **Interaction:** 200–250ms colour and border transitions. No bounce.
-- **Reduced motion:** no letter split, no fades, and the field renders one still frame.
+- **Reduced motion:** no Lenis, no letter split, no fades, no magnetic buttons, no ring, and the field renders one still frame.
+- **No JavaScript:** all content shows. An inline script hides the name and intro lines only when motion is allowed, and it shows them again after 2.5s if the motion code never runs.
+- **Code:** `app/components/Motion.tsx` loads `app/motion/startMotion.ts` after hydration, in its own chunk. Scroll progress, the active section and the active project shape go to `app/motion/scrollState.ts` for the field.
 
 ## 3D field
 
