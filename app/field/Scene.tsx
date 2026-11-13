@@ -337,25 +337,44 @@ function Network({ tier, reduced, light }: { tier: Tier; reduced: boolean; light
     rotY: 0,
     lean: { x: 0, y: 0 },
     pointer: { x: 0, y: 0, active: false },
+    lastScroll: 0,
+    scrollLean: 0,
     sphereWeight: 1,
     place: null as Placement | null,
   })
 
   // Cursor: lean the whole field and pull nearby nodes toward the pointer.
+  // Touch: a finger dragging (or scrolling) the page leans the field the same
+  // way, without the pull, and it settles back when the finger lifts.
   useEffect(() => {
     const state = motion.current
+    const aim = (x: number, y: number) => {
+      state.pointer.x = (x / innerWidth) * 2 - 1
+      state.pointer.y = 1 - (y / innerHeight) * 2
+    }
     const onMove = (event: PointerEvent) => {
-      state.pointer.x = (event.clientX / innerWidth) * 2 - 1
-      state.pointer.y = 1 - (event.clientY / innerHeight) * 2
+      aim(event.clientX, event.clientY)
       state.pointer.active = event.pointerType !== 'touch'
+    }
+    const onTouch = (event: TouchEvent) => {
+      const touch = event.touches[0]
+      if (touch) aim(touch.clientX, touch.clientY)
+    }
+    const onTouchEnd = () => {
+      state.pointer.x = 0
+      state.pointer.y = 0
     }
     const onLeave = () => {
       state.pointer.active = false
     }
     addEventListener('pointermove', onMove, { passive: true })
+    addEventListener('touchmove', onTouch, { passive: true })
+    addEventListener('touchend', onTouchEnd, { passive: true })
     document.documentElement.addEventListener('pointerleave', onLeave)
     return () => {
       removeEventListener('pointermove', onMove)
+      removeEventListener('touchmove', onTouch)
+      removeEventListener('touchend', onTouchEnd)
       document.documentElement.removeEventListener('pointerleave', onLeave)
     }
   }, [])
@@ -429,8 +448,20 @@ function Network({ tier, reduced, light }: { tier: Tier; reduced: boolean; light
       scale: now.scale + (place.scale - now.scale) * k,
       alpha: now.alpha + (place.alpha - now.alpha) * k,
     }
+    // Idle breathing, so the field is alive even with no cursor or scroll.
+    const t = frame.clock.elapsedTime
+    const breathe = reduced
+      ? { x: 0, y: 0, scale: 1 }
+      : { x: Math.sin(t * 0.27) * 0.08, y: Math.sin(t * 0.35) * 0.18, scale: 1 + Math.sin(t * 0.6) * 0.025 }
+
     f.group.position.set(m.place.x, m.place.y, 0)
-    f.group.scale.setScalar(m.place.scale)
+    f.group.scale.setScalar(m.place.scale * breathe.scale)
+
+    // Scroll speed tilts the field forward or back, on every device.
+    const scrolled = (scrollY - m.lastScroll) / Math.max(dt, 1e-3)
+    m.lastScroll = scrollY
+    const scrollTarget = reduced ? 0 : Math.max(-1, Math.min(1, scrolled / 2500))
+    m.scrollLean += (scrollTarget - m.scrollLean) * ease(3, dt)
 
     // Rotation: a slow spin as a sphere, a gentle sway as a shape. The sway
     // target is taken to the nearest turn so leaving the sphere never spins
@@ -438,7 +469,7 @@ function Network({ tier, reduced, light }: { tier: Tier; reduced: boolean; light
     m.lean.x += (m.pointer.x - m.lean.x) * ease(2.4, dt)
     m.lean.y += (-m.pointer.y - m.lean.y) * ease(2.4, dt)
     if (state === 'sphere') {
-      if (!reduced) m.rotY += dt * 0.08
+      if (!reduced) m.rotY += dt * 0.3
     } else {
       const sway =
         Math.sin(frame.clock.elapsedTime * 0.25) * 0.35 + (scrollState.shapeProgress - 0.5) * 0.6
@@ -446,8 +477,9 @@ function Network({ tier, reduced, light }: { tier: Tier; reduced: boolean; light
       const target = sway + turn * Math.round((m.rotY - sway) / turn)
       m.rotY += (target - m.rotY) * ease(2, dt)
     }
-    f.group.rotation.y = m.rotY + m.lean.x * 0.35
-    f.group.rotation.x = (state === 'sphere' ? 0.25 : 0.12) + m.lean.y * 0.25
+    f.group.rotation.y = m.rotY + m.lean.x * 0.35 + breathe.y
+    f.group.rotation.x =
+      (state === 'sphere' ? 0.25 : 0.12) + m.lean.y * 0.25 + breathe.x + m.scrollLean * 0.3
 
     // Morph: each node eases toward its point in the target state, some
     // faster than others, so the change flows instead of shrinking as one.
@@ -515,7 +547,7 @@ function Network({ tier, reduced, light }: { tier: Tier; reduced: boolean; light
     f.materials.u.pointSize.value = settings.pointSize * ratio
     f.materials.u.pointAlpha.value = m.place.alpha
     // Same attenuation as THREE.PointsMaterial at size 0.06.
-    f.materials.u.pulseSize.value = (0.06 * size.height * ratio) / 2
+    f.materials.u.pulseSize.value = (0.08 * size.height * ratio) / 2
   })
 
   return <primitive object={field.group} />
