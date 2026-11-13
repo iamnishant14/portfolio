@@ -75,7 +75,7 @@ There is one canvas for the whole page, fixed behind the content. The 3D has a j
   - `prefers-reduced-motion`
   - no WebGL2
   - `navigator.connection.saveData`
-  - 4 CPU cores or fewer on a phone
+  - 4 CPU cores or fewer on a phone (changed on 2026-11-13 to 2 GB of memory or less, because iPhones report a capped core count and lost the field)
 
   The page must read fully without JavaScript.
 - **Runtime.** Device pixel ratio capped at 1.5. The render loop pauses when the tab is hidden or the canvas is off screen. No bloom on phones. Aim for 60 fps on desktop and 30 fps or more on a mid-range phone.
