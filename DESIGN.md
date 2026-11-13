@@ -79,7 +79,7 @@ Self-host all three faces in the build (`next/font/google`), with `display: swap
 - **Authored moment:** the name. Letters rise from below their line while the width axis opens from 50 to 125. 750ms each, 30ms stagger, `cubic-bezier(.16,1,.3,1)`. Plays once on load.
 - **Follow-on:** role, buttons and meta fade up 12px, 550ms, starting at 400ms, 70ms apart. The whole load sequence ends by 1.2s. The lede shows at once: it is the largest text on a phone, so holding it would delay the page's largest paint.
 - **Hover:** colour and border changes only, 200 to 220ms, and only on devices that hover (`@media (hover: hover)`), so a tap never leaves a hover state stuck. Buttons press to 97% on `:active`.
-- **Field:** slow spin (0.08 rad/s) in the hero, nodes twinkle, pulses travel the links. Nodes near the cursor are pulled toward it and brighten. On scroll the field drifts up out of the hero, then morphs into each section's shape (see 3D field).
+- **Field:** spin (0.3 rad/s) and a slow idle breathing sway in the hero, nodes twinkle, pulses travel the links. Nodes near the cursor are pulled toward it and brighten. On touch, dragging leans the field; on every device, scroll speed tilts it. On scroll the field drifts up out of the hero, then morphs into each section's shape (see 3D field).
 - **Section titles:** each `h2` rises line by line from a mask as it enters (800ms, 80ms per line). No other section reveals; body text never fades in.
 - **Selected work:** from 900px each project's title column sticks while its description scrolls past. This is CSS `position: sticky`, so it works without JavaScript.
 - **Scroll:** Lenis smooth scroll on the GSAP ticker, so ScrollTrigger and the field share one clock. In-page links scroll smoothly and then move focus to the target, as a native jump does.
@@ -91,7 +91,7 @@ Self-host all three faces in the build (`next/font/google`), with `display: swap
 
 ## 3D field
 
-- **Tiers** (`app/field/tier.ts`): `high` on desktops has 4,000 nodes, 110 pulses and bloom. `low` on phones (720px and narrower) has 1,500 nodes, 40 pulses and no bloom. `off` (no WebGL2, Save-Data, or a phone that reports 2 GB of memory or less; browsers that hide memory, such as Safari on iPhone, get `low`) keeps the hero's still radial glow and never downloads the 3D code.
+- **Tiers** (`app/field/tier.ts`): `high` on desktops has 4,000 nodes, 200 pulses and bloom. `low` on phones (720px and narrower) has 1,500 nodes, 80 pulses and no bloom. `off` (no WebGL2, Save-Data, or a phone that reports 2 GB of memory or less; browsers that hide memory, such as Safari on iPhone, get `low`) keeps the hero's still radial glow and never downloads the 3D code.
 - **Network:** nodes on a bumpy sphere of radius 2.6, about 12% on an inner shell. About 1.5% are larger hub nodes. Each node links to its two nearest neighbours. Links at 16% opacity. Colour runs cyan at the top to violet at the bottom.
 - **Morph states** (`app/field/shapes.ts`): every node has a point in each state and eases to the active one at its own speed, so a morph reads as a flow, not a jump. Hero: the sphere. Selected work: each project's shape (planes, rings, bars, rack, keys), set by the project in view. Experience: a timeline with three role nodes. Skills: a loose cloud behind the cards. Contact: a tight halo behind the email button. Links and pulses show only on the sphere.
 - **Placement:** right of the text from 900px, above it on tablets and phones. Shapes sit to the right from 900px and fade to 35% behind text on narrow screens.

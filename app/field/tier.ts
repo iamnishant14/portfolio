@@ -3,8 +3,8 @@
  *
  * - `off`: no WebGL2, Save-Data on, or a phone that reports 2 GB of memory or
  *   less. The hero keeps its still CSS glow and no 3D code loads.
- * - `low`: phones. 1,500 nodes, 40 pulses, no bloom.
- * - `high`: everything else. 4,000 nodes, 110 pulses, bloom.
+ * - `low`: phones. 1,500 nodes, 80 pulses, no bloom.
+ * - `high`: everything else. 4,000 nodes, 200 pulses, bloom.
  */
 export type FieldTier = 'off' | 'low' | 'high'
 
@@ -47,6 +47,6 @@ export function detectTier(): FieldTier {
 }
 
 export const TIERS = {
-  low: { nodes: 1500, pulses: 40, pointSize: 34, bloom: false },
-  high: { nodes: 4000, pulses: 110, pointSize: 40, bloom: true },
+  low: { nodes: 1500, pulses: 80, pointSize: 34, bloom: false },
+  high: { nodes: 4000, pulses: 200, pointSize: 40, bloom: true },
 } as const
