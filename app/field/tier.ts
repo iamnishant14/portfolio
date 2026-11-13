@@ -47,6 +47,8 @@ export function detectTier(): FieldTier {
 }
 
 export const TIERS = {
-  low: { nodes: 1500, pulses: 80, pointSize: 34, bloom: false },
-  high: { nodes: 4000, pulses: 200, pointSize: 40, bloom: true },
+  // Phones have no bloom, so they get bigger nodes, brighter links and a
+  // higher floor for far nodes to stay as visible as the desktop field.
+  low: { nodes: 1500, pulses: 80, pointSize: 56, links: 2.2, floor: 0.45, bloom: false },
+  high: { nodes: 4000, pulses: 200, pointSize: 40, links: 1, floor: 0.18, bloom: true },
 } as const
