@@ -2,7 +2,7 @@ import { buildNetwork, buildTargets, RADIUS, stateFor } from '@/app/field/shapes
 import { fieldTier, TIERS } from '@/app/field/tier'
 
 describe('fieldTier', () => {
-  const desktop = { webgl2: true, saveData: false, phone: false, cores: 8 }
+  const desktop = { webgl2: true, saveData: false, phone: false, memory: 8 }
 
   it('gives desktops the high tier', () => {
     expect(fieldTier(desktop)).toBe('high')
@@ -13,10 +13,11 @@ describe('fieldTier', () => {
     expect(fieldTier({ ...desktop, saveData: true })).toBe('off')
   })
 
-  it('gives phones the low tier, and off with 4 cores or fewer', () => {
-    expect(fieldTier({ ...desktop, phone: true, cores: 6 })).toBe('low')
-    expect(fieldTier({ ...desktop, phone: true, cores: 4 })).toBe('off')
-    expect(fieldTier({ ...desktop, phone: true, cores: undefined })).toBe('low')
+  it('gives phones the low tier, and off with 2 GB of memory or less', () => {
+    expect(fieldTier({ ...desktop, phone: true, memory: 4 })).toBe('low')
+    expect(fieldTier({ ...desktop, phone: true, memory: 2 })).toBe('off')
+    // Safari and Firefox do not report memory. iPhones must still get the field.
+    expect(fieldTier({ ...desktop, phone: true, memory: undefined })).toBe('low')
   })
 
   it('keeps phones lighter than desktops', () => {
