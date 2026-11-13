@@ -84,6 +84,7 @@ function makeMaterials() {
     time: { value: 0 },
     pointSize: { value: 40 },
     pointAlpha: { value: 1 },
+    pointFloor: { value: 0.18 },
     linkOpacity: { value: 0.16 },
     pulseColor: { value: new Color() },
     pulseSize: { value: 30 },
@@ -93,12 +94,19 @@ function makeMaterials() {
   const points = new ShaderMaterial({
     transparent: true,
     depthWrite: false,
-    uniforms: { ...shared, uTime: u.time, uSize: u.pointSize, uAlpha: u.pointAlpha },
+    uniforms: {
+      ...shared,
+      uTime: u.time,
+      uSize: u.pointSize,
+      uAlpha: u.pointAlpha,
+      uFloor: u.pointFloor,
+    },
     vertexShader: /* glsl */ `
       attribute float seed;
       uniform float uTime;
       uniform float uSize;
       uniform float uAlpha;
+      uniform float uFloor;
       varying vec3 vColor;
       varying float vAlpha;
       ${PULL}
@@ -109,7 +117,7 @@ function makeMaterials() {
         float twinkle = 0.65 + 0.35 * sin(uTime * (0.6 + seed) + seed * 40.0);
         float hub = step(0.985, seed);
         vColor = heightColour(position.y);
-        vAlpha = mix(mix(0.18, 1.0, depth) * twinkle, 1.0, hub);
+        vAlpha = mix(mix(uFloor, 1.0, depth) * twinkle, 1.0, hub);
         vAlpha = min(1.0, vAlpha + pullAmount * 0.6) * uAlpha;
         gl_PointSize = uSize * (0.35 + seed * 0.25 + hub * 0.9) / -mv.z;
         gl_Position = projectionMatrix * mv;
@@ -217,14 +225,14 @@ function placementFor(state: FieldState, width: number): Placement {
   if (state === 'sphere') {
     if (wide) return { x: 2.9, y: 0.15, scale: 0.88, alpha: 1 }
     if (tablet) return { x: 0.9, y: 1.25, scale: 0.7, alpha: 1 }
-    return { x: 0.35, y: 1.95, scale: 0.56, alpha: 1 }
+    return { x: 0.35, y: 1.95, scale: 0.68, alpha: 1 }
   }
-  if (state === 'cloud') return { x: 0, y: 0, scale: wide ? 1 : 0.7, alpha: wide ? 0.45 : 0.32 }
+  if (state === 'cloud') return { x: 0, y: 0, scale: wide ? 1 : 0.7, alpha: wide ? 0.45 : 0.5 }
   if (state === 'gather') return { x: 0, y: 0, scale: wide ? 1 : 0.8, alpha: 1 }
   // Project shapes and the timeline sit to the right of the text on wide
   // screens and behind it, faint, on narrow ones.
   if (wide) return { x: 3.3, y: 0, scale: 0.62, alpha: state === 'timeline' ? 0.6 : 0.75 }
-  return { x: 0.6, y: 0.4, scale: tablet ? 0.55 : 0.45, alpha: 0.35 }
+  return { x: 0.6, y: 0.4, scale: tablet ? 0.55 : 0.5, alpha: 0.55 }
 }
 
 const HALF_HEIGHT = 9 * Math.tan((20 * Math.PI) / 180) // visible half height at z = 0
@@ -502,7 +510,7 @@ function Network({ tier, reduced, light }: { tier: Tier; reduced: boolean; light
     // Links and pulses belong to the sphere. They fade out for the shapes.
     m.sphereWeight += ((state === 'sphere' ? 1 : 0) - m.sphereWeight) * (reduced ? 1 : ease(3, dt))
     const linkAlpha = m.sphereWeight * (1 - heroOut * 0.7) * m.place.alpha
-    f.materials.u.linkOpacity.value = (light ? 0.22 : 0.16) * linkAlpha
+    f.materials.u.linkOpacity.value = Math.min(0.6, (light ? 0.22 : 0.16) * settings.links * linkAlpha)
     f.materials.u.pulseAlpha.value = 0.95 * linkAlpha
     f.lines.visible = linkAlpha > 0.01
     f.pulsePoints.visible = linkAlpha > 0.01
@@ -545,6 +553,7 @@ function Network({ tier, reduced, light }: { tier: Tier; reduced: boolean; light
       ((m.pointer.active && !reduced ? 1 : 0) - shared.uPull.value) * ease(4, dt)
     f.materials.u.time.value = reduced ? 0 : frame.clock.elapsedTime
     f.materials.u.pointSize.value = settings.pointSize * ratio
+    f.materials.u.pointFloor.value = settings.floor
     f.materials.u.pointAlpha.value = m.place.alpha
     // Same attenuation as THREE.PointsMaterial at size 0.06.
     f.materials.u.pulseSize.value = (0.08 * size.height * ratio) / 2
