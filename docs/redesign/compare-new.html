@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Alt Portfolio — New Directions Comparison</title>
+  <style>
+    :root {
+      --bg: #0A0E1A;
+      --ink: #E8EAF0;
+      --ink-muted: #7A8090;
+      --accent: #2DD4BF;
+      --accent-dim: #1A9E93;
+      --line: #1E2840;
+      --card-bg: #0F1525;
+      --sans: 'Instrument Sans', system-ui, sans-serif;
+      --mono: 'Source Code Pro', monospace;
+    }
+    [data-theme="light"] {
+      --bg: #F0F4FF;
+      --ink: #1A1A2E;
+      --ink-muted: #5A6070;
+      --accent: #0D9488;
+      --accent-dim: #14B8A6;
+      --line: #D0D8E8;
+      --card-bg: #E8EEF8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { background: var(--bg); color: var(--ink); font-family: var(--sans); }
+    body { min-height: 100vh; padding: 24px; }
+    .page-header { text-align: center; padding: 48px 24px 32px; max-width: 800px; margin: 0 auto; }
+    .page-header h1 { font-size: clamp(1.5rem, 4vw, 2.5rem); font-weight: 700; letter-spacing: -0.03em; margin-bottom: 12px; }
+    .page-header p { color: var(--ink-muted); font-size: 1rem; max-width: 600px; margin: 0 auto; line-height: 1.7; }
+    .page-header .badge { display: inline-block; font-family: var(--mono); font-size: 0.65rem; padding: 4px 12px; border: 1px solid var(--accent); border-radius: 999px; color: var(--accent); margin-bottom: 16px; letter-spacing: 0.1em; }
+    .comparison-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px; max-width: 1400px; margin: 0 auto; padding: 0 24px 48px; }
+    .direction-card { background: var(--card-bg); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; transition: all 0.3s ease; }
+    .direction-card:hover { border-color: var(--accent); transform: translateY(-4px); box-shadow: 0 8px 32px rgba(0,0,0,0.2); }
+    .card-preview { height: 200px; display: flex; align-items: center; justify-content: center; padding: 24px; position: relative; overflow: hidden; }
+    .card-preview.workstation-preview { background: linear-gradient(135deg, #0F1525 0%, #1A1040 50%, #0F2035 100%); }
+    .card-preview.horizontal-preview { background: linear-gradient(135deg, #0F1525 0%, #152035 100%); }
+    .card-preview.editorial-preview { background: linear-gradient(135deg, #FAFAF8 0%, #F0E8E5 100%); }
+    .card-preview.terminal-preview { background: #050810; }
+    .card-preview .preview-icon { font-size: 3rem; opacity: 0.6; }
+    .card-preview .preview-label { position: absolute; bottom: 12px; left: 12px; font-family: var(--mono); font-size: 0.6rem; color: var(--accent-dim); letter-spacing: 0.1em; }
+    .card-body { padding: 20px 24px; }
+    .card-body h3 { font-size: 1.2rem; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 4px; }
+    .card-body .direction-tag { font-family: var(--mono); font-size: 0.6rem; color: var(--accent); letter-spacing: 0.1em; margin-bottom: 12px; }
+    .card-body p { font-size: 0.85rem; color: var(--ink-muted); line-height: 1.6; margin-bottom: 16px; }
+    .card-specs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
+    .spec-tag { font-family: var(--mono); font-size: 0.6rem; padding: 3px 8px; border-radius: 4px; background: var(--line); color: var(--ink-muted); }
+    .card-link { display: inline-flex; align-items: center; gap: 6px; font-family: var(--mono); font-size: 0.75rem; color: var(--accent); text-decoration: none; padding: 8px 16px; border: 1px solid var(--accent); border-radius: 8px; transition: all 0.2s ease; }
+    .card-link:hover { background: var(--accent); color: #FFF; }
+    /* Previous directions link */
+    .prev-section { max-width: 1400px; margin: 0 auto; padding: 0 24px 48px; }
+    .prev-section h2 { font-size: 1.2rem; font-weight: 700; text-align: center; margin-bottom: 24px; color: var(--ink-muted); }
+    .prev-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+    .prev-card { background: var(--card-bg); border: 1px solid var(--line); border-radius: 8px; padding: 16px 20px; transition: all 0.3s ease; }
+    .prev-card:hover { border-color: var(--accent-dim); }
+    .prev-card h4 { font-size: 0.95rem; margin-bottom: 4px; }
+    .prev-card p { font-size: 0.75rem; color: var(--ink-muted); margin-bottom: 12px; }
+    .prev-link { font-family: var(--mono); font-size: 0.7rem; color: var(--accent-dim); text-decoration: none; }
+    .prev-link:hover { color: var(--accent); }
+    /* Controls */
+    .controls { position: fixed; bottom: 16px; right: 24px; z-index: 100; display: flex; gap: 8px; }
+    .mock-btn { font-family: var(--mono); font-size: 0.7rem; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--ink-muted); cursor: pointer; transition: all 0.2s ease; }
+    .mock-btn:hover { border-color: var(--accent); color: var(--accent); }
+    /* Mobile */
+    @media (max-width: 768px) {
+      .comparison-grid { grid-template-columns: 1fr; }
+      .prev-grid { grid-template-columns: 1fr; }
+      .page-header { padding: 32px 16px 24px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-header">
+    <span class="badge">STAGE 5 — RESEARCH COMPLETE</span>
+    <h1>Alt Portfolio — New Structural Directions</h1>
+    <p>4 fundamentally different layout, navigation, and interaction patterns — researched from award-winning portfolios. Each is structurally distinct from the others and from the previous 4 designs.</p>
+  </div>
+  <div class="comparison-grid">
+    <!-- Direction E: Workstation -->
+    <div class="direction-card">
+      <div class="card-preview workstation-preview">
+        <span class="preview-icon">🖥️</span>
+        <span class="preview-label">DUAL-VIEW · 3D INTERACTIVE</span>
+      </div>
+      <div class="card-body">
+        <div class="direction-tag">DIRECTION E</div>
+        <h3>Workstation</h3>
+        <p>Dual-view experience: toggle between 2D editorial page and an explorable 3D desk. Click objects (monitors, guitar, phone) to navigate. No scrolling — pure object-click navigation.</p>
+        <div class="card-specs">
+          <span class="spec-tag">3D Scene (~200KB)</span>
+          <span class="spec-tag">Object-click nav</span>
+          <span class="spec-tag">Toggle 2D/3D</span>
+          <span class="spec-tag">Orbit controls</span>
+        </div>
+        <a href="alt-workstation/hero-mock.html" class="card-link">Open Mock →</a>
+      </div>
+    </div>
+    <!-- Direction F: Horizontal -->
+    <div class="direction-card">
+      <div class="card-preview horizontal-preview">
+        <span class="preview-icon">↔️</span>
+        <span class="preview-label">HORIZONTAL SCROLL · FRAMES</span>
+      </div>
+      <div class="card-body">
+        <div class="direction-tag">DIRECTION F</div>
+        <h3>Horizontal Scroll</h3>
+        <p>Horizontal deck navigation with full-width frames. Progress minimap at top. Clip-reveal text animations. Each section is a standalone frame. Arrow keys / swipe to navigate.</p>
+        <div class="card-specs">
+          <span class="spec-tag">No 3D (~50KB)</span>
+          <span class="spec-tag">Horizontal scroll</span>
+          <span class="spec-tag">Progress minimap</span>
+          <span class="spec-tag">CSS only</span>
+        </div>
+        <a href="alt-horizontal/hero-mock.html" class="card-link">Open Mock →</a>
+      </div>
+    </div>
+    <!-- Direction G: Editorial -->
+    <div class="direction-card">
+      <div class="card-preview editorial-preview">
+        <span class="preview-icon" style="color:#D94F3D;">✏️</span>
+        <span class="preview-label" style="color:#D94F3D;">SWISS DESIGN · ASYMMETRIC</span>
+      </div>
+      <div class="card-body">
+        <div class="direction-tag">DIRECTION G</div>
+        <h3>Editorial / Swiss</h3>
+        <p>Asymmetric offset grid with generous whitespace. Typography-driven. No standard hero — homepage is a welcome screen that scrolls away. Brutalist Swiss design with reveal animations.</p>
+        <div class="card-specs">
+          <span class="spec-tag">No 3D (~30KB)</span>
+          <span class="spec-tag">Asymmetric grid</span>
+          <span class="spec-tag">Typography-forward</span>
+          <span class="spec-tag">Reveal animations</span>
+        </div>
+        <a href="alt-editorial/hero-mock.html" class="card-link">Open Mock →</a>
+      </div>
+    </div>
+    <!-- Direction H: Terminal -->
+    <div class="direction-card">
+      <div class="card-preview terminal-preview">
+        <span class="preview-icon" style="color:#2DD4BF;">⌨️</span>
+        <span class="preview-label" style="color:#2DD4BF;">CLI INTERFACE · COMMAND-BASED</span>
+      </div>
+      <div class="card-body">
+        <div class="direction-tag">DIRECTION H</div>
+        <h3>Terminal / CLI</h3>
+        <p>Monospaced terminal interface. Command-line navigation. Type commands to explore content. Text-based interaction with ASCII art intro. Pure text — no images until you "run" commands.</p>
+        <div class="card-specs">
+          <span class="spec-tag">No 3D (~20KB)</span>
+          <span class="spec-tag">Command input</span>
+          <span class="spec-tag">ASCII art</span>
+          <span class="spec-tag">Pure text</span>
+        </div>
+        <a href="alt-terminal/hero-mock.html" class="card-link">Open Mock →</a>
+      </div>
+    </div>
+  </div>
+  <!-- Previous directions -->
+  <div class="prev-section">
+    <h2>Previous 4 Directions (Same Layout Skeleton)</h2>
+    <div class="prev-grid">
+      <div class="prev-card">
+        <h4>A — Monolith</h4>
+        <p>Single 3D object (crystal chunk). Vertical scroll. Same layout structure.</p>
+        <a href="compare-all.html" class="prev-link">View →</a>
+      </div>
+      <div class="prev-card">
+        <h4>B — Orbit</h4>
+        <p>Planetary system metaphor. Vertical scroll. Same layout structure.</p>
+        <a href="compare-all.html" class="prev-link">View →</a>
+      </div>
+      <div class="prev-card">
+        <h4>C — Gallery</h4>
+        <p>Spatial gallery with floating cards. Vertical scroll. Same layout structure.</p>
+        <a href="compare-all.html" class="prev-link">View →</a>
+      </div>
+      <div class="prev-card">
+        <h4>D — Fragments</h4>
+        <p>Assembling 3D fragments. Vertical scroll. Same layout structure.</p>
+        <a href="compare-all.html" class="prev-link">View →</a>
+      </div>
+    </div>
+  </div>
+  <div class="controls">
+    <button class="mock-btn" id="theme-toggle" aria-label="Toggle theme">🌙 Dark</button>
+  </div>
+  <script>
+    (function() {
+      'use strict';
+      const state = { theme:'dark' };
+      function updateThemeBtns() {
+        document.getElementById('theme-toggle').textContent = state.theme === 'dark' ? '🌙 Dark' : '☀️ Light';
+      }
+      document.getElementById('theme-toggle').addEventListener('click', () => {
+        state.theme = state.theme === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', state.theme);
+        updateThemeBtns();
+      });
+    })();
+  </script>
+</body>
+</html>

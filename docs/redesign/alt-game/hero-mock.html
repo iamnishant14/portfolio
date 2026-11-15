@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-motion="allowed">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nishant Sharma — Game World (Alt Design)</title>
+<style>
+:root {
+  --bg: #0B0B0F; --ink: #ECEDF3; --ink-muted: #A3A5B8; --line: #26262F;
+  --cyan: #3FE0FF; --violet: #8B6CFF; --accent: #3FE0FF;
+  --font-display: 'Anybody', system-ui, sans-serif;
+  --font-body: 'Hanken Grotesk', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+[data-theme="light"] {
+  --bg: #F5F5F8; --ink: #101018; --ink-muted: #4B4D60; --line: #DCDCE5;
+  --accent: #006B85;
+}
+[data-motion="reduced"] { --transition-speed: 0.01ms !important; animation-duration: 0.01ms !important; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { overflow: hidden; width: 100%; height: 100%; background: var(--bg); color: var(--ink); font-family: var(--font-body); }
+.no-js body { overflow: auto; }
+.top-bar {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 12px 24px; background: color-mix(in srgb, var(--bg) 85%, transparent);
+  border-bottom: 1px solid var(--line); backdrop-filter: blur(12px);
+}
+.top-bar .mark { font-family: var(--font-display); font-weight: 700; font-size: 1.1rem; letter-spacing: -0.02em; }
+.top-bar .nav-links { display: flex; gap: 20px; list-style: none; }
+.top-bar .nav-links a { color: var(--ink-muted); text-decoration: none; font-size: 0.85rem; cursor: pointer; transition: color 0.2s; }
+.top-bar .nav-links a:hover, .top-bar .nav-links a.active { color: var(--accent); }
+#canvas-container { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 1; }
+#canvas-container canvas { display: block; width: 100%; height: 100%; }
+.info-panel {
+  position: fixed; z-index: 50; background: color-mix(in srgb, var(--bg) 92%, transparent);
+  border: 1px solid var(--line); border-radius: 14px; padding: 20px 24px;
+  max-width: 380px; opacity: 0; transform: translateY(20px);
+  transition: opacity 0.4s ease, transform 0.4s ease; pointer-events: none;
+  backdrop-filter: blur(12px);
+}
+.info-panel.visible { opacity: 1; transform: translateY(0); pointer-events: auto; }
+.info-panel h3 { font-family: var(--font-display); font-size: 1.2rem; color: var(--accent); margin-bottom: 8px; }
+.info-panel p { font-size: 0.9rem; color: var(--ink-muted); line-height: 1.5; margin-bottom: 6px; }
+.info-panel .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.info-panel .tag { font-family: var(--font-mono); font-size: 0.7rem; padding: 3px 8px; background: var(--line); border-radius: 999px; color: var(--ink-muted); }
+.info-panel .metric { font-family: var(--font-mono); font-size: 1.4rem; font-weight: 700; color: var(--cyan); }
+.info-panel .close-btn {
+  position: absolute; top: 10px; right: 14px; background: none; border: none;
+  color: var(--ink-muted); font-size: 1.2rem; cursor: pointer; padding: 4px;
+}
+.controls-bar {
+  position: fixed; bottom: 24px; left: 24px; z-index: 100;
+  display: flex; gap: 10px;
+}
+.ctrl-btn {
+  font-family: var(--font-body); font-size: 0.75rem;
+  padding: 8px 14px; border-radius: 999px;
+  border: 1px solid var(--line); background: var(--bg);
+  color: var(--ink-muted); cursor: pointer; transition: all 0.2s;
+}
+.ctrl-btn:hover { border-color: var(--accent); color: var(--accent); }
+.nav-hints {
+  position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%);
+  z-index: 100; text-align: center;
+  font-family: var(--font-mono); font-size: 0.7rem; color: var(--ink-muted);
+  background: color-mix(in srgb, var(--bg) 80%, transparent);
+  padding: 8px 16px; border-radius: 999px; border: 1px solid var(--line);
+}
+.nav-hints .key { background: var(--line); padding: 2px 6px; border-radius: 3px; margin: 0 2px; }
+.minimap {
+  position: fixed; bottom: 24px; right: 24px; z-index: 100;
+  border: 1px solid var(--line); border-radius: 12px;
+  background: var(--bg);
+}
+.zone-label {
+  position: fixed; top: 60px; left: 50%; transform: translateX(-50%);
+  z-index: 100; text-align: center;
+  font-family: var(--font-display); font-size: 1rem; color: var(--accent);
+  opacity: 0; transition: opacity 0.3s;
+}
+.zone-label.visible { opacity: 1; }
+.start-screen {
+  position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 300;
+  background: var(--bg); display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+}
+.start-screen h1 { font-family: var(--font-display); font-size: 2rem; margin-bottom: 16px; }
+.start-screen p { color: var(--ink-muted); margin-bottom: 24px; font-size: 0.9rem; }
+.start-btn {
+  padding: 12px 32px; border-radius: 999px;
+  background: var(--accent); color: var(--on-accent);
+  font-family: var(--font-body); font-size: 1rem; font-weight: 600;
+  border: none; cursor: pointer; transition: all 0.2s;
+}
+.start-btn:hover { background: #7BEBFF; }
+.hidden { display: none !important; }
+@media (max-width: 768px) {
+  .top-bar { padding: 8px 16px; }
+  .top-bar .nav-links { gap: 12px; }
+  .top-bar .nav-links a { font-size: 0.75rem; }
+  .info-panel { max-width: 280px; padding: 14px 16px; }
+  .info-panel h3 { font-size: 1rem; }
+}
+</style>
+</head>
+<body class="no-js">
+<nav class="top-bar" role="navigation" aria-label="Main navigation">
+  <span class="mark">NS</span>
+  <ul class="nav-links">
+    <li><a href="#" data-section="hero" class="active">Home</a></li>
+    <li><a href="#" data-section="work">Work</a></li>
+    <li><a href="#" data-section="experience">Experience</a></li>
+    <li><a href="#" data-section="skills">Skills</a></li>
+    <li><a href="#" data-section="contact">Contact</a></li>
+  </ul>
+  <div style="display:flex;gap:8px;">
+    <button class="ctrl-btn" id="theme-toggle" aria-label="Toggle theme">🌙 Dark</button>
+  </div>
+</nav>
+<div id="canvas-container">
+</div>
+<div class="info-panel" id="info-panel">
+  <button class="close-btn" aria-label="Close">&#x2715;</button>
+  <h3 id="info-title"></h3>
+  <p id="info-desc"></p>
+  <p class="metric" id="info-metric"></p>
+  <div class="tags" id="info-stack"></div>
+</div>
+<div class="controls-bar">
+  <button class="ctrl-btn" id="theme-btn2" aria-label="Toggle theme">🌙 Dark</button>
+</div>
+<div class="nav-hints"><span><span class="key">W</span><span class="key">A</span><span class="key">S</span><span class="key">D</span> Move</span><span><span class="key">Mouse</span> Look</span><span><span class="key">Click</span> Interact</span></div>
+<canvas class="minimap" id="minimap" width="120" height="120"></canvas>
+<div class="zone-label" id="zone-label"></div>
+<div class="start-screen" id="start-screen">
+  <h1>Explore My World</h1>
+  <p>WASD to move • Mouse to look • Click to interact</p>
+  <button class="start-btn" id="start-btn">Enter World</button>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<script>
+
+const PROJECTS = [
+  { title: 'AI Desk', desc: 'Full-stack AI platform for image, audio, and video generation.', stack: ['React','Next.js','Django','FastAPI'] },
+  { title: 'Blast Radius', desc: 'AI Network Observability — cuts MTTD by 50%.', stack: ['React','Django','OpenAI API'] },
+  { title: 'Capacity Tool', desc: 'Capacity planning reaching 95% efficiency.', stack: ['Python','React','Django'] },
+  { title: 'Network Service', desc: 'Cut memory by 65%, CPU by 50%.', stack: ['Django','MySQL','Caching'] },
+  { title: 'Feed K', desc: 'Android keyboard with 3,000+ downloads.', stack: ['Android'] },
+];
+const EXPERIENCE = [
+  { title: 'Technical Team Lead', period: '2024-Present', metric: 'Team Lead' },
+  { title: 'Associate', period: '2021-2024', metric: 'Senior' },
+  { title: 'Software Engineer II', period: '2018-2021', metric: 'Engineer' },
+];
+const SKILLS = ['React','Python','AI','Docker','MySQL','Android','Django','Kubernetes'];
+
+// === THREE.JS 3D SCENE ===
+const container = document.getElementById('canvas-container');
+const scene = new THREE.Scene();
+scene.fog = new THREE.FogExp2(0x0B0B0F, 0.015);
+const camera = new THREE.PerspectiveCamera(70, window.innerWidth/window.innerHeight, 0.1, 1000);
+camera.position.set(0, 3, 0);
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setSize(window.innerWidth, window.innerHeight);
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+container.appendChild(renderer.domElement);
+scene.add(new THREE.AmbientLight(0x404060, 0.4));
+const dl = new THREE.DirectionalLight(0xffffff, 0.5);
+dl.position.set(5, 10, 5);
+scene.add(dl);
+
+// Ground
+const groundGeo = new THREE.PlaneGeometry(200, 200, 50, 50);
+const groundMat = new THREE.MeshStandardMaterial({ color: 0x1a1a2e, roughness: 0.9 });
+const ground = new THREE.Mesh(groundGeo, groundMat);
+ground.rotation.x = -Math.PI / 2;
+scene.add(ground);
+const gridHelper = new THREE.GridHelper(200, 100, 0x26262F, 0x26262F);
+scene.add(gridHelper);
+
+// Zones
+const zones = {
+  virtual: { x: 0, z: 0, label: 'Virtual Zone', desc: 'Projects and experiments', color: 0x3FE0FF },
+  museum: { x: 40, z: 0, label: 'Museum Zone', desc: 'Career highlights', color: 0x8B6CFF },
+  atelier: { x: 0, z: 40, label: 'Atelier Zone', desc: 'Skills and tools', color: 0xFF8B6C },
+  studio: { x: -40, z: 0, label: 'Studio Zone', desc: 'Experiments', color: 0x6CFF8B },
+  contact: { x: 0, z: -40, label: 'Contact Zone', desc: "Let's connect", color: 0xFF6C8B },
+};
+
+Object.entries(zones).forEach(([name, zone]) => {
+  const pillarGeo = new THREE.CylinderGeometry(0.3, 0.3, 4, 16);
+  const pillarMat = new THREE.MeshStandardMaterial({ color: zone.color, emissive: zone.color, emissiveIntensity: 0.3, roughness: 0.3, metalness: 0.5 });
+  const pillar = new THREE.Mesh(pillarGeo, pillarMat);
+  pillar.position.set(zone.x, 2, zone.z);
+  pillar.userData = { type: 'zone', name };
+  scene.add(pillar);
+  const pl = new THREE.PointLight(zone.color, 1, 20);
+  pl.position.set(zone.x, 3, zone.z);
+  scene.add(pl);
+  // Ground marker
+  const markerGeo = new THREE.RingGeometry(2, 3, 32);
+  const markerMat = new THREE.MeshBasicMaterial({ color: zone.color, transparent: true, opacity: 0.3, side: THREE.DoubleSide });
+  const marker = new THREE.Mesh(markerGeo, markerMat);
+  marker.rotation.x = -Math.PI / 2;
+  marker.position.set(zone.x, 0.01, zone.z);
+  scene.add(marker);
+});
+
+// Projects in virtual zone
+PROJECTS.forEach((p, i) => {
+  const angle = (i / PROJECTS.length) * Math.PI * 2;
+  const radius = 8;
+  const px = Math.cos(angle) * radius;
+  const pz = Math.sin(angle) * radius;
+  const screenGeo = new THREE.BoxGeometry(2, 1.5, 0.1);
+  const screenMat = new THREE.MeshStandardMaterial({ color: 0x14141B, roughness: 0.5, metalness: 0.3 });
+  const screen = new THREE.Mesh(screenGeo, screenMat);
+  screen.position.set(px, 2, pz);
+  screen.lookAt(0, 2, 0);
+  screen.userData = { type: 'project', data: p };
+  scene.add(screen);
+  // Glow frame
+  const frameGeo = new THREE.EdgesGeometry(screenGeo);
+  const frameMat = new THREE.LineBasicMaterial({ color: 0x3FE0FF });
+  const frame = new THREE.LineSegments(frameGeo, frameMat);
+  frame.position.copy(screen.position);
+  frame.lookAt(0, 2, 0);
+  scene.add(frame);
+});
+
+// Experience in museum zone
+EXPERIENCE.forEach((e, i) => {
+  const mx = zones.museum.x + (i - 1) * 10;
+  const mz = zones.museum.z;
+  const pedGeo = new THREE.CylinderGeometry(1, 1.2, 0.5, 16);
+  const pedMat = new THREE.MeshStandardMaterial({ color: 0x8B6CFF, roughness: 0.4, metalness: 0.3 });
+  const ped = new THREE.Mesh(pedGeo, pedMat);
+  ped.position.set(mx, 0.25, mz);
+  scene.add(ped);
+  const monGeo = new THREE.OctahedronGeometry(0.8, 0);
+  const monMat = new THREE.MeshStandardMaterial({ color: 0x8B6CFF, emissive: 0x8B6CFF, emissiveIntensity: 0.3, roughness: 0.2, metalness: 0.5 });
+  const mon = new THREE.Mesh(monGeo, monMat);
+  mon.position.set(mx, 2, mz);
+  mon.userData = { type: 'experience', data: e, floatPhase: Math.random() * Math.PI * 2 };
+  scene.add(mon);
+  const pl = new THREE.PointLight(0x8B6CFF, 0.5, 8);
+  pl.position.set(mx, 2, mz);
+  scene.add(pl);
+});
+
+// Skills in atelier zone
+SKILLS.forEach((s, i) => {
+  const angle = (i / SKILLS.length) * Math.PI * 2;
+  const radius = 6;
+  const ax = zones.atelier.x + Math.cos(angle) * radius;
+  const az = zones.atelier.z + Math.sin(angle) * radius;
+  const orbGeo = new THREE.SphereGeometry(0.5, 16, 16);
+  const orbMat = new THREE.MeshStandardMaterial({ color: 0xFF8B6C, emissive: 0xFF8B6C, emissiveIntensity: 0.3, roughness: 0.2, metalness: 0.3 });
+  const orb = new THREE.Mesh(orbGeo, orbMat);
+  orb.position.set(ax, 1.5, az);
+  orb.userData = { type: 'skill', data: { title: s, desc: 'Core competency' } };
+  scene.add(orb);
+});
+
+// Contact lantern
+const lanternGroup = new THREE.Group();
+const lanternBody = new THREE.Mesh(new THREE.CylinderGeometry(0.5, 0.7, 2, 8), new THREE.MeshStandardMaterial({ color: 0xFF6C8B, emissive: 0xFF6C8B, emissiveIntensity: 0.5, roughness: 0.3, metalness: 0.2 }));
+lanternBody.position.y = 1;
+lanternGroup.add(lanternBody);
+const lanternGlow = new THREE.PointLight(0xFF6C8B, 2, 20);
+lanternGlow.position.y = 2;
+lanternGroup.add(lanternGlow);
+lanternGroup.position.set(zones.contact.x, 0, zones.contact.z);
+scene.add(lanternGroup);
+
+// Interaction
+const raycaster = new THREE.Raycaster();
+const mouse = new THREE.Vector2();
+let started = false, gameActive = false;
+const keys = {};
+let yaw = 0, pitch = 0;
+let playerX = 0, playerZ = 0;
+let currentArea = 'virtual';
+
+const startBtn = document.getElementById('start-btn');
+const startScreen = document.getElementById('start-screen');
+const zoneLabel = document.getElementById('zone-label');
+
+startBtn.addEventListener('click', () => {
+  startScreen.classList.add('hidden');
+  started = true;
+  gameActive = true;
+  document.body.style.cursor = 'none';
+});
+
+let isPointerLocked = false;
+container.addEventListener('click', () => {
+  if (!started) return;
+  container.requestPointerLock();
+});
+
+document.addEventListener('pointerlockchange', () => {
+  isPointerLocked = document.pointerLockElement === container;
+  if (isPointerLocked) gameActive = true;
+});
+
+document.addEventListener('mousemove', e => {
+  if (!isPointerLocked || !gameActive) return;
+  yaw -= e.movementX * 0.002;
+  pitch -= e.movementY * 0.002;
+  pitch = Math.max(-Math.PI / 2.5, Math.min(Math.PI / 2.5, pitch));
+});
+
+document.addEventListener('keydown', e => { keys[e.key.toLowerCase()] = true; });
+document.addEventListener('keyup', e => { keys[e.key.toLowerCase()] = false; });
+
+// Close info panel
+document.querySelector('.close-btn').addEventListener('click', () => {
+  document.getElementById('info-panel').classList.remove('visible');
+});
+
+// Theme toggle
+document.getElementById('theme-toggle').addEventListener('click', () => {
+  const h = document.documentElement;
+  const c = h.getAttribute('data-theme');
+  const n = c === 'dark' ? 'light' : 'dark';
+  h.setAttribute('data-theme', n);
+});
+document.getElementById('theme-btn2').addEventListener('click', () => {
+  const h = document.documentElement;
+  const c = h.getAttribute('data-theme');
+  const n = c === 'dark' ? 'light' : 'dark';
+  h.setAttribute('data-theme', n);
+});
+
+function showInfo(d) {
+  document.getElementById('info-title').textContent = d.title;
+  document.getElementById('info-desc').textContent = d.desc;
+  const m = document.getElementById('info-metric');
+  m.textContent = d.metric || '';
+  m.style.fontSize = d.metric ? '1.4rem' : '0';
+  const s = document.getElementById('info-stack');
+  s.innerHTML = '';
+  (d.stack || []).forEach(t => {
+    const tg = document.createElement('span');
+    tg.className = 'tag';
+    tg.textContent = t;
+    s.appendChild(tg);
+  });
+  document.getElementById('info-panel').classList.add('visible');
+}
+
+// Minimap
+const mctx = document.getElementById('minimap').getContext('2d');
+
+function drawMinimap() {
+  mctx.fillStyle = '#0B0B0F';
+  mctx.fillRect(0, 0, 120, 120);
+  const scale = 1.2;
+  const cx = 60, cy = 60;
+  Object.entries(zones).forEach(([name, zone]) => {
+    const mx = cx + (zone.x - playerX) * scale;
+    const my = cy + (zone.z - playerZ) * scale;
+    mctx.fillStyle = '#' + zone.color.toString(16).padStart(6, '0');
+    mctx.beginPath();
+    mctx.arc(mx, my, 4, 0, Math.PI * 2);
+    mctx.fill();
+  });
+  mctx.fillStyle = '#3FE0FF';
+  mctx.beginPath();
+  mctx.arc(cx, cy, 3, 0, Math.PI * 2);
+  mctx.fill();
+}
+
+let time = 0;
+function animate() {
+  requestAnimationFrame(animate);
+  time += 0.016;
+  
+  if (!gameActive) {
+    camera.position.x = Math.sin(time * 0.2) * 5;
+    camera.position.z = Math.cos(time * 0.2) * 5;
+    camera.lookAt(0, 2, 0);
+    drawMinimap();
+    renderer.render(scene, camera);
+    return;
+  }
+  
+  // WASD movement
+  const speed = 0.15;
+  const forward = new THREE.Vector3(Math.sin(yaw), 0, -Math.cos(yaw));
+  const right = new THREE.Vector3(Math.cos(yaw), 0, Math.sin(yaw));
+  if (keys['w']) { playerX += forward.x * speed; playerZ += forward.z * speed; }
+  if (keys['s']) { playerX -= forward.x * speed; playerZ -= forward.z * speed; }
+  if (keys['a']) { playerX -= right.x * speed; playerZ -= right.z * speed; }
+  if (keys['d']) { playerX += right.x * speed; playerZ += right.z * speed; }
+  
+  camera.position.set(playerX, 3, playerZ);
+  camera.rotation.order = 'YXZ';
+  camera.rotation.y = yaw;
+  camera.rotation.x = pitch;
+  
+  // Update zone label
+  let closestZone = null;
+  let closestDist = Infinity;
+  Object.entries(zones).forEach(([name, zone]) => {
+    const dist = Math.sqrt((playerX - zone.x) ** 2 + (playerZ - zone.z) ** 2);
+    if (dist < closestDist) {
+      closestDist = dist;
+      closestZone = { name, zone, dist };
+    }
+  });
+  
+  if (closestZone && closestZone.dist < 15) {
+    zoneLabel.textContent = closestZone.zone.label;
+    zoneLabel.classList.add('visible');
+    currentArea = closestZone.name;
+  } else {
+    zoneLabel.classList.remove('visible');
+  }
+  
+  // Float experience monoliths
+  scene.children.forEach(child => {
+    if (child.userData && child.userData.floatPhase !== undefined) {
+      child.position.y = 2 + Math.sin(time * 0.5 + child.userData.floatPhase) * 0.3;
+    }
+  });
+  
+  // Lantern pulse
+  lanternGlow.intensity = 1.5 + Math.sin(time * 2) * 0.5;
+  
+  // Interaction raycast
+  raycaster.setFromCamera(new THREE.Vector2(0, 0), camera);
+  const intersects = raycaster.intersectObjects(scene.children, true);
+  for (const hit of intersects) {
+    let obj = hit.object;
+    while (obj.parent && !obj.userData.type) obj = obj.parent;
+    if (obj.userData.type === 'project') {
+      showInfo(obj.userData.data);
+      break;
+    }
+    if (obj.userData.type === 'experience') {
+      showInfo(obj.userData.data);
+      break;
+    }
+    if (obj.userData.type === 'skill') {
+      showInfo(obj.userData.data);
+      break;
+    }
+    if (obj.userData.type === 'zone') {
+      // Zone clicked
+      if (obj.userData.name === 'contact') {
+        showInfo({ title: 'Contact', desc: 'nishantnks@hotmail.com', metric: 'Email', stack: [] });
+      }
+      break;
+    }
+  }
+  
+  drawMinimap();
+  renderer.render(scene, camera);
+}
+animate();
+window.addEventListener('resize', () => { camera.aspect = window.innerWidth / window.innerHeight; camera.updateProjectionMatrix(); renderer.setSize(window.innerWidth, window.innerHeight); });
+</script>
+</body>
+</html>

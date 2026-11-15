@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-motion="allowed">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nishant Sharma — Physics Playground (Alt Design)</title>
+<style>
+:root {
+  --bg: #0B0B0F; --ink: #ECEDF3; --ink-muted: #A3A5B8; --line: #26262F;
+  --accent: #3FE0FF; --pink: #FF6C8B; --green: #6CFF8B; --gold: #FFB36C;
+  --font-display: 'Anybody', system-ui, sans-serif;
+  --font-body: 'Hanken Grotesk', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+[data-theme="light"] {
+  --bg: #F5F5F8; --ink: #101018; --ink-muted: #4B4D60; --line: #DCDCE5;
+}
+[data-motion="reduced"] { --transition-speed: 0.01ms !important; animation-duration: 0.01ms !important; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { overflow: hidden; width: 100%; height: 100%; background: var(--bg); color: var(--ink); font-family: var(--font-body); }
+.top-bar {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 12px 24px; background: color-mix(in srgb, var(--bg) 85%, transparent);
+  border-bottom: 1px solid var(--line); backdrop-filter: blur(12px);
+}
+.top-bar .mark { font-family: var(--font-display); font-weight: 700; font-size: 1.1rem; }
+.top-bar .nav-links { display: flex; gap: 20px; list-style: none; }
+.top-bar .nav-links a { color: var(--ink-muted); text-decoration: none; font-size: 0.85rem; cursor: pointer; transition: color 0.2s; }
+.top-bar .nav-links a:hover, .top-bar .nav-links a.active { color: var(--accent); }
+#canvas-container { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 1; }
+#canvas-container canvas { display: block; width: 100%; height: 100%; }
+.info-panel {
+  position: fixed; z-index: 50; background: color-mix(in srgb, var(--bg) 92%, transparent);
+  border: 1px solid var(--accent); border-radius: 14px; padding: 20px 24px;
+  max-width: 380px; opacity: 0; transform: scale(0.9) rotate(-3deg);
+  transition: opacity 0.3s ease, transform 0.3s ease; pointer-events: none;
+  backdrop-filter: blur(12px);
+}
+.info-panel.visible { opacity: 1; transform: scale(1) rotate(0deg); pointer-events: auto; }
+.info-panel h3 { font-family: var(--font-display); font-size: 1.2rem; color: var(--accent); margin-bottom: 8px; }
+.info-panel p { font-size: 0.9rem; color: var(--ink-muted); line-height: 1.5; margin-bottom: 6px; }
+.info-panel .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.info-panel .tag { font-family: var(--font-mono); font-size: 0.7rem; padding: 3px 8px; background: var(--line); border-radius: 999px; color: var(--accent); }
+.controls-bar {
+  position: fixed; bottom: 24px; left: 24px; z-index: 100;
+  display: flex; gap: 10px; flex-wrap: wrap;
+}
+.ctrl-btn {
+  font-family: var(--font-body); font-size: 0.75rem;
+  padding: 8px 14px; border-radius: 999px;
+  border: 1px solid var(--accent); background: var(--bg);
+  color: var(--accent); cursor: pointer; transition: all 0.2s;
+}
+.ctrl-btn:hover { background: var(--accent); color: var(--bg); }
+.nav-hints {
+  position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%);
+  z-index: 100; text-align: center;
+  font-family: var(--font-mono); font-size: 0.7rem; color: var(--ink-muted);
+  background: color-mix(in srgb, var(--bg) 80%, transparent);
+  padding: 8px 16px; border-radius: 999px; border: 1px solid var(--accent);
+}
+@media (max-width: 768px) {
+  .top-bar { padding: 8px 16px; }
+  .info-panel { max-width: 280px; padding: 14px 16px; }
+}
+</style>
+</head>
+<body class="no-js">
+<nav class="top-bar" role="navigation" aria-label="Main navigation">
+  <span class="mark">NS</span>
+  <ul class="nav-links">
+    <li><a href="#" data-section="hero" class="active">Home</a></li>
+    <li><a href="#" data-section="work">Work</a></li>
+    <li><a href="#" data-section="experience">Experience</a></li>
+    <li><a href="#" data-section="skills">Skills</a></li>
+    <li><a href="#" data-section="contact">Contact</a></li>
+  </ul>
+  <div style="display:flex;gap:8px;">
+    <button class="ctrl-btn" id="theme-toggle" aria-label="Toggle theme">🌙 Dark</button>
+  </div>
+</nav>
+<div id="canvas-container">
+</div>
+<div class="info-panel" id="info-panel">
+  <button class="close-btn" style="position:absolute;top:10px;right:14px;background:none;border:none;color:var(--accent);font-size:1.2rem;cursor:pointer;" onclick="this.parentElement.classList.remove('visible')">&#x2715;</button>
+  <h3 id="info-title"></h3>
+  <p id="info-desc"></p>
+  <div class="tags" id="info-stack"></div>
+</div>
+<div class="controls-bar">
+  <button class="ctrl-btn" id="theme-btn2" aria-label="Toggle theme">🌙 Dark</button>
+  <button class="ctrl-btn" id="add-project-btn">+ Project</button>
+  <button class="ctrl-btn" id="add-skill-btn">+ Skill</button>
+  <button class="ctrl-btn" id="explode-btn">💥 Explode</button>
+</div>
+<div class="nav-hints"><span>Drag objects to throw</span><span>•</span><span>Click to reveal info</span><span>•</span><span>Use buttons to add items</span></div>
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<script>
+
+const PROJECTS = [
+  { title: 'AI Desk', desc: 'Full-stack AI platform for image, audio, and video generation.', stack: ['React','Next.js','Django','FastAPI'] },
+  { title: 'Blast Radius', desc: 'AI Network Observability — cuts MTTD by 50%.', stack: ['React','Django','OpenAI API'] },
+  { title: 'Capacity Tool', desc: 'Capacity planning reaching 95% efficiency.', stack: ['Python','React','Django'] },
+  { title: 'Network Service', desc: 'Cut memory by 65%, CPU by 50%.', stack: ['Django','MySQL','Caching'] },
+  { title: 'Feed K', desc: 'Android keyboard with 3,000+ downloads.', stack: ['Android'] },
+];
+const EXPERIENCE = [
+  { title: 'Technical Team Lead', period: '2024-Present', metric: 'Team Lead' },
+  { title: 'Associate', period: '2021-2024', metric: 'Senior' },
+  { title: 'Software Engineer II', period: '2018-2021', metric: 'Engineer' },
+];
+const SKILLS = ['React','Python','AI','Docker','MySQL','Android','Django','Kubernetes'];
+
+// === THREE.JS 3D SCENE - PHYSICS PLAYGROUND ===
+const container = document.getElementById('canvas-container');
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x0B0B0F);
+scene.fog = new THREE.FogExp2(0x0B0B0F, 0.01);
+const camera = new THREE.PerspectiveCamera(60, window.innerWidth/window.innerHeight, 0.1, 1000);
+camera.position.set(0, 20, 25);
+camera.lookAt(0, 2, 0);
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setSize(window.innerWidth, window.innerHeight);
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+container.appendChild(renderer.domElement);
+
+// Ground (trampoline-like)
+const groundGeo = new THREE.PlaneGeometry(40, 40, 20, 20);
+const groundMat = new THREE.MeshStandardMaterial({ color: 0x14141B, roughness: 0.8, metalness: 0.2 });
+const ground = new THREE.Mesh(groundGeo, groundMat);
+ground.rotation.x = -Math.PI / 2;
+ground.position.y = 0;
+scene.add(ground);
+
+// Grid
+const gridHelper = new THREE.GridHelper(40, 40, 0x26262F, 0x1a1a2e);
+scene.add(gridHelper);
+
+// Physics objects
+const physicsObjects = [];
+const colors = [0x3FE0FF, 0xFF6C8B, 0x6CFF8B, 0xFFB36C, 0x8B6CFF];
+
+// Projects as boxes
+PROJECTS.forEach((p, i) => {
+  const boxGeo = new THREE.BoxGeometry(2, 2, 2);
+  const boxMat = new THREE.MeshStandardMaterial({ color: colors[i], roughness: 0.4, metalness: 0.3 });
+  const box = new THREE.Mesh(boxGeo, boxMat);
+  box.position.set(
+    (Math.random() - 0.5) * 20,
+    5 + Math.random() * 5,
+    (Math.random() - 0.5) * 20
+  );
+  box.userData = { 
+    type: 'project', 
+    data: p, 
+    velocity: new THREE.Vector3((Math.random() - 0.5) * 0.1, 0, (Math.random() - 0.5) * 0.1),
+    rotationSpeed: new THREE.Vector3((Math.random() - 0.5) * 0.02, (Math.random() - 0.5) * 0.02, (Math.random() - 0.5) * 0.02),
+    isDragging: false,
+    color: colors[i]
+  };
+  scene.add(box);
+  physicsObjects.push(box);
+});
+
+// Experience as spheres
+EXPERIENCE.forEach((e, i) => {
+  const sphereGeo = new THREE.SphereGeometry(1.2, 16, 16);
+  const sphereMat = new THREE.MeshStandardMaterial({ color: colors[i + 5 % colors.length], roughness: 0.3, metalness: 0.4 });
+  const sphere = new THREE.Mesh(sphereGeo, sphereMat);
+  sphere.position.set(
+    (Math.random() - 0.5) * 15,
+    8 + Math.random() * 5,
+    15 + Math.random() * 5
+  );
+  sphere.userData = { 
+    type: 'experience', 
+    data: e, 
+    velocity: new THREE.Vector3((Math.random() - 0.5) * 0.1, 0, (Math.random() - 0.5) * 0.1),
+    rotationSpeed: new THREE.Vector3((Math.random() - 0.5) * 0.02, (Math.random() - 0.5) * 0.02, (Math.random() - 0.5) * 0.02),
+    isDragging: false
+  };
+  scene.add(sphere);
+  physicsObjects.push(sphere);
+});
+
+// Skills as small cones
+SKILLS.forEach((s, i) => {
+  const coneGeo = new THREE.ConeGeometry(0.5, 1.5, 8);
+  const coneMat = new THREE.MeshStandardMaterial({ color: 0xFFB36C, roughness: 0.5, metalness: 0.3 });
+  const cone = new THREE.Mesh(coneGeo, coneMat);
+  cone.position.set(
+    (Math.random() - 0.5) * 25,
+    3 + Math.random() * 3,
+    (Math.random() - 0.5) * 25
+  );
+  cone.userData = { 
+    type: 'skill', 
+    data: { title: s, desc: 'Core competency' },
+    velocity: new THREE.Vector3((Math.random() - 0.5) * 0.05, 0, (Math.random() - 0.5) * 0.05),
+    rotationSpeed: new THREE.Vector3((Math.random() - 0.5) * 0.03, (Math.random() - 0.5) * 0.03, (Math.random() - 0.5) * 0.03),
+    isDragging: false
+  };
+  scene.add(cone);
+  physicsObjects.push(cone);
+});
+
+// Contact beacon
+const beaconGroup = new THREE.Group();
+const beaconBase = new THREE.Mesh(new THREE.CylinderGeometry(2, 2.5, 0.5, 16), new THREE.MeshStandardMaterial({ color: 0xECEDF3, roughness: 0.5 }));
+beaconGroup.add(beaconBase);
+const beaconPole = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.2, 6, 8), new THREE.MeshStandardMaterial({ color: 0x3FE0FF, emissive: 0x3FE0FF, emissiveIntensity: 0.3 }));
+beaconPole.position.y = 3;
+beaconGroup.add(beaconPole);
+const beaconLight = new THREE.PointLight(0x3FE0FF, 1, 20);
+beaconLight.position.y = 6;
+beaconGroup.add(beaconLight);
+beaconGroup.position.set(0, 0, -18);
+scene.add(beaconGroup);
+
+// Interaction
+const raycaster = new THREE.Raycaster();
+const mouse = new THREE.Vector2();
+let isDragging = false;
+let draggedObject = null;
+let dragPlane = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0);
+let dragOffset = new THREE.Vector3();
+
+container.addEventListener('mousedown', e => {
+  mouse.x = (e.clientX / window.innerWidth) * 2 - 1;
+  mouse.y = -(e.clientY / window.innerHeight) * 2 + 1;
+  
+  raycaster.setFromCamera(mouse, camera);
+  const intersects = raycaster.intersectObjects(physicsObjects);
+  if (intersects.length > 0) {
+    draggedObject = intersects[0].object;
+    draggedObject.userData.isDragging = true;
+    const intersectPoint = intersects[0].point;
+    dragPlane.constant = -intersectPoint.y;
+    dragOffset.copy(draggedObject.position).sub(intersectPoint);
+    isDragging = true;
+  }
+});
+
+container.addEventListener('mousemove', e => {
+  mouse.x = (e.clientX / window.innerWidth) * 2 - 1;
+  mouse.y = -(e.clientY / window.innerHeight) * 2 + 1;
+  
+  if (isDragging && draggedObject) {
+    raycaster.setFromCamera(mouse, camera);
+    const intersectPoint = new THREE.Vector3();
+    raycaster.ray.intersectPlane(dragPlane, intersectPoint);
+    if (intersectPoint) {
+      draggedObject.position.copy(intersectPoint.add(dragOffset));
+    }
+  }
+});
+
+container.addEventListener('mouseup', e => {
+  if (isDragging && draggedObject) {
+    // Throw with some velocity
+    const mouseVel = (e.movementX || 0) * 0.01;
+    draggedObject.userData.velocity.set(mouseVel, 0.2, 0);
+    draggedObject.userData.isDragging = false;
+    draggedObject = null;
+    isDragging = false;
+  }
+});
+
+// Touch support
+container.addEventListener('touchstart', e => {
+  const touch = e.touches[0];
+  mouse.x = (touch.clientX / window.innerWidth) * 2 - 1;
+  mouse.y = -(touch.clientY / window.innerHeight) * 2 + 1;
+  
+  raycaster.setFromCamera(mouse, camera);
+  const intersects = raycaster.intersectObjects(physicsObjects);
+  if (intersects.length > 0) {
+    draggedObject = intersects[0].object;
+    draggedObject.userData.isDragging = true;
+    const intersectPoint = intersects[0].point;
+    dragPlane.constant = -intersectPoint.y;
+    dragOffset.copy(draggedObject.position).sub(intersectPoint);
+    isDragging = true;
+  }
+}, { passive: true });
+
+container.addEventListener('touchmove', e => {
+  if (isDragging && draggedObject) {
+    const touch = e.touches[0];
+    mouse.x = (touch.clientX / window.innerWidth) * 2 - 1;
+    mouse.y = -(touch.clientY / window.innerHeight) * 2 + 1;
+    
+    raycaster.setFromCamera(mouse, camera);
+    const intersectPoint = new THREE.Vector3();
+    raycaster.ray.intersectPlane(dragPlane, intersectPoint);
+    if (intersectPoint) {
+      draggedObject.position.copy(intersectPoint.add(dragOffset));
+    }
+  }
+}, { passive: true });
+
+container.addEventListener('touchend', () => {
+  if (isDragging && draggedObject) {
+    draggedObject.userData.velocity.set(0, 0.1, 0);
+    draggedObject.userData.isDragging = false;
+    draggedObject = null;
+    isDragging = false;
+  }
+}, { passive: true });
+
+// Click to reveal info (when not dragging)
+container.addEventListener('click', e => {
+  mouse.x = (e.clientX / window.innerWidth) * 2 - 1;
+  mouse.y = -(e.clientY / window.innerHeight) * 2 + 1;
+  
+  raycaster.setFromCamera(mouse, camera);
+  const intersects = raycaster.intersectObjects(physicsObjects);
+  for (const hit of intersects) {
+    const obj = hit.object;
+    if (obj.userData.type) {
+      showInfo(obj.userData.data);
+      // Bounce effect
+      const origY = obj.position.y;
+      let bounce = 0;
+      const bounceAnim = setInterval(() => {
+        obj.position.y = origY + Math.abs(Math.sin(bounce)) * 2;
+        bounce += 0.2;
+        if (bounce > Math.PI * 2) {
+          obj.position.y = origY;
+          clearInterval(bounceAnim);
+        }
+      }, 16);
+      break;
+    }
+  }
+});
+
+// Add project button
+document.getElementById('add-project-btn').addEventListener('click', () => {
+  const boxGeo = new THREE.BoxGeometry(1.5, 1.5, 1.5);
+  const color = colors[Math.floor(Math.random() * colors.length)];
+  const boxMat = new THREE.MeshStandardMaterial({ color: color, roughness: 0.4, metalness: 0.3 });
+  const box = new THREE.Mesh(boxGeo, boxMat);
+  box.position.set(
+    (Math.random() - 0.5) * 20,
+    15,
+    (Math.random() - 0.5) * 20
+  );
+  box.userData = { 
+    type: 'project', 
+    data: { title: 'New Project', desc: 'Just added to the playground', stack: ['New'] },
+    velocity: new THREE.Vector3((Math.random() - 0.5) * 0.2, 0, (Math.random() - 0.5) * 0.2),
+    rotationSpeed: new THREE.Vector3((Math.random() - 0.5) * 0.03, (Math.random() - 0.5) * 0.03, (Math.random() - 0.5) * 0.03),
+    isDragging: false,
+    color: color
+  };
+  scene.add(box);
+  physicsObjects.push(box);
+});
+
+// Add skill button
+document.getElementById('add-skill-btn').addEventListener('click', () => {
+  const coneGeo = new THREE.ConeGeometry(0.4, 1.2, 8);
+  const coneMat = new THREE.MeshStandardMaterial({ color: 0xFFB36C, roughness: 0.5, metalness: 0.3 });
+  const cone = new THREE.Mesh(coneGeo, coneMat);
+  cone.position.set(
+    (Math.random() - 0.5) * 20,
+    12,
+    (Math.random() - 0.5) * 20
+  );
+  cone.userData = { 
+    type: 'skill', 
+    data: { title: 'New Skill', desc: 'Just learned' },
+    velocity: new THREE.Vector3((Math.random() - 0.5) * 0.15, 0, (Math.random() - 0.5) * 0.15),
+    rotationSpeed: new THREE.Vector3((Math.random() - 0.5) * 0.04, (Math.random() - 0.5) * 0.04, (Math.random() - 0.5) * 0.04),
+    isDragging: false
+  };
+  scene.add(cone);
+  physicsObjects.push(cone);
+});
+
+// Explode button
+document.getElementById('explode-btn').addEventListener('click', () => {
+  physicsObjects.forEach(obj => {
+    obj.userData.velocity.set(
+      (Math.random() - 0.5) * 1,
+      0.5 + Math.random() * 0.5,
+      (Math.random() - 0.5) * 1
+    );
+    obj.userData.rotationSpeed.set(
+      (Math.random() - 0.5) * 0.1,
+      (Math.random() - 0.5) * 0.1,
+      (Math.random() - 0.5) * 0.1
+    );
+  });
+});
+
+// Theme toggle
+document.getElementById('theme-toggle').addEventListener('click', () => {
+  const h = document.documentElement;
+  const c = h.getAttribute('data-theme');
+  const n = c === 'dark' ? 'light' : 'dark';
+  h.setAttribute('data-theme', n);
+});
+document.getElementById('theme-btn2').addEventListener('click', () => {
+  const h = document.documentElement;
+  const c = h.getAttribute('data-theme');
+  const n = c === 'dark' ? 'light' : 'dark';
+  h.setAttribute('data-theme', n);
+});
+
+function showInfo(d) {
+  const panel = document.getElementById('info-panel');
+  document.getElementById('info-title').textContent = d.title;
+  document.getElementById('info-desc').textContent = d.desc || '';
+  const s = document.getElementById('info-stack');
+  s.innerHTML = '';
+  (d.stack || []).forEach(t => {
+    const tg = document.createElement('span');
+    tg.className = 'tag';
+    tg.textContent = t;
+    s.appendChild(tg);
+  });
+  panel.classList.add('visible');
+}
+
+let time = 0;
+function animate() {
+  requestAnimationFrame(animate);
+  time += 0.016;
+  
+  camera.position.x = Math.sin(time * 0.05) * 2;
+  camera.position.y = 20 + Math.sin(time * 0.08) * 1;
+  camera.lookAt(0, 2, 0);
+  
+  // Physics simulation
+  physicsObjects.forEach(obj => {
+    if (obj.userData.isDragging) return;
+    
+    // Apply velocity
+    obj.position.add(obj.userData.velocity);
+    
+    // Gravity
+    obj.userData.velocity.y -= 0.01;
+    
+    // Bounce off ground
+    if (obj.position.y < (obj.geometry ? (obj.geometry.parameters ? (obj.geometry.type === 'BoxGeometry' ? 1 : obj.geometry.type === 'SphereGeometry' ? 1.2 : 0.75) : 1) : 1)) {
+      obj.position.y = 1;
+      obj.userData.velocity.y *= -0.7; // Damping
+      obj.userData.velocity.x *= 0.98; // Friction
+      obj.userData.velocity.z *= 0.98;
+    }
+    
+    // Container walls
+    if (Math.abs(obj.position.x) > 18) {
+      obj.userData.velocity.x *= -0.8;
+      obj.position.x = Math.sign(obj.position.x) * 18;
+    }
+    if (Math.abs(obj.position.z) > 18) {
+      obj.userData.velocity.z *= -0.8;
+      obj.position.z = Math.sign(obj.position.z) * 18;
+    }
+    
+    // Rotation
+    obj.rotation.x += obj.userData.rotationSpeed.x;
+    obj.rotation.y += obj.userData.rotationSpeed.y;
+    obj.rotation.z += obj.userData.rotationSpeed.z;
+  });
+  
+  // Beacon pulse
+  beaconLight.intensity = 0.8 + Math.sin(time * 2) * 0.3;
+  
+  renderer.render(scene, camera);
+}
+animate();
+window.addEventListener('resize', () => { camera.aspect = window.innerWidth / window.innerHeight; camera.updateProjectionMatrix(); renderer.setSize(window.innerWidth, window.innerHeight); });
+</script>
+</body>
+</html>

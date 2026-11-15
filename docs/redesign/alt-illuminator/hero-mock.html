@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-motion="allowed">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nishant Sharma — Illuminator (Alt Design)</title>
+<style>
+:root {
+  --bg: #0B0B0F; --ink: #ECEDF3; --ink-muted: #A3A5B8; --line: #26262F;
+  --accent: #3FE0FF; --violet: #8B6CFF;
+  --font-display: 'Anybody', system-ui, sans-serif;
+  --font-body: 'Hanken Grotesk', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+[data-theme="light"] {
+  --bg: #F5F5F8; --ink: #101018; --ink-muted: #4B4D60; --line: #DCDCE5;
+}
+[data-motion="reduced"] { --transition-speed: 0.01ms !important; animation-duration: 0.01ms !important; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { overflow: hidden; width: 100%; height: 100%; background: var(--bg); color: var(--ink); font-family: var(--font-body); }
+.top-bar {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 12px 24px; background: color-mix(in srgb, var(--bg) 85%, transparent);
+  border-bottom: 1px solid var(--line); backdrop-filter: blur(12px);
+}
+.top-bar .mark { font-family: var(--font-display); font-weight: 700; font-size: 1.1rem; }
+.top-bar .nav-links { display: flex; gap: 20px; list-style: none; }
+.top-bar .nav-links a { color: var(--ink-muted); text-decoration: none; font-size: 0.85rem; cursor: pointer; transition: color 0.2s; }
+.top-bar .nav-links a:hover, .top-bar .nav-links a.active { color: var(--accent); }
+#canvas-container { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 1; }
+#canvas-container canvas { display: block; width: 100%; height: 100%; }
+.info-panel {
+  position: fixed; z-index: 50; background: color-mix(in srgb, var(--bg) 92%, transparent);
+  border: 1px solid var(--line); border-radius: 14px; padding: 20px 24px;
+  max-width: 380px; opacity: 0; transform: scale(0.9);
+  transition: opacity 0.6s ease, transform 0.6s ease; pointer-events: none;
+  backdrop-filter: blur(12px);
+}
+.info-panel.visible { opacity: 1; transform: scale(1); pointer-events: auto; }
+.info-panel h3 { font-family: var(--font-display); font-size: 1.2rem; color: var(--accent); margin-bottom: 8px; }
+.info-panel p { font-size: 0.9rem; color: var(--ink-muted); line-height: 1.5; margin-bottom: 6px; }
+.info-panel .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.info-panel .tag { font-family: var(--font-mono); font-size: 0.7rem; padding: 3px 8px; background: var(--line); border-radius: 999px; color: var(--ink-muted); }
+.controls-bar {
+  position: fixed; bottom: 24px; left: 24px; z-index: 100;
+  display: flex; gap: 10px;
+}
+.ctrl-btn {
+  font-family: var(--font-body); font-size: 0.75rem;
+  padding: 8px 14px; border-radius: 999px;
+  border: 1px solid var(--line); background: var(--bg);
+  color: var(--ink-muted); cursor: pointer; transition: all 0.2s;
+}
+.ctrl-btn:hover { border-color: var(--accent); color: var(--accent); }
+.nav-hints {
+  position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%);
+  z-index: 100; text-align: center;
+  font-family: var(--font-mono); font-size: 0.7rem; color: var(--ink-muted);
+  background: color-mix(in srgb, var(--bg) 80%, transparent);
+  padding: 8px 16px; border-radius: 999px; border: 1px solid var(--line);
+}
+.cursor-glow {
+  position: fixed; width: 300px; height: 300px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(63,224,255,0.15) 0%, transparent 70%);
+  pointer-events: none; z-index: 2;
+  transform: translate(-50%, -50%);
+  transition: opacity 0.3s;
+}
+.hint-text {
+  position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%);
+  z-index: 100; text-align: center;
+  font-family: var(--font-display); font-size: 1.2rem; color: var(--accent);
+  opacity: 1; transition: opacity 1s;
+}
+.hint-text.hidden { opacity: 0; }
+@media (max-width: 768px) {
+  .top-bar { padding: 8px 16px; }
+  .info-panel { max-width: 280px; padding: 14px 16px; }
+}
+</style>
+</head>
+<body class="no-js">
+<nav class="top-bar" role="navigation" aria-label="Main navigation">
+  <span class="mark">NS</span>
+  <ul class="nav-links">
+    <li><a href="#" data-section="hero" class="active">Home</a></li>
+    <li><a href="#" data-section="work">Work</a></li>
+    <li><a href="#" data-section="experience">Experience</a></li>
+    <li><a href="#" data-section="skills">Skills</a></li>
+    <li><a href="#" data-section="contact">Contact</a></li>
+  </ul>
+  <div style="display:flex;gap:8px;">
+    <button class="ctrl-btn" id="theme-toggle" aria-label="Toggle theme">🌙 Dark</button>
+  </div>
+</nav>
+<div id="canvas-container">
+</div>
+<div class="cursor-glow" id="cursor-glow"></div>
+<div class="hint-text" id="hint-text">Move your mouse to illuminate • Click to reveal</div>
+<div class="info-panel" id="info-panel">
+  <button class="close-btn" style="position:absolute;top:10px;right:14px;background:none;border:none;color:var(--ink-muted);font-size:1.2rem;cursor:pointer;" onclick="this.parentElement.classList.remove('visible')">&#x2715;</button>
+  <h3 id="info-title"></h3>
+  <p id="info-desc"></p>
+  <div class="tags" id="info-stack"></div>
+</div>
+<div class="controls-bar">
+  <button class="ctrl-btn" id="theme-btn2" aria-label="Toggle theme">🌙 Dark</button>
+  <button class="ctrl-btn" id="reveal-all-btn">✨ Reveal All</button>
+</div>
+<div class="nav-hints"><span>Move mouse to illuminate</span><span>•</span><span>Click objects to reveal details</span></div>
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<script>
+
+const PROJECTS = [
+  { title: 'AI Desk', desc: 'Full-stack AI platform for image, audio, and video generation.', stack: ['React','Next.js','Django','FastAPI'] },
+  { title: 'Blast Radius', desc: 'AI Network Observability — cuts MTTD by 50%.', stack: ['React','Django','OpenAI API'] },
+  { title: 'Capacity Tool', desc: 'Capacity planning reaching 95% efficiency.', stack: ['Python','React','Django'] },
+  { title: 'Network Service', desc: 'Cut memory by 65%, CPU by 50%.', stack: ['Django','MySQL','Caching'] },
+  { title: 'Feed K', desc: 'Android keyboard with 3,000+ downloads.', stack: ['Android'] },
+];
+const EXPERIENCE = [
+  { title: 'Technical Team Lead', period: '2024-Present', metric: 'Team Lead' },
+  { title: 'Associate', period: '2021-2024', metric: 'Senior' },
+  { title: 'Software Engineer II', period: '2018-2021', metric: 'Engineer' },
+];
+const SKILLS = ['React','Python','AI','Docker','MySQL','Android','Django','Kubernetes'];
+
+// === THREE.JS 3D SCENE - PITCH BLACK WITH MOUSE LIGHT ===
+const container = document.getElementById('canvas-container');
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x050508);
+scene.fog = new THREE.FogExp2(0x050508, 0.02);
+const camera = new THREE.PerspectiveCamera(70, window.innerWidth/window.innerHeight, 0.1, 1000);
+camera.position.set(0, 3, 0);
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setSize(window.innerWidth, window.innerHeight);
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+container.appendChild(renderer.domElement);
+
+// Very subtle ambient light (barely visible)
+scene.add(new THREE.AmbientLight(0x101020, 0.1));
+
+// Mouse-following spotlight
+const spotLight = new THREE.SpotLight(0x3FE0FF, 3, 30, Math.PI / 6, 0.5, 1);
+spotLight.position.set(0, 10, 0);
+spotLight.target.position.set(0, 0, 0);
+scene.add(spotLight);
+scene.add(spotLight.target);
+
+// Mouse light glow sphere
+const glowGeo = new THREE.SphereGeometry(0.3, 16, 16);
+const glowMat = new THREE.MeshBasicMaterial({ color: 0x3FE0FF, transparent: true, opacity: 0.3 });
+const glowSphere = new THREE.Mesh(glowGeo, glowMat);
+scene.add(glowSphere);
+
+// Ground
+const groundGeo = new THREE.PlaneGeometry(200, 200, 50, 50);
+const groundMat = new THREE.MeshStandardMaterial({ color: 0x0a0a12, roughness: 0.9 });
+const ground = new THREE.Mesh(groundGeo, groundMat);
+ground.rotation.x = -Math.PI / 2;
+scene.add(ground);
+
+// Grid (barely visible)
+const gridHelper = new THREE.GridHelper(200, 100, 0x1a1a2e, 0x1a1a2e);
+scene.add(gridHelper);
+
+// Projects (hidden until illuminated)
+const projectObjects = [];
+PROJECTS.forEach((p, i) => {
+  const angle = (i / PROJECTS.length) * Math.PI * 2;
+  const radius = 10;
+  const px = Math.cos(angle) * radius;
+  const pz = Math.sin(angle) * radius;
+  // Main object
+  const boxGeo = new THREE.BoxGeometry(2, 1.5, 0.1);
+  const boxMat = new THREE.MeshStandardMaterial({ color: 0x0a0a12, roughness: 0.8, metalness: 0.2 });
+  const box = new THREE.Mesh(boxGeo, boxMat);
+  box.position.set(px, 2, pz);
+  box.lookAt(0, 2, 0);
+  box.userData = { type: 'project', data: p, revealed: false };
+  scene.add(box);
+  projectObjects.push(box);
+  
+  // Edge glow (visible when in light)
+  const edgeGeo = new THREE.EdgesGeometry(boxGeo);
+  const edgeMat = new THREE.LineBasicMaterial({ color: 0x3FE0FF, transparent: true, opacity: 0 });
+  const edge = new THREE.LineSegments(edgeGeo, edgeMat);
+  edge.position.copy(box.position);
+  edge.lookAt(0, 2, 0);
+  scene.add(edge);
+  box.userData.edge = edge;
+  
+  // Point light for this project (only visible when close)
+  const pl = new THREE.PointLight(0x3FE0FF, 0, 8);
+  pl.position.set(px, 2.5, pz);
+  scene.add(pl);
+  box.userData.pl = pl;
+});
+
+// Experience monoliths
+EXPERIENCE.forEach((e, i) => {
+  const mx = (i - 1) * 12;
+  const mz = 30;
+  const pedGeo = new THREE.CylinderGeometry(1, 1.2, 0.5, 16);
+  const pedMat = new THREE.MeshStandardMaterial({ color: 0x0a0a12, roughness: 0.8 });
+  const ped = new THREE.Mesh(pedGeo, pedMat);
+  ped.position.set(mx, 0.25, mz);
+  scene.add(ped);
+  
+  const monGeo = new THREE.OctahedronGeometry(0.8, 0);
+  const monMat = new THREE.MeshStandardMaterial({ color: 0x0a0a12, roughness: 0.5 });
+  const mon = new THREE.Mesh(monGeo, monMat);
+  mon.position.set(mx, 2, mz);
+  mon.userData = { type: 'experience', data: e, revealed: false, floatPhase: Math.random() * Math.PI * 2 };
+  scene.add(mon);
+  projectObjects.push(mon);
+  
+  const edgeGeo = new THREE.EdgesGeometry(monGeo);
+  const edgeMat = new THREE.LineBasicMaterial({ color: 0x8B6CFF, transparent: true, opacity: 0 });
+  const edge = new THREE.LineSegments(edgeGeo, edgeMat);
+  edge.position.copy(mon.position);
+  scene.add(edge);
+  mon.userData.edge = edge;
+  
+  const pl = new THREE.PointLight(0x8B6CFF, 0, 8);
+  pl.position.set(mx, 2, mz);
+  scene.add(pl);
+  mon.userData.pl = pl;
+});
+
+// Skills orbs
+SKILLS.forEach((s, i) => {
+  const angle = (i / SKILLS.length) * Math.PI * 2;
+  const radius = 18;
+  const ax = Math.cos(angle) * radius;
+  const az = Math.sin(angle) * radius;
+  const orbGeo = new THREE.SphereGeometry(0.5, 16, 16);
+  const orbMat = new THREE.MeshStandardMaterial({ color: 0x0a0a12, roughness: 0.5 });
+  const orb = new THREE.Mesh(orbGeo, orbMat);
+  orb.position.set(ax, 1.5, az);
+  orb.userData = { type: 'skill', data: { title: s, desc: 'Core competency' }, revealed: false, floatPhase: Math.random() * Math.PI * 2 };
+  scene.add(orb);
+  projectObjects.push(orb);
+  
+  const pl = new THREE.PointLight(0xFFB36C, 0, 6);
+  pl.position.set(ax, 2, az);
+  scene.add(pl);
+  orb.userData.pl = pl;
+});
+
+// Contact lantern (hidden until near)
+const lanternGroup = new THREE.Group();
+const lanternBody = new THREE.Mesh(new THREE.CylinderGeometry(0.5, 0.7, 2, 8), new THREE.MeshStandardMaterial({ color: 0x0a0a12, roughness: 0.5 }));
+lanternBody.position.y = 1;
+lanternGroup.add(lanternBody);
+const lanternGlow = new THREE.PointLight(0xFF6C8B, 0, 15);
+lanternGlow.position.y = 2;
+lanternGroup.add(lanternGlow);
+lanternGroup.position.set(0, 0, -30);
+scene.add(lanternGroup);
+projectObjects.push(lanternGroup);
+
+// Interaction
+const raycaster = new THREE.Raycaster();
+const mouse = new THREE.Vector2();
+let mouseX = 0, mouseY = 0;
+let time = 0;
+
+container.addEventListener('mousemove', e => {
+  mouseX = (e.clientX / window.innerWidth) * 2 - 1;
+  mouseY = -(e.clientY / window.innerHeight) * 2 + 1;
+  
+  // Update cursor glow
+  const cursorGlow = document.getElementById('cursor-glow');
+  cursorGlow.style.left = e.clientX + 'px';
+  cursorGlow.style.top = e.clientY + 'px';
+  cursorGlow.style.opacity = '1';
+  
+  // Move spotlight
+  spotLight.position.set(mouseX * 15, 10, mouseY * 15);
+  spotLight.target.position.set(mouseX * 5, 0, mouseY * 5);
+  glowSphere.position.set(mouseX * 5, 0, mouseY * 5);
+  
+  // Hide hint after first move
+  document.getElementById('hint-text').classList.add('hidden');
+  
+  // Check proximity for illumination
+  projectObjects.forEach(obj => {
+    let objPos;
+    if (obj.isGroup) {
+      objPos = obj.position;
+    } else {
+      objPos = obj.position;
+    }
+    const dist = Math.sqrt((mouseX * 5 - objPos.x) ** 2 + (mouseY * 5 - objPos.z) ** 2);
+    
+    if (obj.userData.type === 'project' || obj.userData.type === 'experience' || obj.userData.type === 'skill') {
+      if (dist < 8 && !obj.userData.revealed) {
+        obj.userData.revealed = true;
+        obj.material.color.setHex(0x1a1a2e);
+        if (obj.userData.edge) {
+          obj.userData.edge.material.opacity = 0.8;
+        }
+        if (obj.userData.pl) {
+          obj.userData.pl.intensity = 0.5;
+        }
+      } else if (dist >= 8 && obj.userData.revealed) {
+        // Keep revealed but dim
+      }
+    }
+  });
+});
+
+container.addEventListener('click', e => {
+  mouse.x = (e.clientX / window.innerWidth) * 2 - 1;
+  mouse.y = -(e.clientY / window.innerHeight) * 2 + 1;
+  
+  raycaster.setFromCamera(mouse, camera);
+  const intersects = raycaster.intersectObjects(scene.children, true);
+  for (const hit of intersects) {
+    let obj = hit.object;
+    while (obj.parent && !obj.userData.type) obj = obj.parent;
+    if (obj.userData.type === 'project' || obj.userData.type === 'experience' || obj.userData.type === 'skill') {
+      showInfo(obj.userData.data);
+      // Pulse effect
+      const origScale = obj.scale.x;
+      obj.scale.setScalar(origScale * 1.2);
+      setTimeout(() => obj.scale.setScalar(origScale), 200);
+      break;
+    }
+  }
+});
+
+// Theme toggle
+document.getElementById('theme-toggle').addEventListener('click', () => {
+  const h = document.documentElement;
+  const c = h.getAttribute('data-theme');
+  const n = c === 'dark' ? 'light' : 'dark';
+  h.setAttribute('data-theme', n);
+  scene.background = new THREE.Color(n === 'light' ? 0xF5F5F8 : 0x050508);
+});
+document.getElementById('theme-btn2').addEventListener('click', () => {
+  const h = document.documentElement;
+  const c = h.getAttribute('data-theme');
+  const n = c === 'dark' ? 'light' : 'dark';
+  h.setAttribute('data-theme', n);
+  scene.background = new THREE.Color(n === 'light' ? 0xF5F5F8 : 0x050508);
+});
+
+// Reveal all button
+document.getElementById('reveal-all-btn').addEventListener('click', () => {
+  projectObjects.forEach(obj => {
+    if (obj.userData.type) {
+      obj.userData.revealed = true;
+      if (obj.material) obj.material.color.setHex(0x1a1a2e);
+      if (obj.userData.edge) obj.userData.edge.material.opacity = 0.8;
+      if (obj.userData.pl) obj.userData.pl.intensity = 0.5;
+    }
+  });
+});
+
+function showInfo(d) {
+  const panel = document.getElementById('info-panel');
+  document.getElementById('info-title').textContent = d.title;
+  document.getElementById('info-desc').textContent = d.desc || '';
+  const s = document.getElementById('info-stack');
+  s.innerHTML = '';
+  (d.stack || []).forEach(t => {
+    const tg = document.createElement('span');
+    tg.className = 'tag';
+    tg.textContent = t;
+    s.appendChild(tg);
+  });
+  panel.classList.add('visible');
+}
+
+function animate() {
+  requestAnimationFrame(animate);
+  time += 0.016;
+  
+  camera.position.x = Math.sin(time * 0.1) * 0.5;
+  camera.position.y = 3 + Math.sin(time * 0.15) * 0.1;
+  
+  // Glow sphere pulse
+  glowMat.opacity = 0.2 + Math.sin(time * 3) * 0.1;
+  
+  // Float experience/skills
+  projectObjects.forEach(obj => {
+    if (obj.userData.floatPhase !== undefined && obj.userData.type) {
+      obj.position.y += Math.sin(time + obj.userData.floatPhase) * 0.001;
+    }
+  });
+  
+  // Lantern pulse when revealed
+  lanternGlow.intensity = lanternGroup.userData.revealed ? 1.5 : 0;
+  if (lanternGroup.userData.revealed) {
+    lanternBody.material.color.setHex(0x1a1a2e);
+  }
+  
+  renderer.render(scene, camera);
+}
+animate();
+window.addEventListener('resize', () => { camera.aspect = window.innerWidth / window.innerHeight; camera.updateProjectionMatrix(); renderer.setSize(window.innerWidth, window.innerHeight); });
+</script>
+</body>
+</html>

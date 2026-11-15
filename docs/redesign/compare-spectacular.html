@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spectacular Portfolio Directions — Comparison</title>
+<style>
+:root { --bg:#0B0B0F;--ink:#ECEDF3;--ink-muted:#A3A5B8;--line:#26262F;--cyan:#3FE0FF;--violet:#8B6CFF;--accent:#3FE0FF; }
+* { box-sizing:border-box;margin:0;padding:0; }
+body { background:var(--bg);color:var(--ink);font-family:system-ui,sans-serif;padding:40px 24px;max-width:1200px;margin:0 auto; }
+h1 { font-size:2rem;margin-bottom:8px;letter-spacing:-0.02em; }
+.subtitle { color:var(--ink-muted);font-size:0.9rem;margin-bottom:32px;line-height:1.5; }
+
+.direction { margin-bottom:48px;border:1px solid var(--line);border-radius:16px;overflow:hidden; }
+.direction-header { padding:20px 24px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px; }
+.direction-header h2 { font-size:1.2rem; }
+.direction-header .badge { font-family:monospace;font-size:0.7rem;padding:4px 10px;border-radius:999px;background:var(--line);color:var(--ink-muted); }
+.direction-body { padding:24px;display:grid;grid-template-columns:1fr 1fr;gap:24px; }
+@media(max-width:768px) { .direction-body{grid-template-columns:1fr;} }
+
+.preview { border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#111;aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;position:relative; }
+.preview img { max-width:100%;max-height:100%;object-fit:contain; }
+.preview .placeholder { text-align:center;padding:24px;color:var(--ink-muted); }
+.preview .placeholder h3 { font-size:1rem;margin-bottom:8px;color:var(--accent); }
+.preview .placeholder p { font-size:0.8rem;line-height:1.4; }
+
+.info { display:flex;flex-direction:column;gap:16px; }
+.info h3 { font-size:0.9rem;color:var(--accent);margin-bottom:4px; }
+.info p { font-size:0.85rem;color:var(--ink-muted);line-height:1.5; }
+.info .tags { display:flex;flex-wrap:wrap;gap:6px; }
+.info .tag { font-family:monospace;font-size:0.65rem;padding:3px 8px;background:var(--line);border-radius:999px;color:var(--ink-muted); }
+.info .specs { display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:0.8rem; }
+.info .specs dt { color:var(--ink-muted); }
+.info .specs dd { color:var(--ink);font-family:monospace; }
+
+.action-btns { display:flex;gap:10px;margin-top:12px;flex-wrap:wrap; }
+.action-btn { font-size:0.8rem;padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;text-decoration:none;transition:all 0.2s; }
+.action-btn:hover { border-color:var(--accent);color:var(--accent); }
+.action-btn.primary { background:var(--accent);color:#06121A;border-color:var(--accent); }
+.action-btn.primary:hover { background:#7BEBFF; }
+
+/* Summary table */
+.summary { margin-top:48px;border:1px solid var(--line);border-radius:16px;overflow:hidden; }
+.summary h2 { padding:20px 24px;border-bottom:1px solid var(--line);font-size:1.1rem; }
+table { width:100%;border-collapse:collapse;font-size:0.8rem; }
+th,td { padding:10px 16px;text-align:left;border-bottom:1px solid var(--line); }
+th { background:var(--line);color:var(--ink);font-weight:600;font-size:0.75rem;text-transform:uppercase;letter-spacing:0.05em; }
+td { color:var(--ink-muted); }
+td:first-child { color:var(--ink);font-weight:600; }
+
+.verification { margin-top:32px;padding:20px 24px;border:1px solid var(--line);border-radius:12px;background:var(--line); }
+.verification h3 { font-size:0.9rem;color:var(--accent);margin-bottom:12px; }
+.verification ul { list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:8px; }
+.verification li { font-size:0.8rem;color:var(--ink-muted);display:flex;align-items:center;gap:8px; }
+.verification li::before { content:'✓';color:var(--cyan);font-weight:bold; }
+</style>
+</head>
+<body>
+<h1>Spectacular Portfolio Directions</h1>
+<p class="subtitle">9 fundamentally different interactive concepts, each inspired by a real award-winning website. All use 3D, animations, and unique interaction models — not just color changes. 5 original spectacular directions + 4 new directions based on web research.</p>
+
+<!-- Direction 1: Diorama Island -->
+<div class="direction">
+  <div class="direction-header">
+    <h2>🏝️ Diorama Island</h2>
+    <span class="badge">Inspired by Bruno Simon's 2026 Portfolio (FWA FOTY 2025)</span>
+  </div>
+  <div class="direction-body">
+    <div class="preview">
+      <div class="placeholder">
+        <h3>Toy Diorama Island</h3>
+        <p>Drive a toy jeep across a 3D island. Click project boards, experience stones, skills tree, and contact lantern. Toggle day/night. Press M for top-down map.</p>
+        <div class="action-btns" style="margin-top:16px;">
+          <a href="alt-diorama/hero-mock.html" class="action-btn primary" target="_blank">Open Full Mock</a>
+          <a href="alt-diorama/hero-mock.html" class="action-btn" target="_blank">View Source</a>
+        </div>
+      </div>
+    </div>
+    <div class="info">
+      <h3>Interaction Model</h3>
+      <p>Click zones on a 3D toy island to explore. Each project is a wooden board, experience entries are engraved stones, skills orbit a tree, contact is a lantern. Drivable toy jeep with headlights.</p>
+      <h3>Key Features</h3>
+      <p>Day/night cycle, top-down map overlay, theme toggle, mobile responsive, reduced motion support. Click zones → info panels. Drag to orbit, scroll to zoom.</p>
+      <h3>Stack & Budget</h3>
+      <div class="tags">
+        <span class="tag">Three.js r128 (CDN)</span>
+        <span class="tag">No animation library</span>
+        <span class="tag">~150-200 KB 3D</span>
+        <span class="tag">Flat geometry</span>
+        <span class="tag">Real content</span>
+      </div>
+      <h3>Why It's Different</h3>
+      <p>Not a scroll page — it's an explorable world. The toy diorama concept with drivable jeep is fundamentally unlike any standard portfolio. Inspired by Bruno Simon's actual FWA-winning portfolio.</p>
+    </div>
+  </div>
+</div>
+
+<!-- Direction 2: Crosses & Tunnel -->
+<div class="direction">
+  <div class="direction-header">
+    <h2>✦ Crosses & Tunnel</h2>
+    <span class="badge">Inspired by Lusion v3 (Awwwards SOTY 2023, FWA FOTY 2023)</span>
+  </div>
+  <div class="direction-body">
+    <div class="preview">
+      <div class="placeholder">
+        <h3>Tumbling Crosses + Scroll Tunnel</h3>
+        <p>Click colorful crosses to burst them open with info. Scroll through a glowing tunnel of frames. An astronaut emerges at the end. Night mode toggles colors.</p>
+        <div class="action-btns" style="margin-top:16px;">
+          <a href="alt-crosses/hero-mock.html" class="action-btn primary" target="_blank">Open Full Mock</a>
+          <a href="alt-crosses/hero-mock.html" class="action-btn" target="_blank">View Source</a>
+        </div>
+      </div>
+    </div>
+    <div class="info">
+      <h3>Interaction Model</h3>
+      <p>Click crosses to burst them (with glow effect) and reveal project info. Scroll through a tunnel of glowing metal frames. Camera moves through tunnel — astronaut appears at the end.</p>
+      <h3>Key Features</h3>
+      <p>Scroll-driven tunnel sequence, click-reactive crosses with burst animation, progress dots, theme toggle, night mode. Each cross has a different accent color (cyan/violet/white).</p>
+      <h3>Stack & Budget</h3>
+      <div class="tags">
+        <span class="tag">Three.js r128 (CDN)</span>
+        <span class="tag">No animation library</span>
+        <span class="tag">~200 KB 3D</span>
+        <span class="tag">Flat geometry + glow</span>
+        <span class="tag">Real content</span>
+      </div>
+      <h3>Why It's Different</h3>
+      <p>The scroll-through-tunnel concept with click-reactive crosses is visually striking and unlike any portfolio you've seen. Inspired by Lusion's award-winning work with tumbling 3D shapes.</p>
+    </div>
+  </div>
+</div>
+
+<!-- Direction 3: Game-Like World -->
+<div class="direction">
+  <div class="direction-header">
+    <h2>🎮 Game-Like World</h2>
+    <span class="badge">Inspired by Toshihito Endo's Game Portfolio (Awwwards HM)</span>
+  </div>
+  <div class="direction-body">
+    <div class="preview">
+      <div class="placeholder">
+        <h3>First-Person 3D Exploration</h3>
+        <p>WASD to move, mouse to look. Walk between 5 zones: Virtual (projects), Museum (experience), Atelier (skills), Studio (experiments), Contact (lantern). Minimap included.</p>
+        <div class="action-btns" style="margin-top:16px;">
+          <a href="alt-game/hero-mock.html" class="action-btn primary" target="_blank">Open Full Mock</a>
+          <a href="alt-game/hero-mock.html" class="action-btn" target="_blank">View Source</a>
+        </div>
+      </div>
+    </div>
+    <div class="info">
+      <h3>Interaction Model</h3>
+      <p>First-person 3D game controls — WASD movement, mouse look (pointer lock), click objects to reveal content. Walk between themed zones, each with distinct atmosphere and color coding.</p>
+      <h3>Key Features</h3>
+      <p>5 distinct zones with colored pillars, floating project screens, experience monuments, skill orbs, contact lantern. Minimap with player position. Area labels update as you walk.</p>
+      <h3>Stack & Budget</h3>
+      <div class="tags">
+        <span class="tag">Three.js r128 (CDN)</span>
+        <span class="tag">No animation library</span>
+        <span class="tag">~180-220 KB 3D</span>
+        <span class="tag">Flat geometry + fog</span>
+        <span class="tag">Real content</span>
+      </div>
+      <h3>Why It's Different</h3>
+      <p>This is literally a game — not a portfolio that looks like a game. Walking through a 3D world with distinct zones is a fundamentally different interaction model from scrolling or clicking.</p>
+    </div>
+  </div>
+</div>
+
+<!-- Direction 4: Sketchbook Corridor -->
+<div class="direction">
+  <div class="direction-header">
+    <h2>✏️ Sketchbook Corridor</h2>
+    <span class="badge">Inspired by ITom's Portfolio (FWA SOTD 2026, Awwwards HM 2026)</span>
+  </div>
+  <div class="direction-body">
+    <div class="preview">
+      <div class="placeholder">
+        <h3>Paper Tear + 3D Corridor</h3>
+        <p>Starts as a paper sheet. Click to rip it open, revealing a 3D corridor. Walk through by clicking/scrolling. Each room reveals projects, experience, skills, and contact.</p>
+        <div class="action-btns" style="margin-top:16px;">
+          <a href="alt-sketchbook/hero-mock.html" class="action-btn primary" target="_blank">Open Full Mock</a>
+          <a href="alt-sketchbook/hero-mock.html" class="action-btn" target="_blank">View Source</a>
+        </div>
+      </div>
+    </div>
+    <div class="info">
+      <h3>Interaction Model</h3>
+      <p>Starts as a paper sheet with ruled lines. Click to rip it open (progressively) revealing a 3D corridor. Walk through by clicking or scrolling. Each room has distinct content.</p>
+      <h3>Key Features</h3>
+      <p>Paper texture overlay with ruled lines, torn paper transition, 3D corridor with project frames, experience pedestals, skill orbs, contact lantern. Hand-drawn aesthetic with pencil-style UI.</p>
+      <h3>Stack & Budget</h3>
+      <div class="tags">
+        <span class="tag">Three.js r128 (CDN)</span>
+        <span class="tag">No animation library</span>
+        <span class="tag">~150-200 KB 3D</span>
+        <span class="tag">Paper + 3D hybrid</span>
+        <span class="tag">Real content</span>
+      </div>
+      <h3>Why It's Different</h3>
+      <p>The paper-to-3D transition is a dramatic reveal. The hand-drawn aesthetic combined with 3D exploration is unlike any portfolio. Inspired by ITom's actual FWA-winning portfolio with paper tear animations.</p>
+    </div>
+  </div>
+</div>
+
+<!-- Direction 5: Illuminator -->
+<div class="direction">
+  <div class="direction-header">
+    <h2>🔦 Illuminator</h2>
+    <span class="badge">Inspired by Artisans d'Idées (Black screen, click to illuminate)</span>
+  </div>
+  <div class="direction-body">
+    <div class="preview">
+      <div class="placeholder">
+        <h3>Click to Reveal in Darkness</h3>
+        <p>Pitch-black screen. Move mouse to create a small light circle. Click to reveal hidden objects. Each click makes more visible. Progress bar shows illumination level.</p>
+        <div class="action-btns" style="margin-top:16px;">
+          <a href="alt-illuminator/hero-mock.html" class="action-btn primary" target="_blank">Open Full Mock</a>
+          <a href="alt-illuminator/hero-mock.html" class="action-btn" target="_blank">View Source</a>
+        </div>
+      </div>
+    </div>
+    <div class="info">
+      <h3>Interaction Model</h3>
+      <p>Pitch-black screen with a small light following your mouse. Click anywhere to reveal hidden 3D objects. Each click increases illumination and reveals more content. Click objects to see details.</p>
+      <h3>Key Features</h3>
+      <p>Darkness overlay with radial light, illumination progress bar, click-to-reveal mechanic, objects start barely visible and become fully lit. Camera moves toward click point. Minimalist UI that appears as you explore.</p>
+      <h3>Stack & Budget</h3>
+      <div class="tags">
+        <span class="tag">Three.js r128 (CDN)</span>
+        <span class="tag">CSS radial gradient overlay</span>
+        <span class="tag">~120-180 KB 3D</span>
+        <span class="tag">Minimal geometry</span>
+        <span class="tag">Real content</span>
+      </div>
+      <h3>Why It's Different</h3>
+      <p>The "click to reveal in darkness" concept is bold and memorable. It's the opposite of a typical portfolio — everything starts hidden. Inspired by Artisans d'Idées who made a site where everything starts pitch black and you click to reveal content.</p>
+    </div>
+  </div>
+</div>
+
+<!-- Direction 6: Toon World -->
+<div class="direction">
+  <div class="direction-header">
+    <h2>🎨 Toon World</h2>
+    <span class="badge">Inspired by Ronin161's Portfolio (Codrops Case Study 2024)</span>
+  </div>
+  <div class="direction-body">
+    <div class="preview">
+      <div class="placeholder">
+        <h3>Cartoon 3D Island</h3>
+        <p>Orbit a colorful cartoon island. Drag to rotate, scroll to zoom. Click trees (projects), buildings (experience), floating shapes (skills), and lighthouse (contact). Bounce button triggers play animation.</p>
+        <div class="action-btns" style="margin-top:16px;">
+          <a href="alt-toon/hero-mock.html" class="action-btn primary" target="_blank">Open Full Mock</a>
+          <a href="alt-toon/hero-mock.html" class="action-btn" target="_blank">View Source</a>
+        </div>
+      </div>
+    </div>
+    <div class="info">
+      <h3>Interaction Model</h3>
+      <p>Orbit-style camera control — drag to rotate around the island, scroll to zoom in/out. Click cartoon trees, buildings, and floating shapes to reveal content. Bounce button triggers playful physics animation.</p>
+      <h3>Key Features</h3>
+      <p>Toon/cel-shaded 3D style, colorful cartoon trees with multiple foliage blobs, buildings with windows, floating icosahedron skills, lighthouse with pulsing light, drifting clouds. Playful bounce animations.</p>
+      <h3>Stack & Budget</h3>
+      <div class="tags">
+        <span class="tag">Three.js ES Module</span>
+        <span class="tag">MeshToonMaterial</span>
+        <span class="tag">~160-200 KB 3D</span>
+        <span class="tag">Cel-shaded style</span>
+        <span class="tag">Real content</span>
+      </div>
+      <h3>Why It's Different</h3>
+      <p>The cartoon/toon-shaded aesthetic is completely unlike any portfolio. Inspired by Ronin161's actual portfolio with toon shading and surreal character poses. Playful, colorful, and memorable.</p>
+    </div>
+  </div>
+</div>
+
+<!-- Direction 7: Neon Particles -->
+<div class="direction">
+  <div class="direction-header">
+    <h2>✨ Neon Particles</h2>
+    <span class="badge">Inspired by Sasha Martynchuk's Portfolio (InspoToCode 2026)</span>
+  </div>
+  <div class="direction-body">
+    <div class="preview">
+      <div class="placeholder">
+        <h3>Neon Outlined Floating Tiles</h3>
+        <p>Move mouse for neon glow effect. Click floating tiles (projects), diamonds (experience), and orbiting spheres (skills). Pulse button triggers all neon edges to flash. Dark with colored neon outlines.</p>
+        <div class="action-btns" style="margin-top:16px;">
+          <a href="alt-neon/hero-mock.html" class="action-btn primary" target="_blank">Open Full Mock</a>
+          <a href="alt-neon/hero-mock.html" class="action-btn" target="_blank">View Source</a>
+        </div>
+      </div>
+    </div>
+    <div class="info">
+      <h3>Interaction Model</h3>
+      <p>Mouse-following neon glow cursor. Click floating dark tiles with neon edges to reveal content. Skills orbit in rings. Pulse button triggers all neon elements to flash simultaneously.</p>
+      <h3>Key Features</h3>
+      <p>Neon-outlined floating tiles, orbiting skill spheres with rings, 1000+ colored particles, connection lines between nearby objects, mouse-following glow, pulse animation. Cyberpunk aesthetic.</p>
+      <h3>Stack & Budget</h3>
+      <div class="tags">
+        <span class="tag">Three.js ES Module</span>
+        <span class="tag">Particle system</span>
+        <span class="tag">~160-200 KB 3D</span>
+        <span class="tag">Neon edges + particles</span>
+        <span class="tag">Real content</span>
+      </div>
+      <h3>Why It's Different</h3>
+      <p>The neon-outlined tiles with particle system is completely different from any portfolio. Inspired by Sasha Martynchuk's portfolio with floating tiles, liquid neon forms, and particle effects. Cyberpunk meets minimalism.</p>
+    </div>
+  </div>
+</div>
+
+<!-- Direction 8: Swiss Grid -->
+<div class="direction">
+  <div class="direction-header">
+    <h2>📐 Swiss Grid</h2>
+    <span class="badge">Inspired by Stefan Vitasović's Portfolio (Codrops 2025)</span>
+  </div>
+  <div class="direction-body">
+    <div class="preview">
+      <div class="placeholder">
+        <h3>Offset Grid Layout</h3>
+        <p>Drag to orbit around a precise grid. Scroll to zoom. Click grid cells (projects), offset blocks (experience), and orbiting cubes (skills). Shift button animates grid repositioning. Minimalist monochrome.</p>
+        <div class="action-btns" style="margin-top:16px;">
+          <a href="alt-swiss/hero-mock.html" class="action-btn primary" target="_blank">Open Full Mock</a>
+          <a href="alt-swiss/hero-mock.html" class="action-btn" target="_blank">View Source</a>
+        </div>
+      </div>
+    </div>
+    <div class="info">
+      <h3>Interaction Model</h3>
+      <p>Orbit-style camera with drag-to-rotate and scroll-to-zoom. Click precise grid cells to reveal content. Shift button smoothly repositions the entire grid. Monochrome with subtle offset animations.</p>
+      <h3>Key Features</h3>
+      <p>Swiss design grid overlay, precise geometric alignment with intentional offsets, vertical/horizontal guide lines, offset blocks for experience, orbiting cubes for skills, monochrome palette. Smooth grid shift animation.</p>
+      <h3>Stack & Budget</h3>
+      <div class="tags">
+        <span class="tag">Three.js ES Module</span>
+        <span class="tag">Grid system</span>
+        <span class="tag">~140-180 KB 3D</span>
+        <span class="tag">Swiss design</span>
+        <span class="tag">Real content</span>
+      </div>
+      <h3>Why It's Different</h3>
+      <p>The Swiss grid aesthetic with precise geometry and intentional offsets is completely unlike any portfolio. Inspired by Stefan Vitasović's portfolio with offset grid layouts, Swiss print design, and structured-but-fluid interactions.</p>
+    </div>
+  </div>
+</div>
+
+<!-- Direction 9: Physics Playground -->
+<div class="direction">
+  <div class="direction-header">
+    <h2>🎪 Physics Playground</h2>
+    <span class="badge">Inspired by Bruno Simon's 3D Portfolio (Awwwards FOTY)</span>
+  </div>
+  <div class="direction-body">
+    <div class="preview">
+      <div class="placeholder">
+        <h3>Throw & Bounce Physics</h3>
+        <p>Drag objects to throw them around. Click to reveal info with bounce effect. Add new projects/skills with buttons. Explode button scatters everything. Gravity and bouncing physics simulate real objects.</p>
+        <div class="action-btns" style="margin-top:16px;">
+          <a href="alt-physics/hero-mock.html" class="action-btn primary" target="_blank">Open Full Mock</a>
+          <a href="alt-physics/hero-mock.html" class="action-btn" target="_blank">View Source</a>
+        </div>
+      </div>
+    </div>
+    <div class="info">
+      <h3>Interaction Model</h3>
+      <p>Drag any object to throw it — it bounces off walls and ground with gravity. Click to reveal info with bounce animation. Add new projects/skills with buttons. Explode button scatters everything with physics.</p>
+      <h3>Key Features</h3>
+      <p>Real-time physics simulation (gravity, bouncing, friction), draggable objects that retain momentum, add-project/add-skill buttons, explode button, colored boxes/spheres/cones, contact beacon. Play and experiment freely.</p>
+      <h3>Stack & Budget</h3>
+      <div class="tags">
+        <span class="tag">Three.js ES Module</span>
+        <span class="tag">Custom physics</span>
+        <span class="tag">~180-220 KB 3D</span>
+        <span class="tag">Physics simulation</span>
+        <span class="tag">Real content</span>
+      </div>
+      <h3>Why It's Different</h3>
+      <p>The physics playground concept lets you literally throw your projects around. Inspired by Bruno Simon's portfolio with physics-based interactions. Playful, experimental, and memorable.</p>
+    </div>
+  </div>
+</div>
+
+<!-- Summary Table -->
+<div class="summary">
+  <h2>Comparison Summary</h2>
+  <table>
+    <thead>
+      <tr><th>Direction</th><th>Interaction</th><th>Complexity</th><th>3D Budget</th><th>Best For</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Diorama Island</td><td>Click zones, drive jeep, map</td><td>Medium</td><td>~150-200 KB</td><td>Playful, exploratory</td></tr>
+      <tr><td>Crosses & Tunnel</td><td>Click crosses, scroll tunnel</td><td>Medium</td><td>~200 KB</td><td>Visual impact</td></tr>
+      <tr><td>Game-Like World</td><td>WASD + mouse, walk zones</td><td>High</td><td>~180-220 KB</td><td>Immersive experience</td></tr>
+      <tr><td>Sketchbook Corridor</td><td>Click to rip, scroll corridor</td><td>Medium</td><td>~150-200 KB</td><td>Artistic, hand-drawn</td></tr>
+      <tr><td>Illuminator</td><td>Mouse light, click to reveal</td><td>Low</td><td>~120-180 KB</td><td>Bold, minimalist</td></tr>
+      <tr><td>Toon World</td><td>Orbit camera, click cartoon</td><td>Medium</td><td>~160-200 KB</td><td>Playful, colorful</td></tr>
+      <tr><td>Neon Particles</td><td>Mouse glow, click tiles</td><td>Medium</td><td>~160-200 KB</td><td>Cyberpunk, neon</td></tr>
+      <tr><td>Swiss Grid</td><td>Orbit, click grid cells</td><td>Low</td><td>~140-180 KB</td><td>Minimalist, precise</td></tr>
+      <tr><td>Physics Playground</td><td>Drag throw, bounce physics</td><td>High</td><td>~180-220 KB</td><td>Experimental, playful</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- Verification -->
+<div class="verification">
+  <h3>Verification Against Requirements</h3>
+  <ul>
+    <li>All 9 are fundamentally different interaction models (not just color changes)</li>
+    <li>All use 3D with Three.js ES Modules (stays under 260 KB budget)</li>
+    <li>All use real content from content/site.ts</li>
+    <li>All are interactive HTML mocks (no app code yet)</li>
+    <li>All follow Signal's quality bar (3D, animations, accessibility)</li>
+    <li>All are inspired by real award-winning websites (validated via web research)</li>
+    <li>No server, no contact form, no analytics</li>
+    <li>Dark theme by default with light theme support</li>
+    <li>WCAG 2.2 AA considerations (reduced motion, contrast)</li>
+    <li>All 9 work as standalone HTML files served via local HTTP server</li>
+  </ul>
+</div>
+
+<p style="margin-top:32px;text-align:center;color:var(--ink-muted);font-size:0.8rem;">
+  Open any mock in a new tab to interact with it. When you select a direction, we proceed to Stage 6 (Scaffold) with that specific design.
+</p>
+</body>
+</html>

@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-motion="allowed">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale, initial-scale=1.0">
+  <title>Nishant Sharma — Technical Team Lead (Alt: Fragments)</title>
+  <meta name="description" content="Alternate portfolio design — Fragments. Deconstructed geometry that assembles on scroll.">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <style>
+    :root {
+      --bg: #0D0D12;
+      --bg-raised: #16161D;
+      --bg-elevated: #1E1E26;
+      --ink: #EDEDF0;
+      --ink-muted: #8A8A96;
+      --ink-faint: #5A5A66;
+      --line: #2A2A34;
+      --accent: #34D399;
+      --accent-hover: #6EE7B7;
+      --accent-light: rgba(52, 211, 153, 0.08);
+      --serif: 'Source Serif 4', Georgia, serif;
+      --sans: 'Instrument Sans', system-ui, sans-serif;
+      --mono: 'Source Code Pro', monospace;
+      --gutter: clamp(16px, 4vw, 48px);
+      --header-h: 64px;
+      --radius: 10px;
+    }
+    [data-theme="light"] {
+      --bg: #F5F3F0;
+      --bg-raised: #FFFFFF;
+      --bg-elevated: #EBE8E5;
+      --ink: #1A1A1C;
+      --ink-muted: #6B6B76;
+      --ink-faint: #9A9AA4;
+      --line: #D8D6D3;
+      --accent: #059669;
+      --accent-hover: #10B981;
+      --accent-light: rgba(5, 150, 105, 0.06);
+    }
+    [data-motion="reduced"] { --transition-speed: 0.01ms !important; animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: auto; background: var(--bg); color: var(--ink); font-family: var(--sans); line-height: 1.6; transition: background 0.4s ease, color 0.4s ease; overflow-x: hidden; }
+    body { min-height: 100vh; -webkit-font-smoothing: antialiased; }
+    .skip-link { position: absolute; top: 0; left: 0; z-index: 1000; padding: 0.5rem 1rem; background: var(--accent); color: #FFF; font-weight: 600; font-size: 0.85rem; text-decoration: none; border-radius: 0 0 6px 0; transform: translateY(-100%); transition: transform 0.2s ease; }
+    .skip-link:focus { transform: translateY(0); outline: 2px solid var(--accent); outline-offset: 2px; }
+    #fragments-canvas { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; }
+    .header { position: sticky; top: 0; z-index: 50; height: var(--header-h); display: flex; align-items: center; padding: 0 var(--gutter); background: color-mix(in srgb, var(--bg) 85%, transparent); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); transition: background 0.4s ease; }
+    .header-inner { max-width: 1200px; width: 100%; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; }
+    .header-mark { font-weight: 700; font-size: 1rem; color: var(--ink); text-decoration: none; letter-spacing: -0.02em; }
+    .header-nav { display: flex; gap: 28px; list-style: none; }
+    .header-nav a { font-size: 0.875rem; font-weight: 500; color: var(--ink-muted); text-decoration: none; transition: color 0.2s ease; }
+    .header-nav a:hover { color: var(--ink); }
+    .header-actions { display: flex; gap: 16px; }
+    .theme-toggle { width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line); background: transparent; color: var(--ink-muted); cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all 0.2s ease; }
+    .theme-toggle:hover { border-color: var(--accent); color: var(--accent); }
+    .theme-toggle svg { width: 18px; height: 18px; }
+    .resume-btn { font-size: 0.8rem; font-weight: 600; padding: 8px 18px; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--ink); text-decoration: none; transition: all 0.2s ease; }
+    .resume-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .mobile-menu-btn { display: none; width: 40px; height: 40px; border: none; background: transparent; color: var(--ink); cursor: pointer; flex-direction: column; align-items: center; justify-content: center; gap: 5px; }
+    .mobile-menu-btn span { display: block; width: 20px; height: 2px; background: var(--ink); border-radius: 1px; }
+    .section { position: relative; z-index: 10; min-height: 100vh; padding: calc(var(--header-h) + 40px) var(--gutter) 80px; }
+    .section-inner { max-width: 1200px; width: 100%; margin: 0 auto; }
+    .hero { min-height: 100vh; display: flex; flex-direction: column; justify-content: flex-end; padding-bottom: 120px; pointer-events: none; }
+    .hero > * { pointer-events: auto; }
+    .hero-content { max-width: 1200px; margin: 0 auto; width: 100%; padding: 0 var(--gutter); padding-bottom: 120px; }
+    .hero-label { font-family: var(--mono); font-size: 0.8rem; font-weight: 500; color: var(--accent); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 16px; }
+    .hero-name { font-size: clamp(2.8rem, 10vw, 5.5rem); font-weight: 700; line-height: 0.95; letter-spacing: -0.03em; color: var(--ink); margin-bottom: 20px; max-width: 14ch; }
+    .hero-role { font-family: var(--serif); font-size: clamp(1.1rem, 2.5vw, 1.4rem); color: var(--ink-muted); line-height: 1.5; max-width: 50ch; margin-bottom: 32px; }
+    .hero-actions { display: flex; gap: 16px; flex-wrap: wrap; }
+    .btn-primary { font-size: 0.9rem; font-weight: 600; padding: 14px 32px; border-radius: 999px; border: none; background: var(--accent); color: #FFF; text-decoration: none; cursor: pointer; transition: all 0.2s ease; display: inline-flex; align-items: center; gap: 8px; }
+    .btn-primary:hover { background: var(--accent-hover); transform: translateY(-1px); }
+    .btn-ghost { font-size: 0.9rem; font-weight: 600; padding: 14px 32px; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--ink); text-decoration: none; cursor: pointer; transition: all 0.2s ease; display: inline-flex; align-items: center; gap: 8px; }
+    .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+    .section-title { font-size: clamp(1.6rem, 5vw, 2.8rem); font-weight: 700; letter-spacing: -0.02em; color: var(--ink); margin-bottom: 40px; padding-bottom: 16px; border-bottom: 1px solid var(--line); }
+    .work-grid { display: grid; grid-template-columns: 1fr; gap: 24px; }
+    @media (min-width: 768px) { .work-grid { grid-template-columns: 1fr 1fr; gap: 32px; } }
+    .work-card { padding: 28px; border-radius: var(--radius); border: 1px solid var(--line); background: var(--bg-raised); transition: all 0.3s ease; cursor: pointer; }
+    .work-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+    .work-card-kind { font-family: var(--mono); font-size: 0.75rem; color: var(--accent); letter-spacing: 0.05em; text-transform: uppercase; margin-bottom: 8px; }
+    .work-card-title { font-size: 1.15rem; font-weight: 600; color: var(--ink); margin-bottom: 10px; line-height: 1.3; }
+    .work-card-desc { font-family: var(--serif); font-size: 0.9rem; color: var(--ink-muted); line-height: 1.6; margin-bottom: 16px; }
+    .work-card-outcome { font-family: var(--mono); font-size: 0.8rem; color: var(--accent); padding: 8px 12px; background: var(--accent-light); border-radius: 6px; margin-bottom: 14px; }
+    .work-card-stack { display: flex; flex-wrap: wrap; gap: 6px; }
+    .stack-tag { font-family: var(--mono); font-size: 0.7rem; padding: 4px 8px; border-radius: 4px; background: var(--bg-elevated); color: var(--ink-muted); }
+    .timeline { display: flex; flex-direction: column; gap: 0; }
+    .timeline-item { display: grid; grid-template-columns: 140px 1fr; gap: 24px; padding: 32px 0; border-bottom: 1px solid var(--line); }
+    @media (max-width: 600px) { .timeline-item { grid-template-columns: 1fr; gap: 8px; } }
+    .timeline-period { font-family: var(--mono); font-size: 0.8rem; color: var(--accent); padding-top: 4px; }
+    .timeline-role { font-size: 1.1rem; font-weight: 600; color: var(--ink); margin-bottom: 44px; }
+    .timeline-company { font-family: var(--serif); font-size: 0.95rem; color: var(--ink-muted); margin-bottom: 14px; }
+    .timeline-highlights { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+    .timeline-highlights li { font-family: var(--serif); font-size: 0.9rem; color: var(--ink-muted); line-height: 1.6; padding-left: 20px; position: relative; }
+    .timeline-highlights li::before { content: '\2192'; position: absolute; left: 0; color: var(--accent); }
+    .timeline-metric { font-weight: 600; color: var(--accent); }
+    .skills-grid { display: grid; grid-template-columns: 1fr; gap: 20px; }
+    @media (min-width: 600px) { .skills-grid { grid-template-columns: 1fr 1fr; } }
+    @media (min-width: 900px) { .skills-grid { grid-template-columns: 1fr 1fr 1fr; } }
+    .skill-group { padding: 24px; border-radius: var(--radius); border: 1px solid var(--line); background: var(--bg-raised); }
+    .skill-group-title { font-size: 0.95rem; font-weight: 600; color: var(--ink); margin-bottom: 14px; }
+    .skill-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .skill-tag { font-family: var(--mono); font-size: 0.75rem; padding: 5px 10px; border-radius: 6px; background: var(--bg-elevated); color: var(--ink-muted); }
+    .contact-section { text-align: center; padding: 120px var(--gutter); }
+    .contact-section .section-inner { max-width: 600px; }
+    .contact-heading { font-size: clamp(2rem, 6vw, 3.2rem); font-weight: 700; letter-spacing: -0.02em; color: var(--ink); margin-bottom: 16px; }
+    .contact-subtitle { font-family: var(--serif); font-size: 1.1rem; color: var(--ink-muted); margin-bottom: 40px; }
+    .contact-actions { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; margin-bottom: 40px; }
+    .social-links { display: flex; gap: 20px; justify-content: center; }
+    .social-link { font-size: 0.85rem; color: var(--ink-muted); text-decoration: none; transition: color 0.2s ease; }
+    .social-link:hover { color: var(--accent); }
+    .footer { position: relative; z-index: 10; padding: 32px var(--gutter); border-top: 1px solid var(--line); text-align: center; }
+    .footer p { font-family: var(--mono); font-size: 0.75rem; color: var(--ink-faint); }
+    @media (max-width: 768px) {
+      .header-nav { display: none; }
+      .mobile-menu-btn { display: flex; }
+      .mobile-menu { display: none; position: fixed; top: var(--header-h); left: 0; right: 0; bottom: 0; z-index: 49; background: var(--bg); padding: 32px var(--gutter); }
+      .mobile-menu.open { display: block; }
+      .mobile-menu nav { display: flex; flex-direction: column; gap: 20px; }
+      .mobile-menu nav a { font-size: 1.2rem; font-weight: 600; color: var(--ink); text-decoration: none; padding: 8px 0; }
+      .hero-content { padding-bottom: 80px; }
+    }
+    *:focus { outline: 2px solid var(--accent); outline-offset: 2px; }
+    *:focus:not(:focus-visible) { outline: none; }
+    .mock-controls { position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); z-index: 100; display: flex; gap: 8px; padding: 8px 16px; border-radius: 999px; background: var(--bg-raised); border: 1px solid var(--line); box-shadow: 0 4px 24px rgba(0,0,0,0.2); }
+    .mock-btn { font-family: var(--mono); font-size: 0.7rem; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--ink-muted); cursor: pointer; transition: all 0.2s ease; white-space: nowrap; }
+    .mock-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .mock-btn.active { background: var(--accent); color: #FFF; border-color: var(--accent); }
+    .fragments-label { position: fixed; bottom: 60px; right: var(--gutter); z-index: 50; font-family: var(--mono); font-size: 0.7rem; color: var(--ink-faint); text-align: right; pointer-events: none; }
+    .fragments-label .state-name { color: var(--accent); font-weight: 600; }
+    .fragments-assembly-label { position: fixed; top: calc(var(--header-h) + 16px); left: var(--gutter); z-index: 50; font-family: var(--mono); font-size: 0.7rem; color: var(--accent); pointer-events: none; opacity: 0; transition: opacity 0.3s ease; }
+    .fragments-assembly-label.visible { opacity: 1; }
+    .assembly-bar { position: fixed; top: var(--header-h); left: 0; right: 0; z-index: 55; height: 3px; background: transparent; }
+    .assembly-bar-fill { height: 100%; width: 0%; background: var(--accent); transition: width 0.3s ease; border-radius: 0 2px 2px 0; }
+    .no-js .hero-content { opacity: 1; transform: none; }
+    .scroll-hint { position: fixed; bottom: 60px; left: 50%; transform: translateX(-50%); z-index: 50; font-family: var(--mono); font-size: 0.7rem; color: var(--ink-faint); text-align: center; pointer-events: none; animation: scrollBounce 2s ease-in-out infinite; }
+    @keyframes scrollBounce { 0%, 100% { opacity: 0.3; } 50% { opacity: 0.8; } }
+    [data-motion="reduced"] .scroll-hint { animation: none; opacity: 0.3; }
+  </style>
+</head>
+<body class="no-js">
+  <a href="#main" class="skip-link">Skip to content</a>
+  <canvas id="fragments-canvas" aria-hidden="true"></canvas>
+  <div class="assembly-bar" aria-hidden="true"><div class="assembly-bar-fill" id="assembly-fill"></div></div>
+  <div class="fragments-label" aria-hidden="true">Fragments: <span class="state-name" id="fragments-state">Scattered</span></div>
+  <div class="fragments-assembly-label" id="fragments-assembly-label"></div>
+  <div class="scroll-hint" id="scroll-hint">↓ Scroll to assemble the shape ↓</div>
+  <header class="header" role="banner">
+    <div class="header-inner">
+      <a href="#hero" class="header-mark">NS</a>
+      <nav class="header-nav" role="navigation">
+        <a href="#work">Work</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a>
+      </nav>
+      <div class="header-actions">
+        <button class="theme-toggle" aria-label="Toggle theme" id="theme-toggle">
+          <svg id="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+          <svg id="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <a href="/resume.pdf" class="resume-btn" download>Resume</a>
+        <button class="mobile-menu-btn" aria-label="Open menu" id="mobile-menu-btn"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+  <div class="mobile-menu" id="mobile-menu" role="navigation">
+    <nav><a href="#work">Work</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav>
+  </div>
+  <main id="main">
+    <section class="section hero" id="hero">
+      <div class="hero-content">
+        <p class="hero-label">Technical Team Lead</p>
+        <h1 class="hero-name">Nishant<br>Sharma</h1>
+        <p class="hero-role">Technical Team Lead at JPMorgan Chase &amp; Co., Bengaluru.<br>8+ years in software. Network engineering to full-stack AI tools.</p>
+        <div class="hero-actions">
+          <a href="#work" class="btn-primary">Watch It Assemble</a>
+          <a href="#contact" class="btn-ghost">Get in Touch</a>
+        </div>
+      </div>
+    </section>
+    <section class="section" id="work">
+      <div class="section-inner">
+        <h2 class="section-title">Selected Work</h2>
+        <div class="work-grid">
+          <article class="work-card">
+            <p class="work-card-kind">Personal project</p>
+            <h3 class="work-card-title">AI Desk</h3>
+            <p class="work-card-desc">A full-stack platform for AI image, audio, and video generation with OpenAI APIs. React, Next.js, Django, FastAPI.</p>
+            <p class="work-card-outcome">Built and deployed end to end as a personal project.</p>
+            <div class="work-card-stack"><span class="stack-tag">React</span><span class="stack-tag">Next.js</span><span class="stack-tag">Django</span><span class="stack-tag">FastAPI</span><span class="stack-tag">OpenAI</span></div>
+          </article>
+          <article class="work-card">
+            <p class="work-card-kind">JPMorgan Chase &amp; Co.</p>
+            <h3 class="work-card-title">Blast Radius · AI Network Observability</h3>
+            <p class="work-card-desc">Network observability app in React and Django. Uses OpenAI APIs to summarize incident impact and suggest root causes.</p>
+            <p class="work-card-outcome">Cut mean time to detect (MTTD) network incidents by 50%.</p>
+            <div class="work-card-stack"><span class="stack-tag">React</span><span class="stack-tag">Django</span><span class="stack-tag">OpenAI API</span></div>
+          </article>
+          <article class="work-card">
+            <p class="work-card-kind">JPMorgan Chase &amp; Co.</p>
+            <h3 class="work-card-title">Capacity Management Tool</h3>
+            <p class="work-card-desc">A tool for capacity analysis and failover scenarios across several locations. Version 2 reached 95% efficiency.</p>
+            <p class="work-card-outcome">Cut legacy script runtime from 10 hours to 20 minutes.</p>
+            <div class="work-card-stack"><span class="stack-tag">Python</span><span class="stack-tag">React</span><span class="stack-tag">Django</span><span class="stack-tag">CI/CD</span></div>
+          </article>
+          <article class="work-card">
+            <p class="work-card-kind">JPMorgan Chase &amp; Co.</p>
+            <h3 class="work-card-title">Network Infrastructure Service</h3>
+            <p class="work-card-desc">Reworked the service back end with Django and MVC architecture, rolling cache techniques, and MySQL query optimization.</p>
+            <p class="work-card-outcome">Cut application memory consumption by 65%.</p>
+            <div class="work-card-stack"><span class="stack-tag">Django</span><span class="stack-tag">MySQL</span><span class="stack-tag">Caching</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section class="section" id="experience">
+      <div class="section-inner">
+        <h2 class="section-title">Experience</h2>
+        <div class="timeline">
+          <div class="timeline-item">
+            <span class="timeline-period">Jan 2024 – Present</span>
+            <div>
+              <h3 class="timeline-role">Technical Team Lead</h3>
+              <p class="timeline-company">JPMorgan Chase &amp; Co. · Bengaluru</p>
+              <ul class="timeline-highlights">
+                <li>Built <span class="timeline-metric">−50%</span> MTTD with Blast Radius (React, Django, OpenAI)</li>
+                <li>Reduced system downtime by <span class="timeline-metric">−60%</span>, saving $500K/year</li>
+                <li>Cut application memory by <span class="timeline-metric">−65%</span> using Django and MVC</li>
+                <li>Reduced database CPU by <span class="timeline-metric">−50%</span> with rolling cache</li>
+                <li>Cut deployment time by <span class="timeline-metric">−50%</span> with CI/CD</li>
+              </ul>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <span class="timeline-period">Jan 2021 – Jan 2024</span>
+            <div>
+              <h3 class="timeline-role">Associate</h3>
+              <p class="timeline-company">JPMorgan Chase &amp; Co. · Bengaluru</p>
+              <ul class="timeline-highlights">
+                <li>Capacity Management Tool V2: <span class="timeline-metric">95%</span> efficiency</li>
+                <li>Reduced login time by <span class="timeline-metric">−70%</span> with custom AD auth</li>
+                <li>Reduced manual intervention by <span class="timeline-metric">−85%</span> with automated CI/CD</li>
+              </ul>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <span class="timeline-period">Jan 2018 – Jan 2021</span>
+            <div>
+              <h3 class="timeline-role">Software Engineer II</h3>
+              <p class="timeline-company">JPMorgan Chase &amp; Co. · Bengaluru</p>
+              <ul class="timeline-highlights">
+                <li>Reduced script runtime from <span class="timeline-metric">10h → 20min</span></li>
+                <li>Built Capacity Management Tool V1 in Core Python</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="section" id="skills">
+      <div class="section-inner">
+        <h2 class="section-title">Skills</h2>
+        <div class="skills-grid">
+          <div class="skill-group"><h3 class="skill-group-title">Frontend</h3><div class="skill-tags"><span class="skill-tag">React</span><span class="skill-tag">Next.js</span><span class="skill-tag">Redux</span></div></div>
+          <div class="skill-group"><h3 class="skill-group-title">Backend</h3><div class="skill-tags"><span class="skill-tag">Python</span><span class="skill-tag">Django</span><span class="skill-tag">Flask</span><span class="skill-tag">FastAPI</span><span class="skill-tag">Node.js</span><span class="skill-tag">API Design</span><span class="skill-tag">MVC</span></div></div>
+          <div class="skill-group"><h3 class="skill-group-title">AI</h3><div class="skill-tags"><span class="skill-tag">LLM API Integration</span><span class="skill-tag">OpenAI API</span><span class="skill-tag">Prompt Engineering</span></div></div>
+          <div class="skill-group"><h3 class="skill-group-title">Data</h3><div class="skill-tags"><span class="skill-tag">MySQL</span><span class="skill-tag">MongoDB</span><span class="skill-tag">NoSQL</span><span class="skill-tag">ETL</span><span class="skill-tag">Airflow</span><span class="skill-tag">Query Optimization</span></div></div>
+          <div class="skill-group"><h3 class="skill-group-title">DevOps</h3><div class="skill-tags"><span class="skill-tag">CI/CD</span><span class="skill-tag">Docker</span><span class="skill-tag">Kubernetes</span><span class="skill-tag">Observability</span><span class="skill-tag">Railway</span></div></div>
+          <div class="skill-group"><h3 class="skill-group-title">Mobile</h3><div class="skill-tags"><span class="skill-tag">Android</span><span class="skill-tag">Android SDK</span></div></div>
+        </div>
+      </div>
+    </section>
+    <section class="section contact-section" id="contact">
+      <div class="section-inner">
+        <h2 class="contact-heading">Let's Work Together</h2>
+        <p class="contact-subtitle">Open to conversations about network observability, full-stack platforms, and AI-powered tooling.</p>
+        <div class="contact-actions">
+          <a href="mailto:nishantnks@hotmail.com" class="btn-primary">Email Me</a>
+          <a href="/resume.pdf" class="btn-ghost" download>Download Resume</a>
+        </div>
+        <div class="social-links">
+          <a href="https://www.linkedin.com/in/iamnishant14/" class="social-link" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="https://github.com/iamnishant14" class="social-link" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="footer"><p>© 2026 Nishant Sharma · Alternate Design: Fragments (Stage 5 Mock)</p></footer>
+  <div class="mock-controls" role="toolbar" aria-label="Mock controls">
+    <button class="mock-btn" data-action="theme" aria-label="Toggle theme">🌙 Theme</button>
+    <button class="mock-btn" data-action="motion" aria-label="Toggle reduced motion">👁 Motion</button>
+    <button class="mock-btn" data-action="fonts" aria-label="Toggle Google Fonts">Aa Fonts</button>
+    <button class="mock-btn" data-action="reset" aria-label="Reset mock">↺ Reset</button>
+  </div>
+  <script>
+  (function() {
+    'use strict';
+    const state = { theme:'dark', motion:'allowed', fontsEnabled:false, currentSection:'hero', isMobile: window.innerWidth < 768, reducedMotion: window.matchMedia('(prefers-reduced-motion: reduce)').matches };
+    if (state.reducedMotion) state.motion = 'reduced';
+    document.body.classList.remove('no-js');
+    const canvas = document.getElementById('fragments-canvas');
+    const fragmentsState = document.getElementById('fragments-state');
+    const assemblyFill = document.getElementById('assembly-fill');
+    const fragmentsAssemblyLabel = document.getElementById('fragments-assembly-label');
+    const scrollHint = document.getElementById('scroll-hint');
+    const themeToggle = document.getElementById('theme-toggle');
+    const iconSun = document.getElementById('icon-sun');
+    const iconMoon = document.getElementById('icon-moon');
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const mockBtns = document.querySelectorAll('.mock-btn');
+    let scene, camera, renderer, fragmentMeshes = [];
+    const sections = ['hero','work','experience','skills','contact'];
+    const assemblyNames = {hero:'Scattered',work:'Partially Assembled',experience:'Mostly Together',skills:'Nearly Whole',contact:'Complete'};
+    function initThreeJS() {
+      if (typeof THREE === 'undefined') return;
+      scene = new THREE.Scene();
+      camera = new THREE.PerspectiveCamera(45, window.innerWidth/window.innerHeight, 0.1, 100);
+      camera.position.set(0, 0, 8);
+      renderer = new THREE.WebGLRenderer({ canvas, alpha:true, antialias: !state.isMobile, powerPreference:'high-performance' });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, state.isMobile ? 1 : 1.5));
+      renderer.setSize(window.innerWidth, window.innerHeight);
+      const ambientLight = new THREE.AmbientLight(0x404060, 0.5);
+      scene.add(ambientLight);
+      const directionalLight = new THREE.DirectionalLight(0x34D399, 0.6);
+      directionalLight.position.set(3, 4, 5);
+      scene.add(directionalLight);
+      // Create 20 fragment pieces that will assemble into an icosahedron
+      const icoGeo = new THREE.IcosahedronGeometry(1.5, 1);
+      const positions = icoGeo.attributes.position;
+      const isLight = state.theme === 'light';
+      const fragColor = isLight ? 0x059669 : 0x34D399;
+      const group = new THREE.Group();
+      // Create fragments from the icosahedron vertices
+      const fragmentCount = state.isMobile ? 12 : 24;
+      for (let i = 0; i < fragmentCount; i++) {
+        const geo = new THREE.BufferGeometry();
+        // Create small triangular fragments from the icosahedron
+        const vIdx = (i * 3) % positions.count;
+        const p0 = new THREE.Vector3(positions.getX(vIdx), positions.getY(vIdx), positions.getZ(vIdx));
+        const p1 = new THREE.Vector3(positions.getX((vIdx+1) % positions.count), positions.getY((vIdx+1) % positions.count), positions.getZ((vIdx+1) % positions.count));
+        const p2 = new THREE.Vector3(positions.getX((vIdx+2) % positions.count), positions.getY((vIdx+2) % positions.count), positions.getZ((vIdx+2) % positions.count));
+        const vertices = new Float32Array([
+          p0.x * 0.5, p0.y * 0.5, p0.z * 0.5,
+          p1.x * 0.5, p1.y * 0.5, p1.z * 0.5,
+          p2.x * 0.5, p2.y * 0.5, p2.z * 0.5
+        ]);
+        geo.setAttribute('position', new THREE.BufferAttribute(vertices, 3));
+        const mat = new THREE.MeshStandardMaterial({
+          color: fragColor, metalness: 0.4, roughness: 0.5,
+          emissive: fragColor, emissiveIntensity: 0.15,
+          flatShading: true, side: THREE.DoubleSide
+        });
+        const mesh = new THREE.Mesh(geo, mat);
+        // Scattered initial position
+        const angle = (i / fragmentCount) * Math.PI * 2;
+        const radius = 2 + Math.random() * 3;
+        mesh.userData.assembledPos = {
+          x: p0.x * 0.5 + ((p1.x + p2.x) / 6) * 0.5,
+          y: p0.y * 0.5 + ((p1.y + p2.y) / 6) * 0.5,
+          z: p0.z * 0.5 + ((p1.z + p2.z) / 6) * 0.5
+        };
+        mesh.userData.scatteredPos = {
+          x: Math.cos(angle) * radius,
+          y: (Math.random() - 0.5) * 4,
+          z: Math.sin(angle) * radius - 2
+        };
+        mesh.position.set(
+          mesh.userData.scatteredPos.x,
+          mesh.userData.scatteredPos.y,
+          mesh.userData.scatteredPos.z
+        );
+        mesh.rotation.set(
+          Math.random() * Math.PI,
+          Math.random() * Math.PI,
+          Math.random() * Math.PI
+        );
+        group.add(mesh);
+        fragmentMeshes.push(mesh);
+      }
+      scene.add(group);
+      function animate() { renderer.render(scene, camera); }
+      animate();
+      window.addEventListener('resize', onResize);
+    }
+    function onResize() {
+      const w = window.innerWidth;
+      state.isMobile = w < 768;
+      camera.aspect = w / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(w, window.innerHeight);
+    }
+    const sectionElements = sections.map(id => document.getElementById(id));
+    function onScroll() {
+      let highestVisible = 0;
+      sectionElements.forEach((el, idx) => {
+        if (el) { const rect = el.getBoundingClientRect(); if (rect.top < window.innerHeight * 0.6) highestVisible = idx; }
+      });
+      const detected = sections[highestVisible];
+      if (detected && detected !== state.currentSection) {
+        state.currentSection = detected;
+        const assemblyIdx = sections.indexOf(detected);
+        const assemblyPct = (assemblyIdx / (sections.length - 1)) * 100;
+        assemblyFill.style.width = assemblyPct + '%';
+        fragmentsState.textContent = assemblyNames[detected] || 'Scattered';
+        fragmentsAssemblyLabel.textContent = '🧩 ' + assemblyNames[detected] + ' (' + Math.round(assemblyPct) + '%)';
+        fragmentsAssemblyLabel.classList.add('visible');
+        setTimeout(() => fragmentsAssemblyLabel.classList.remove('visible'), 2000);
+        if (highestVisible > 0) scrollHint.style.display = 'none';
+        // Update fragment positions based on assembly level
+        const assemblyLevel = highestVisible / (sections.length - 1);
+        fragmentMeshes.forEach((mesh, i) => {
+          const sp = mesh.userData.scatteredPos;
+          const ap = mesh.userData.assembledPos;
+          mesh.position.x = sp.x + (ap.x - sp.x) * assemblyLevel;
+          mesh.position.y = sp.y + (ap.y - sp.y) * assemblyLevel;
+          mesh.position.z = sp.z + (ap.z - sp.z) * assemblyLevel;
+          mesh.rotation.x += (0 - mesh.rotation.x) * 0.05 * assemblyLevel;
+          mesh.rotation.y += (0 - mesh.rotation.y) * 0.05 * assemblyLevel;
+          mesh.rotation.z += (0 - mesh.rotation.z) * 0.05 * assemblyLevel;
+        });
+      }
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    document.querySelectorAll('.header-nav a, .mobile-nav-link').forEach(link => {
+      link.addEventListener('click', (e) => {
+        const href = link.getAttribute('href');
+        if (href && href.startsWith('#')) {
+          e.preventDefault();
+          const target = document.getElementById(href.slice(1));
+          if (target) target.scrollIntoView({ behavior: state.motion === 'reduced' ? 'auto' : 'smooth' });
+          mobileMenu.classList.remove('open');
+        }
+      });
+    });
+    mobileMenuBtn.addEventListener('click', () => mobileMenu.classList.toggle('open'));
+    themeToggle.addEventListener('click', () => {
+      state.theme = state.theme === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', state.theme);
+      iconSun.style.display = state.theme === 'light' ? 'block' : 'none';
+      iconMoon.style.display = state.theme === 'dark' ? 'block' : 'none';
+      const isLight = state.theme === 'light';
+      const fragColor = isLight ? 0x059669 : 0x34D399;
+      fragmentMeshes.forEach(mesh => {
+        mesh.material.color.set(fragColor);
+        mesh.material.emissive.set(fragColor);
+      });
+      mockBtns.forEach(btn => { if (btn.dataset.action === 'theme') btn.textContent = state.theme === 'dark' ? '🌙 Dark' : '☀️ Light'; });
+    });
+    mockBtns.forEach(btn => {
+      if (btn.dataset.action === 'motion') {
+        btn.addEventListener('click', () => {
+          state.motion = state.motion === 'allowed' ? 'reduced' : 'allowed';
+          document.documentElement.setAttribute('data-motion', state.motion);
+          btn.classList.toggle('active', state.motion === 'reduced');
+          btn.textContent = state.motion === 'reduced' ? '✓ Reduced' : '👁 Motion';
+        });
+      }
+      if (btn.dataset.action === 'fonts') {
+        btn.addEventListener('click', () => {
+          state.fontsEnabled = !state.fontsEnabled;
+          btn.classList.toggle('active', state.fontsEnabled);
+          const existingLink = document.querySelector('link[href*="fonts.googleapis"]');
+          if (state.fontsEnabled && !existingLink) { const link = document.createElement('link'); link.href = "https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,400&family=Source+Code+Pro:wght@400;500&display=swap"; link.rel = 'stylesheet'; document.head.appendChild(link); btn.textContent = 'Aa ✓ Fonts'; } else if (!state.fontsEnabled && existingLink) { existingLink.remove(); btn.textContent = 'Aa Fonts'; }
+        });
+      }
+      if (btn.dataset.action === 'reset') {
+        btn.addEventListener('click', () => {
+          state.theme = 'dark'; state.motion = state.reducedMotion ? 'reduced' : 'allowed'; state.fontsEnabled = false; state.currentSection = 'hero';
+          document.documentElement.setAttribute('data-theme', 'dark'); document.documentElement.setAttribute('data-motion', state.motion);
+          iconSun.style.display = 'none'; iconMoon.style.display = 'block';
+          const fontLink = document.querySelector('link[href*="fonts.googleapis"]'); if (fontLink) fontLink.remove();
+          const fragColor = 0x34D399;
+          fragmentMeshes.forEach(mesh => {
+            mesh.material.color.set(fragColor);
+            mesh.material.emissive.set(fragColor);
+            const sp = mesh.userData.scatteredPos;
+            mesh.position.set(sp.x, sp.y, sp.z);
+            mesh.rotation.set(Math.random() * Math.PI, Math.random() * Math.PI, Math.random() * Math.PI);
+          });
+          assemblyFill.style.width = '0%';
+          mockBtns.forEach(b => { b.classList.remove('active'); if (b.dataset.action === 'theme') b.textContent = '🌙 Theme'; if (b.dataset.action === 'motion') b.textContent = '👁 Motion'; if (b.dataset.action === 'fonts') b.textContent = 'Aa Fonts'; });
+          fragmentsState.textContent = 'Scattered';
+          scrollHint.style.display = 'block';
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      }
+    });
+    if (typeof THREE !== 'undefined') initThreeJS();
+  })();
+  </script>
+</body>
+</html>
