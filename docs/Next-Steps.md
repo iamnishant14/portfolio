@@ -1,11 +1,11 @@
 # Next Steps for Publishing and Maintenance
 
-Live Signal build: <https://iamnishant14.vercel.app>. Overhaul: **Mix N** under [redesign/onestop-plan.md](redesign/onestop-plan.md). Stages 1–9 ready; Stage 9 gate is open.
+Live Signal build: <https://iamnishant14.vercel.app>. Overhaul: **Mix N** under [redesign/onestop-plan.md](redesign/onestop-plan.md). Stages 1–10 ready; Stage 10 gate is open.
 
 ## Active redesign
 
-1. Reply **start Stage 10** for the clipped Mix N R3F field (≤260 KB gzip).
-2. Then 11 polish, 12 ship.
+1. Reply **start Stage 11** for polish (meta, share image, Lighthouse, budget report).
+2. Then Stage 12 ship.
 3. Privacy: no phone, no `NishantResume.pdf`; claims stay résumé-backed in `content/site.ts`.
 
 ## After ship

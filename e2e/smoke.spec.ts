@@ -49,16 +49,17 @@ test('the theme switch flips the theme and remembers it', async ({ page }) => {
 test.describe('reduced motion', () => {
   test.use({ reducedMotion: 'reduce' })
 
-  test('shows the name at once and skips letter settle', async ({ page }) => {
+  test('shows the name at once and keeps the field still', async ({ page }) => {
     const errors = watchErrors(page)
     await page.goto('/')
 
     await expect(page.locator('#hero-name')).toBeVisible()
-    await expect(page.locator('canvas')).toHaveCount(0)
     await expect(page.locator('html')).toHaveAttribute('data-motion', 'reduce', {
       timeout: 5000,
     })
     await expect(page.locator('#hero-name .ch')).toHaveCount(0)
+    await expect(page.locator('[data-field="still"]')).toBeAttached()
+    await expect(page.locator('canvas')).toHaveCount(0)
     expect(errors).toEqual([])
   })
 })

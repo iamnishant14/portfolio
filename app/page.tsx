@@ -1,5 +1,6 @@
 import { Cases } from '@/app/components/Cases'
 import { Contact } from '@/app/components/Contact'
+import { Field } from '@/app/components/Field'
 import { Footer } from '@/app/components/Footer'
 import { Hero } from '@/app/components/Hero'
 import { Motion } from '@/app/components/Motion'
@@ -9,8 +10,7 @@ import { SiteHeader } from '@/app/components/SiteHeader'
 import { SkillsIndex } from '@/app/components/SkillsIndex'
 
 /**
- * Mix N page — Hybrid D spine.
- * Stage 9: GSAP motion. Stage 10: clipped field.
+ * Mix N page — Hybrid D spine + clipped radius field.
  */
 export default function Home() {
   return (
@@ -22,7 +22,7 @@ export default function Home() {
         Skip to content
       </a>
 
-      <div aria-hidden="true" className="field-still pointer-events-none fixed z-0" />
+      <Field />
 
       <SiteHeader />
 
