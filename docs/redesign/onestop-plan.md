@@ -2,7 +2,7 @@
 
 Drafted 2026-11-28. Refine or rebuild: **Rebuild**. Concept: **Hybrid D — Ledger → Proof**.
 
-This plan follows the [Unified Design Plan](../design-playbook.md). Stages 1–4 approved. Stage 5: **Mix M** look proposed (owner: mix) — revised mock awaiting approve.
+This plan follows the [Unified Design Plan](../design-playbook.md). Stages 1–4 approved (3D budgets reopened for Mix N). Stage 5: **Mix N** mock awaiting approve.
 
 ## Goal (owner brief)
 
@@ -124,39 +124,36 @@ Static export `out/` JS (gzip):
 
 Empty-scaffold JS will be re-measured in Stage 6 after Signal code is removed. Do not set any page-JS budget below the measured framework floor.
 
-### Budgets (Hybrid D)
+### Budgets (reopened for Mix N — 3D)
 
 | Budget | Target | Rationale |
 |---|---|---|
-| Page JS (all transferable JS; no separate heavy chunk) | **≤ 240 KB gzip** | Framework floor ~171 KB + GSAP ~55 KB + app headroom. No R3F. |
-| Heavy visual / WebGL chunk | **0 KB** (not shipped) | Concept has no 3D/map. If Stage 5 adds a still SVG/CSS atmosphere asset, keep that asset **≤ 80 KB** compressed (image/SVG), not JS. |
-| LCP (mobile, mid-tier 4G) | **≤ 2.5 s** | Hero name/role text must not wait on motion or fonts beyond `display: swap`. |
-| Frame rate | **60 fps desktop / ≥ 30 fps phone** during scroll and hovers | No continuous WebGL loop; scroll work stays on GSAP ticker only when motion is on. |
-| Fonts | Self-hosted `next/font`; subset where practical | Display + body + mono only. |
+| Page JS before 3D | **≤ 240 KB gzip** | Framework ~171 KB + GSAP + desk UI |
+| Heavy visual / WebGL chunk | **≤ 260 KB gzip** | R3F radius field; load after interactive, own chunk |
+| LCP (mobile, mid-tier 4G) | **≤ 2.5 s** | Hero type must not wait on WebGL |
+| Frame rate | **60 fps desktop / ≥ 30 fps phone** | Cap DPR 1.5; pause when tab hidden |
+| Fonts | Self-hosted `next/font` | Display + body + mono |
 
-### Motion / device tiers
-
-Hybrid D has no WebGL tiers. Motion tiers:
+### Motion / device tiers (Mix N)
 
 | Tier | When | What the visitor gets |
 |---|---|---|
-| **full** | Fine pointer, width ≥ 900px, no `prefers-reduced-motion`, no Save-Data | Lenis (if used) + full GSAP: name settle, ledger row emphasis, sticky case skill highlight, title masks |
-| **light** | Coarse pointer or width < 900px, motion allowed | GSAP without Lenis (or Lenis off); CSS `position: sticky` for case title/skills; lighter or no letter-split |
-| **off** | `prefers-reduced-motion: reduce` **or** Save-Data | No Lenis, no letter-split, no scroll-linked emphasis. Content visible immediately. CSS sticky may remain (it is not animation) |
+| **full** | Fine pointer, width ≥ 900px, WebGL2, no reduced motion, no Save-Data | Full radius field + morphs; GSAP desk motion; Lenis optional |
+| **light** | Phone / coarse pointer with WebGL2 and motion allowed | Fewer points, no bloom, field clipped; GSAP without Lenis |
+| **off** | No WebGL2, Save-Data, ≤2 GB device memory (hidden memory → light), or reduced motion | Still amber wash / SVG rings; no WebGL download. Desk fully readable |
 
 ### Fallbacks
 
 | Condition | Behaviour |
 |---|---|
-| Reduced motion | Tier **off**. Ledger and cases still fully readable. |
-| No JavaScript | Full HTML: hero, ledger rows as links/anchors, cases, path, skills index, contact. Sticky may degrade to static; that is fine. |
-| Save-Data | Tier **off**. No optional atmosphere image if it is large. |
-| No WebGL / no graphics API | N/A — nothing requires WebGL. |
-| Motion script fails to load | Inline failsafe: never hide content in CSS for intro; if a script hides intro lines, a 2.5s timer restores them (Signal lesson). |
+| Reduced motion | Hold field still (or off); no letter settle; ledger readable |
+| No JavaScript | Full HTML desk + ledger + skills; still CSS wash behind |
+| Save-Data / no WebGL | Tier **off** still fallback; never block content |
+| Field fails to load | Still wash remains; 2.5s motion-flag failsafe for intro hide |
 
 ### Accessibility
 
-WCAG 2.2 AA. Visible focus rings. Ledger rows and case links keyboard-reachable. Skills index uses real in-page links. No decorative canvas.
+WCAG 2.2 AA. Canvas `aria-hidden`, no pointer events on field. All content in HTML above. Focus rings on every control.
 
 ### Stage 4 gate
 
@@ -166,7 +163,21 @@ WCAG 2.2 AA. Visible focus rings. Ledger rows and case links keyboard-reachable.
 
 ## Stage 5 — Direction sign-off
 
-**Status:** Mix M mock revised — awaiting approve. Stage 6 blocked.
+**Status:** **Mix N** (Orbital Radius Desk) mock revised — awaiting approve. Stage 6 blocked.
+
+### Mix N (owner: “mix” on 3D aspirations)
+
+| Keep | From |
+|---|---|
+| HTML ops desk, amber, systems, skill lens, capacity deltas | Mix M / D Orbital Desk |
+| Clipped blast-radius point field (amber/copper) | A Radius Field |
+| Hover/scroll morph rings → bars → rack | E Case Stage (lite) |
+
+| Drop | Why |
+|---|---|
+| Flat-only Mix M | Owner asked for modern 3D |
+| Full-bleed Signal cyan–violet sphere under type | Legibility; wrong metaphor |
+| B Capacity Terrain / C Glass Rack as primary | Can revisit later |
 
 ### What was approved (IA)
 
@@ -206,27 +217,11 @@ Reviewed `https://iamnishant14.vercel.app/` (light + dark + mobile; screenshots 
 
 ### Revised mock
 
-[`onestop/hero-mock.html`](onestop/hero-mock.html) — Mix M. Draft `DESIGN.md` matches.
-
-### 3D aspirations (owner ask, 2026-11-28)
-
-Mix M kept as the HTML desk baseline; owner wants more modern / 3D-looking direction. New candidates (IA unchanged; WebGL budget may reopen):
-
-| ID | World | 3D job |
-|---|---|---|
-| **A** | Radius Field | Blast-radius volume keyed to severity metrics |
-| **B** | Capacity Terrain | Heightfield that eases with résumé before→after |
-| **C** | Glass Rack | Shallow infra diorama + status LEDs |
-| **D** | Orbital Desk | Mix M desk over a clipped orbital field (UI over 3D) |
-| **E** | Case Stage | Per-system morph stages (Signal craft, matte materials) |
-
-Recommended bridges: **D+A** (desk + radius field) or **E+ledger** (Signal morph + Hybrid D queue).
-
-Choosing any 3D option reopens Stage 4: heavy chunk ≤ ~260 KB gzip, tiers high/low/off, still fallback, field must not overlap type.
+[`onestop/hero-mock.html`](onestop/hero-mock.html) — **Mix N**. Draft `DESIGN.md` matches. Stage 4 WebGL budgets reopened above.
 
 ### Stage 5 gate (revised)
 
-Pick a 3D aspiration (**A–E** or a mix like **D+A**). Then revise Stage 4 if needed and ship a new hero mock. Do not scaffold Stage 6 until that mock is approved.
+Approve **Mix N** (or request edits). Reply **approve Mix N** / **start Stage 6**.
 
 ---
 
@@ -264,7 +259,7 @@ See Stage 4. Page JS ≤ 240 KB gzip; no WebGL chunk; LCP ≤ 2.5 s; motion tier
 2. **Product truth** — `PRODUCT.md`. Done.
 3. **Concept** — Hybrid D. Done.
 4. **Budgets and fallbacks** — accepted. Done.
-5. **Direction sign-off** — Mix M mock ready. **← gate open.** Owner approves → lock `DESIGN.md`.
+5. **Direction sign-off** — Mix N mock ready. **← gate open.** Owner approves → lock `DESIGN.md`.
 6. **Scaffold** — branch, types, lint, CI. Empty app builds; re-measure empty JS.
 7. **Content layer** — typed content + privacy/source tests.
 8. **Static page** — every section, no motion; finished at 375 / 768 / 1280, both themes.
@@ -279,5 +274,5 @@ See Stage 4. Page JS ≤ 240 KB gzip; no WebGL chunk; LCP ≤ 2.5 s; motion tier
 - **2026-11-28** — Stage 2 approved.
 - **2026-11-28** — Stage 3: **Hybrid D — Ledger → Proof** locked (owner started Stage 4).
 - **2026-11-28** — Stage 4 accepted: ≤ 240 KB gzip page JS, no WebGL chunk, LCP ≤ 2.5 s, motion tiers full/light/off.
-- **2026-11-28** — Stage 5: Mix M proposed; owner then asked for more modern / 3D aspirations. Options A–E added; Stage 4 WebGL=0 may reopen.
+- **2026-11-28** — Stage 5: Mix M → 3D aspirations → owner **mix** → **Mix N** (D+A+E-lite). Stage 4 WebGL ≤260 KB reopened. Mock awaiting approve.
 - **2026-11-12 (Signal, prior)** — Lessons in `docs/design-playbook.md` still apply.

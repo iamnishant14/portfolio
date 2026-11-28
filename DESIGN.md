@@ -1,86 +1,56 @@
-# DESIGN.md: Mix M — Blast Desk (One-Stop)
+# DESIGN.md: Mix N — Orbital Radius Desk
 
-Written from the revised hero mock (`docs/redesign/onestop/hero-mock.html`, Mix M). **Pending owner approve of Mix M mock.** PRODUCT.md owns content truth; this file owns the look.
+Written from the revised hero mock (`docs/redesign/onestop/hero-mock.html`, Mix N). **Pending owner approve.** PRODUCT.md owns content truth.
 
-Mix M = Blast Desk world + Named Systems on the ledger + Skill Transmission lens + Capacity before→after metric rows. Hybrid D IA unchanged.
+Mix N = **D Orbital Desk** + **A Radius Field** + light **E Case Stage** morphs (rings / bars / rack). Hybrid D IA unchanged. Mix M desk (amber, systems, skill lens) kept as the HTML surface.
 
 ## World
 
-A dark ops desk for a network/AI tooling lead. After identity, an incident-style outcomes queue hooks the hiring manager; each row names a system (Blast Radius, CMT, NIS). A skill lens lights the tools that produced the active result. Atmosphere is 2D blast rings (SVG) — Blast Radius without WebGL. Type, amber severity, and mono metrics do the rest.
+A dark ops desk sits in front of a clipped 3D blast-radius field. The field expands with ledger severity and eases toward system shapes (rings, bars, rack) — never under the type. Recruiters skim amber metrics and system codes; skills light in the lens. The 3D’s job is Blast Radius / capacity narrative without Signal’s cyan–violet full-bleed sphere.
 
 ## Colour
 
-Strategy: dark-first charcoal desk, one amber signal. Light theme second (invert panels; keep amber for metrics if contrast holds, else deepen).
-
 | Token | Value | Use |
 |---|---|---|
-| `--bg` | `#0E1116` | Page ground |
-| `--bg-panel` | `#161B22` | Desk / ledger band |
-| `--ink` | `#E6EDF3` | Headings and body |
-| `--ink-muted` | `#8B949E` | Secondary text (~4.6:1+ on `--bg`) |
-| `--line` | `#30363D` | Rules, lens border |
-| `--amber` | `#F0A202` | Primary CTA, metrics, path arrows, active skills, focus |
-| `--amber-dim` | `rgba(240, 162, 2, 0.14)` | Lens highlight, blast wash |
-| `--on-accent` | `#1A1200` | Text on amber button |
-| `--accent` | `#F0A202` | Accent as text |
+| `--bg` | `#0A0C10` | Page ground / canvas clear when live |
+| `--bg-panel` | `#12161D` | Desk band |
+| `--ink` | `#E8EEF5` | Type |
+| `--ink-muted` | `#8B949E` | Secondary |
+| `--line` | `#2A313C` | Rules |
+| `--amber` | `#F0A202` | CTA, metrics, lens, field accent |
+| `--copper` | `#E07A3D` | Field depth lerp |
+| `--on-accent` | `#1A1200` | Text on amber |
 
-Rules:
-- One filled amber button per view.
-- No cyan↔violet, no glow bloom, no glass cards, no teal SaaS.
-- Metrics always mono + amber; never gradient text.
-
-### Light theme (secondary)
-
-Cool gray ground (`#E8ECF1`), iron ink (`#1B1F24`), amber stays for metrics/CTA if ≥ 4.5:1 on ground; otherwise use `#B77900` for accent text. Theme switch + `localStorage` as before.
+No cyan↔violet pair. Light theme second (invert panels; recheck amber contrast).
 
 ## Type
 
-| Role | Face | Settings |
-|---|---|---|
-| Display | IBM Plex Sans Condensed | 600–700, tracking −0.03em, line height ~0.92 |
-| Body | IBM Plex Sans | 400 body, 500–600 UI, line height 1.55 |
-| Data | IBM Plex Mono | Metrics, path line, system codes, eyebrows |
-
-Scale: name `clamp(3rem, 11vw, 5.5rem)`; section `clamp(1.75rem, 4vw, 2.6rem)`; metric `clamp(1.2rem, 2.5vw, 1.65rem)`; body 1rem; meta 0.75–0.8rem mono.
-
-Self-host via `next/font/google`, `display: swap`.
+IBM Plex Sans Condensed (display), IBM Plex Sans (body), IBM Plex Mono (metrics / systems). Scales as Mix M mock. `next/font`, `display: swap`.
 
 ## Space and layout
 
-- Gutter `clamp(16px, 4vw, 48px)`; max ~1280px.
-- Hero: full viewport minus header; bottom-left composition: path line, name, role, lede, CTAs. No cards. No multi-metric strip in the hero.
-- Desk band: ledger + sticky skill lens (from 900px).
-- Radius **6px** (desk controls, not pills).
-- Elevation: border only. No shadows.
+- Hero type max-width ~58% from 900px so the field slot owns the right half.
+- Field slot: fixed right (desktop) or top band (phone) with mask; `pointer-events: none`.
+- Desk: ledger + sticky skill lens. Radius 6px. Border-only elevation.
 
 ## Components
 
-- **Primary:** amber fill, dark text, 48px, 6px radius.
-- **Ghost:** line border, transparent fill; hover amber border/text.
-- **Quiet résumé:** underlined muted link.
-- **Ledger row:** metric | label (+ optional before→after note) | system code. Whole row links to case.
-- **Skill lens:** list of key résumé skills; `.on` state for active case.
-- **System code:** mono uppercase (Blast Radius, CMT, NIS).
-- **Focus:** 2px amber, 3px offset.
-- **Icons:** stroke SVG only.
+Same desk language as Mix M: amber primary, ghost border, quiet résumé, ledger rows with system codes, skill lens `.on` state.
 
 ## Motion
 
-Approved: letter settle on. Off: magnetic, custom cursor, sound.
+- Letter settle on (extras: magnetic/cursor/sound off).
+- Field: slow spin; radius eases to active row; shape eases rings ↔ bars ↔ rack.
+- Lede visible immediately. Reduced motion: hold field or still wash; no letter settle.
 
-- Name letter settle once (750ms class, ~28–30ms stagger).
-- Lede visible immediately (LCP).
-- Skill lens updates with active case (scroll in app; hover ok in mock).
-- Reduced motion / Save-Data: no letter settle; lens can still switch without animation.
-- No JS: full HTML; lens shows a static default skill set under cases.
-- GSAP only when motion ships; no second library; no WebGL.
+## Heavy visual (3D)
 
-## Heavy visual
-
-None. Blast rings are inline SVG/CSS. Asset budget if extracted: ≤ 80 KB.
+- R3F/three points + faint wire shell in own chunk after interactive.
+- Budget ≤ 260 KB gzip. DPR ≤ 1.5. Pause when hidden.
+- Tiers: full / light / off (see plan Stage 4 Mix N).
+- Still amber wash under canvas until first frame (`data-field` / `.live`).
+- Canvas `aria-hidden`. **Never draw over HTML type** — clipped slot only.
 
 ## Content rules
 
-- Résumé-backed claims only. Named systems from content. No invented screenshots.
-- Never phone or `NishantResume.pdf`. Primary CTA is outcomes, not résumé download.
-- Banned: hero metrics strip of many numbers, cyan/violet glow field, glass bento, generic teal SaaS light mock, custom cursor/sound.
+Résumé-backed only. No phone / `NishantResume.pdf`. Outcomes CTA primary. Banned: full-bleed field under copy, cyan–violet glow identity, generic teal SaaS light mock, inventing screenshots.
