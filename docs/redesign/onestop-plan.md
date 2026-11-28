@@ -179,19 +179,23 @@ WCAG 2.2 AA. Visible focus rings. Ledger rows and case links keyboard-reachable.
 
 Light teal SaaS + Syne/Manrope + decorative grid reads as interchangeable tech-portfolio. Cover the name and the first viewport could belong to another brand.
 
-### Sharpening (brainstorm)
+### Live Signal review (2026-11-28)
 
-Five candidate worlds (same IA). Owner picks or mixes:
+Reviewed `https://iamnishant14.vercel.app/` (light + dark + mobile screenshots).
 
-1. **Incident desk** — ops console / blast-radius language, mono-forward ledger  
-2. **Capacity strip** — before→after bars from résumé metrics only  
-3. **Named systems** — Blast Radius / CMT / NIS as visual brand (name still wins hero)  
-4. **Skill lens** — sticky skills light with the active case (no full map)  
-5. **Transmission** — 2D network pulses (not Signal’s sphere)
+- **Keep learning from:** brand-scale name, sticky work columns, metric-led experience, dark field when it has a job.
+- **Leave:** résumé as primary CTA, late skill bento, cyan↔violet WebGL as identity, light-theme soft glow that reads generic on phones.
+
+### Custom design options (same Hybrid D IA)
+
+1. **Blast Desk** (recommended) — dark ops desk, amber severity, 2D blast rings, mono ledger  
+2. **Capacity Paper** — cool paper, ink-blue accent, before→after strip from résumé numbers  
+3. **Named Systems** — Blast Radius / CMT / NIS wordmarks as brand; type-led  
+4. **Skill Transmission** — sticky skill lens lights with each case; 2D link pulse only  
 
 ### Stage 5 gate (revised)
 
-Pick a world (1–5) or a keep/drop mix. Then revise the hero mock and rewrite `DESIGN.md`. Do **not** start Stage 6 until the revised mock is approved.
+Pick option **1–4** (or a mix). Then revise the hero mock and rewrite `DESIGN.md`. Do **not** start Stage 6 until the revised mock is approved.
 
 ---
 
