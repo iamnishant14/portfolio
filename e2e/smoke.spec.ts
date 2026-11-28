@@ -1,7 +1,7 @@
 import { expect, test, type Page } from '@playwright/test'
 
-/** Stage 6 scaffold sections — full IA lands in Stage 8. */
-const sections = ['#top', '#outcomes']
+/** Hybrid D spine — Stage 8 static page. */
+const sections = ['#top', '#outcomes', '#cases', '#path', '#skills', '#contact']
 
 /** Collects console errors and uncaught exceptions for the page's lifetime. */
 function watchErrors(page: Page) {
@@ -13,15 +13,16 @@ function watchErrors(page: Page) {
   return errors
 }
 
-test('renders the Mix N scaffold without errors or sideways scroll', async ({ page }) => {
+test('renders every section without errors or sideways scroll', async ({ page }) => {
   const errors = watchErrors(page)
   await page.goto('/')
 
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(/Nishant\s*Sharma/)
   for (const id of sections) await expect(page.locator(id)).toBeAttached()
   await expect(page.getByRole('button', { name: /Switch to (light|dark) theme/ })).toBeVisible()
+  await expect(page.getByRole('link', { name: 'See outcomes' })).toBeVisible()
 
-  await page.locator('#outcomes').scrollIntoViewIfNeeded()
+  await page.locator('#contact').scrollIntoViewIfNeeded()
   await page.waitForTimeout(300)
 
   const overflow = await page.evaluate(
@@ -48,7 +49,7 @@ test('the theme switch flips the theme and remembers it', async ({ page }) => {
 test.describe('reduced motion', () => {
   test.use({ reducedMotion: 'reduce' })
 
-  test('shows the name at once with no field motion', async ({ page }) => {
+  test('shows the name at once with no field canvas', async ({ page }) => {
     const errors = watchErrors(page)
     await page.goto('/')
 

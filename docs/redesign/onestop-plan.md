@@ -245,7 +245,7 @@ Reviewed `https://iamnishant14.vercel.app/` (light + dark + mobile; screenshots 
 
 ## Stage 7 — Content layer
 
-**Status:** ready for gate — typed content extended for Hybrid D / Mix N; résumé + privacy tests green.
+**Status:** **passed** 2026-11-28 (owner: yes → Stage 8).
 
 ### Done in this stage
 
@@ -256,7 +256,23 @@ Reviewed `https://iamnishant14.vercel.app/` (light + dark + mobile; screenshots 
 
 ### Stage 7 gate
 
-Tests pass; no private data. Reply **start Stage 8** for the full static page.
+**Passed.**
+
+---
+
+## Stage 8 — Static page
+
+**Status:** ready for gate — full Hybrid D spine in Mix N desk styles; no motion / no WebGL.
+
+### Done in this stage
+
+- Sections: hero, outcomes ledger + skill lens, proof cases, path, skills index, contact
+- Sticky stack rails on cases (desktop); chips on phone
+- Field still-wash slot (clipped); e2e covers full section list
+
+### Stage 8 gate
+
+Looks finished at phone / tablet / desktop, both themes. Reply **start Stage 9** for motion.
 
 ---
 
@@ -296,8 +312,8 @@ See Stage 4 (reopened for Mix N). Page JS ≤ 240 KB gzip excluding field; field
 4. **Budgets and fallbacks** — accepted. Done.
 5. **Direction sign-off** — Mix N approved. Done.
 6. **Scaffold** — Mix N shell. Done.
-7. **Content layer** — ledger + systems content. **← gate open.**
-8. **Static page** — every section, no motion; finished at 375 / 768 / 1280, both themes.
+7. **Content layer** — ledger + systems content. Done.
+8. **Static page** — full desk. **← gate open.**
 9. **Motion layer** — GSAP; reduced motion + no-JS answers.
 10. **Heavy visual layer** — Mix N R3F field (≤260 KB gzip); tiers full/light/off.
 11. **Polish and checks** — meta, share image, Lighthouse, budgets; report gaps.
@@ -311,5 +327,6 @@ See Stage 4 (reopened for Mix N). Page JS ≤ 240 KB gzip excluding field; field
 - **2026-11-28** — Stage 4 accepted: ≤ 240 KB gzip page JS, no WebGL chunk, LCP ≤ 2.5 s, motion tiers full/light/off.
 - **2026-11-28** — Stage 5: Mix M → 3D aspirations → owner **mix** → **Mix N** (D+A+E-lite). Stage 4 WebGL ≤260 KB reopened. Approved → Stage 6.
 - **2026-11-28** — Stage 6: Signal stripped; Mix N scaffold (no GSAP/R3F until 9–10). Passed → Stage 7.
-- **2026-11-28** — Stage 7: outcomes ledger, system codes, skill lens, Hybrid D nav in `content/site.ts`.
+- **2026-11-28** — Stage 7: outcomes ledger, system codes, skill lens, Hybrid D nav in `content/site.ts`. Passed → Stage 8.
+- **2026-11-28** — Stage 8: static Mix N page (ledger, cases, path, skills, contact).
 - **2026-11-12 (Signal, prior)** — Lessons in `docs/design-playbook.md` still apply.
