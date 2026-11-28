@@ -208,9 +208,25 @@ Reviewed `https://iamnishant14.vercel.app/` (light + dark + mobile; screenshots 
 
 [`onestop/hero-mock.html`](onestop/hero-mock.html) — Mix M. Draft `DESIGN.md` matches.
 
+### 3D aspirations (owner ask, 2026-11-28)
+
+Mix M kept as the HTML desk baseline; owner wants more modern / 3D-looking direction. New candidates (IA unchanged; WebGL budget may reopen):
+
+| ID | World | 3D job |
+|---|---|---|
+| **A** | Radius Field | Blast-radius volume keyed to severity metrics |
+| **B** | Capacity Terrain | Heightfield that eases with résumé before→after |
+| **C** | Glass Rack | Shallow infra diorama + status LEDs |
+| **D** | Orbital Desk | Mix M desk over a clipped orbital field (UI over 3D) |
+| **E** | Case Stage | Per-system morph stages (Signal craft, matte materials) |
+
+Recommended bridges: **D+A** (desk + radius field) or **E+ledger** (Signal morph + Hybrid D queue).
+
+Choosing any 3D option reopens Stage 4: heavy chunk ≤ ~260 KB gzip, tiers high/low/off, still fallback, field must not overlap type.
+
 ### Stage 5 gate (revised)
 
-Approve **Mix M** (or request edits). Reply **approve Mix M** / **start Stage 6**. Do not scaffold until then.
+Pick a 3D aspiration (**A–E** or a mix like **D+A**). Then revise Stage 4 if needed and ship a new hero mock. Do not scaffold Stage 6 until that mock is approved.
 
 ---
 
@@ -263,5 +279,5 @@ See Stage 4. Page JS ≤ 240 KB gzip; no WebGL chunk; LCP ≤ 2.5 s; motion tier
 - **2026-11-28** — Stage 2 approved.
 - **2026-11-28** — Stage 3: **Hybrid D — Ledger → Proof** locked (owner started Stage 4).
 - **2026-11-28** — Stage 4 accepted: ≤ 240 KB gzip page JS, no WebGL chunk, LCP ≤ 2.5 s, motion tiers full/light/off.
-- **2026-11-28** — Stage 5 IA approved; look flagged generic. Owner chose **mix** → **Mix M** (Blast Desk + systems + skill lens + capacity deltas). Revised mock + draft DESIGN.md awaiting approve.
+- **2026-11-28** — Stage 5: Mix M proposed; owner then asked for more modern / 3D aspirations. Options A–E added; Stage 4 WebGL=0 may reopen.
 - **2026-11-12 (Signal, prior)** — Lessons in `docs/design-playbook.md` still apply.
