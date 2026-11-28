@@ -1,6 +1,6 @@
 # Next Steps for Publishing and Maintenance
 
-The Signal design is live at <https://iamnishant14.vercel.app>. The [rebuild plan](redesign/rebuild-3d-plan.md) has the decisions, and the [Unified Design Plan](design-playbook.md) has the process for the next redesign.
+The Signal design is live at <https://iamnishant14.vercel.app>. The [rebuild plan](redesign/rebuild-3d-plan.md) has the decisions, and the [Unified Design Plan](design-playbook.md) has the process for the next redesign. The next overhaul (recruiter hook, skills on the fly, one-stop share) is tracked in [redesign/onestop-plan.md](redesign/onestop-plan.md); Stage 1 is waiting on refine vs rebuild.
 
 ## 1. Test on a Real Phone
 Check the 3D field, scrolling, the theme switch, the email button and the résumé download.
