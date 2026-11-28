@@ -1,12 +1,12 @@
 import { ThemeToggle } from '@/app/components/ThemeToggle'
-import { person } from '@/content/site'
+import { nav, person, sections } from '@/content/site'
 
 /**
- * Stage 6 scaffold — Mix N shell only.
- * Full sections land in Stage 8 (static page); motion in Stage 9; field in Stage 10.
+ * Mix N shell — Stage 7 wires content; Stage 8 fills every section statically.
  */
 export default function Home() {
   const where = person.roleLine.slice(person.role.length).trim()
+  const pathParts = person.pathLine.split('→').map((part) => part.trim())
 
   return (
     <>
@@ -30,6 +30,17 @@ export default function Home() {
         >
           NS
         </a>
+        <nav aria-label="Sections" className="hidden items-center gap-5 sm:flex">
+          {nav.map((item) => (
+            <a
+              key={item.href}
+              href={item.href}
+              className="text-sm font-medium text-ink-muted no-underline hover:text-ink"
+            >
+              {item.label}
+            </a>
+          ))}
+        </nav>
         <div className="flex items-center gap-3">
           <a
             href={person.resume.href}
@@ -48,8 +59,12 @@ export default function Home() {
           className="mx-auto grid min-h-[calc(100svh-var(--header-h))] max-w-[640px] content-end px-(--gutter) pb-14 wide:ml-0 wide:max-w-[58%] wide:pb-16"
         >
           <p className="mb-4 font-mono text-[0.72rem] font-medium tracking-[0.06em] text-ink-muted uppercase">
-            Network <span className="text-amber">→</span> Capacity{' '}
-            <span className="text-amber">→</span> AI observability
+            {pathParts.map((part, index) => (
+              <span key={part}>
+                {index > 0 ? <span className="text-amber"> → </span> : null}
+                {part}
+              </span>
+            ))}
           </p>
           <h1 id="hero-name" className="type-name">
             <span className="block">{person.firstName}</span>
@@ -75,7 +90,7 @@ export default function Home() {
             </a>
           </div>
           <p className="mt-8 font-mono text-[0.78rem] text-ink-muted">
-            Stage 6 scaffold — sections, motion and 3D field follow in later stages.
+            {person.yearsLine}
           </p>
         </section>
 
@@ -85,14 +100,17 @@ export default function Home() {
           className="border-t border-line bg-bg-panel px-(--gutter) py-16"
         >
           <p className="font-mono text-[0.68rem] font-medium tracking-[0.1em] text-amber uppercase">
-            Next up
+            {sections.outcomes.eyebrow}
           </p>
-          <h2 id="outcomes-title" className="mt-2 font-display text-[clamp(1.7rem,3.5vw,2.4rem)] font-bold tracking-[-0.02em]">
-            Outcomes
+          <h2
+            id="outcomes-title"
+            className="mt-2 font-display text-[clamp(1.7rem,3.5vw,2.4rem)] font-bold tracking-[-0.02em]"
+          >
+            {sections.outcomes.title}
           </h2>
-          <p className="mt-3 max-w-[50ch] text-ink-muted">
-            Ledger, proof cases, skill lens, path and contact land in Stage 8. Content
-            stays in <code className="font-mono text-sm text-ink">content/site.ts</code>.
+          <p className="mt-3 max-w-[50ch] text-ink-muted">{sections.outcomes.intro}</p>
+          <p className="mt-6 font-mono text-[0.78rem] text-ink-muted">
+            Content layer ready — full ledger and cases land in Stage 8.
           </p>
         </section>
       </main>

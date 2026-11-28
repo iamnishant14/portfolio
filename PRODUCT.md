@@ -16,11 +16,11 @@ Nishant Sharma’s personal portfolio: one shareable URL that stands in for send
 
 ## Positioning
 
-The site is the primary artifact. The résumé PDF remains available; it is not the main call to action. Every figure on the page comes from the résumé. Skills show up in the flow of work and experience (“on the fly”), not only as a late list. The visual concept that carries that story is chosen in the One-Stop rebuild plan (Stage 3); Signal’s 3D field is reference only.
+The site is the primary artifact. The résumé PDF remains available; it is not the main call to action. Every figure on the page comes from the résumé. Skills show up in the flow of work and experience (“on the fly”), not only as a late list. IA is **Hybrid D — Ledger → Proof**; look is **Mix N — Orbital Radius Desk** (`DESIGN.md`). Signal’s cyan–violet field is reference only.
 
 ## Operating Context
 
-One static page (Next.js static export on Vercel). Rebuild: keep résumé facts, `public/` assets that stay public, hosting, and content rules; treat the Signal look and components as something to leave. Working name for the rebuild: **One-Stop** (final concept name in Stage 3).
+One static page (Next.js static export on Vercel). Rebuild: keep résumé facts, `public/` assets that stay public, hosting, and content rules; Signal look and components are gone. Working name: **One-Stop** (Hybrid D + Mix N).
 
 ## Capabilities and Constraints
 
@@ -35,7 +35,7 @@ One static page (Next.js static export on Vercel). Rebuild: keep résumé facts,
 
 - Name shown as "Nishant Sharma"; title "Technical Team Lead".
 - No portrait photo in the hero (confirmed 2026-11-12).
-- Look tokens, type, and any centrepiece visual are owned by `DESIGN.md` after Stage 5 sign-off. Until then, Signal’s cyan/violet field is not a brand commitment for the rebuild.
+- Look tokens, type, and the clipped Mix N field are owned by `DESIGN.md`. No cyan/violet Signal identity.
 
 ## Evidence on Hand
 

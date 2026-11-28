@@ -1,8 +1,8 @@
 # Portfolio Design Plan: One-Stop — Ledger → Proof
 
-Drafted 2026-11-28. Refine or rebuild: **Rebuild**. Concept: **Hybrid D — Ledger → Proof**.
+Drafted 2026-11-28. Refine or rebuild: **Rebuild**. Concept: **Hybrid D — Ledger → Proof**. Look: **Mix N**.
 
-This plan follows the [Unified Design Plan](../design-playbook.md). Stages 1–4 approved (3D budgets reopened for Mix N). Stage 5: **Mix N** mock awaiting approve.
+This plan follows the [Unified Design Plan](../design-playbook.md). Stages 1–6 done. Stage 7 content layer ready for gate.
 
 ## Goal (owner brief)
 
@@ -227,7 +227,7 @@ Reviewed `https://iamnishant14.vercel.app/` (light + dark + mobile; screenshots 
 
 ## Stage 6 — Scaffold
 
-**Status:** ready for gate — Signal UI/field/motion removed; Mix N empty shell builds (lint / typecheck / test / build). GSAP / R3F / three deferred to Stages 9–10.
+**Status:** **passed** 2026-11-28 (owner: continue → Stage 7).
 
 ### Done in this stage
 
@@ -239,7 +239,24 @@ Reviewed `https://iamnishant14.vercel.app/` (light + dark + mobile; screenshots 
 
 ### Stage 6 gate
 
-Empty app builds in CI (lint, typecheck, test, build). Reply **start Stage 7** to continue.
+**Passed.**
+
+---
+
+## Stage 7 — Content layer
+
+**Status:** ready for gate — typed content extended for Hybrid D / Mix N; résumé + privacy tests green.
+
+### Done in this stage
+
+- `pathLine`, `sections`, `outcomes` ledger, `skillLens`, `systemCode` on projects
+- Nav: Outcomes → Systems → Path → Skills → Contact
+- Content tests cover outcome → project links and figures
+- Scaffold page reads `person` / `nav` / `sections` from content
+
+### Stage 7 gate
+
+Tests pass; no private data. Reply **start Stage 8** for the full static page.
 
 ---
 
@@ -278,8 +295,8 @@ See Stage 4 (reopened for Mix N). Page JS ≤ 240 KB gzip excluding field; field
 3. **Concept** — Hybrid D. Done.
 4. **Budgets and fallbacks** — accepted. Done.
 5. **Direction sign-off** — Mix N approved. Done.
-6. **Scaffold** — Mix N shell. **← gate open** when CI green.
-7. **Content layer** — typed content + privacy/source tests (mostly carried; extend as needed).
+6. **Scaffold** — Mix N shell. Done.
+7. **Content layer** — ledger + systems content. **← gate open.**
 8. **Static page** — every section, no motion; finished at 375 / 768 / 1280, both themes.
 9. **Motion layer** — GSAP; reduced motion + no-JS answers.
 10. **Heavy visual layer** — Mix N R3F field (≤260 KB gzip); tiers full/light/off.
@@ -293,5 +310,6 @@ See Stage 4 (reopened for Mix N). Page JS ≤ 240 KB gzip excluding field; field
 - **2026-11-28** — Stage 3: **Hybrid D — Ledger → Proof** locked (owner started Stage 4).
 - **2026-11-28** — Stage 4 accepted: ≤ 240 KB gzip page JS, no WebGL chunk, LCP ≤ 2.5 s, motion tiers full/light/off.
 - **2026-11-28** — Stage 5: Mix M → 3D aspirations → owner **mix** → **Mix N** (D+A+E-lite). Stage 4 WebGL ≤260 KB reopened. Approved → Stage 6.
-- **2026-11-28** — Stage 6 started: Signal stripped; Mix N scaffold (no GSAP/R3F until 9–10).
+- **2026-11-28** — Stage 6: Signal stripped; Mix N scaffold (no GSAP/R3F until 9–10). Passed → Stage 7.
+- **2026-11-28** — Stage 7: outcomes ledger, system codes, skill lens, Hybrid D nav in `content/site.ts`.
 - **2026-11-12 (Signal, prior)** — Lessons in `docs/design-playbook.md` still apply.
