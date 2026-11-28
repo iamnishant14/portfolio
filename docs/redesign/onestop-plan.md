@@ -1,8 +1,8 @@
 # Portfolio Design Plan: One-Stop — Ledger → Proof
 
-Drafted 2026-11-28. Refine or rebuild: **Rebuild**. Concept: **Hybrid D — Ledger → Proof** (pending owner confirm).
+Drafted 2026-11-28. Refine or rebuild: **Rebuild**. Concept: **Hybrid D — Ledger → Proof**.
 
-This plan follows the [Unified Design Plan](../design-playbook.md). Stages 1–2 approved; Stage 3 hybrid proposed from owner reply “hybrid”.
+This plan follows the [Unified Design Plan](../design-playbook.md). Stages 1–3 approved; Stage 4 budgets drafted for owner accept.
 
 ## Goal (owner brief)
 
@@ -40,7 +40,7 @@ See `PRODUCT.md`: one-stop URL; skills on the fly; résumé secondary; Signal lo
 
 ## Stage 3 — Concept
 
-**Status:** Hybrid D proposed 2026-11-28 from owner “hybrid” — confirm or edit before Stage 4.
+**Status:** approved 2026-11-28 — **Hybrid D — Ledger → Proof** (owner: “start”).
 
 ### Hybrid D — Ledger → Proof
 
@@ -102,7 +102,65 @@ See `PRODUCT.md`: one-stop URL; skills on the fly; résumé secondary; Signal lo
 
 ### Stage 3 gate
 
-Confirm **Hybrid D — Ledger → Proof** (keep/drop table above), or name edits. Reply **confirm D** or **start Stage 4** when locked. Do not write Stage 4 budgets until then.
+**Closed.** Owner confirmed Hybrid D by starting Stage 4.
+
+---
+
+## Stage 4 — Budgets and fallbacks
+
+**Status:** drafted 2026-11-28 — waiting on owner accept.
+
+### Measurement first (Signal build on this branch, 2026-11-28)
+
+Static export `out/` JS (gzip):
+
+| Bucket | Approx gzip | Notes |
+|---|---|---|
+| Framework / React / Next chunks | ~171–183 KB | Matches Signal lesson: Next+React alone ~171 KB |
+| Motion (GSAP / ScrollTrigger / Lenis) | ~53 KB | One chunk tagged MOTION |
+| App / content | ~3–40 KB split across small chunks | |
+| 3D (R3F / three / postprocessing) | ~273 KB across 3 chunks | **Dropped in Hybrid D** |
+| Page JS before 3D (Signal today) | ~236 KB | Higher than the old 174 KB note; Turbopack chunking |
+
+Empty-scaffold JS will be re-measured in Stage 6 after Signal code is removed. Do not set any page-JS budget below the measured framework floor.
+
+### Budgets (Hybrid D)
+
+| Budget | Target | Rationale |
+|---|---|---|
+| Page JS (all transferable JS; no separate heavy chunk) | **≤ 240 KB gzip** | Framework floor ~171 KB + GSAP ~55 KB + app headroom. No R3F. |
+| Heavy visual / WebGL chunk | **0 KB** (not shipped) | Concept has no 3D/map. If Stage 5 adds a still SVG/CSS atmosphere asset, keep that asset **≤ 80 KB** compressed (image/SVG), not JS. |
+| LCP (mobile, mid-tier 4G) | **≤ 2.5 s** | Hero name/role text must not wait on motion or fonts beyond `display: swap`. |
+| Frame rate | **60 fps desktop / ≥ 30 fps phone** during scroll and hovers | No continuous WebGL loop; scroll work stays on GSAP ticker only when motion is on. |
+| Fonts | Self-hosted `next/font`; subset where practical | Display + body + mono only. |
+
+### Motion / device tiers
+
+Hybrid D has no WebGL tiers. Motion tiers:
+
+| Tier | When | What the visitor gets |
+|---|---|---|
+| **full** | Fine pointer, width ≥ 900px, no `prefers-reduced-motion`, no Save-Data | Lenis (if used) + full GSAP: name settle, ledger row emphasis, sticky case skill highlight, title masks |
+| **light** | Coarse pointer or width < 900px, motion allowed | GSAP without Lenis (or Lenis off); CSS `position: sticky` for case title/skills; lighter or no letter-split |
+| **off** | `prefers-reduced-motion: reduce` **or** Save-Data | No Lenis, no letter-split, no scroll-linked emphasis. Content visible immediately. CSS sticky may remain (it is not animation) |
+
+### Fallbacks
+
+| Condition | Behaviour |
+|---|---|
+| Reduced motion | Tier **off**. Ledger and cases still fully readable. |
+| No JavaScript | Full HTML: hero, ledger rows as links/anchors, cases, path, skills index, contact. Sticky may degrade to static; that is fine. |
+| Save-Data | Tier **off**. No optional atmosphere image if it is large. |
+| No WebGL / no graphics API | N/A — nothing requires WebGL. |
+| Motion script fails to load | Inline failsafe: never hide content in CSS for intro; if a script hides intro lines, a 2.5s timer restores them (Signal lesson). |
+
+### Accessibility
+
+WCAG 2.2 AA. Visible focus rings. Ledger rows and case links keyboard-reachable. Skills index uses real in-page links. No decorative canvas.
+
+### Stage 4 gate
+
+Accept these numbers (or revise). Reply **accept** or **start Stage 5** when budgets are locked. Do not build the hero mock until then.
 
 ---
 
@@ -120,11 +178,11 @@ Résumé facts; public résumé PDF and favicon; Vercel URL; privacy and source 
 
 ## Concept
 
-**Hybrid D — Ledger → Proof** (pending confirm). Metrics ledger hooks; proof cases carry skills on the fly; no skill map; no 3D.
+**Hybrid D — Ledger → Proof.** Metrics ledger hooks; proof cases carry skills on the fly; no skill map; no 3D.
 
 ### Visual direction
 
-Light-first graphite + deep teal; mono metrics; sticky skill rail on cases; no WebGL. Details above.
+Light-first graphite + deep teal; mono metrics; sticky skill rail on cases; no WebGL. Details in Stage 3.
 
 ## Resources
 
@@ -132,16 +190,16 @@ Frozen list in Stage 3.
 
 ## Performance and fallbacks
 
-*(Stage 4 — after Hybrid D confirm. Measure empty-app JS first.)*
+See Stage 4. Page JS ≤ 240 KB gzip; no WebGL chunk; LCP ≤ 2.5 s; motion tiers full / light / off; WCAG 2.2 AA.
 
 ## Steps (gates)
 
 1. **Constraints** — rebuild. Done.
 2. **Product truth** — `PRODUCT.md`. Done.
-3. **Concept** — Hybrid D proposed. **← confirm gate.**
-4. **Budgets and fallbacks** — numbers written here. Owner accepts.
+3. **Concept** — Hybrid D. Done.
+4. **Budgets and fallbacks** — numbers drafted. **← gate open.** Owner accepts.
 5. **Direction sign-off** — one-screen mock + `DESIGN.md`. Owner approves mock (every optional extra shown).
-6. **Scaffold** — branch, types, lint, CI. Empty app builds.
+6. **Scaffold** — branch, types, lint, CI. Empty app builds; re-measure empty JS.
 7. **Content layer** — typed content + privacy/source tests.
 8. **Static page** — every section, no motion; finished at 375 / 768 / 1280, both themes.
 9. **Motion layer** — one library; reduced motion + no-JS answers.
@@ -153,5 +211,6 @@ Frozen list in Stage 3.
 
 - **2026-11-28** — Stage 1: **Rebuild**.
 - **2026-11-28** — Stage 2 approved.
-- **2026-11-28** — Owner chose hybrid; proposed **Hybrid D — Ledger → Proof** (C hook + A spine; drop B map and Signal 3D). Awaiting confirm.
+- **2026-11-28** — Stage 3: **Hybrid D — Ledger → Proof** locked (owner started Stage 4).
+- **2026-11-28** — Stage 4 drafted: ≤ 240 KB gzip page JS, no WebGL chunk, LCP ≤ 2.5 s, motion tiers full/light/off. Measured Signal `out/` JS before setting numbers. Awaiting accept.
 - **2026-11-12 (Signal, prior)** — Lessons in `docs/design-playbook.md` still apply.
