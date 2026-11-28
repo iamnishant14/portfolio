@@ -1,6 +1,6 @@
 # Next Steps for Publishing and Maintenance
 
-The Signal design is live at <https://iamnishant14.vercel.app>. The [rebuild plan](redesign/rebuild-3d-plan.md) has the decisions, and the [Unified Design Plan](design-playbook.md) has the process for the next redesign. The next overhaul (recruiter hook, skills on the fly, one-stop share) is tracked in [redesign/onestop-plan.md](redesign/onestop-plan.md). Hybrid D is locked; Stage 4 budgets (≤240 KB page JS, no WebGL) are waiting on accept before the Stage 5 hero mock.
+The Signal design is live at <https://iamnishant14.vercel.app>. The [rebuild plan](redesign/rebuild-3d-plan.md) has the decisions, and the [Unified Design Plan](design-playbook.md) has the process for the next redesign. The next overhaul (recruiter hook, skills on the fly, one-stop share) is tracked in [redesign/onestop-plan.md](redesign/onestop-plan.md). Hybrid D and Stage 4 budgets are locked; Stage 5 hero mock is at [redesign/onestop/hero-mock.html](redesign/onestop/hero-mock.html) awaiting approve before `DESIGN.md` and scaffold.
 
 ## 1. Test on a Real Phone
 Check the 3D field, scrolling, the theme switch, the email button and the résumé download.

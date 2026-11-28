@@ -2,7 +2,7 @@
 
 Drafted 2026-11-28. Refine or rebuild: **Rebuild**. Concept: **Hybrid D — Ledger → Proof**.
 
-This plan follows the [Unified Design Plan](../design-playbook.md). Stages 1–3 approved; Stage 4 budgets drafted for owner accept.
+This plan follows the [Unified Design Plan](../design-playbook.md). Stages 1–4 approved; Stage 5 hero mock awaiting sign-off.
 
 ## Goal (owner brief)
 
@@ -108,7 +108,7 @@ See `PRODUCT.md`: one-stop URL; skills on the fly; résumé secondary; Signal lo
 
 ## Stage 4 — Budgets and fallbacks
 
-**Status:** drafted 2026-11-28 — waiting on owner accept.
+**Status:** approved 2026-11-28 (owner: continue → Stage 5).
 
 ### Measurement first (Signal build on this branch, 2026-11-28)
 
@@ -160,7 +160,33 @@ WCAG 2.2 AA. Visible focus rings. Ledger rows and case links keyboard-reachable.
 
 ### Stage 4 gate
 
-Accept these numbers (or revise). Reply **accept** or **start Stage 5** when budgets are locked. Do not build the hero mock until then.
+**Closed.** Owner continued into Stage 5.
+
+---
+
+## Stage 5 — Direction sign-off
+
+**Status:** mock ready 2026-11-28 — waiting on owner approve.
+
+### Hero mock
+
+Open [`onestop/hero-mock.html`](onestop/hero-mock.html) in a browser (or the PR preview path under `docs/`).
+
+Shows:
+
+- Light-first graphite + deep teal; Syne + Manrope + JetBrains Mono
+- Real name, role, lede, CTAs: **See outcomes** (primary) + Email + quiet résumé link
+- Full-bleed mesh/grid atmosphere (no WebGL, no glow)
+- Outcomes ledger peek with résumé-backed metrics
+- **Optional extras panel** (refuse now): letter settle (on by default), magnetic buttons, custom cursor ring, soft UI sound
+
+### After approval
+
+Write `DESIGN.md` for Ledger → Proof from this mock (tokens, type, space, motion, banned patterns). Drop any refused extras from the design doc.
+
+### Stage 5 gate
+
+Approve the mock (and list refused extras). Reply **approve mock** or **start Stage 6**. Do not scaffold the rebuild until then.
 
 ---
 
@@ -197,8 +223,8 @@ See Stage 4. Page JS ≤ 240 KB gzip; no WebGL chunk; LCP ≤ 2.5 s; motion tier
 1. **Constraints** — rebuild. Done.
 2. **Product truth** — `PRODUCT.md`. Done.
 3. **Concept** — Hybrid D. Done.
-4. **Budgets and fallbacks** — numbers drafted. **← gate open.** Owner accepts.
-5. **Direction sign-off** — one-screen mock + `DESIGN.md`. Owner approves mock (every optional extra shown).
+4. **Budgets and fallbacks** — accepted. Done.
+5. **Direction sign-off** — hero mock ready. **← gate open.** Owner approves; then `DESIGN.md`.
 6. **Scaffold** — branch, types, lint, CI. Empty app builds; re-measure empty JS.
 7. **Content layer** — typed content + privacy/source tests.
 8. **Static page** — every section, no motion; finished at 375 / 768 / 1280, both themes.
@@ -212,5 +238,6 @@ See Stage 4. Page JS ≤ 240 KB gzip; no WebGL chunk; LCP ≤ 2.5 s; motion tier
 - **2026-11-28** — Stage 1: **Rebuild**.
 - **2026-11-28** — Stage 2 approved.
 - **2026-11-28** — Stage 3: **Hybrid D — Ledger → Proof** locked (owner started Stage 4).
-- **2026-11-28** — Stage 4 drafted: ≤ 240 KB gzip page JS, no WebGL chunk, LCP ≤ 2.5 s, motion tiers full/light/off. Measured Signal `out/` JS before setting numbers. Awaiting accept.
+- **2026-11-28** — Stage 4 accepted: ≤ 240 KB gzip page JS, no WebGL chunk, LCP ≤ 2.5 s, motion tiers full/light/off.
+- **2026-11-28** — Stage 5 mock at `docs/redesign/onestop/hero-mock.html`. Awaiting approve (extras: letter settle default on; magnetic/cursor/sound default off).
 - **2026-11-12 (Signal, prior)** — Lessons in `docs/design-playbook.md` still apply.
