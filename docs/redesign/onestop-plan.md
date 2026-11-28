@@ -2,7 +2,7 @@
 
 Drafted 2026-11-28. Refine or rebuild: **Rebuild**. Concept: **Hybrid D — Ledger → Proof**.
 
-This plan follows the [Unified Design Plan](../design-playbook.md). Stages 1–4 approved. Stage 5: IA mock approved; **look under revision** (owner: too generic) before Stage 6.
+This plan follows the [Unified Design Plan](../design-playbook.md). Stages 1–4 approved. Stage 5: **Mix M** look proposed (owner: mix) — revised mock awaiting approve.
 
 ## Goal (owner brief)
 
@@ -193,9 +193,13 @@ Reviewed `https://iamnishant14.vercel.app/` (light + dark + mobile; screenshots 
 3. **Named Systems** — Blast Radius / CMT / NIS wordmarks as brand; type-led  
 4. **Skill Transmission** — sticky skill lens lights with each case; 2D link pulse only  
 
+### Revised mock
+
+[`onestop/hero-mock.html`](onestop/hero-mock.html) — Mix M. Draft `DESIGN.md` matches.
+
 ### Stage 5 gate (revised)
 
-Pick option **1–4** (or a mix). Then revise the hero mock and rewrite `DESIGN.md`. Do **not** start Stage 6 until the revised mock is approved.
+Approve **Mix M** (or request edits). Reply **approve Mix M** / **start Stage 6**. Do not scaffold until then.
 
 ---
 
@@ -233,7 +237,7 @@ See Stage 4. Page JS ≤ 240 KB gzip; no WebGL chunk; LCP ≤ 2.5 s; motion tier
 2. **Product truth** — `PRODUCT.md`. Done.
 3. **Concept** — Hybrid D. Done.
 4. **Budgets and fallbacks** — accepted. Done.
-5. **Direction sign-off** — IA approved; look under revision. **← gate open.** Pick sharper world → revised mock → `DESIGN.md`.
+5. **Direction sign-off** — Mix M mock ready. **← gate open.** Owner approves → lock `DESIGN.md`.
 6. **Scaffold** — branch, types, lint, CI. Empty app builds; re-measure empty JS.
 7. **Content layer** — typed content + privacy/source tests.
 8. **Static page** — every section, no motion; finished at 375 / 768 / 1280, both themes.
@@ -248,5 +252,5 @@ See Stage 4. Page JS ≤ 240 KB gzip; no WebGL chunk; LCP ≤ 2.5 s; motion tier
 - **2026-11-28** — Stage 2 approved.
 - **2026-11-28** — Stage 3: **Hybrid D — Ledger → Proof** locked (owner started Stage 4).
 - **2026-11-28** — Stage 4 accepted: ≤ 240 KB gzip page JS, no WebGL chunk, LCP ≤ 2.5 s, motion tiers full/light/off.
-- **2026-11-28** — Stage 5 IA mock approved; letter settle on; magnetic/cursor/sound off. Owner flagged look as too generic — visual world reopened; Stage 6 blocked until revised mock.
+- **2026-11-28** — Stage 5 IA approved; look flagged generic. Owner chose **mix** → **Mix M** (Blast Desk + systems + skill lens + capacity deltas). Revised mock + draft DESIGN.md awaiting approve.
 - **2026-11-12 (Signal, prior)** — Lessons in `docs/design-playbook.md` still apply.

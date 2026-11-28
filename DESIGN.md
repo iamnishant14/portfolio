@@ -1,111 +1,86 @@
-# DESIGN.md: Ledger → Proof (One-Stop)
+# DESIGN.md: Mix M — Blast Desk (One-Stop)
 
-**Draft — look under revision.** Structure from the hero mock is approved (2026-11-28); the visual world was flagged as too generic. Do not treat tokens below as final until a sharper world is chosen and the mock is revised. PRODUCT.md owns the content truth.
+Written from the revised hero mock (`docs/redesign/onestop/hero-mock.html`, Mix M). **Pending owner approve of Mix M mock.** PRODUCT.md owns content truth; this file owns the look.
 
-Tokens will live in `app/globals.css` (`@theme`); fonts load through `next/font/google` in `app/fonts.ts`.
+Mix M = Blast Desk world + Named Systems on the ledger + Skill Transmission lens + Capacity before→after metric rows. Hybrid D IA unchanged.
 
 ## World
 
-A light, recruiter-first page. Headline résumé results sit in an outcomes ledger right under the hero; each row opens a proof case where stack and skills stay visible while the story scrolls. Atmosphere is a soft graphite mesh and faint grid — not a 3D field. Type, rules, and one teal accent do the rest.
+A dark ops desk for a network/AI tooling lead. After identity, an incident-style outcomes queue hooks the hiring manager; each row names a system (Blast Radius, CMT, NIS). A skill lens lights the tools that produced the active result. Atmosphere is 2D blast rings (SVG) — Blast Radius without WebGL. Type, amber severity, and mono metrics do the rest.
 
 ## Colour
 
-Strategy: restrained. Cool light ground, near-black ink, **one** accent (deep teal). Dark theme second.
+Strategy: dark-first charcoal desk, one amber signal. Light theme second (invert panels; keep amber for metrics if contrast holds, else deepen).
 
 | Token | Value | Use |
 |---|---|---|
-| `--bg` | `#EEF0F3` | Page ground |
-| `--bg-deep` | `#E2E5EB` | Atmosphere gradient end, subtle depth |
-| `--bg-raised` | `#FFFFFF` | Raised surfaces if needed (menus); prefer border-only |
-| `--ink` | `#12141A` | Headings and body |
-| `--ink-muted` | `#4A5060` | Secondary text, quiet links (~7:1 on `--bg`) |
-| `--line` | `#C8CDD8` | Borders and ledger rules |
-| `--teal` | `#0B6E6A` | Primary button, metrics, focus, active ledger emphasis |
-| `--teal-hover` | `#095A57` | Primary button hover |
-| `--accent` | `#0B6E6A` | Accent as text: links, metrics, focus ring |
-| `--on-accent` | `#F4FFFE` | Text on a teal button |
+| `--bg` | `#0E1116` | Page ground |
+| `--bg-panel` | `#161B22` | Desk / ledger band |
+| `--ink` | `#E6EDF3` | Headings and body |
+| `--ink-muted` | `#8B949E` | Secondary text (~4.6:1+ on `--bg`) |
+| `--line` | `#30363D` | Rules, lens border |
+| `--amber` | `#F0A202` | Primary CTA, metrics, path arrows, active skills, focus |
+| `--amber-dim` | `rgba(240, 162, 2, 0.14)` | Lens highlight, blast wash |
+| `--on-accent` | `#1A1200` | Text on amber button |
+| `--accent` | `#F0A202` | Accent as text |
 
 Rules:
-- One filled teal button per view.
-- No cyan–violet pair, no gradient text, no glow bloom, no glass blur.
-- Ledger metrics use `--teal` in mono; do not colour the whole row fill.
+- One filled amber button per view.
+- No cyan↔violet, no glow bloom, no glass cards, no teal SaaS.
+- Metrics always mono + amber; never gradient text.
 
-### Dark theme
+### Light theme (secondary)
 
-Follow `prefers-color-scheme: dark` unless `data-theme` is set. Theme switch persists in `localStorage` (`theme`); inline script before first paint. Teal button fill stays; ink/ground invert. Recheck `--accent` contrast on dark `--bg` (target ≥ 4.5:1).
-
-| Token | Dark value |
-|---|---|
-| `--bg` | `#12141A` |
-| `--bg-deep` | `#0C0E12` |
-| `--bg-raised` | `#1A1D26` |
-| `--ink` | `#EEF0F3` |
-| `--ink-muted` | `#9AA1B2` |
-| `--line` | `#2A2F3A` |
-| `--teal` | `#2BB5AE` |
-| `--teal-hover` | `#3FCFC8` |
-| `--accent` | `#2BB5AE` |
-| `--on-accent` | `#06201F` |
+Cool gray ground (`#E8ECF1`), iron ink (`#1B1F24`), amber stays for metrics/CTA if ≥ 4.5:1 on ground; otherwise use `#B77900` for accent text. Theme switch + `localStorage` as before.
 
 ## Type
 
 | Role | Face | Settings |
 |---|---|---|
-| Display | Syne (Google Fonts, OFL) | Weight 700–800, tracking −0.04em (name) / −0.03em (section titles), line height ~0.92 |
-| Body | Manrope | 400 text, 500–600 labels and buttons, line height 1.6 |
-| Data | JetBrains Mono | Ledger metrics, dates, years. Never for headings or prose |
+| Display | IBM Plex Sans Condensed | 600–700, tracking −0.03em, line height ~0.92 |
+| Body | IBM Plex Sans | 400 body, 500–600 UI, line height 1.55 |
+| Data | IBM Plex Mono | Metrics, path line, system codes, eyebrows |
 
-Scale:
-- Name: `clamp(3.2rem, 12vw, 5.75rem)`.
-- Section title: `clamp(2rem, 5vw, 3.2rem)`.
-- Role line: `clamp(1.05rem, 2.2vw, 1.35rem)`.
-- Ledger metric: `clamp(1.35rem, 3vw, 1.85rem)` mono.
-- Body: 1rem. Meta / eyebrow: 0.8rem mono.
-- Measure: ~36ch role line, 46–52ch prose.
+Scale: name `clamp(3rem, 11vw, 5.5rem)`; section `clamp(1.75rem, 4vw, 2.6rem)`; metric `clamp(1.2rem, 2.5vw, 1.65rem)`; body 1rem; meta 0.75–0.8rem mono.
 
-Self-host all three via `next/font/google`, `display: swap`.
+Self-host via `next/font/google`, `display: swap`.
 
 ## Space and layout
 
-- Gutter: `clamp(16px, 4vw, 48px)`. Max content width ~1280px.
-- Hero: full viewport height minus header; text anchored bottom-left. One composition: name, role, lede, CTA group, meta. No cards, no multi-metric strip.
-- Atmosphere: fixed full-bleed soft mesh + faint grid (CSS only), behind content, `pointer-events: none`, `aria-hidden`.
-- Spacing steps: 8, 12, 14, 18, 22, 28, 36, 48, 80 px.
-- Radius: **10px** for buttons and controls (not pill-full). Ledger rows: no radius.
-- Elevation: border only (`1px solid --line`). No drop shadows.
+- Gutter `clamp(16px, 4vw, 48px)`; max ~1280px.
+- Hero: full viewport minus header; bottom-left composition: path line, name, role, lede, CTAs. No cards. No multi-metric strip in the hero.
+- Desk band: ledger + sticky skill lens (from 900px).
+- Radius **6px** (desk controls, not pills).
+- Elevation: border only. No shadows.
 
 ## Components
 
-- **Primary button:** filled teal, `--on-accent` text, 48px tall, 10px radius. Hover → `--teal-hover`. Press scale 0.97.
-- **Ghost button:** 1px `--line` border, light translucent fill. Hover border/text → teal.
-- **Quiet résumé link:** underlined muted text, not a filled button. In nav and beside CTAs.
-- **Nav:** muted section links + quiet résumé. Phones: mark + résumé (+ theme switch when present).
-- **Ledger row:** grid of metric | label | case name; whole row is a link to the case. Hover emphasizes the label in teal.
-- **Skill rail / chips:** stack skills beside or under the case title; sticky with the title from 900px up (CSS `position: sticky`).
-- **Icons:** inline 18–24px stroke SVG, stroke width 2. No emoji icons.
-- **Focus:** 2px teal outline, 3px offset, on every interactive element.
+- **Primary:** amber fill, dark text, 48px, 6px radius.
+- **Ghost:** line border, transparent fill; hover amber border/text.
+- **Quiet résumé:** underlined muted link.
+- **Ledger row:** metric | label (+ optional before→after note) | system code. Whole row links to case.
+- **Skill lens:** list of key résumé skills; `.on` state for active case.
+- **System code:** mono uppercase (Blast Radius, CMT, NIS).
+- **Focus:** 2px amber, 3px offset.
+- **Icons:** stroke SVG only.
 
 ## Motion
 
-Approved extras from the mock: **letter settle on**. Refused / not shipping: magnetic buttons, custom cursor ring, UI sound.
+Approved: letter settle on. Off: magnetic, custom cursor, sound.
 
-- **Authored moment:** name letters rise into place once on load. 750ms, ~30ms stagger, `cubic-bezier(.16,1,.3,1)`. Plays only when motion is allowed.
-- **Follow-on:** role, actions, meta fade up 12px, 550ms, from ~400ms, 70ms apart. Load sequence ends by ~1.2s. **Lede is visible immediately** (LCP on phones).
-- **Ledger:** scroll-linked row emphasis (active metric) on full tier only.
-- **Cases:** CSS sticky title + skill rail (works without JS). Optional GSAP highlight of the active case’s skills.
-- **Hover:** colour/border only, 200–220ms, inside `@media (hover: hover)`.
-- **Scroll:** Lenis only on full tier if pinning needs a shared clock with GSAP; otherwise native scroll. Off for reduced motion and light tier.
-- **Reduced motion / Save-Data / motion off:** no letter split, no fades, no Lenis, no scroll emphasis. Content visible by default.
-- **No JavaScript:** full page readable. Never hide intro copy in CSS for animation; if a script hides name lines for the settle, a 2.5s timer restores them.
-- **Code:** one library — GSAP (+ ScrollTrigger). Load motion after hydration in its own chunk.
+- Name letter settle once (750ms class, ~28–30ms stagger).
+- Lede visible immediately (LCP).
+- Skill lens updates with active case (scroll in app; hover ok in mock).
+- Reduced motion / Save-Data: no letter settle; lens can still switch without animation.
+- No JS: full HTML; lens shows a static default skill set under cases.
+- GSAP only when motion ships; no second library; no WebGL.
 
 ## Heavy visual
 
-None. No WebGL, no R3F, no Signal field. Atmosphere is CSS only. If a still SVG/texture is added later, keep it ≤ 80 KB compressed and decorative (`aria-hidden`).
+None. Blast rings are inline SVG/CSS. Asset budget if extracted: ≤ 80 KB.
 
 ## Content rules
 
-- Every claim comes from the résumé. No invented figures, testimonials, or fake UI screenshots.
-- Never publish the phone number or `NishantResume.pdf`. Résumé link is `/resume.pdf`.
-- Primary CTA is in-page outcomes/work, not résumé download.
-- Banned patterns: hero metrics strip of many numbers, labels above headings as chrome, glass cards, matching icon tiles, gradient text, glow bloom, custom cursor, sound, second animation library.
+- Résumé-backed claims only. Named systems from content. No invented screenshots.
+- Never phone or `NishantResume.pdf`. Primary CTA is outcomes, not résumé download.
+- Banned: hero metrics strip of many numbers, cyan/violet glow field, glass bento, generic teal SaaS light mock, custom cursor/sound.

@@ -3,65 +3,70 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>One-Stop hero mock — Ledger → Proof</title>
+<title>One-Stop mock — Mix M (Blast Desk)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@600;700&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #EEF0F3;
-    --bg-deep: #E2E5EB;
-    --ink: #12141A;
-    --ink-muted: #4A5060;
-    --line: #C8CDD8;
-    --teal: #0B6E6A;
-    --teal-hover: #095A57;
-    --on-accent: #F4FFFE;
-    --focus: #0B6E6A;
-    --font-display: 'Syne', 'Arial Narrow', sans-serif;
-    --font-body: 'Manrope', 'Helvetica Neue', Arial, sans-serif;
-    --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+    --bg: #0E1116;
+    --bg-panel: #161B22;
+    --ink: #E6EDF3;
+    --ink-muted: #8B949E;
+    --line: #30363D;
+    --amber: #F0A202;
+    --amber-dim: rgba(240, 162, 2, 0.14);
+    --on-accent: #1A1200;
+    --focus: #F0A202;
+    --font-display: 'IBM Plex Sans Condensed', 'Arial Narrow', sans-serif;
+    --font-body: 'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif;
+    --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
     --gutter: clamp(16px, 4vw, 48px);
-    --radius: 10px;
+    --radius: 6px;
     --ease: cubic-bezier(.16, 1, .3, 1);
-    color-scheme: light;
+    color-scheme: dark;
   }
 
   * { box-sizing: border-box; }
   html, body { margin: 0; background: var(--bg); color: var(--ink); }
   body {
-    font: 400 1rem/1.6 var(--font-body);
+    font: 400 1rem/1.55 var(--font-body);
     -webkit-font-smoothing: antialiased;
     overflow-x: hidden;
   }
-  ::selection { background: var(--teal); color: var(--on-accent); }
+  ::selection { background: var(--amber); color: var(--on-accent); }
   a { color: inherit; }
-  :focus-visible {
-    outline: 2px solid var(--focus);
-    outline-offset: 3px;
-  }
+  :focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
 
-  /* Full-bleed atmosphere — soft mesh + faint network grid, no glow bloom */
-  .atmosphere {
+  /* 2D blast rings — job: Blast Radius motif, not decoration grid */
+  .blast {
     position: fixed;
     inset: 0;
     z-index: 0;
     pointer-events: none;
-    background:
-      radial-gradient(90% 70% at 85% 15%, rgba(11, 110, 106, 0.10), transparent 55%),
-      radial-gradient(70% 50% at 10% 90%, rgba(18, 20, 26, 0.06), transparent 50%),
-      linear-gradient(165deg, var(--bg) 0%, var(--bg-deep) 100%);
+    overflow: hidden;
+    background: radial-gradient(ellipse 70% 55% at 78% 42%, var(--amber-dim), transparent 60%), var(--bg);
   }
-  .atmosphere::after {
-    content: '';
+  .blast svg {
     position: absolute;
-    inset: 0;
+    right: -8%;
+    top: 8%;
+    width: min(62vw, 720px);
+    height: auto;
+    opacity: 0.55;
+  }
+  .blast circle {
+    fill: none;
+    stroke: var(--amber);
+    stroke-width: 1;
     opacity: 0.35;
-    background-image:
-      linear-gradient(rgba(18, 20, 26, 0.04) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(18, 20, 26, 0.04) 1px, transparent 1px);
-    background-size: 48px 48px;
-    mask-image: radial-gradient(ellipse 80% 70% at 70% 40%, #000 20%, transparent 75%);
+  }
+  .blast circle:nth-child(1) { opacity: 0.55; }
+  .blast circle:nth-child(3) { opacity: 0.22; }
+  .blast circle:nth-child(5) { opacity: 0.12; }
+  .blast .hub {
+    fill: var(--amber);
+    opacity: 0.85;
   }
 
   .wrap { position: relative; z-index: 1; }
@@ -71,21 +76,31 @@
     align-items: center;
     justify-content: space-between;
     gap: 16px;
-    padding: 20px var(--gutter);
+    padding: 18px var(--gutter);
+    border-bottom: 1px solid var(--line);
+    background: rgba(14, 17, 22, 0.85);
+    backdrop-filter: blur(8px);
   }
   .mark {
-    font: 700 1.1rem/1 var(--font-display);
-    letter-spacing: -0.03em;
+    font: 700 1.05rem/1 var(--font-display);
+    letter-spacing: -0.02em;
     text-decoration: none;
   }
-  nav { display: flex; gap: clamp(12px, 2.4vw, 28px); align-items: center; }
+  .desk-tag {
+    font: 500 0.7rem/1 var(--font-mono);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--amber);
+    border: 1px solid var(--line);
+    padding: 6px 10px;
+    border-radius: var(--radius);
+  }
+  nav { display: flex; gap: clamp(12px, 2.2vw, 24px); align-items: center; }
   nav a {
     text-decoration: none;
     color: var(--ink-muted);
-    font-size: 0.95rem;
+    font-size: 0.9rem;
     font-weight: 500;
-    padding: 6px 2px;
-    transition: color 0.2s;
   }
   @media (hover: hover) {
     nav a:hover { color: var(--ink); }
@@ -94,34 +109,41 @@
     color: var(--ink-muted);
     text-decoration: underline;
     text-underline-offset: 3px;
-    font-weight: 500;
   }
 
   .hero {
-    min-height: calc(100svh - 72px);
+    min-height: calc(100svh - 64px);
     display: grid;
     align-content: end;
-    padding: 0 var(--gutter) clamp(36px, 8vh, 88px);
+    padding: 0 var(--gutter) clamp(36px, 7vh, 72px);
     max-width: 1280px;
   }
+  .path-line {
+    margin: 0 0 18px;
+    font: 500 0.75rem/1.4 var(--font-mono);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+  }
+  .path-line span { color: var(--amber); }
   h1 {
     margin: 0;
     font-family: var(--font-display);
-    font-weight: 800;
-    font-size: clamp(3.2rem, 12vw, 5.75rem);
+    font-weight: 700;
+    font-size: clamp(3rem, 11vw, 5.5rem);
     line-height: 0.92;
-    letter-spacing: -0.04em;
+    letter-spacing: -0.03em;
   }
-  h1 .row { display: block; overflow: hidden; padding-bottom: 0.04em; }
+  h1 .row { display: block; overflow: hidden; }
   h1 .ch { display: inline-block; }
   .role {
-    margin: 22px 0 0;
-    font: 600 clamp(1.05rem, 2.2vw, 1.35rem)/1.35 var(--font-body);
-    max-width: 36ch;
+    margin: 20px 0 0;
+    font: 600 clamp(1.05rem, 2vw, 1.3rem)/1.35 var(--font-body);
+    max-width: 38ch;
   }
-  .role .where { color: var(--ink-muted); font-weight: 500; }
+  .role .where { color: var(--ink-muted); font-weight: 400; }
   .lede {
-    margin: 14px 0 0;
+    margin: 12px 0 0;
     max-width: 46ch;
     color: var(--ink-muted);
   }
@@ -129,161 +151,206 @@
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 12px 18px;
+    gap: 12px 16px;
     margin-top: 28px;
   }
   .btn {
     display: inline-flex;
     align-items: center;
-    gap: 10px;
+    gap: 8px;
     min-height: 48px;
-    padding: 0 20px;
+    padding: 0 18px;
     border-radius: var(--radius);
-    font: 600 1rem/1 var(--font-body);
+    font: 600 0.95rem/1 var(--font-body);
     text-decoration: none;
-    transition: transform 0.25s var(--ease), background-color 0.2s, border-color 0.2s, color 0.2s;
+    transition: background-color 0.2s, border-color 0.2s, color 0.2s, transform 0.2s;
   }
   .btn:active { transform: scale(0.97); }
-  .btn-primary {
-    background: var(--teal);
-    color: var(--on-accent);
-  }
+  .btn-primary { background: var(--amber); color: var(--on-accent); }
   @media (hover: hover) {
-    .btn-primary:hover { background: var(--teal-hover); }
-    .btn-ghost:hover { border-color: var(--teal); color: var(--teal); }
+    .btn-primary:hover { filter: brightness(1.06); }
+    .btn-ghost:hover { border-color: var(--amber); color: var(--amber); }
   }
   .btn-ghost {
     border: 1px solid var(--line);
-    background: rgba(238, 240, 243, 0.7);
+    background: transparent;
+    color: var(--ink);
   }
-  .btn svg { width: 18px; height: 18px; }
   .resume-inline {
-    font-size: 0.9rem;
-    font-weight: 500;
+    font-size: 0.875rem;
     color: var(--ink-muted);
     text-decoration: underline;
     text-underline-offset: 3px;
   }
   .meta {
-    margin-top: 36px;
+    margin-top: 32px;
+    font: 400 0.8rem/1.4 var(--font-mono);
+    color: var(--ink-muted);
     display: flex;
     flex-wrap: wrap;
-    gap: 8px 22px;
-    font: 400 0.8rem/1.4 var(--font-mono);
+    gap: 8px 20px;
+  }
+
+  /* Desk shell: ledger + skill lens */
+  .desk {
+    border-top: 1px solid var(--line);
+    background: var(--bg-panel);
+    padding: clamp(40px, 7vh, 72px) var(--gutter) 96px;
+  }
+  .desk-grid {
+    max-width: 1280px;
+    margin: 0 auto;
+    display: grid;
+    gap: 36px;
+  }
+  @media (min-width: 900px) {
+    .desk-grid {
+      grid-template-columns: minmax(0, 1fr) 220px;
+      gap: 48px;
+      align-items: start;
+    }
+  }
+
+  .eyebrow {
+    margin: 0 0 10px;
+    font: 500 0.7rem/1.2 var(--font-mono);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--amber);
+  }
+  .desk h2 {
+    margin: 0 0 8px;
+    font: 700 clamp(1.75rem, 4vw, 2.6rem)/1.05 var(--font-display);
+    letter-spacing: -0.02em;
+  }
+  .intro {
+    margin: 0 0 28px;
+    max-width: 52ch;
     color: var(--ink-muted);
   }
 
-  /* Outcomes ledger peek — concept hook below the fold */
-  .outcomes {
-    border-top: 1px solid var(--line);
-    padding: clamp(48px, 8vh, 80px) var(--gutter) 96px;
-    max-width: 1280px;
-  }
-  .outcomes .eyebrow {
-    margin: 0 0 12px;
-    font: 500 0.8rem/1.2 var(--font-mono);
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    color: var(--teal);
-  }
-  .outcomes h2 {
-    margin: 0 0 8px;
-    font: 700 clamp(2rem, 5vw, 3.2rem)/1.05 var(--font-display);
-    letter-spacing: -0.03em;
-  }
-  .outcomes .intro {
-    margin: 0 0 36px;
-    max-width: 48ch;
-    color: var(--ink-muted);
-  }
   .ledger { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
   .ledger li {
     display: grid;
-    grid-template-columns: minmax(7rem, 10rem) 1fr auto;
-    gap: 16px 24px;
+    grid-template-columns: minmax(6.5rem, 9rem) minmax(0, 1fr) auto;
+    gap: 12px 20px;
     align-items: baseline;
-    padding: 18px 0;
+    padding: 16px 0;
     border-bottom: 1px solid var(--line);
   }
-  .ledger a {
-    display: contents;
-    text-decoration: none;
-  }
+  .ledger a { display: contents; text-decoration: none; }
   .metric {
-    font: 500 clamp(1.35rem, 3vw, 1.85rem)/1 var(--font-mono);
+    font: 500 clamp(1.2rem, 2.5vw, 1.65rem)/1 var(--font-mono);
+    color: var(--amber);
     letter-spacing: -0.02em;
-    color: var(--teal);
   }
-  .metric-label { font-weight: 600; }
-  .metric-case {
-    font-size: 0.9rem;
+  .metric-label { font-weight: 600; font-size: 0.98rem; }
+  .metric-system {
+    font: 500 0.75rem/1.3 var(--font-mono);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
     color: var(--ink-muted);
     justify-self: end;
   }
+  .delta {
+    display: inline-block;
+    margin-top: 4px;
+    font: 400 0.75rem/1.3 var(--font-mono);
+    color: var(--ink-muted);
+  }
   @media (hover: hover) {
-    .ledger li:hover .metric-label { color: var(--teal); }
+    .ledger li:hover .metric-label { color: var(--amber); }
+    .ledger li:hover .metric-system { color: var(--ink); }
   }
 
-  /* Optional extras — refuse here, not after launch */
+  /* Skill lens — Option 4 contribution */
+  .lens {
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 16px;
+    position: sticky;
+    top: 80px;
+  }
+  .lens h3 {
+    margin: 0 0 12px;
+    font: 600 0.7rem/1.2 var(--font-mono);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+  }
+  .lens ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .lens li {
+    font: 500 0.85rem/1.3 var(--font-body);
+    color: var(--ink-muted);
+    padding: 6px 8px;
+    border-radius: 4px;
+    border: 1px solid transparent;
+  }
+  .lens li.on {
+    color: var(--ink);
+    border-color: var(--line);
+    background: var(--amber-dim);
+    color: var(--amber);
+  }
+  .lens .hint {
+    margin: 14px 0 0;
+    font: 400 0.75rem/1.4 var(--font-body);
+    color: var(--ink-muted);
+  }
+
+  .case-peek {
+    margin-top: 40px;
+    padding-top: 28px;
+    border-top: 1px solid var(--line);
+  }
+  .case-peek h3 {
+    margin: 0;
+    font: 700 clamp(1.4rem, 3vw, 2rem)/1.1 var(--font-display);
+  }
+  .case-peek .sys {
+    margin: 6px 0 12px;
+    font: 500 0.75rem/1 var(--font-mono);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--amber);
+  }
+  .case-peek p { margin: 0; max-width: 58ch; color: var(--ink-muted); }
+
   .extras {
     position: fixed;
     right: 12px;
     bottom: 12px;
     z-index: 20;
-    width: min(320px, calc(100vw - 24px));
-    padding: 14px 16px;
+    width: min(300px, calc(100vw - 24px));
+    padding: 12px 14px;
     border: 1px solid var(--line);
     border-radius: var(--radius);
-    background: rgba(255, 255, 255, 0.92);
-    backdrop-filter: blur(8px);
-    font-size: 0.85rem;
-    box-shadow: none;
-  }
-  .extras h3 {
-    margin: 0 0 8px;
-    font: 700 0.8rem/1.2 var(--font-display);
-    letter-spacing: 0.02em;
-    text-transform: uppercase;
-  }
-  .extras p {
-    margin: 0 0 12px;
-    color: var(--ink-muted);
+    background: rgba(22, 27, 34, 0.95);
     font-size: 0.8rem;
   }
-  .extras label {
-    display: flex;
-    align-items: flex-start;
-    gap: 8px;
-    margin: 0 0 8px;
-    cursor: pointer;
+  .extras h3 {
+    margin: 0 0 6px;
+    font: 700 0.7rem/1.2 var(--font-display);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--amber);
   }
-  .extras code {
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
-  }
-
-  body.cursor-on { cursor: none; }
-  body.cursor-on a, body.cursor-on button, body.cursor-on label { cursor: none; }
-  #cursor-ring {
-    display: none;
-    position: fixed;
-    top: 0; left: 0;
-    width: 28px; height: 28px;
-    margin: -14px 0 0 -14px;
-    border: 1.5px solid var(--teal);
-    border-radius: 50%;
-    pointer-events: none;
-    z-index: 40;
-  }
-  body.cursor-on #cursor-ring { display: block; }
+  .extras p { margin: 0 0 10px; color: var(--ink-muted); font-size: 0.75rem; }
+  .extras label { display: flex; gap: 8px; margin: 0 0 6px; cursor: pointer; align-items: flex-start; }
 
   @media (max-width: 720px) {
     nav a:not(.resume-quiet) { display: none; }
-    .ledger li {
-      grid-template-columns: 1fr;
-      gap: 6px;
-    }
-    .metric-case { justify-self: start; }
+    .desk-tag { display: none; }
+    .ledger li { grid-template-columns: 1fr; gap: 4px; }
+    .metric-system { justify-self: start; }
+    .blast svg { opacity: 0.35; right: -20%; top: 0; width: 90vw; }
   }
   @media (prefers-reduced-motion: reduce) {
     * { transition: none !important; animation: none !important; }
@@ -291,15 +358,24 @@
 </style>
 </head>
 <body>
-<div class="atmosphere" aria-hidden="true"></div>
-<div id="cursor-ring" aria-hidden="true"></div>
+<div class="blast" aria-hidden="true">
+  <svg viewBox="0 0 400 400" role="presentation">
+    <circle cx="200" cy="200" r="48"/>
+    <circle cx="200" cy="200" r="88"/>
+    <circle cx="200" cy="200" r="128"/>
+    <circle cx="200" cy="200" r="168"/>
+    <circle cx="200" cy="200" r="208"/>
+    <circle class="hub" cx="200" cy="200" r="4"/>
+  </svg>
+</div>
 
 <div class="wrap">
   <header>
     <a class="mark" href="#top" aria-label="Nishant Sharma, home">NS</a>
+    <span class="desk-tag">Ops desk · Mix M</span>
     <nav aria-label="Sections">
       <a href="#outcomes">Outcomes</a>
-      <a href="#cases">Work</a>
+      <a href="#cases">Systems</a>
       <a href="#path">Path</a>
       <a href="#contact">Contact</a>
       <a class="resume-quiet" href="/resume.pdf">Résumé</a>
@@ -308,95 +384,108 @@
 
   <main id="top">
     <section class="hero" aria-labelledby="name">
+      <p class="path-line">Network <span>→</span> Capacity <span>→</span> AI observability</p>
       <h1 id="name"><span class="row">Nishant</span><span class="row">Sharma</span></h1>
       <p class="role">Technical Team Lead <span class="where">at JPMorgan Chase &amp; Co., Bengaluru</span></p>
       <p class="lede">I build network observability and capacity tools, and lead the team that ships them.</p>
       <div class="actions">
-        <a class="btn btn-primary" data-magnetic href="#outcomes">
-          See outcomes
-        </a>
-        <a class="btn btn-ghost" data-magnetic href="mailto:nishantnks@hotmail.com">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg>
-          Email me
-        </a>
+        <a class="btn btn-primary" href="#outcomes">See outcomes</a>
+        <a class="btn btn-ghost" href="mailto:nishantnks@hotmail.com">Email me</a>
         <a class="resume-inline" href="/resume.pdf" download="Nishant_Sharma_Resume.pdf">Download résumé</a>
       </div>
       <div class="meta">
         <span>8+ years in software</span>
-        <span>Network engineering to full-stack AI tools</span>
+        <span>Résumé-backed results only</span>
       </div>
     </section>
 
-    <section class="outcomes" id="outcomes" aria-labelledby="outcomes-title">
-      <p class="eyebrow">Résumé-backed results</p>
-      <h2 id="outcomes-title">Outcomes</h2>
-      <p class="intro">A hiring-manager skim of headline results. Each row opens the proof case that produced it — skills ride along in the cases below (shown in the full build).</p>
-      <ul class="ledger">
-        <li>
-          <a href="#blast-radius">
-            <span class="metric">−50%</span>
-            <span class="metric-label">Mean time to detect network incidents</span>
-            <span class="metric-case">Blast Radius</span>
-          </a>
-        </li>
-        <li>
-          <a href="#blast-radius">
-            <span class="metric">−60%</span>
-            <span class="metric-label">System downtime · $500K / year</span>
-            <span class="metric-case">Blast Radius</span>
-          </a>
-        </li>
-        <li>
-          <a href="#nis">
-            <span class="metric">−65%</span>
-            <span class="metric-label">Application memory consumption</span>
-            <span class="metric-case">Network Infrastructure Service</span>
-          </a>
-        </li>
-        <li>
-          <a href="#capacity">
-            <span class="metric">10h → 20m</span>
-            <span class="metric-label">Legacy capacity script runtime</span>
-            <span class="metric-case">Capacity Management</span>
-          </a>
-        </li>
-      </ul>
-      <p id="cases" class="intro" style="margin-top:48px">Proof cases, path, skills index, and contact continue here in the real page — this mock stops after the ledger hook.</p>
+    <section class="desk" id="outcomes" aria-labelledby="outcomes-title">
+      <div class="desk-grid">
+        <div>
+          <p class="eyebrow">Incident queue · résumé metrics</p>
+          <h2 id="outcomes-title">Outcomes</h2>
+          <p class="intro">Hiring-manager skim. Each row is a system you can open — skills light in the lens as you go (full build sticky-scrolls the active case).</p>
+
+          <ul class="ledger">
+            <li>
+              <a href="#blast-radius" data-skills="React,Django,OpenAI API,Observability">
+                <span class="metric">−50%</span>
+                <span>
+                  <span class="metric-label">MTTD for network incidents</span>
+                </span>
+                <span class="metric-system">Blast Radius</span>
+              </a>
+            </li>
+            <li>
+              <a href="#blast-radius" data-skills="React,Django,OpenAI API,Observability">
+                <span class="metric">−60%</span>
+                <span>
+                  <span class="metric-label">System downtime</span>
+                  <span class="delta">$500K / year operational cost</span>
+                </span>
+                <span class="metric-system">Blast Radius</span>
+              </a>
+            </li>
+            <li>
+              <a href="#nis" data-skills="Django,MVC,MySQL,Caching">
+                <span class="metric">−65%</span>
+                <span>
+                  <span class="metric-label">App memory consumption</span>
+                </span>
+                <span class="metric-system">NIS</span>
+              </a>
+            </li>
+            <li>
+              <a href="#capacity" data-skills="Python,React,Django,CI/CD">
+                <span class="metric">10h→20m</span>
+                <span>
+                  <span class="metric-label">Legacy capacity script runtime</span>
+                  <span class="delta">before → after</span>
+                </span>
+                <span class="metric-system">CMT</span>
+              </a>
+            </li>
+          </ul>
+
+          <article class="case-peek" id="blast-radius" data-skills="React,Django,OpenAI API,Observability">
+            <p class="sys" id="cases">System</p>
+            <h3>Blast Radius · AI Network Observability</h3>
+            <p>Full-stack React + Django observability. OpenAI APIs summarize incident impact, answer natural-language queries over network data, and suggest root causes. Outcome: MTTD −50%.</p>
+          </article>
+        </div>
+
+        <aside class="lens" aria-label="Skill lens">
+          <h3>Skill lens</h3>
+          <ul id="skill-lens">
+            <li data-skill="React">React</li>
+            <li data-skill="Django">Django</li>
+            <li data-skill="OpenAI API">OpenAI API</li>
+            <li data-skill="Observability">Observability</li>
+            <li data-skill="Python">Python</li>
+            <li data-skill="MySQL">MySQL</li>
+            <li data-skill="CI/CD">CI/CD</li>
+            <li data-skill="Caching">Caching</li>
+          </ul>
+          <p class="hint">Hover a ledger row — matching skills light. In the app this follows scroll on the active case.</p>
+        </aside>
+      </div>
     </section>
   </main>
 </div>
 
-<aside class="extras" aria-label="Optional extras for sign-off">
-  <h3>Optional extras</h3>
-  <p>Refuse any of these now. Defaults recommended: letter settle on, magnetic + cursor + sound off.</p>
-  <label>
-    <input type="checkbox" id="opt-letters" checked>
-    <span>Letter settle on the name (<code>SplitText</code>-style)</span>
-  </label>
-  <label>
-    <input type="checkbox" id="opt-magnetic">
-    <span>Magnetic buttons (desktop hover)</span>
-  </label>
-  <label>
-    <input type="checkbox" id="opt-cursor">
-    <span>Custom cursor ring (Signal already rejected once)</span>
-  </label>
-  <label>
-    <input type="checkbox" id="opt-sound">
-    <span>Ambient click / soft UI sound</span>
-  </label>
+<aside class="extras" aria-label="Optional extras">
+  <h3>Extras</h3>
+  <p>Mix M defaults. Refuse here.</p>
+  <label><input type="checkbox" id="opt-letters" checked> Letter settle on name</label>
+  <label><input type="checkbox" id="opt-magnetic"> Magnetic buttons</label>
+  <label><input type="checkbox" id="opt-cursor"> Custom cursor</label>
+  <label><input type="checkbox" id="opt-sound"> UI sound</label>
 </aside>
 
 <script>
 (function () {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
-
   const letters = document.getElementById('opt-letters');
-  const magnetic = document.getElementById('opt-magnetic');
-  const cursor = document.getElementById('opt-cursor');
-  const sound = document.getElementById('opt-sound');
-  const ring = document.getElementById('cursor-ring');
 
   function splitName() {
     if (reduce || !letters.checked) return;
@@ -416,86 +505,27 @@
             { transform: 'translateY(110%)', opacity: 0 },
             { transform: 'translateY(0)', opacity: 1 },
           ],
-          {
-            duration: 750,
-            delay: 80 + i * 30,
-            easing: 'cubic-bezier(.16,1,.3,1)',
-            fill: 'both',
-          }
+          { duration: 700, delay: 60 + i * 28, easing: 'cubic-bezier(.16,1,.3,1)', fill: 'both' }
         );
         i++;
       }
     });
     document.getElementById('name').setAttribute('aria-label', 'Nishant Sharma');
-    document.querySelectorAll('.role, .lede, .actions, .meta').forEach((el, k) => {
-      el.animate(
-        [
-          { opacity: 0, transform: 'translateY(12px)' },
-          { opacity: 1, transform: 'none' },
-        ],
-        {
-          duration: 550,
-          delay: 400 + k * 70,
-          easing: 'cubic-bezier(.16,1,.3,1)',
-          fill: 'both',
-        }
-      );
-    });
   }
-
   splitName();
 
-  /* Magnetic buttons — only when opted in and fine pointer */
-  const magnets = document.querySelectorAll('[data-magnetic]');
-  function onMove(e) {
-    if (!magnetic.checked || !fine || reduce) return;
-    magnets.forEach((btn) => {
-      const r = btn.getBoundingClientRect();
-      const dx = e.clientX - (r.left + r.width / 2);
-      const dy = e.clientY - (r.top + r.height / 2);
-      const dist = Math.hypot(dx, dy);
-      if (dist < 120) {
-        btn.style.transform = `translate(${dx * 0.12}px, ${dy * 0.12}px)`;
-      } else {
-        btn.style.transform = '';
-      }
+  const lensItems = [...document.querySelectorAll('#skill-lens [data-skill]')];
+  function setSkills(list) {
+    const set = new Set((list || '').split(',').map((s) => s.trim()).filter(Boolean));
+    lensItems.forEach((el) => {
+      el.classList.toggle('on', set.has(el.dataset.skill));
     });
   }
-  function onLeave() {
-    magnets.forEach((btn) => { btn.style.transform = ''; });
-  }
-  window.addEventListener('pointermove', onMove);
-  document.addEventListener('pointerleave', onLeave);
+  setSkills('React,Django,OpenAI API,Observability');
 
-  /* Custom cursor ring */
-  function syncCursor() {
-    document.body.classList.toggle('cursor-on', cursor.checked && fine && !reduce);
-  }
-  cursor.addEventListener('change', syncCursor);
-  syncCursor();
-  window.addEventListener('pointermove', (e) => {
-    if (!document.body.classList.contains('cursor-on')) return;
-    ring.style.transform = `translate(${e.clientX}px, ${e.clientY}px)`;
-  });
-
-  /* Soft click sound — generated, no asset; refuse if unwanted */
-  let ctx;
-  function playClick() {
-    if (!sound.checked || reduce) return;
-    ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
-    const o = ctx.createOscillator();
-    const g = ctx.createGain();
-    o.type = 'sine';
-    o.frequency.value = 660;
-    g.gain.value = 0.03;
-    o.connect(g);
-    g.connect(ctx.destination);
-    o.start();
-    g.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.08);
-    o.stop(ctx.currentTime + 0.09);
-  }
-  document.querySelectorAll('a.btn').forEach((a) => {
-    a.addEventListener('click', playClick);
+  document.querySelectorAll('[data-skills]').forEach((el) => {
+    el.addEventListener('mouseenter', () => setSkills(el.getAttribute('data-skills')));
+    el.addEventListener('focusin', () => setSkills(el.getAttribute('data-skills')));
   });
 })();
 </script>
