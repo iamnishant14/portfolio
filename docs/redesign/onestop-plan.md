@@ -1,8 +1,8 @@
-# Portfolio Design Plan: One-Stop (working title)
+# Portfolio Design Plan: One-Stop — Ledger → Proof
 
-Drafted 2026-11-28. Refine or rebuild: **Rebuild**.
+Drafted 2026-11-28. Refine or rebuild: **Rebuild**. Concept: **Hybrid D — Ledger → Proof** (pending owner confirm).
 
-This plan follows the [Unified Design Plan](../design-playbook.md). Stages 1–2 approved; Stage 3 awaiting concept pick.
+This plan follows the [Unified Design Plan](../design-playbook.md). Stages 1–2 approved; Stage 3 hybrid proposed from owner reply “hybrid”.
 
 ## Goal (owner brief)
 
@@ -32,7 +32,7 @@ Overhaul the portfolio so recruiters and hiring managers stay engaged, can see s
 
 ## Stage 2 — Product truth
 
-**Status:** approved 2026-11-28 (owner: start Stage 3).
+**Status:** approved 2026-11-28.
 
 See `PRODUCT.md`: one-stop URL; skills on the fly; résumé secondary; Signal look not a brand commitment.
 
@@ -40,128 +40,77 @@ See `PRODUCT.md`: one-stop URL; skills on the fly; résumé secondary; Signal lo
 
 ## Stage 3 — Concept
 
-**Status:** drafted 2026-11-28 — waiting on owner pick.
+**Status:** Hybrid D proposed 2026-11-28 from owner “hybrid” — confirm or edit before Stage 4.
 
-Each option is one idea with a job (not decoration). Recommendation below; owner chooses.
+### Hybrid D — Ledger → Proof
 
-### Recommendation
+**Job (two sentences).** After the hero, a résumé-only outcome ledger hooks the hiring manager with scannable metrics; each row leads into a proof case (problem → build → result) where stack and skills stay visible on the fly. The site replaces a PDF share for first-pass screening without asking anyone to operate a skill map.
 
-**Proof path** — best fit for phone recruiters, no-JS fallback, and “skills on the fly” without asking visitors to operate a map. Outcome ledger is second if you want metrics-first over story. Living skill map only if interaction is the brand.
+**Keep (from A + C)**
 
----
+| From | Keep |
+|---|---|
+| **C Outcome ledger** | Metrics-first section immediately after the hero; large mono figures; each row anchors a real résumé claim and links/scrolls to its case |
+| **A Proof path** | Case spine (context → build → result); sticky skill/stack rail on desktop; skills under title on phone; role path; skills index last; email primary / résumé secondary |
+| **A Visual** | Light-first graphite + deep teal accent; expressive display + humanist body; mono for metrics/dates; no cards in hero; no R3F / no glow |
+| **A/C Motion** | GSAP only: name settle, ledger row emphasis, sticky case + skill highlight |
+| **B (light only)** | Skills index links back to cases (queryable *index*, not a living map) |
 
-### Option A — Proof path (recommended)
+**Drop**
 
-**Job (two sentences).** The page is a guided path of 3–5 proof cases (problem → build → result) drawn only from the résumé. As each case scrolls into view, its stack and related skills stay pinned in view so a recruiter sees tools and outcomes together without jumping to a skills dump.
-
-**Page spine**
-
-1. **Hero** — Name as brand signal; role + employer; one lede; primary CTA “See the work” (jump to cases); secondary email; résumé as a quiet text link. One proof line from the résumé (e.g. MTTD −50% / downtime −60%) allowed only if it does not become a hero metrics strip of many numbers.
-2. **Proof cases** — Blast Radius, Capacity Management, Network Infrastructure Service, AI Desk (and optionally Feed K). Each case: context → what was built → résumé metric → stack. Desktop: title + skill rail sticky while the body scrolls. Phone: skill chips sit under the title before the body.
-3. **Path** — Short role timeline (JPMC Lead → Associate → Engineer → earlier) with skills per role, not a wall of bullets.
-4. **Skills index** — Compact index that links back into cases (proof first; list last).
-5. **Contact** — Email primary; résumé download secondary; social links.
-
-**Visual direction**
-
-- Light-first graphite ground (`#E8EAEE`–`#F2F3F5` range) with near-black ink and **one** sharp accent: deep teal (`#0B6E6A` class), not cyan-violet and not purple. Dark theme second for night readers.
-- Display: expressive wide grotesk with a free licence (e.g. Anybody kept, or Syne / Unbounded — pick in Stage 5 mock). Body: a humanist grotesk (e.g. Hanken Grotesk or Manrope). Mono only for metrics and dates.
-- Layout: one composition in the first viewport — brand name dominant, one headline-scale role line, one lede, one CTA group. No cards in the hero. Cases are full-bleed rules and type, not a card grid.
-- Atmosphere: full-bleed hero plane from a subtle infra/network texture or soft gradient mesh (no glow bloom, no glass). Real project screenshots replace texture when they exist; until then, no fake UI mockups.
-- Motion (GSAP only): load settle on the name; scroll-linked sticky case + skill rail highlight; section title mask reveals. No custom cursor. Magnetic buttons optional — show in Stage 5 mock so they can be refused.
-- Heavy visual: **none by default.** No R3F field unless Stage 5 explicitly reintroduces a light SVG/CSS layer with a job.
-
-**Why this wins for One-Stop**
-
-- Matches recruiter skim on a phone.
-- Skills appear during the story (on the fly).
-- Static HTML is the full experience; motion only sharpens it.
-
----
-
-### Option B — Living skill map
-
-**Job (two sentences).** The centrepiece is an interactive map of skills linked to projects and résumé metrics. Choosing a skill filters or highlights the proof that uses it, so the site feels like a queryable system instead of a linear brochure.
+| Drop | Why |
+|---|---|
+| **B Living skill map** as centrepiece | Too heavy for phone/no-JS; duplicates IA |
+| Interactive skill graph / filter UI | Same; index links are enough |
+| Signal R3F field / bloom / cyan–violet world | Rebuild; no job in this concept |
+| Hero metrics strip of many numbers | Ledger owns the numbers; hero stays one composition |
+| Custom cursor / sound | Default off; only if Stage 5 mock shows and owner approves |
+| Second animation library (Motion, etc.) | Forbidden |
 
 **Page spine**
 
-1. Hero with who/where/what and CTA “Explore by skill”.
-2. Full-viewport skill map (HTML/SVG graph; not WebGL unless budgets allow).
-3. Filtered case list under the map.
-4. Experience + contact.
+1. **Hero** — Name dominant; role + employer; one lede; primary CTA “See outcomes” → `#outcomes`; secondary email; résumé as quiet text link. No multi-metric strip.
+2. **Outcomes (ledger)** — One row per résumé-backed headline result (e.g. MTTD −50%, downtime −60%, $500K, memory −65%, script 10 h → 20 min, …). Each row names the related project/role and jumps to that case. Skills are not the focus here — metrics are.
+3. **Proof cases** — Same cases as content allows (Blast Radius, Capacity Management, Network Infrastructure Service, AI Desk, optionally Feed K). Each: context → build → result → stack. Desktop sticky title + skill rail; phone chips under title.
+4. **Path** — Short role timeline with skills per role.
+5. **Skills index** — Compact groups with in-page links to cases that use them (B’s idea without the map).
+6. **Contact** — Email primary; résumé download secondary; social.
 
-**Visual direction**
+### Visual direction (frozen for Hybrid D)
 
-- Cool slate canvas, ink, single amber or teal accent for the active skill node. Avoid purple webs and glow.
-- Type: condensed display for node labels; body grotesk for case copy.
-- Layout: map is the first-viewport visual anchor after the name block; list below must stand alone with JS off (every skill and case listed).
-- Motion: GSAP for focus transitions and list filtering; reduced motion = instant filter, no node animation.
-- Heavy visual: SVG/canvas graph in its own chunk; “off” tier shows the static index only.
+- Light-first cool graphite ground (`#E8EAEE`–`#F2F3F5`); near-black ink; **one** accent: deep teal (`#0B6E6A` class). Dark theme second. Not cyan–violet, not purple, not cream/terracotta, not broadsheet.
+- Display: expressive wide grotesk (Anybody / Syne / Unbounded — final pick in Stage 5 mock). Body: humanist grotesk (Hanken Grotesk or Manrope). Mono for ledger metrics and dates only.
+- First viewport: one composition — brand name, role line, lede, CTA group, full-bleed atmosphere (subtle infra/network texture or soft mesh; no glow, no glass, no cards).
+- Ledger: large mono metrics, restrained rules, active-row accent. Cases: full-width type and rules, not a card grid.
+- Heavy visual: **none**. No WebGL chunk.
 
-**Risk**
+### Resources (frozen)
 
-- Phone and no-JS paths need a complete duplicate IA. Higher Stage 4/10 cost.
+- **Picked:** GSAP + ScrollTrigger (+ SplitText only if mock keeps letter intro); Fontshare / Google Fonts OFL via `next/font`; Realtime Colors or manual contrast tokens; Httpster / Land-book / Minimal Gallery / Stack Sorted for structure refs; Component Gallery for a11y patterns; Uiverse ideas rewritten in Tailwind.
+- **Read for ideas only:** Codrops / GSAP Vault free scroll patterns; Aceternity / Magic UI / React Bits layout ideas (no Motion dependency).
+- **Skipped:** Motion/Framer; Spline/R3F Signal field; Mobbin/Refero (sign-in); shadcn as full system; Lottie hero decoration; custom cursor/sound unless Stage 5 mock includes and owner approves.
 
----
-
-### Option C — Outcome ledger
-
-**Job (two sentences).** The first scroll after the hero is a living scorecard of résumé metrics (MTTD −50%, downtime −60%, $500K, memory −65%, …). Each line opens into the project or role that produced it, with skills attached to that line — proof first, narrative second.
-
-**Page spine**
-
-1. Hero — who/where/what; CTA “See outcomes”.
-2. Ledger — one metric per row; expand or scroll-detail into case copy + stack.
-3. Condensed path + skills index + contact.
-
-**Visual direction**
-
-- Light paper-adjacent but **not** broadsheet: soft warm-gray ground avoided if it reads cream; prefer cool off-white. Large mono metrics, display titles, restrained rules. One accent for the active row.
-- Layout: ledger is the hook; no hero metric strip of many numbers — those live in the ledger section.
-- Motion: GSAP row emphasis on scroll; optional pin for the active metric. No 3D.
-- Heavy visual: none.
-
-**Why choose this over Proof path**
-
-- Fastest “show me the numbers” scan for hiring managers who already know the role title.
-
----
-
-### Shared stack (all options)
+### Stack
 
 | Layer | Choice | Why |
 |---|---|---|
-| Framework | Next.js App Router, static export | Keeps Vercel; read `node_modules/next/dist/docs/` before coding |
-| Styling | Tailwind 4 + CSS variables | Tokens written in Stage 5 `DESIGN.md` |
-| DOM motion | GSAP + ScrollTrigger (+ Lenis only if pinning needs it) | One library; already known on this repo |
-| Heavy visual | None (A/C) or SVG map chunk (B) | Rebuild leaves Signal’s R3F field unless a later gate reopens it |
-| Icons | Inline SVG (stroke) | No emoji icons; tree-shaken |
-
-### Resources (`choosing-ui-resources` patterns; no sign-in / no paid)
-
-- **Picked (for Stage 5 mock and build):**
-  - GSAP + ScrollTrigger (+ SplitText if the mock keeps a letter intro).
-  - Fontshare / Google Fonts OFL faces for display + body (self-host via `next/font`).
-  - Realtime Colors or a manual token sheet for contrast-checked pairs → CSS variables.
-  - Httpster, Land-book, Minimal Gallery, Stack Sorted — portfolio references for structure, not copy-paste UI.
-  - Component Gallery — accessible patterns for nav, buttons, focus.
-  - Uiverse — button/toggle ideas rewritten in Tailwind (no dependency).
-- **Read for ideas only:**
-  - Codrops / GSAP Vault free effects — scroll and text patterns to reinterpret in GSAP.
-  - Aceternity / Magic UI / React Bits — layout ideas only; many pull in Motion (forbidden as a second library).
-- **Skipped:**
-  - Motion / Framer Motion / Motion Primitives — second animation library.
-  - Spline / R3F reuse of Signal field — no job until a concept demands 3D.
-  - Mobbin, Refero — sign-in.
-  - shadcn as a design system import — wrong weight for a one-page portfolio; primitives only if needed later.
-  - Lottie as hero decoration — risks jobless motion.
-  - Custom cursor / sound — only if shown in Stage 5 mock and approved (default off; Signal already rejected the cursor).
+| Framework | Next.js App Router, static export | Vercel; read installed Next docs first |
+| Styling | Tailwind 4 + CSS variables | Tokens in Stage 5 `DESIGN.md` |
+| DOM motion | GSAP + ScrollTrigger (+ Lenis only if pinning needs it) | One library |
+| Heavy visual | None | Hybrid D has no 3D/map chunk |
+| Icons | Inline stroke SVG | No emoji icons |
 
 ### Stage 3 gate
 
-Reply with **A**, **B**, or **C** (or a named hybrid with what to keep/drop). Do not start Stage 4 until then.
+Confirm **Hybrid D — Ledger → Proof** (keep/drop table above), or name edits. Reply **confirm D** or **start Stage 4** when locked. Do not write Stage 4 budgets until then.
 
-After the pick, the plan’s Concept / Visual direction / Resources sections freeze to that option; Stage 4 writes budgets.
+---
+
+## Options archive (not selected)
+
+- **A Proof path** — absorbed as case spine + visuals.
+- **B Living skill map** — dropped as centrepiece; index links only.
+- **C Outcome ledger** — absorbed as post-hero hook.
 
 ---
 
@@ -171,42 +120,38 @@ Résumé facts; public résumé PDF and favicon; Vercel URL; privacy and source 
 
 ## Concept
 
-*(Pending Stage 3 gate — A / B / C.)*
+**Hybrid D — Ledger → Proof** (pending confirm). Metrics ledger hooks; proof cases carry skills on the fly; no skill map; no 3D.
 
 ### Visual direction
 
-*(Pending Stage 3 gate.)*
-
-## Stack
-
-See Shared stack above; heavy visual depends on the pick.
+Light-first graphite + deep teal; mono metrics; sticky skill rail on cases; no WebGL. Details above.
 
 ## Resources
 
-See Stage 3 Resources above; freeze to the chosen option after the gate.
+Frozen list in Stage 3.
 
 ## Performance and fallbacks
 
-*(Stage 4 — after concept pick. Measure empty-app JS first.)*
+*(Stage 4 — after Hybrid D confirm. Measure empty-app JS first.)*
 
 ## Steps (gates)
 
 1. **Constraints** — rebuild. Done.
 2. **Product truth** — `PRODUCT.md`. Done.
-3. **Concept** — options A/B/C drafted. **← gate open.** Owner picks.
+3. **Concept** — Hybrid D proposed. **← confirm gate.**
 4. **Budgets and fallbacks** — numbers written here. Owner accepts.
 5. **Direction sign-off** — one-screen mock + `DESIGN.md`. Owner approves mock (every optional extra shown).
 6. **Scaffold** — branch, types, lint, CI. Empty app builds.
 7. **Content layer** — typed content + privacy/source tests.
 8. **Static page** — every section, no motion; finished at 375 / 768 / 1280, both themes.
 9. **Motion layer** — one library; reduced motion + no-JS answers.
-10. **Heavy visual layer** — only if the concept needs it; tiers and budget.
+10. **Heavy visual layer** — skip for Hybrid D unless a later decision reopens it.
 11. **Polish and checks** — meta, share image, Lighthouse, budgets; report gaps.
 12. **Ship** — preview, PR, merge on approval, live check, docs.
 
 ## Decisions
 
 - **2026-11-28** — Stage 1: **Rebuild**.
-- **2026-11-28** — Stage 2 approved; owner started Stage 3.
-- **2026-11-28** — Stage 3 drafted: Proof path (A), Living skill map (B), Outcome ledger (C). Recommendation: **A**. Awaiting pick.
+- **2026-11-28** — Stage 2 approved.
+- **2026-11-28** — Owner chose hybrid; proposed **Hybrid D — Ledger → Proof** (C hook + A spine; drop B map and Signal 3D). Awaiting confirm.
 - **2026-11-12 (Signal, prior)** — Lessons in `docs/design-playbook.md` still apply.
