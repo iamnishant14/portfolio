@@ -1,22 +1,28 @@
-import { Anybody, Hanken_Grotesk, JetBrains_Mono } from 'next/font/google'
+import {
+  IBM_Plex_Mono,
+  IBM_Plex_Sans,
+  IBM_Plex_Sans_Condensed,
+} from 'next/font/google'
 
-// Display face. The width axis drives the name animation (50 to 125).
-export const display = Anybody({
+/** Display — Mix N (DESIGN.md). next/font vars are namespaced to avoid @theme clashes. */
+export const display = IBM_Plex_Sans_Condensed({
   subsets: ['latin'],
-  axes: ['wdth'],
+  weight: ['600', '700'],
   display: 'swap',
-  variable: '--font-anybody',
+  variable: '--font-ns-display',
 })
 
-export const body = Hanken_Grotesk({
+export const body = IBM_Plex_Sans({
   subsets: ['latin'],
+  weight: ['400', '500', '600'],
   display: 'swap',
-  variable: '--font-hanken',
+  variable: '--font-ns-body',
 })
 
-// Dates, years and counts only.
-export const mono = JetBrains_Mono({
+/** Metrics, system codes, path line. */
+export const mono = IBM_Plex_Mono({
   subsets: ['latin'],
+  weight: ['400', '500'],
   display: 'swap',
-  variable: '--font-jetbrains',
+  variable: '--font-ns-mono',
 })

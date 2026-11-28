@@ -1,6 +1,6 @@
 # DESIGN.md: Mix N — Orbital Radius Desk
 
-Written from the revised hero mock (`docs/redesign/onestop/hero-mock.html`, Mix N). **Pending owner approve.** PRODUCT.md owns content truth.
+Written from the hero mock (`docs/redesign/onestop/hero-mock.html`, Mix N). Approved 2026-11-28 (owner: go ahead → Stage 6). PRODUCT.md owns content truth.
 
 Mix N = **D Orbital Desk** + **A Radius Field** + light **E Case Stage** morphs (rings / bars / rack). Hybrid D IA unchanged. Mix M desk (amber, systems, skill lens) kept as the HTML surface.
 

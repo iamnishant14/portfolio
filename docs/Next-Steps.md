@@ -1,17 +1,16 @@
 # Next Steps for Publishing and Maintenance
 
-The Signal design is live at <https://iamnishant14.vercel.app>. The [rebuild plan](redesign/rebuild-3d-plan.md) has the decisions, and the [Unified Design Plan](design-playbook.md) has the process for the next redesign. The next overhaul (recruiter hook, skills on the fly, one-stop share) is tracked in [redesign/onestop-plan.md](redesign/onestop-plan.md). Hybrid D and Stage 4 budgets are locked; Stage 5 hero mock is at [redesign/onestop/hero-mock.html](redesign/onestop/hero-mock.html) awaiting approve before `DESIGN.md` and scaffold.
+Live Signal build: <https://iamnishant14.vercel.app>. The overhaul is **Mix N** (Orbital Radius Desk) under [redesign/onestop-plan.md](redesign/onestop-plan.md). Stages 1–5 are done; Stage 6 scaffold is the current gate.
 
-## 1. Test on a Real Phone
-Check the 3D field, scrolling, the theme switch, the email button and the résumé download.
+## Active redesign
 
-## 2. Close the Known Gaps
-* Add a skip link, and add an automated axe run (see the [Accessibility guide](Accessibility.md)).
-* Page JavaScript is 174 KB gzip against a 120 KB target. Next.js and React are about 171 KB of it, so either change the target or accept the gap.
-* CI does not run the Playwright tests. Add `npm run e2e` to `.github/workflows/ci.yml`.
+1. Confirm Stage 6 CI is green (lint / typecheck / test / build).
+2. Reply **start Stage 7** (content layer) — then 8 static page, 9 motion, 10 Mix N field, 11 polish, 12 ship.
+3. Keep privacy rules: no phone, no `NishantResume.pdf`; content stays résumé-backed in `content/site.ts`.
 
-## 3. Add the Remaining Details
-* Add links and images for AI Desk and Feed K.
+## After ship
 
-## 4. Tag the Release
-Tag the Signal merge (`09c3bd0`) with the next version, and move the `CHANGELOG.md` entries out of Unreleased.
+* Phone check: field, scroll, theme, email, résumé download.
+* Skip link is in the scaffold; add automated axe (see [Accessibility](Accessibility.md)).
+* Consider wiring `npm run e2e` into `.github/workflows/ci.yml`.
+* Tag the Signal merge when retiring it; update `CHANGELOG.md`.

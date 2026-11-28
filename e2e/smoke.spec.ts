@@ -1,6 +1,7 @@
 import { expect, test, type Page } from '@playwright/test'
 
-const sections = ['#top', '#work', '#experience', '#skills', '#contact']
+/** Stage 6 scaffold sections — full IA lands in Stage 8. */
+const sections = ['#top', '#outcomes']
 
 /** Collects console errors and uncaught exceptions for the page's lifetime. */
 function watchErrors(page: Page) {
@@ -12,7 +13,7 @@ function watchErrors(page: Page) {
   return errors
 }
 
-test('renders every section without errors or sideways scroll', async ({ page }) => {
+test('renders the Mix N scaffold without errors or sideways scroll', async ({ page }) => {
   const errors = watchErrors(page)
   await page.goto('/')
 
@@ -20,10 +21,8 @@ test('renders every section without errors or sideways scroll', async ({ page })
   for (const id of sections) await expect(page.locator(id)).toBeAttached()
   await expect(page.getByRole('button', { name: /Switch to (light|dark) theme/ })).toBeVisible()
 
-  // Let the intro and the idle-time 3D mount finish, then scroll the page.
-  await page.waitForTimeout(2000)
-  await page.locator('#contact').scrollIntoViewIfNeeded()
-  await page.waitForTimeout(500)
+  await page.locator('#outcomes').scrollIntoViewIfNeeded()
+  await page.waitForTimeout(300)
 
   const overflow = await page.evaluate(
     () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
@@ -49,18 +48,12 @@ test('the theme switch flips the theme and remembers it', async ({ page }) => {
 test.describe('reduced motion', () => {
   test.use({ reducedMotion: 'reduce' })
 
-  // The field still mounts, but holds the sphere and redraws only on scroll
-  // (DESIGN.md, 3D field), so two frames a second apart match.
-  test('shows the name at once and holds the field still', async ({ page }) => {
+  test('shows the name at once with no field motion', async ({ page }) => {
     const errors = watchErrors(page)
     await page.goto('/')
 
-    await expect(page.locator('html')).not.toHaveAttribute('data-motion')
     await expect(page.locator('#hero-name')).toBeVisible()
-    await page.waitForTimeout(2500)
-    const first = await page.screenshot()
-    await page.waitForTimeout(1000)
-    expect((await page.screenshot()).equals(first)).toBe(true)
+    await expect(page.locator('canvas')).toHaveCount(0)
     expect(errors).toEqual([])
   })
 })

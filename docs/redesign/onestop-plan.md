@@ -122,7 +122,7 @@ Static export `out/` JS (gzip):
 | 3D (R3F / three / postprocessing) | ~273 KB across 3 chunks | **Dropped in Hybrid D** |
 | Page JS before 3D (Signal today) | ~236 KB | Higher than the old 174 KB note; Turbopack chunking |
 
-Empty-scaffold JS will be re-measured in Stage 6 after Signal code is removed. Do not set any page-JS budget below the measured framework floor.
+Stage 6 empty Mix N scaffold measured **~176 KB gzip** total page JS (framework floor; Signal 3D/motion removed). Do not set any page-JS budget below this floor.
 
 ### Budgets (reopened for Mix N — 3D)
 
@@ -163,7 +163,7 @@ WCAG 2.2 AA. Canvas `aria-hidden`, no pointer events on field. All content in HT
 
 ## Stage 5 — Direction sign-off
 
-**Status:** **Mix N** (Orbital Radius Desk) mock revised — awaiting approve. Stage 6 blocked.
+**Status:** **Mix N** (Orbital Radius Desk) approved 2026-11-28. `DESIGN.md` locked.
 
 ### Mix N (owner: “mix” on 3D aspirations)
 
@@ -217,11 +217,29 @@ Reviewed `https://iamnishant14.vercel.app/` (light + dark + mobile; screenshots 
 
 ### Revised mock
 
-[`onestop/hero-mock.html`](onestop/hero-mock.html) — **Mix N**. Draft `DESIGN.md` matches. Stage 4 WebGL budgets reopened above.
+[`onestop/hero-mock.html`](onestop/hero-mock.html) — **Mix N**. `DESIGN.md` matches. Stage 4 WebGL budgets reopened above.
 
-### Stage 5 gate (revised)
+### Stage 5 gate
 
-Approve **Mix N** (or request edits). Reply **approve Mix N** / **start Stage 6**.
+**Passed** — owner: go ahead → Stage 6 (2026-11-28).
+
+---
+
+## Stage 6 — Scaffold
+
+**Status:** ready for gate — Signal UI/field/motion removed; Mix N empty shell builds (lint / typecheck / test / build). GSAP / R3F / three deferred to Stages 9–10.
+
+### Done in this stage
+
+- Strip Signal `app/components`, `app/field`, `app/motion`, `__tests__/field.test.ts`
+- Mix N `fonts.ts` / `globals.css` / `layout.tsx` / scaffold `page.tsx`
+- Theme toggle + skip link; e2e smoke adapted to `#top` / `#outcomes`
+- Drop unused 3D/motion packages until later stages
+- Empty JS re-measured: **~176 KB gzip**
+
+### Stage 6 gate
+
+Empty app builds in CI (lint, typecheck, test, build). Reply **start Stage 7** to continue.
 
 ---
 
@@ -239,19 +257,19 @@ Résumé facts; public résumé PDF and favicon; Vercel URL; privacy and source 
 
 ## Concept
 
-**Hybrid D — Ledger → Proof.** Metrics ledger hooks; proof cases carry skills on the fly; no skill map; no 3D.
+**Hybrid D — Ledger → Proof** IA + **Mix N** look. Metrics ledger hooks; proof cases carry skills on the fly; clipped Mix N field (not Signal sphere).
 
 ### Visual direction
 
-Light-first graphite + deep teal; mono metrics; sticky skill rail on cases; no WebGL. Details in Stage 3.
+Dark ops desk, amber, IBM Plex; field slot right / top. See `DESIGN.md`.
 
 ## Resources
 
-Frozen list in Stage 3.
+GSAP (Stage 9); R3F/three (Stage 10). Frozen list otherwise in Stage 3.
 
 ## Performance and fallbacks
 
-See Stage 4. Page JS ≤ 240 KB gzip; no WebGL chunk; LCP ≤ 2.5 s; motion tiers full / light / off; WCAG 2.2 AA.
+See Stage 4 (reopened for Mix N). Page JS ≤ 240 KB gzip excluding field; field ≤ 260 KB gzip; LCP ≤ 2.5 s; motion + field tiers; WCAG 2.2 AA.
 
 ## Steps (gates)
 
@@ -259,12 +277,12 @@ See Stage 4. Page JS ≤ 240 KB gzip; no WebGL chunk; LCP ≤ 2.5 s; motion tier
 2. **Product truth** — `PRODUCT.md`. Done.
 3. **Concept** — Hybrid D. Done.
 4. **Budgets and fallbacks** — accepted. Done.
-5. **Direction sign-off** — Mix N mock ready. **← gate open.** Owner approves → lock `DESIGN.md`.
-6. **Scaffold** — branch, types, lint, CI. Empty app builds; re-measure empty JS.
-7. **Content layer** — typed content + privacy/source tests.
+5. **Direction sign-off** — Mix N approved. Done.
+6. **Scaffold** — Mix N shell. **← gate open** when CI green.
+7. **Content layer** — typed content + privacy/source tests (mostly carried; extend as needed).
 8. **Static page** — every section, no motion; finished at 375 / 768 / 1280, both themes.
-9. **Motion layer** — one library; reduced motion + no-JS answers.
-10. **Heavy visual layer** — skip for Hybrid D unless a later decision reopens it.
+9. **Motion layer** — GSAP; reduced motion + no-JS answers.
+10. **Heavy visual layer** — Mix N R3F field (≤260 KB gzip); tiers full/light/off.
 11. **Polish and checks** — meta, share image, Lighthouse, budgets; report gaps.
 12. **Ship** — preview, PR, merge on approval, live check, docs.
 
@@ -274,5 +292,6 @@ See Stage 4. Page JS ≤ 240 KB gzip; no WebGL chunk; LCP ≤ 2.5 s; motion tier
 - **2026-11-28** — Stage 2 approved.
 - **2026-11-28** — Stage 3: **Hybrid D — Ledger → Proof** locked (owner started Stage 4).
 - **2026-11-28** — Stage 4 accepted: ≤ 240 KB gzip page JS, no WebGL chunk, LCP ≤ 2.5 s, motion tiers full/light/off.
-- **2026-11-28** — Stage 5: Mix M → 3D aspirations → owner **mix** → **Mix N** (D+A+E-lite). Stage 4 WebGL ≤260 KB reopened. Mock awaiting approve.
+- **2026-11-28** — Stage 5: Mix M → 3D aspirations → owner **mix** → **Mix N** (D+A+E-lite). Stage 4 WebGL ≤260 KB reopened. Approved → Stage 6.
+- **2026-11-28** — Stage 6 started: Signal stripped; Mix N scaffold (no GSAP/R3F until 9–10).
 - **2026-11-12 (Signal, prior)** — Lessons in `docs/design-playbook.md` still apply.

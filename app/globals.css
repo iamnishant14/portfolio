@@ -1,60 +1,72 @@
 @import 'tailwindcss';
 
 /*
- * Tokens from DESIGN.md. Dark is the default. Light follows the system setting
- * unless the theme switch (ThemeToggle.tsx) has set data-theme on <html>.
+ * Mix N — Orbital Radius Desk tokens (DESIGN.md).
+ * Dark is the default. Light follows the system unless data-theme is set.
  */
 @theme {
-  --color-bg: #0b0b0f;
-  --color-bg-raised: #14141b;
-  --color-ink: #ecedf3;
-  --color-ink-muted: #a3a5b8;
-  --color-line: #26262f;
-  --color-cyan: #3fe0ff;
-  --color-cyan-hover: #7bebff;
-  --color-violet: #8b6cff;
-  --color-on-accent: #06121a;
-  /* Accent for text, links and focus rings. Equals cyan on dark. */
-  --color-accent: #3fe0ff;
+  --color-bg: #0a0c10;
+  --color-bg-panel: #12161d;
+  --color-bg-raised: #161b22;
+  --color-ink: #e8eef5;
+  --color-ink-muted: #8b949e;
+  --color-line: #2a313c;
+  --color-amber: #f0a202;
+  --color-amber-hover: #ffb01a;
+  --color-copper: #e07a3d;
+  --color-on-accent: #1a1200;
+  --color-accent: #f0a202;
 
-  --font-display: var(--font-anybody), system-ui, sans-serif;
-  --font-sans: var(--font-hanken), system-ui, sans-serif;
-  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+  --font-display: var(--font-ns-display), 'Arial Narrow', sans-serif;
+  --font-sans: var(--font-ns-body), system-ui, sans-serif;
+  --font-mono: var(--font-ns-mono), ui-monospace, monospace;
 
-  --radius-card: 14px;
-
-  --breakpoint-wide: 56.25rem; /* 900px, in rem so it sorts after md */
+  --radius-control: 6px;
+  --breakpoint-wide: 56.25rem;
 }
 
 @layer base {
   :root {
     --gutter: clamp(16px, 4vw, 48px);
-    --header-h: 64px;
+    --header-h: 60px;
+    --amber-dim: rgba(240, 162, 2, 0.16);
     color-scheme: dark;
   }
 
   @media (prefers-color-scheme: light) {
     :root:not([data-theme='dark']) {
-      --color-bg: #f5f5f8;
+      --color-bg: #e8ecf1;
+      --color-bg-panel: #f4f6f8;
       --color-bg-raised: #ffffff;
-      --color-ink: #101018;
-      --color-ink-muted: #4b4d60;
-      --color-line: #dcdce5;
-      --color-violet: #6a4bf0;
-      --color-accent: #006b85;
+      --color-ink: #1b1f24;
+      --color-ink-muted: #4a5560;
+      --color-line: #c5ccd6;
+      --color-amber: #b77900;
+      --color-amber-hover: #9a6600;
+      --color-accent: #b77900;
+      --color-on-accent: #fff8e8;
+      --amber-dim: rgba(183, 121, 0, 0.12);
       color-scheme: light;
     }
   }
 
   :root[data-theme='light'] {
-    --color-bg: #f5f5f8;
+    --color-bg: #e8ecf1;
+    --color-bg-panel: #f4f6f8;
     --color-bg-raised: #ffffff;
-    --color-ink: #101018;
-    --color-ink-muted: #4b4d60;
-    --color-line: #dcdce5;
-    --color-violet: #6a4bf0;
-    --color-accent: #006b85;
+    --color-ink: #1b1f24;
+    --color-ink-muted: #4a5560;
+    --color-line: #c5ccd6;
+    --color-amber: #b77900;
+    --color-amber-hover: #9a6600;
+    --color-accent: #b77900;
+    --color-on-accent: #fff8e8;
+    --amber-dim: rgba(183, 121, 0, 0.12);
     color-scheme: light;
+  }
+
+  :root[data-theme='dark'] {
+    color-scheme: dark;
   }
 
   html {
@@ -62,14 +74,11 @@
     color: var(--color-ink);
     -webkit-text-size-adjust: 100%;
     scroll-padding-top: calc(var(--header-h) + 16px);
-    scrollbar-color: var(--color-line) var(--color-bg);
-    caret-color: var(--color-accent);
   }
 
-  /* No background here: the 3D field's canvas sits behind body (Field.tsx). */
   body {
     font-family: var(--font-sans);
-    line-height: 1.6;
+    line-height: 1.55;
     -webkit-font-smoothing: antialiased;
   }
 
@@ -77,20 +86,12 @@
   h2,
   h3 {
     text-wrap: balance;
-  }
-
-  p {
-    text-wrap: pretty;
-  }
-
-  a {
-    text-underline-offset: 0.22em;
-    text-decoration-thickness: 1px;
+    font-family: var(--font-display);
   }
 
   ::selection {
-    background: color-mix(in oklab, var(--color-violet) 45%, transparent);
-    color: var(--color-ink);
+    background: var(--color-amber);
+    color: var(--color-on-accent);
   }
 
   :focus-visible {
@@ -100,157 +101,63 @@
 }
 
 @layer components {
-  /* Display type. Width axis 125 for the name, 115 for titles (DESIGN.md). */
-  .type-name {
-    font-family: var(--font-display);
-    font-weight: 700;
-    font-stretch: 125%;
-    font-size: clamp(3.4rem, 13vw, 6rem);
-    line-height: 0.9;
-    letter-spacing: -0.02em;
-  }
-
-  .type-section {
-    font-family: var(--font-display);
-    font-weight: 700;
-    font-stretch: 115%;
-    font-size: clamp(2rem, 6vw, 3.6rem);
-    line-height: 0.95;
-    letter-spacing: -0.02em;
-  }
-
-  .type-title {
-    font-family: var(--font-display);
-    font-weight: 700;
-    font-stretch: 115%;
-    font-size: clamp(1.6rem, 3.6vw, 2.5rem);
-    line-height: 1;
-    letter-spacing: -0.02em;
-  }
-
-  .type-meta {
-    font-family: var(--font-mono);
-    font-size: 0.8rem;
-    font-variant-numeric: tabular-nums;
-    letter-spacing: 0;
-  }
-
   .btn {
     display: inline-flex;
     align-items: center;
-    gap: 10px;
-    height: 48px;
-    padding-inline: 22px;
-    border-radius: 999px;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 48px;
+    padding: 0 1.125rem;
+    border-radius: var(--radius-control);
     font-weight: 600;
-    white-space: nowrap;
+    font-size: 0.95rem;
+    text-decoration: none;
     transition:
-      background-color 220ms ease,
-      border-color 220ms ease,
-      color 220ms ease,
-      scale 120ms ease;
+      background-color 0.2s,
+      border-color 0.2s,
+      color 0.2s,
+      transform 0.2s;
   }
 
-  /* scale, not transform, so the press composes with the magnetic offset. */
   .btn:active {
-    scale: 0.97;
-  }
-
-  .btn svg {
-    width: 20px;
-    height: 20px;
-    flex: none;
+    transform: scale(0.97);
   }
 
   .btn-primary {
-    background: var(--color-cyan);
+    background: var(--color-amber);
     color: var(--color-on-accent);
   }
 
-  /* Hover only where a pointer hovers, so taps never leave it stuck. */
   @media (hover: hover) {
     .btn-primary:hover {
-      background: var(--color-cyan-hover);
+      background: var(--color-amber-hover);
     }
   }
 
   .btn-ghost {
     border: 1px solid var(--color-line);
-    background: color-mix(in oklab, var(--color-bg) 60%, transparent);
+    background: transparent;
     color: var(--color-ink);
   }
 
   @media (hover: hover) {
     .btn-ghost:hover {
-      border-color: var(--color-violet);
+      border-color: var(--color-amber);
+      color: var(--color-amber);
     }
   }
 
-  .pill {
-    display: inline-flex;
-    align-items: center;
-    height: 30px;
-    padding-inline: 12px;
-    border: 1px solid var(--color-line);
-    border-radius: 999px;
-    font-size: 0.85rem;
-    color: var(--color-ink-muted);
+  .type-name {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(2.8rem, 10vw, 5.2rem);
+    line-height: 0.92;
+    letter-spacing: -0.03em;
   }
 
-  .link {
-    color: var(--color-ink);
-    text-decoration: underline;
-    text-decoration-color: var(--color-line);
-    transition: text-decoration-color 200ms ease;
-  }
-
-  @media (hover: hover) {
-    .link:hover {
-      text-decoration-color: var(--color-violet);
-    }
-  }
-
-  /*
-   * Still image of the field: the hero's glow until the live field draws its
-   * first frame, and for good on devices without it (app/field/tier.ts).
-   * A cyan top and violet base, as the field colours nodes by height.
-   */
   .field-still {
-    transition: opacity 700ms ease;
     background:
-      radial-gradient(
-        closest-side at 50% 42%,
-        color-mix(in oklab, var(--color-cyan) 34%, transparent),
-        transparent 72%
-      ),
-      radial-gradient(
-        closest-side at 54% 64%,
-        color-mix(in oklab, var(--color-violet) 40%, transparent),
-        transparent 78%
-      );
+      radial-gradient(ellipse 60% 50% at 55% 45%, var(--amber-dim), transparent 70%),
+      var(--color-bg);
   }
-
-  /* The live field fades in over the glow once its first frame is drawn. */
-  .field-canvas {
-    opacity: 0;
-    transition: opacity 900ms ease;
-  }
-
-  [data-field='live'] .field-canvas {
-    opacity: 1;
-  }
-
-  [data-field='live'] .field-still {
-    opacity: 0;
-  }
-}
-
-/*
- * Set before first paint by the inline script in layout.tsx, only when motion
- * is allowed. Holds the hero name and intro lines until the intro plays.
- * Cleared by Motion.tsx, or after 2.5s if it never runs.
- */
-[data-motion] #hero-name,
-[data-motion] [data-intro] {
-  visibility: hidden;
 }
