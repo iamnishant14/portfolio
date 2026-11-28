@@ -166,18 +166,29 @@ WCAG 2.2 AA. Visible focus rings. Ledger rows and case links keyboard-reachable.
 
 ## Stage 5 — Direction sign-off
 
-**Status:** IA approved 2026-11-28; **visual world under revision** (owner: mock too generic). Stage 6 blocked.
+**Status:** Mix M mock revised — awaiting approve. Stage 6 blocked.
 
-### What was approved
+### What was approved (IA)
 
 - Hybrid D structure: hero → outcomes ledger → proof cases → path → skills index → contact
 - Primary CTA **See outcomes**; email secondary; résumé quiet
 - Extras: letter settle **on**; magnetic buttons, custom cursor, sound **off**
 - No WebGL
 
-### What was rejected (look)
+### Mix M (owner: “mix”)
 
-Light teal SaaS + Syne/Manrope + decorative grid reads as interchangeable tech-portfolio. Cover the name and the first viewport could belong to another brand.
+| Keep | From |
+|---|---|
+| Dark ops desk, amber severity, 2D blast rings, mono ledger | 1 Blast Desk |
+| Before→after rows (e.g. 10h→20m) in the ledger | 2 Capacity Paper (deltas only) |
+| System codes on every row (Blast Radius, CMT, NIS) | 3 Named Systems |
+| Skill lens that lights with the active case | 4 Skill Transmission |
+
+| Drop | Why |
+|---|---|
+| Light teal SaaS + Syne mock | Flagged generic |
+| Full Capacity Paper light world | Conflicts with Blast Desk |
+| Signal WebGL sphere / cyan↔violet | SVG rings instead |
 
 ### Live Signal review (2026-11-28)
 
