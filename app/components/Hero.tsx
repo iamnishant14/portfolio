@@ -19,8 +19,8 @@ export function Hero() {
         ))}
       </p>
       <h1 id="hero-name" className="type-name">
-        <span className="block">{person.firstName}</span>
-        <span className="block">{person.lastName}</span>
+        <span className="name-row block">{person.firstName}</span>
+        <span className="name-row block">{person.lastName}</span>
       </h1>
       <p className="mt-5 max-w-[36ch] text-[clamp(1.05rem,2vw,1.28rem)] font-semibold leading-snug">
         {person.role} <span className="font-normal text-ink-muted">{where}</span>

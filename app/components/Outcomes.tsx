@@ -1,6 +1,6 @@
 import { outcomes, projectById, sections, skillLens } from '@/content/site'
 
-/** Default lens highlight = first ledger row (static until Stage 9). */
+/** Default lens highlight = first ledger row (no-JS / before motion). */
 const defaultSkills = new Set<string>(outcomes[0]?.skills ?? [])
 
 export function Outcomes() {
@@ -9,6 +9,7 @@ export function Outcomes() {
       id="outcomes"
       aria-labelledby="outcomes-title"
       className="border-t border-line bg-bg-panel px-(--gutter) py-[clamp(2.25rem,6vh,4rem)]"
+      data-reveal
     >
       <div className="mx-auto grid max-w-[80rem] gap-8 wide:grid-cols-[minmax(0,1fr)_13.125rem] wide:items-start wide:gap-10">
         <div>
@@ -23,7 +24,13 @@ export function Outcomes() {
               const project = projectById(row.projectId)
               return (
                 <li key={row.id}>
-                  <a href={`#${row.projectId}`}>
+                  <a
+                    href={`#${row.projectId}`}
+                    data-skills={row.skills.join(',')}
+                    data-radius={String(row.radius)}
+                    data-shape={project?.shape ?? 'rings'}
+                    data-project={row.projectId}
+                  >
                     <span className="metric">{row.metric}</span>
                     <span>
                       <span className="metric-label">{row.label}</span>
@@ -41,14 +48,18 @@ export function Outcomes() {
 
         <aside className="lens" aria-label="Skill lens">
           <h3>Skill lens</h3>
-          <ul>
+          <ul id="skill-lens">
             {skillLens.map((skill) => (
-              <li key={skill} className={defaultSkills.has(skill) ? 'on' : undefined}>
+              <li
+                key={skill}
+                data-skill={skill}
+                className={defaultSkills.has(skill) ? 'on' : undefined}
+              >
                 {skill}
               </li>
             ))}
           </ul>
-          <p className="hint">Shows the stack for the active system. Hover lighting lands in Stage 9.</p>
+          <p className="hint">Lights with the active ledger row.</p>
         </aside>
       </div>
     </section>

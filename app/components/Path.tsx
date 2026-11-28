@@ -6,6 +6,7 @@ export function Path() {
       id="path"
       aria-labelledby="path-title"
       className="border-t border-line bg-bg-panel px-(--gutter) py-[clamp(2.25rem,6vh,4rem)]"
+      data-reveal
     >
       <div className="mx-auto max-w-[80rem]">
         <p className="eyebrow">{sections.path.eyebrow}</p>

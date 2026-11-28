@@ -10,6 +10,7 @@ export function SkillsIndex() {
       id="skills"
       aria-labelledby="skills-title"
       className="border-t border-line px-(--gutter) py-[clamp(2.25rem,6vh,4rem)]"
+      data-reveal
     >
       <div className="mx-auto max-w-[80rem]">
         <p className="eyebrow">{sections.skills.eyebrow}</p>

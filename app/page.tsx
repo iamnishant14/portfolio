@@ -2,14 +2,15 @@ import { Cases } from '@/app/components/Cases'
 import { Contact } from '@/app/components/Contact'
 import { Footer } from '@/app/components/Footer'
 import { Hero } from '@/app/components/Hero'
+import { Motion } from '@/app/components/Motion'
 import { Outcomes } from '@/app/components/Outcomes'
 import { Path } from '@/app/components/Path'
 import { SiteHeader } from '@/app/components/SiteHeader'
 import { SkillsIndex } from '@/app/components/SkillsIndex'
 
 /**
- * Stage 8 — full static Mix N page (Hybrid D spine).
- * Motion: Stage 9. Mix N field: Stage 10.
+ * Mix N page — Hybrid D spine.
+ * Stage 9: GSAP motion. Stage 10: clipped field.
  */
 export default function Home() {
   return (
@@ -35,6 +36,7 @@ export default function Home() {
       </main>
 
       <Footer />
+      <Motion />
     </>
   )
 }
