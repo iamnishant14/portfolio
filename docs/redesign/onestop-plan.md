@@ -2,7 +2,7 @@
 
 Drafted 2026-11-28. Refine or rebuild: **Rebuild**. Concept: **Hybrid D — Ledger → Proof**.
 
-This plan follows the [Unified Design Plan](../design-playbook.md). Stages 1–4 approved; Stage 5 hero mock awaiting sign-off.
+This plan follows the [Unified Design Plan](../design-playbook.md). Stages 1–4 approved. Stage 5: IA mock approved; **look under revision** (owner: too generic) before Stage 6.
 
 ## Goal (owner brief)
 
@@ -166,27 +166,32 @@ WCAG 2.2 AA. Visible focus rings. Ledger rows and case links keyboard-reachable.
 
 ## Stage 5 — Direction sign-off
 
-**Status:** mock ready 2026-11-28 — waiting on owner approve.
+**Status:** IA approved 2026-11-28; **visual world under revision** (owner: mock too generic). Stage 6 blocked.
 
-### Hero mock
+### What was approved
 
-Open [`onestop/hero-mock.html`](onestop/hero-mock.html) in a browser (or the PR preview path under `docs/`).
+- Hybrid D structure: hero → outcomes ledger → proof cases → path → skills index → contact
+- Primary CTA **See outcomes**; email secondary; résumé quiet
+- Extras: letter settle **on**; magnetic buttons, custom cursor, sound **off**
+- No WebGL
 
-Shows:
+### What was rejected (look)
 
-- Light-first graphite + deep teal; Syne + Manrope + JetBrains Mono
-- Real name, role, lede, CTAs: **See outcomes** (primary) + Email + quiet résumé link
-- Full-bleed mesh/grid atmosphere (no WebGL, no glow)
-- Outcomes ledger peek with résumé-backed metrics
-- **Optional extras panel** (refuse now): letter settle (on by default), magnetic buttons, custom cursor ring, soft UI sound
+Light teal SaaS + Syne/Manrope + decorative grid reads as interchangeable tech-portfolio. Cover the name and the first viewport could belong to another brand.
 
-### After approval
+### Sharpening (brainstorm)
 
-Write `DESIGN.md` for Ledger → Proof from this mock (tokens, type, space, motion, banned patterns). Drop any refused extras from the design doc.
+Five candidate worlds (same IA). Owner picks or mixes:
 
-### Stage 5 gate
+1. **Incident desk** — ops console / blast-radius language, mono-forward ledger  
+2. **Capacity strip** — before→after bars from résumé metrics only  
+3. **Named systems** — Blast Radius / CMT / NIS as visual brand (name still wins hero)  
+4. **Skill lens** — sticky skills light with the active case (no full map)  
+5. **Transmission** — 2D network pulses (not Signal’s sphere)
 
-Approve the mock (and list refused extras). Reply **approve mock** or **start Stage 6**. Do not scaffold the rebuild until then.
+### Stage 5 gate (revised)
+
+Pick a world (1–5) or a keep/drop mix. Then revise the hero mock and rewrite `DESIGN.md`. Do **not** start Stage 6 until the revised mock is approved.
 
 ---
 
@@ -224,7 +229,7 @@ See Stage 4. Page JS ≤ 240 KB gzip; no WebGL chunk; LCP ≤ 2.5 s; motion tier
 2. **Product truth** — `PRODUCT.md`. Done.
 3. **Concept** — Hybrid D. Done.
 4. **Budgets and fallbacks** — accepted. Done.
-5. **Direction sign-off** — hero mock ready. **← gate open.** Owner approves; then `DESIGN.md`.
+5. **Direction sign-off** — IA approved; look under revision. **← gate open.** Pick sharper world → revised mock → `DESIGN.md`.
 6. **Scaffold** — branch, types, lint, CI. Empty app builds; re-measure empty JS.
 7. **Content layer** — typed content + privacy/source tests.
 8. **Static page** — every section, no motion; finished at 375 / 768 / 1280, both themes.
@@ -239,5 +244,5 @@ See Stage 4. Page JS ≤ 240 KB gzip; no WebGL chunk; LCP ≤ 2.5 s; motion tier
 - **2026-11-28** — Stage 2 approved.
 - **2026-11-28** — Stage 3: **Hybrid D — Ledger → Proof** locked (owner started Stage 4).
 - **2026-11-28** — Stage 4 accepted: ≤ 240 KB gzip page JS, no WebGL chunk, LCP ≤ 2.5 s, motion tiers full/light/off.
-- **2026-11-28** — Stage 5 mock at `docs/redesign/onestop/hero-mock.html`. Awaiting approve (extras: letter settle default on; magnetic/cursor/sound default off).
+- **2026-11-28** — Stage 5 IA mock approved; letter settle on; magnetic/cursor/sound off. Owner flagged look as too generic — visual world reopened; Stage 6 blocked until revised mock.
 - **2026-11-12 (Signal, prior)** — Lessons in `docs/design-playbook.md` still apply.
