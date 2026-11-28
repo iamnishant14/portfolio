@@ -1,8 +1,8 @@
 # Portfolio Design Plan: One-Stop (working title)
 
-Drafted 2026-11-28. Refine or rebuild: **pending Stage 1 gate**.
+Drafted 2026-11-28. Refine or rebuild: **Rebuild**.
 
-This plan follows the [Unified Design Plan](../design-playbook.md). Only Stage 1 is complete. Later stages stay draft until each gate is approved.
+This plan follows the [Unified Design Plan](../design-playbook.md). Stages 1–2 are in review; later stages stay draft until each gate is approved.
 
 ## Goal (owner brief)
 
@@ -12,96 +12,81 @@ Overhaul the portfolio so recruiters and hiring managers stay engaged, can see s
 
 ## Stage 1 — Constraints
 
+**Status:** approved 2026-11-28 — **Rebuild**.
+
 ### What exists today
 
 | Layer | Current state |
 |---|---|
-| Product | Single-page portfolio **Signal** at `iamnishant14.vercel.app`. Purpose in `PRODUCT.md`: who / where / what in the first screen, then résumé download or email. |
-| Look | Dark network-node field (cyan ↔ violet), Anybody + Hanken Grotesk + JetBrains Mono. Documented in `DESIGN.md`. |
+| Product | Single-page portfolio **Signal** at `iamnishant14.vercel.app`. |
+| Look | Dark network-node field (cyan ↔ violet). Documented in `DESIGN.md` (Signal). |
 | Sections | Hero → Selected work → Experience → Skills (bento) → Contact → Footer |
-| Content | All facts in `content/site.ts`, traced to `public/resume.pdf`. Tests block phone number and `NishantResume.pdf`. |
-| Stack | Next.js 16 static export on Vercel; Tailwind 4; GSAP + ScrollTrigger + Lenis; React Three Fiber field. No second animation library. |
-| Platform | Web only. No server, no contact form, no analytics. |
-| Motion / 3D | One animation library (GSAP). Field morphs by section/project. Tiers: high / low / off. |
-| Evidence gaps | No project links or screenshots yet. No portrait, testimonials, talks, or awards beyond “97th percentile in Algorithms”. Do not invent any. |
-| Known tech gaps | Page JS ~174 KB gzip vs 120 KB target (Next+React alone ~171 KB). Skip link exists; axe automation and CI e2e still open per `docs/Next-Steps.md`. |
+| Content | All facts in `content/site.ts`, traced to `public/resume.pdf`. |
+| Stack | Next.js 16 static export on Vercel; Tailwind 4; GSAP + ScrollTrigger + Lenis; React Three Fiber. No second animation library. |
+| Evidence gaps | No project links or screenshots. No portrait, testimonials, talks, or awards beyond “97th percentile in Algorithms”. |
 
-### Recruiter / hiring-manager reality (from PRODUCT + content)
+### What carries over (rebuild)
 
-- Primary users: recruiters and hiring managers, often on a phone; secondary: engineers and freelance clients.
-- First screen today answers identity (name, title, employer, lede) and offers **Download résumé** as the primary CTA — which reinforces the PDF as the source of truth rather than the site.
-- Skills appear late, as a flat bento of tool names, not tied to outcomes as someone skims work or experience.
-- Strong résumé-backed proof already exists in content (MTTD −50%, downtime −60%, $500K, memory −65%, etc.) but is buried in experience bullets and project outcomes; the hero does not surface proof.
-- Work rows show stack pills per project, but there is no way to scan “React / Django / OpenAI / CI/CD” across the whole page without scrolling to Skills.
-
-### Platform, budgets, and libraries that bind either path
-
-- Hosting: Vercel static export. Keep unless Stage 6 explicitly changes it.
-- Animation: **GSAP only**. Do not add Motion, Framer, or a second library.
-- 3D: R3F field may stay, change role, or be dropped in Stage 3 — but if kept, existing tier / budget rules in `DESIGN.md` still apply until rewritten.
-- Content rules carry over in both refine and rebuild: résumé-backed claims only; never publish phone or `NishantResume.pdf`.
-- Accessibility: WCAG 2.2 AA; content readable without JavaScript; reduced-motion answers for every effect.
-
-### What carries over (either refine or rebuild)
-
-- Résumé facts and `content/site.ts` structure (or a retyped equivalent).
+- Résumé facts and a typed content file (retype/extend `content/site.ts` as needed).
 - `public/resume.pdf`, favicon, and the live URL / Vercel project.
-- Content and privacy rules above.
+- Content and privacy rules: résumé-backed claims only; never phone or `NishantResume.pdf`.
 - Test approach: content ↔ PDF check + private-data leak scan.
+- GSAP as the only DOM animation library; static hosting unless Stage 6 reopens it with a reason.
 
-### Refine vs rebuild
+### What does not carry over
 
-| Path | Meaning here | Fits this brief when… |
-|---|---|---|
-| **Refine** | Keep Signal identity (field, tokens, type, section spine). Change product job, information architecture, and interaction so skills and proof appear “on the fly” and the site replaces résumé-sharing as the default share. | The network-field world still feels like the brand; the gap is recruiter scan path and skills-in-context, not the whole look. |
-| **Rebuild** | Keep only content, assets, hosting, and rules. Treat Signal look and components as something to leave. New concept in Stage 3. | The field-first dark portfolio is no longer the right hook, or the one-stop job needs a different world (e.g. interactive case study / skill map as the centrepiece). |
-
-**Carry-over decision for Stage 1:** identity and 3D are negotiable; content, privacy rules, GSAP-only, and static hosting are not (unless Stage 6/3 reopens hosting with a reason).
+- Signal components, styles, motion setup, and 3D field code as the product identity.
+- Signal’s look as a brand commitment (cyan/violet field, Anybody hero world). Usable as reference only.
+- “Download résumé” as the primary CTA.
 
 ### Stage 1 gate
 
-Confirm one of:
-
-1. **Refine** — keep Signal’s look and field; overhaul IA, CTAs, and skills-in-context.
-2. **Rebuild** — new concept; Signal becomes reference only.
-3. **Refine with one hard break** — e.g. keep tokens/type but drop or demote the 3D field (record which break).
-
-Reply with the choice (and any hard breaks). Do not start Stage 2 until then.
+**Closed.** Owner chose **2 — Rebuild**.
 
 ---
 
-## Draft Stage 2 preview — Product truth (not started)
+## Stage 2 — Product truth
 
-Update `PRODUCT.md` only after Stage 1. Likely shifts to validate with the owner:
+**Status:** drafted 2026-11-28 — waiting on owner confirm.
 
-- **Purpose:** one shareable URL that replaces sending a résumé for first-pass screening; résumé remains available, not primary.
-- **First screen:** still who / where / what — plus a recruiter-readable proof signal and a path into work/skills without leaving the page.
-- **“Skills on the fly”:** skills appear in the flow of work and experience (and optionally a filter/highlight), not only in a late list.
-- **Hook:** keep attention with progressive revelation of proof (metrics, stack, role progression), not with decoration.
-- **Constraints unchanged:** no invented evidence; no phone; no private PDF.
+`PRODUCT.md` now states:
+
+| Topic | Truth |
+|---|---|
+| Purpose | One shareable URL for first-pass screening; résumé PDF secondary |
+| First screen | Who / where / what; then a clear path into proof and work |
+| Skills on the fly | Skills appear in the flow of work and experience, not only a late list |
+| Hook | Progressive proof (metrics, stack, role path) — not decoration |
+| Rebuild | Keep content, assets, hosting, rules; leave Signal look and components |
+| Still forbidden | Invented figures, testimonials, logos, phone, `NishantResume.pdf` |
+| Still required | Readable without JS; WCAG 2.2 AA; one animation library (GSAP) |
+
+### Stage 2 gate
+
+Confirm or correct `PRODUCT.md` (facts, purpose, content rules). Reply **“start Stage 3”** (or list edits) when the product truth is right. Do not start concept work until then.
 
 ---
 
-## Draft Stage 3 preview — Concept directions (owner picks one later)
+## Draft Stage 3 preview — Concept directions (pick one later)
 
-Three directions to choose among in Stage 3 (after product truth). Names are working titles only.
+Rebuild-native options (working titles). Owner picks one in Stage 3 after product truth is locked.
 
-1. **Signal, recruiter-tuned (refine-native)**  
-   Keep the field. Change the job of the page: hero CTA pair becomes “See selected work” + email (résumé secondary); sticky skill lens or in-row stack highlighting as projects scroll; experience metrics lift into a scannable spine; skills section becomes proof index, not a dump.
+1. **Proof path**  
+   A guided vertical story: problem → build → result for 3–5 cases, with stack and role tags that stay visible as you scroll. Centrepiece is typography and structure; heavy 3D optional / light.
 
-2. **Proof path**  
-   A guided vertical story: problem → build → result for 3–5 cases, with stack and role tags that stay visible. 3D optional / lighter. Best if the field is demoted.
+2. **Living skill map**  
+   Interactive map of skills ↔ projects ↔ metrics as the centrepiece; the portfolio behaves like a queryable system. Heavier interaction; needs strong mobile and no-JS fallbacks (static lists underneath).
 
-3. **Living skill map**  
-   Interactive map of skills ↔ projects ↔ metrics as the centrepiece; portfolio is a queryable system. Heavier interaction budget; needs careful mobile and no-JS fallbacks.
+3. **Outcome ledger**  
+   Recruiter-first scan of headline results (from the résumé only), each result linked into the project or role that produced it, with skills riding along those links. Feels like a living scorecard, not a blog.
 
-Stage 3 will also set visual direction and resource picks (via project kit / choosing-ui-resources patterns). Skip anything that needs sign-in or a paid plan.
+Stage 3 will also set visual direction and resource picks. Skip anything that needs a sign-in or a paid plan. Signal’s field may inform a new centrepiece only if the chosen concept gives it a job.
 
 ---
 
 ## What carries over
 
-*(Fill after Stage 1 gate.)*
+Résumé facts; public résumé PDF and favicon; Vercel URL; privacy and source rules; GSAP-only motion; static export by default; content/privacy tests.
 
 ## Concept
 
@@ -116,9 +101,9 @@ Stage 3 will also set visual direction and resource picks (via project kit / cho
 | Layer | Choice | Why |
 |---|---|---|
 | Framework | Next.js static export (default keep) | Live Vercel setup; measure empty-app size before budgets |
-| Styling | Tailwind 4 + CSS variables (default keep) | Tokens in `DESIGN.md` / `globals.css` |
-| DOM motion | GSAP + ScrollTrigger (+ Lenis if still needed) | Already installed; no second library |
-| 3D | TBD in Stage 3 | Keep / lighten / remove with the concept |
+| Styling | Tailwind 4 + CSS variables (rebuild tokens in Stage 5) | Fresh tokens with the new look |
+| DOM motion | GSAP + ScrollTrigger (+ Lenis if needed) | Already the one allowed library |
+| Heavy visual | TBD in Stage 3 | Only if the concept needs it |
 
 ## Resources
 
@@ -136,8 +121,8 @@ Stage 3 will also set visual direction and resource picks (via project kit / cho
 
 ## Steps (gates)
 
-1. **Constraints** — this document. **← you are here.** Owner: refine / rebuild / refine+break.
-2. **Product truth** — update `PRODUCT.md` for one-stop + skills-on-the-fly. Owner confirms facts and content rules.
+1. **Constraints** — rebuild chosen. Done.
+2. **Product truth** — `PRODUCT.md` updated. **← gate open.** Owner confirms.
 3. **Concept** — pick one idea; visual direction; resources. Owner picks the concept.
 4. **Budgets and fallbacks** — numbers written here. Owner accepts.
 5. **Direction sign-off** — one-screen mock + `DESIGN.md`. Owner approves mock (every optional extra shown).
@@ -151,5 +136,6 @@ Stage 3 will also set visual direction and resource picks (via project kit / cho
 
 ## Decisions
 
-- **2026-11-28** — Opened Stage 1 for a recruiter-hooked, skills-on-the-fly, one-stop overhaul. Refine vs rebuild pending.
-- **2026-11-12 (Signal, prior)** — Rebuild shipped as PR 15; cursor ring removed PR 16. Lessons in `docs/design-playbook.md` still apply (measure framework before JS budget; show every extra in the mock; measure before fixing slowdowns).
+- **2026-11-28** — Stage 1: **Rebuild**. Signal look and components do not carry over; content, assets, hosting, GSAP-only, and privacy rules do.
+- **2026-11-28** — Stage 2 drafted in `PRODUCT.md`: one-stop URL, skills on the fly, résumé secondary. Awaiting owner confirm.
+- **2026-11-12 (Signal, prior)** — Previous rebuild shipped as PR 15; cursor ring removed PR 16. Lessons in `docs/design-playbook.md` still apply.
