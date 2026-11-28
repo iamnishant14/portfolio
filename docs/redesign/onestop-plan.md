@@ -181,10 +181,10 @@ Light teal SaaS + Syne/Manrope + decorative grid reads as interchangeable tech-p
 
 ### Live Signal review (2026-11-28)
 
-Reviewed `https://iamnishant14.vercel.app/` (light + dark + mobile screenshots).
+Reviewed `https://iamnishant14.vercel.app/` (light + dark + mobile; screenshots in agent artifacts `live/`).
 
-- **Keep learning from:** brand-scale name, sticky work columns, metric-led experience, dark field when it has a job.
-- **Leave:** résumé as primary CTA, late skill bento, cyan↔violet WebGL as identity, light-theme soft glow that reads generic on phones.
+- **Keep learning from:** brand-scale name; sticky work columns; one-line outcomes with hairline rule; metric-first experience bullets; scroll-driven field that *morphs by section* (blob → ring/grid → streak → contact halo) — the narrative job, not decoration; dark theme mood.
+- **Leave / fix in rebuild:** résumé as primary CTA; late skill bento with weak keywords; WebGL load + mobile soft-blob fallback; light-theme field too faint; field shapes overlapping work copy (legibility); experience length that repeats work metrics; no project links/screenshots yet (do not invent).
 
 ### Custom design options (same Hybrid D IA)
 
