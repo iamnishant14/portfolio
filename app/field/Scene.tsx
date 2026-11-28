@@ -3,12 +3,7 @@
 import { useFrame } from '@react-three/fiber'
 import { useEffect, useRef, useState } from 'react'
 import * as THREE from 'three'
-import {
-  getFieldTarget,
-  normalizeShape,
-  subscribeFieldTarget,
-  type FieldShape,
-} from './fieldState'
+import { getFieldTarget, normalizeShape, subscribeFieldTarget, type FieldShape } from './fieldState'
 import type { FieldTier } from './tier'
 import { pointCount } from './tier'
 

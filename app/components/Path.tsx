@@ -69,8 +69,7 @@ export function Path() {
             <li key={`${role.company}-${role.title}`} className="border-b border-line py-5">
               <div className="flex flex-wrap items-baseline justify-between gap-2">
                 <p className="font-semibold">
-                  {role.title}{' '}
-                  <span className="font-normal text-ink-muted">· {role.company}</span>
+                  {role.title} <span className="font-normal text-ink-muted">· {role.company}</span>
                 </p>
                 <p className="font-mono text-[0.78rem] text-ink-muted">{role.period}</p>
               </div>

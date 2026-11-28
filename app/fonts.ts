@@ -1,8 +1,4 @@
-import {
-  IBM_Plex_Mono,
-  IBM_Plex_Sans,
-  IBM_Plex_Sans_Condensed,
-} from 'next/font/google'
+import { IBM_Plex_Mono, IBM_Plex_Sans, IBM_Plex_Sans_Condensed } from 'next/font/google'
 
 /** Display — Mix N (DESIGN.md). next/font vars are namespaced to avoid @theme clashes. */
 export const display = IBM_Plex_Sans_Condensed({

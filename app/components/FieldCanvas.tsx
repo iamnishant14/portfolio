@@ -22,7 +22,7 @@ export function FieldCanvas({ tier }: Props) {
   return (
     <div
       aria-hidden="true"
-      className={`field-still pointer-events-none fixed z-0${live ? ' live' : ''}`}
+      className={`field-still pointer-events-none fixed z-0${live ? 'live' : ''}`}
       data-field={live ? 'live' : 'loading'}
     >
       <Canvas

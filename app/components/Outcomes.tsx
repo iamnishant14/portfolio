@@ -59,7 +59,7 @@ export function Outcomes() {
               </li>
             ))}
           </ul>
-          <p className="hint">Lights with the active ledger row.</p>
+          <p className="hint">Lights with the active ledger row or case.</p>
         </aside>
       </div>
     </section>

@@ -17,11 +17,12 @@ A dark ops desk sits in front of a clipped 3D blast-radius field. The field expa
 | `--ink` | `#E8EEF5` | Type |
 | `--ink-muted` | `#8B949E` | Secondary |
 | `--line` | `#2A313C` | Rules |
-| `--amber` | `#F0A202` | CTA, metrics, lens, field accent |
+| `--amber` | `#F0A202` | CTA fill, field accent |
+| `--amber-ink` | `#FFC857` | Small amber text / metrics / eyebrows (AA on dark) |
 | `--copper` | `#E07A3D` | Field depth lerp |
-| `--on-accent` | `#1A1200` | Text on amber |
+| `--on-accent` | `#1A1200` | Text on amber CTA |
 
-No cyan↔violet pair. Light theme second (invert panels; recheck amber contrast).
+No cyan↔violet pair. Light theme: darker amber fills (`#805400`) with white on-accent, and `--amber-ink` `#6B4500` for AA on panels.
 
 ## Type
 

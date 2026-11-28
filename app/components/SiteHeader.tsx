@@ -7,7 +7,7 @@ export function SiteHeader() {
       <a
         href="#top"
         className="font-display text-[1.05rem] font-bold tracking-[-0.02em] no-underline"
-        aria-label={`${person.firstName} ${person.lastName}, home`}
+        aria-label={`NS, ${person.firstName} ${person.lastName} home`}
       >
         NS
       </a>

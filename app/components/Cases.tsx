@@ -26,7 +26,7 @@ export function Cases() {
                 <p className="font-mono text-[0.72rem] font-medium tracking-[0.06em] text-amber uppercase">
                   {project.systemCode}
                 </p>
-                <h3 className="mt-2 font-display text-[clamp(1.35rem,2.8vw,1.9rem)] font-bold leading-tight tracking-[-0.02em]">
+                <h3 className="mt-2 font-display text-[clamp(1.35rem,2.8vw,1.9rem)] leading-tight font-bold tracking-[-0.02em]">
                   {project.title}
                 </h3>
                 <p className="mt-1 font-mono text-[0.78rem] text-ink-muted">{project.kind}</p>

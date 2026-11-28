@@ -22,7 +22,7 @@ export function Hero() {
         <span className="name-row block">{person.firstName}</span>
         <span className="name-row block">{person.lastName}</span>
       </h1>
-      <p className="mt-5 max-w-[36ch] text-[clamp(1.05rem,2vw,1.28rem)] font-semibold leading-snug">
+      <p className="mt-5 max-w-[36ch] text-[clamp(1.05rem,2vw,1.28rem)] leading-snug font-semibold">
         {person.role} <span className="font-normal text-ink-muted">{where}</span>
       </p>
       <p className="mt-3 max-w-[46ch] text-ink-muted">{person.lede}</p>

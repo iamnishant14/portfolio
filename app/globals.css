@@ -13,6 +13,8 @@
   --color-line: #2a313c;
   --color-amber: #f0a202;
   --color-amber-hover: #ffb01a;
+  /* Text-on-dark amber — AA for small type (CTA fill stays --amber). */
+  --color-amber-ink: #ffc857;
   --color-copper: #e07a3d;
   --color-on-accent: #1a1200;
   --color-accent: #f0a202;
@@ -41,11 +43,12 @@
       --color-ink: #1b1f24;
       --color-ink-muted: #4a5560;
       --color-line: #c5ccd6;
-      --color-amber: #b77900;
-      --color-amber-hover: #9a6600;
-      --color-accent: #b77900;
-      --color-on-accent: #fff8e8;
-      --amber-dim: rgba(183, 121, 0, 0.12);
+      --color-amber: #805400;
+      --color-amber-hover: #6b4500;
+      --color-amber-ink: #6b4500;
+      --color-accent: #805400;
+      --color-on-accent: #ffffff;
+      --amber-dim: rgba(128, 84, 0, 0.14);
       color-scheme: light;
     }
   }
@@ -57,11 +60,12 @@
     --color-ink: #1b1f24;
     --color-ink-muted: #4a5560;
     --color-line: #c5ccd6;
-    --color-amber: #b77900;
-    --color-amber-hover: #9a6600;
-    --color-accent: #b77900;
-    --color-on-accent: #fff8e8;
-    --amber-dim: rgba(183, 121, 0, 0.12);
+    --color-amber: #805400;
+    --color-amber-hover: #6b4500;
+    --color-amber-ink: #6b4500;
+    --color-accent: #805400;
+    --color-on-accent: #ffffff;
+    --amber-dim: rgba(128, 84, 0, 0.14);
     color-scheme: light;
   }
 
@@ -171,7 +175,7 @@
     line-height: 1.2;
     letter-spacing: 0.1em;
     text-transform: uppercase;
-    color: var(--color-amber);
+    color: var(--color-amber-ink);
   }
 
   .section-title {
@@ -216,7 +220,7 @@
     font-size: clamp(1.15rem, 2.4vw, 1.55rem);
     font-weight: 500;
     line-height: 1;
-    color: var(--color-amber);
+    color: var(--color-amber-ink);
   }
 
   .metric-label {
@@ -299,7 +303,7 @@
   }
 
   .lens li.on {
-    color: var(--color-amber);
+    color: var(--color-amber-ink);
     background: var(--amber-dim);
     border-color: var(--color-line);
   }

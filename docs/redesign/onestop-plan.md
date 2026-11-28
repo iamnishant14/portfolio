@@ -296,7 +296,7 @@ Reviewed `https://iamnishant14.vercel.app/` (light + dark + mobile; screenshots 
 
 ## Stage 10 — Heavy visual (Mix N field)
 
-**Status:** ready for gate — clipped R3F radius field; tiers full/light/off; morphs with ledger.
+**Status:** **passed** 2026-11-28 (owner: next → Stage 11).
 
 ### Done in this stage
 
@@ -308,7 +308,42 @@ Reviewed `https://iamnishant14.vercel.app/` (light + dark + mobile; screenshots 
 
 ### Stage 10 gate
 
-Tiers and fallback work; budget met. Reply **start Stage 11** for polish.
+**Passed.**
+
+---
+
+## Stage 11 — Polish and checks
+
+**Status:** ready for gate — checks run; gaps reported below.
+
+### Polish done
+
+- Prettier clean; Mix N favicon; Mix N `og.png` (amber wash on dark ground)
+- README + CHANGELOG updated for Mix N (Signal history retained)
+
+### Checks
+
+| Check | Result |
+|---|---|
+| lint / typecheck / format / build | Pass |
+| Jest (content, privacy, field tiers) | 16 pass |
+| Playwright smoke | Present (390/768/1280 in config); not wired into CI |
+| Bundle — page JS before field | **~223 KB gzip** (≤240 ✓) |
+| Bundle — field chunk | **~237 KB gzip** (≤260 ✓) |
+| Lighthouse mobile (dark) | Perf 96 · **A11y 100** · LCP 0.8 s |
+| Lighthouse desktop | Perf 100 · A11y 96→tokens fixed · BP 100 · SEO 100 · LCP 0.2 s |
+| Frame-rate spot check | Not instrumented in CI; field pauses when tab hidden |
+
+### Known gaps
+
+1. **e2e not in CI** — still manual `npm run e2e` after build (same as Signal backlog).
+2. **og.png** — Mix N atmosphere only (no wordmark text); fine for share colour, not a full type lockup.
+3. **No automated FPS** — rely on DPR cap 1.5 + visibility pause.
+4. **Live URL still Signal** until Stage 12 merge.
+
+### Stage 11 gate
+
+Results reported. Reply **start Stage 12** / **ship** to merge on approval.
 
 ---
 
@@ -351,8 +386,8 @@ See Stage 4 (reopened for Mix N). Page JS ≤ 240 KB gzip excluding field; field
 7. **Content layer** — ledger + systems content. Done.
 8. **Static page** — full desk. Done.
 9. **Motion layer** — GSAP desk motion. Done.
-10. **Heavy visual layer** — Mix N field. **← gate open.**
-11. **Polish and checks** — meta, share image, Lighthouse, budgets; report gaps.
+10. **Heavy visual layer** — Mix N field. Done.
+11. **Polish and checks** — budgets + Lighthouse. **← gate open.**
 12. **Ship** — preview, PR, merge on approval, live check, docs.
 
 ## Decisions
@@ -366,5 +401,6 @@ See Stage 4 (reopened for Mix N). Page JS ≤ 240 KB gzip excluding field; field
 - **2026-11-28** — Stage 7: outcomes ledger, system codes, skill lens, Hybrid D nav in `content/site.ts`. Passed → Stage 8.
 - **2026-11-28** — Stage 8: static Mix N page (ledger, cases, path, skills, contact). Passed → Stage 9.
 - **2026-11-28** — Stage 9: GSAP letter settle, skill lens, section reveals. Passed → Stage 10.
-- **2026-11-28** — Stage 10: clipped Mix N R3F field (~242 KB gzip); tiers + ledger morphs.
+- **2026-11-28** — Stage 10: clipped Mix N R3F field (~237 KB gzip); tiers + ledger morphs. Passed → Stage 11.
+- **2026-11-28** — Stage 11: polish (favicon/og/README); Lighthouse mobile 96/96/100/100; budgets pass; gaps listed.
 - **2026-11-12 (Signal, prior)** — Lessons in `docs/design-playbook.md` still apply.
