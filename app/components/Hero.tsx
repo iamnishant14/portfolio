@@ -1,62 +1,47 @@
 import { person } from '@/content/site'
-import { DownloadIcon, MailIcon } from './icons'
 
-/**
- * Full-height hero, text anchored bottom-left. The field sits on the right from
- * 900px and above the text below that. The still glow shows until the 3D field
- * (app/components/Field.tsx) draws its first frame, and stays on devices that
- * do not get the field.
- */
 export function Hero() {
-  const [years, path] = person.yearsLine.split(' · ')
   const where = person.roleLine.slice(person.role.length).trim()
+  const pathParts = person.pathLine.split('→').map((part) => part.trim())
 
   return (
     <section
       id="top"
       aria-labelledby="hero-name"
-      className="relative mx-auto grid min-h-[calc(100svh-var(--header-h))] max-w-[1280px] grid-rows-[minmax(220px,1fr)_auto] px-(--gutter) pb-14 wide:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] wide:grid-rows-1 wide:pb-20"
+      className="mx-auto grid min-h-[calc(100svh-var(--header-h))] max-w-[640px] content-end px-(--gutter) pt-[min(42svh,280px)] pb-14 wide:ml-0 wide:max-w-[58%] wide:pt-0 wide:pb-16"
     >
-      <div
-        aria-hidden="true"
-        className="field-still pointer-events-none -mx-(--gutter) wide:order-2 wide:mx-0 wide:-mr-(--gutter)"
-      />
-
-      <div className="flex flex-col justify-end wide:order-1">
-        <h1 id="hero-name" className="type-name">
-          <span className="block">{person.firstName}</span>
-          <span className="block">{person.lastName}</span>
-        </h1>
-
-        <p
-          data-intro
-          className="mt-7 max-w-[34ch] text-[clamp(1.05rem,2.2vw,1.35rem)] leading-snug font-semibold"
+      <p className="mb-4 font-mono text-[0.72rem] font-medium tracking-[0.06em] text-ink-muted uppercase">
+        {pathParts.map((part, index) => (
+          <span key={part}>
+            {index > 0 ? <span className="text-amber"> → </span> : null}
+            {part}
+          </span>
+        ))}
+      </p>
+      <h1 id="hero-name" className="type-name">
+        <span className="name-row block">{person.firstName}</span>
+        <span className="name-row block">{person.lastName}</span>
+      </h1>
+      <p className="mt-5 max-w-[36ch] text-[clamp(1.05rem,2vw,1.28rem)] leading-snug font-semibold">
+        {person.role} <span className="font-normal text-ink-muted">{where}</span>
+      </p>
+      <p className="mt-3 max-w-[46ch] text-ink-muted">{person.lede}</p>
+      <div className="mt-7 flex flex-wrap items-center gap-3">
+        <a href="#outcomes" className="btn btn-primary">
+          See outcomes
+        </a>
+        <a href={`mailto:${person.email}`} className="btn btn-ghost">
+          Email me
+        </a>
+        <a
+          href={person.resume.href}
+          download={person.resume.downloadName}
+          className="text-sm text-ink-muted underline underline-offset-3"
         >
-          {person.role} <span className="font-normal text-ink-muted">{where}</span>
-        </p>
-
-        <p className="mt-3.5 max-w-[46ch] text-ink-muted">{person.lede}</p>
-
-        <div data-intro className="mt-9 flex flex-wrap gap-3">
-          <a
-            href={person.resume.href}
-            download={person.resume.downloadName}
-            className="btn btn-primary"
-          >
-            <DownloadIcon />
-            Download résumé
-          </a>
-          <a href={`mailto:${person.email}`} className="btn btn-ghost">
-            <MailIcon />
-            Email me
-          </a>
-        </div>
-
-        <p data-intro className="mt-9 flex flex-wrap gap-x-5 gap-y-1 text-sm text-ink-muted">
-          <span>{years}</span>
-          <span>{path}</span>
-        </p>
+          Download résumé
+        </a>
       </div>
+      <p className="mt-8 font-mono text-[0.78rem] text-ink-muted">{person.yearsLine}</p>
     </section>
   )
 }

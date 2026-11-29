@@ -1,17 +1,16 @@
 # Next Steps for Publishing and Maintenance
 
-The Signal design is live at <https://iamnishant14.vercel.app>. The [rebuild plan](redesign/rebuild-3d-plan.md) has the decisions, and the [Unified Design Plan](design-playbook.md) has the process for the next redesign.
+**Mix N** is ready to ship via [PR #22](https://github.com/iamnishant14/portfolio/pull/22) (CI green). Live URL is still Signal until that PR merges to `main`.
 
-## 1. Test on a Real Phone
-Check the 3D field, scrolling, the theme switch, the email button and the résumé download.
+## Ship now
 
-## 2. Close the Known Gaps
-* Add a skip link, and add an automated axe run (see the [Accessibility guide](Accessibility.md)).
-* Page JavaScript is 174 KB gzip against a 120 KB target. Next.js and React are about 171 KB of it, so either change the target or accept the gap.
-* CI does not run the Playwright tests. Add `npm run e2e` to `.github/workflows/ci.yml`.
+1. Merge [PR #22](https://github.com/iamnishant14/portfolio/pull/22) into `main`.
+2. Confirm <https://iamnishant14.vercel.app> shows Mix N (outcomes ledger + clipped amber field).
+3. Reply here if you want a post-merge live check.
 
-## 3. Add the Remaining Details
-* Add links and images for AI Desk and Feed K.
+## After ship
 
-## 4. Tag the Release
-Tag the Signal merge (`09c3bd0`) with the next version, and move the `CHANGELOG.md` entries out of Unreleased.
+* Phone: field, scroll, theme, email, résumé download.
+* Optional: wire `npm run e2e` into CI; og wordmark; axe.
+* Tag the last Signal production commit; move CHANGELOG Unreleased into a dated release.
+* Privacy still: no phone, no `NishantResume.pdf`.

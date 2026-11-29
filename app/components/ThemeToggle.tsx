@@ -1,60 +1,53 @@
 'use client'
 
 import { useSyncExternalStore } from 'react'
-import { MoonIcon, SunIcon } from './icons'
 
 type Theme = 'light' | 'dark'
 
-const STORAGE_KEY = 'theme'
-const lightQuery = '(prefers-color-scheme: light)'
-
-/** The theme on screen: data-theme when set, otherwise the system setting. */
-function currentTheme(): Theme {
-  const set = document.documentElement.dataset.theme
-  if (set === 'light' || set === 'dark') return set
-  return matchMedia(lightQuery).matches ? 'light' : 'dark'
+function readTheme(): Theme {
+  if (typeof document === 'undefined') return 'dark'
+  const attr = document.documentElement.getAttribute('data-theme')
+  if (attr === 'light' || attr === 'dark') return attr
+  return window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'
 }
 
-function subscribe(onChange: () => void) {
-  const media = matchMedia(lightQuery)
-  const observer = new MutationObserver(onChange)
-  observer.observe(document.documentElement, { attributeFilter: ['data-theme'] })
-  media.addEventListener('change', onChange)
+function subscribe(onStoreChange: () => void) {
+  const mq = window.matchMedia('(prefers-color-scheme: light)')
+  mq.addEventListener('change', onStoreChange)
+  const obs = new MutationObserver(onStoreChange)
+  obs.observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ['data-theme'],
+  })
   return () => {
-    observer.disconnect()
-    media.removeEventListener('change', onChange)
+    mq.removeEventListener('change', onStoreChange)
+    obs.disconnect()
   }
 }
 
-/**
- * Switches between the dark and light themes. The first visit follows the
- * system setting; a choice is saved and applied before first paint by the
- * inline script in layout.tsx. The 3D field watches data-theme and recolours.
- */
-export function ThemeToggle() {
-  // The server cannot know the theme, so it renders the dark-theme button and
-  // the client corrects it after hydration.
-  const theme = useSyncExternalStore(subscribe, currentTheme, () => 'dark' as Theme)
-  const next: Theme = theme === 'dark' ? 'light' : 'dark'
-
-  const toggle = () => {
-    document.documentElement.dataset.theme = next
-    try {
-      localStorage.setItem(STORAGE_KEY, next)
-    } catch {
-      // Storage blocked: the choice lasts for this page view only.
-    }
+function setTheme(next: Theme) {
+  document.documentElement.setAttribute('data-theme', next)
+  try {
+    localStorage.setItem('theme', next)
+  } catch {
+    /* private mode */
   }
+}
+
+/** Light / dark control — persists to localStorage (Mix N DESIGN.md). */
+export function ThemeToggle() {
+  const theme = useSyncExternalStore(subscribe, readTheme, () => 'dark' as Theme)
+  const next: Theme = theme === 'dark' ? 'light' : 'dark'
+  const label = `Switch to ${next} theme`
 
   return (
     <button
       type="button"
-      onClick={toggle}
-      aria-label={`Switch to ${next} theme`}
-      title={`Switch to ${next} theme`}
-      className="inline-flex size-10 items-center justify-center rounded-full border border-line text-ink-muted transition-colors duration-200 hover:border-violet hover:text-ink [&_svg]:size-[18px]"
+      aria-label={label}
+      onClick={() => setTheme(next)}
+      className="inline-flex h-11 min-w-11 items-center justify-center rounded-[var(--radius-control)] border border-line bg-transparent px-3 font-mono text-[0.72rem] font-medium tracking-[0.04em] text-ink-muted uppercase transition-[border-color,color] hover:border-amber hover:text-amber"
     >
-      {theme === 'dark' ? <SunIcon /> : <MoonIcon />}
+      <span suppressHydrationWarning>{theme === 'dark' ? 'Light' : 'Dark'}</span>
     </button>
   )
 }

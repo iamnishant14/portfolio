@@ -1,31 +1,40 @@
-import { Contact } from './components/Contact'
-import { Experience } from './components/Experience'
-import { Field } from './components/Field'
-import { Footer } from './components/Footer'
-import { Header } from './components/Header'
-import { Hero } from './components/Hero'
-import { Motion } from './components/Motion'
-import { Skills } from './components/Skills'
-import { Work } from './components/Work'
+import { Cases } from '@/app/components/Cases'
+import { Contact } from '@/app/components/Contact'
+import { Field } from '@/app/components/Field'
+import { Footer } from '@/app/components/Footer'
+import { Hero } from '@/app/components/Hero'
+import { Motion } from '@/app/components/Motion'
+import { Outcomes } from '@/app/components/Outcomes'
+import { Path } from '@/app/components/Path'
+import { SiteHeader } from '@/app/components/SiteHeader'
+import { SkillsIndex } from '@/app/components/SkillsIndex'
 
+/**
+ * Mix N page — Hybrid D spine + clipped radius field.
+ */
 export default function Home() {
   return (
     <>
       <a
         href="#main"
-        className="sr-only z-30 rounded-full bg-cyan px-4 py-2 font-semibold text-on-accent focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
+        className="sr-only z-30 rounded-[var(--radius-control)] bg-amber px-4 py-2 font-semibold text-on-accent focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
       >
         Skip to content
       </a>
+
       <Field />
-      <Header />
-      <main id="main">
+
+      <SiteHeader />
+
+      <main id="main" className="relative z-10">
         <Hero />
-        <Work />
-        <Experience />
-        <Skills />
+        <Outcomes />
+        <Cases />
+        <Path />
+        <SkillsIndex />
         <Contact />
       </main>
+
       <Footer />
       <Motion />
     </>

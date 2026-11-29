@@ -11,9 +11,11 @@ import type {
   Education,
   Language,
   Link,
+  Outcome,
   Person,
   Project,
   Role,
+  Sections,
   SkillGroup,
 } from './types'
 
@@ -24,6 +26,7 @@ export const person = {
   employer: 'JPMorgan Chase & Co.',
   location: 'Bengaluru, Karnataka, India',
   roleLine: 'Technical Team Lead at JPMorgan Chase & Co., Bengaluru',
+  pathLine: 'Network → Capacity → AI observability',
   lede: 'I build network observability and capacity tools, and lead the team that ships them.',
   summary:
     'Technical Team Lead with 8+ years in software engineering, specializing in full-stack platforms, performance optimization, and AI-powered tooling. Built an OpenAI-integrated network observability application that cut incident MTTD by 50%, reduced system downtime by 60% (saving $500K annually), and cut application memory consumption by 65%.',
@@ -36,6 +39,36 @@ export const person = {
     { label: 'GitHub', href: 'https://github.com/iamnishant14' },
   ],
 } as const satisfies Person
+
+/** Section chrome for Hybrid D / Mix N (UI copy, not résumé quotes). */
+export const sections = {
+  outcomes: {
+    eyebrow: 'Incident queue · résumé metrics',
+    title: 'Outcomes',
+    intro:
+      'Résumé-backed headline results. Each row opens the system that produced it; skills light in the lens.',
+  },
+  cases: {
+    eyebrow: 'Systems',
+    title: 'Proof',
+    intro: 'Context, build, and result for each named system — stack stays visible on the fly.',
+  },
+  path: {
+    eyebrow: 'Roles',
+    title: 'Path',
+    intro: 'The roles that led here, with the skills each one used.',
+  },
+  skills: {
+    eyebrow: 'Index',
+    title: 'Skills',
+    intro: 'Grouped for scanning. Jump back to the systems that use each skill.',
+  },
+  contact: {
+    eyebrow: 'Next step',
+    title: 'Contact',
+    intro: 'Email is the primary ask. The résumé PDF is here if you still need it.',
+  },
+} as const satisfies Sections
 
 export const employer = {
   name: 'JPMorgan Chase & Co.',
@@ -150,6 +183,7 @@ export const projects = [
     id: 'ai-desk',
     title: 'AI Desk',
     kind: 'Personal project',
+    systemCode: 'AI Desk',
     description:
       'A full-stack platform for AI image, audio, and video generation with OpenAI APIs. React and Next.js front end, a Node.js middleware layer, and Django and FastAPI back-end services, hosted on Railway.',
     outcome: 'Built and deployed end to end as a personal project.',
@@ -160,6 +194,7 @@ export const projects = [
     id: 'blast-radius',
     title: 'Blast Radius · AI Network Observability',
     kind: 'JPMorgan Chase & Co.',
+    systemCode: 'Blast Radius',
     description:
       'A full-stack network observability application in React and Django. It uses OpenAI APIs to summarize incident impact, answer natural-language queries over network data, and suggest root causes.',
     outcome: 'Cut mean time to detect (MTTD) network incidents by 50%.',
@@ -170,6 +205,7 @@ export const projects = [
     id: 'capacity-management',
     title: 'Capacity Management Tool',
     kind: 'JPMorgan Chase & Co.',
+    systemCode: 'CMT',
     description:
       'A tool for capacity analysis and failover scenarios across several locations. Version 1 ran on Core Python with CI/CD. Version 2 moved to ReactJS and Django, with custom Active Directory authentication and automated builds.',
     outcome:
@@ -181,6 +217,7 @@ export const projects = [
     id: 'network-infrastructure-service',
     title: 'Network Infrastructure Service',
     kind: 'JPMorgan Chase & Co.',
+    systemCode: 'NIS',
     description:
       'Reworked the service back end with Django and MVC architecture, rolling cache techniques, and MySQL query optimization.',
     outcome: 'Cut application memory consumption by 65% and database CPU consumption by 50%.',
@@ -191,12 +228,85 @@ export const projects = [
     id: 'feed-k',
     title: 'Feed K',
     kind: 'Android app · 2017 – 2018',
+    systemCode: 'Feed K',
     description: 'A custom Android keyboard app with custom emoticon support.',
     outcome: 'Deployed the APK, which reached 3,000+ active downloads.',
     stack: ['Android'],
     shape: 'keys',
   },
 ] as const satisfies readonly Project[]
+
+/**
+ * Outcomes ledger — Hybrid D hook after the hero.
+ * Every metric restates the résumé; projectId + skills drive Stage 8–10 UI.
+ */
+export const outcomes = [
+  {
+    id: 'mttd',
+    metric: '−50%',
+    label: 'MTTD for network incidents',
+    projectId: 'blast-radius',
+    skills: ['React', 'Django', 'OpenAI API', 'Observability'],
+    radius: 1.35,
+  },
+  {
+    id: 'downtime',
+    metric: '−60%',
+    label: 'System downtime',
+    delta: '$500K / year',
+    projectId: 'blast-radius',
+    skills: ['React', 'Django', 'OpenAI API', 'Observability'],
+    radius: 1.55,
+  },
+  {
+    id: 'memory',
+    metric: '−65%',
+    label: 'App memory consumption',
+    projectId: 'network-infrastructure-service',
+    skills: ['Django', 'MVC', 'MySQL', 'Caching'],
+    radius: 1.1,
+  },
+  {
+    id: 'script-runtime',
+    metric: '10h→20m',
+    label: 'Legacy capacity script runtime',
+    delta: 'before → after',
+    projectId: 'capacity-management',
+    skills: ['Python', 'React', 'Django', 'CI/CD'],
+    radius: 0.95,
+  },
+  {
+    id: 'db-cpu',
+    metric: '−50%',
+    label: 'Database CPU consumption',
+    projectId: 'network-infrastructure-service',
+    skills: ['Django', 'MVC', 'MySQL', 'Query Optimization'],
+    radius: 1.05,
+  },
+  {
+    id: 'capacity-efficiency',
+    metric: '95%',
+    label: 'Capacity planning efficiency',
+    delta: '100% utility at a business location',
+    projectId: 'capacity-management',
+    skills: ['Python', 'React', 'Django', 'CI/CD'],
+    radius: 1.0,
+  },
+] as const satisfies readonly Outcome[]
+
+/** Skills shown in the Mix N skill lens (union of ledger row skills). */
+export const skillLens = [
+  'React',
+  'Django',
+  'OpenAI API',
+  'Observability',
+  'Python',
+  'MySQL',
+  'CI/CD',
+  'Caching',
+  'MVC',
+  'Query Optimization',
+] as const
 
 /** The résumé lists skills flat; the group titles are site structure only. */
 export const skillGroups = [
@@ -259,8 +369,14 @@ export const languages = [
 export const recognition = ['97th percentile in Algorithms'] as const
 
 export const nav = [
-  { label: 'Work', href: '#work' },
-  { label: 'Experience', href: '#experience' },
+  { label: 'Outcomes', href: '#outcomes' },
+  { label: 'Systems', href: '#cases' },
+  { label: 'Path', href: '#path' },
   { label: 'Skills', href: '#skills' },
   { label: 'Contact', href: '#contact' },
 ] as const satisfies readonly Link[]
+
+/** Look up a project by id (ledger → case). */
+export function projectById(id: string) {
+  return projects.find((project) => project.id === id)
+}

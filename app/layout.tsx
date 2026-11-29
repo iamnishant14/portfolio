@@ -3,19 +3,17 @@ import Script from 'next/script'
 import type { ReactNode } from 'react'
 import { person } from '@/content/site'
 import { body, display, mono } from './fonts'
-import 'lenis/dist/lenis.css'
 import './globals.css'
 
 const name = `${person.firstName} ${person.lastName}`
 const title = `${name}: ${person.role}`
 const description = `${person.roleLine}. ${person.lede}`
 
-/** public/og.png: the hero with the live field, 1200 × 630 (DESIGN.md). */
 const ogImage = {
   url: '/og.png',
   width: 1200,
   height: 630,
-  alt: `${name}, ${person.role}, over a glowing network of cyan and violet nodes`,
+  alt: `${name}, ${person.role}`,
 }
 
 export const metadata: Metadata = {
@@ -38,20 +36,14 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: '(prefers-color-scheme: dark)', color: '#0b0b0f' },
-    { media: '(prefers-color-scheme: light)', color: '#f5f5f8' },
+    { media: '(prefers-color-scheme: dark)', color: '#0a0c10' },
+    { media: '(prefers-color-scheme: light)', color: '#e8ecf1' },
   ],
   colorScheme: 'dark light',
 }
 
-/**
- * Runs before first paint. Applies a saved theme choice (ThemeToggle.tsx) so
- * the page never flashes the other theme. Then, when motion is allowed, it
- * flags <html> so CSS can hold the hero name and intro lines for the intro
- * (globals.css). If the
- * motion bundle never runs, the flag clears itself after 2.5s.
- */
-const motionFlag = `(function(){try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}try{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;var d=document.documentElement;d.setAttribute('data-motion','');setTimeout(function(){d.removeAttribute('data-motion')},2500)}catch(e){}})()`
+/** Apply a saved theme before first paint (Mix N DESIGN.md). */
+const themeScript = `(function(){try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}})()`
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
@@ -61,8 +53,8 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       suppressHydrationWarning
     >
       <body>
-        <Script id="motion-flag" strategy="beforeInteractive">
-          {motionFlag}
+        <Script id="theme-init" strategy="beforeInteractive">
+          {themeScript}
         </Script>
         {children}
       </body>

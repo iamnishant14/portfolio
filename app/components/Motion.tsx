@@ -3,22 +3,22 @@
 import { useEffect } from 'react'
 
 /**
- * Loads the motion layer (GSAP, ScrollTrigger, SplitText, Lenis) after
- * hydration, in its own chunk, so it stays off the critical path. Renders
- * nothing. See app/motion/startMotion.ts.
+ * Loads GSAP desk motion after hydration (own chunk).
+ * Static HTML stays readable if this never runs.
  */
 export function Motion() {
   useEffect(() => {
-    let stop: (() => void) | undefined
-    let live = true
+    let cancelled = false
+    let cleanup: (() => void) | undefined
 
-    import('../motion/startMotion').then(({ startMotion }) => {
-      if (live) stop = startMotion()
+    void import('@/app/motion/startMotion').then(({ startMotion }) => {
+      if (cancelled) return
+      cleanup = startMotion()
     })
 
     return () => {
-      live = false
-      stop?.()
+      cancelled = true
+      cleanup?.()
     }
   }, [])
 

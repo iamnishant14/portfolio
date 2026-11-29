@@ -1,39 +1,44 @@
 'use client'
 
 import dynamic from 'next/dynamic'
-import { useEffect, useState } from 'react'
-import { detectTier, type FieldTier } from '../field/tier'
+import { useSyncExternalStore } from 'react'
+import type { FieldTier } from '@/app/field/tier'
+import { readTierFromWindow } from '@/app/field/tier'
 
-// three, React Three Fiber and postprocessing load in their own chunk, only
-// on devices that get the live field.
-const Scene = dynamic(() => import('../field/Scene'), { ssr: false })
+const FieldCanvas = dynamic(
+  () => import('@/app/components/FieldCanvas').then((m) => m.FieldCanvas),
+  { ssr: false },
+)
+
+function subscribe(onStoreChange: () => void) {
+  const mqReduce = window.matchMedia('(prefers-reduced-motion: reduce)')
+  const mqPointer = window.matchMedia('(pointer: coarse)')
+  mqReduce.addEventListener('change', onStoreChange)
+  mqPointer.addEventListener('change', onStoreChange)
+  window.addEventListener('resize', onStoreChange)
+  return () => {
+    mqReduce.removeEventListener('change', onStoreChange)
+    mqPointer.removeEventListener('change', onStoreChange)
+    window.removeEventListener('resize', onStoreChange)
+  }
+}
 
 /**
- * Mounts the 3D field behind the page once the browser is idle after
- * hydration. Devices that fail app/field/tier.ts keep the hero's still glow
- * and never download the 3D code. The canvas is decorative: aria-hidden,
- * no pointer events, behind all content.
+ * Clipped Mix N radius field. Still wash until / unless the WebGL tier mounts.
+ * Tier off never downloads the R3F chunk.
  */
 export function Field() {
-  const [tier, setTier] = useState<Exclude<FieldTier, 'off'> | null>(null)
+  const tier = useSyncExternalStore(subscribe, readTierFromWindow, () => 'off' as FieldTier)
 
-  useEffect(() => {
-    const found = detectTier()
-    if (found === 'off') return
-    const start = () => setTier(found)
-    if ('requestIdleCallback' in window) {
-      const id = requestIdleCallback(start, { timeout: 1500 })
-      return () => cancelIdleCallback(id)
-    }
-    const id = setTimeout(start, 300)
-    return () => clearTimeout(id)
-  }, [])
+  if (tier === 'off') {
+    return (
+      <div
+        aria-hidden="true"
+        className="field-still pointer-events-none fixed z-0"
+        data-field="still"
+      />
+    )
+  }
 
-  if (!tier) return null
-
-  return (
-    <div aria-hidden="true" className="field-canvas pointer-events-none fixed inset-0 -z-10">
-      <Scene tier={tier} />
-    </div>
-  )
+  return <FieldCanvas tier={tier} />
 }

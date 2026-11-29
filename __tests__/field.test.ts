@@ -1,72 +1,41 @@
-import { buildNetwork, buildTargets, RADIUS, stateFor } from '@/app/field/shapes'
-import { fieldTier, TIERS } from '@/app/field/tier'
+import { fieldTier, pointCount } from '@/app/field/tier'
+import { normalizeShape } from '@/app/field/fieldState'
 
 describe('fieldTier', () => {
-  const desktop = { webgl2: true, saveData: false, phone: false, memory: 8 }
+  const base = {
+    webgl2: true,
+    saveData: false,
+    reducedMotion: false,
+    width: 1280,
+    coarsePointer: false,
+  }
 
-  it('gives desktops the high tier', () => {
-    expect(fieldTier(desktop)).toBe('high')
+  it('returns full on capable desktop', () => {
+    expect(fieldTier(base)).toBe('full')
+    expect(pointCount('full')).toBe(2200)
   })
 
-  it('turns the field off without WebGL2 or with Save-Data', () => {
-    expect(fieldTier({ ...desktop, webgl2: false })).toBe('off')
-    expect(fieldTier({ ...desktop, saveData: true })).toBe('off')
+  it('returns light on phone-like viewports', () => {
+    expect(fieldTier({ ...base, width: 390, coarsePointer: true })).toBe('light')
+    expect(pointCount('light')).toBe(900)
   })
 
-  it('gives phones the low tier, and off with 2 GB of memory or less', () => {
-    expect(fieldTier({ ...desktop, phone: true, memory: 4 })).toBe('low')
-    expect(fieldTier({ ...desktop, phone: true, memory: 2 })).toBe('off')
-    // Safari and Firefox do not report memory. iPhones must still get the field.
-    expect(fieldTier({ ...desktop, phone: true, memory: undefined })).toBe('low')
-  })
-
-  it('keeps phones lighter than desktops', () => {
-    expect(TIERS.low.nodes).toBeLessThan(TIERS.high.nodes)
-    expect(TIERS.low.bloom).toBe(false)
-  })
-})
-
-describe('stateFor', () => {
-  it('maps sections to field states', () => {
-    expect(stateFor('hero', null)).toBe('sphere')
-    expect(stateFor('work', 'rings')).toBe('rings')
-    expect(stateFor('work', null)).toBe('sphere')
-    expect(stateFor('experience', null)).toBe('timeline')
-    expect(stateFor('skills', null)).toBe('cloud')
-    expect(stateFor('contact', null)).toBe('gather')
+  it('returns off without WebGL2, save-data, reduced motion, or low memory', () => {
+    expect(fieldTier({ ...base, webgl2: false })).toBe('off')
+    expect(fieldTier({ ...base, saveData: true })).toBe('off')
+    expect(fieldTier({ ...base, reducedMotion: true })).toBe('off')
+    expect(fieldTier({ ...base, deviceMemory: 2 })).toBe('off')
+    expect(pointCount('off')).toBe(0)
   })
 })
 
-describe('network geometry', () => {
-  const network = buildNetwork(1500)
-  const targets = buildTargets(network)
-
-  it('is the same on every build', () => {
-    expect(buildNetwork(1500).sphere).toEqual(network.sphere)
-  })
-
-  it('gives every state one point per node, all finite', () => {
-    for (const positions of Object.values(targets)) {
-      expect(positions).toHaveLength(1500 * 3)
-      expect(positions.every(Number.isFinite)).toBe(true)
-    }
-  })
-
-  it('keeps the sphere near its radius', () => {
-    for (let i = 0; i < network.count; i++) {
-      const r = Math.hypot(
-        network.sphere[i * 3] ?? 0,
-        network.sphere[i * 3 + 1] ?? 0,
-        network.sphere[i * 3 + 2] ?? 0,
-      )
-      expect(r).toBeLessThan(RADIUS * 1.35)
-      expect(r).toBeGreaterThan(RADIUS * 0.55)
-    }
-  })
-
-  it('links nodes to valid neighbours', () => {
-    expect(network.edges.length % 2).toBe(0)
-    expect(network.edges.length).toBeGreaterThan(network.count)
-    expect(network.edges.every((n) => n < network.count)).toBe(true)
+describe('normalizeShape', () => {
+  it('keeps Mix N morphs and maps extras to rings', () => {
+    expect(normalizeShape('bars')).toBe('bars')
+    expect(normalizeShape('rack')).toBe('rack')
+    expect(normalizeShape('rings')).toBe('rings')
+    expect(normalizeShape('planes')).toBe('rings')
+    expect(normalizeShape('keys')).toBe('rings')
+    expect(normalizeShape('nope')).toBe('rings')
   })
 })

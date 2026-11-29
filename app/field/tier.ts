@@ -1,54 +1,47 @@
-/**
- * Which version of the 3D field a device gets (DESIGN.md, "3D field").
- *
- * - `off`: no WebGL2, Save-Data on, or a phone that reports 2 GB of memory or
- *   less. The hero keeps its still CSS glow and no 3D code loads.
- * - `low`: phones. 1,500 nodes, 80 pulses, no bloom.
- * - `high`: everything else. 4,000 nodes, 200 pulses, bloom.
- */
-export type FieldTier = 'off' | 'low' | 'high'
+export type FieldTier = 'full' | 'light' | 'off'
 
-export interface DeviceInfo {
+export type TierInput = {
   webgl2: boolean
   saveData: boolean
-  phone: boolean
-  /**
-   * navigator.deviceMemory in GB, or undefined where the browser hides it
-   * (Safari, Firefox). Core count is no use here: Safari on iPhone reports a
-   * low, capped number, which switched the field off on every iPhone.
-   */
-  memory: number | undefined
+  reducedMotion: boolean
+  /** CSS px width; ≥ 900 → desktop full when other gates pass. */
+  width: number
+  /** navigator.deviceMemory in GB when available; undefined → treat as capable. */
+  deviceMemory?: number
+  coarsePointer: boolean
 }
 
-export function fieldTier({ webgl2, saveData, phone, memory }: DeviceInfo): FieldTier {
-  if (!webgl2 || saveData) return 'off'
-  if (phone && memory !== undefined && memory <= 2) return 'off'
-  return phone ? 'low' : 'high'
+/**
+ * Mix N field device tier (DESIGN.md / Stage 4).
+ * off → no WebGL download; light → fewer points; full → desktop field.
+ */
+export function fieldTier(input: TierInput): FieldTier {
+  if (!input.webgl2 || input.saveData || input.reducedMotion) return 'off'
+  if (input.deviceMemory !== undefined && input.deviceMemory <= 2) return 'off'
+
+  const phoneLike = input.width < 900 || input.coarsePointer
+  return phoneLike ? 'light' : 'full'
 }
 
-/** Reads the device in the browser. Call after hydration only. */
-export function detectTier(): FieldTier {
-  let webgl2 = false
-  try {
-    webgl2 = Boolean(document.createElement('canvas').getContext('webgl2'))
-  } catch {
-    webgl2 = false
-  }
-  const device = navigator as Navigator & {
+export function pointCount(tier: FieldTier): number {
+  if (tier === 'full') return 2200
+  if (tier === 'light') return 900
+  return 0
+}
+
+export function readTierFromWindow(win: Window = window): FieldTier {
+  const canvas = win.document.createElement('canvas')
+  const webgl2 = !!canvas.getContext('webgl2')
+  const nav = win.navigator as Navigator & {
     connection?: { saveData?: boolean }
     deviceMemory?: number
   }
   return fieldTier({
     webgl2,
-    saveData: Boolean(device.connection?.saveData),
-    phone: matchMedia('(max-width: 720px)').matches,
-    memory: device.deviceMemory,
+    saveData: Boolean(nav.connection?.saveData),
+    reducedMotion: win.matchMedia('(prefers-reduced-motion: reduce)').matches,
+    width: win.innerWidth,
+    deviceMemory: nav.deviceMemory,
+    coarsePointer: win.matchMedia('(pointer: coarse)').matches,
   })
 }
-
-export const TIERS = {
-  // Phones have no bloom, so they get bigger nodes, brighter links and a
-  // higher floor for far nodes to stay as visible as the desktop field.
-  low: { nodes: 1500, pulses: 80, pointSize: 56, links: 2.2, floor: 0.45, bloom: false },
-  high: { nodes: 4000, pulses: 200, pointSize: 40, links: 1, floor: 0.18, bloom: true },
-} as const

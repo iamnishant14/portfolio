@@ -8,48 +8,50 @@ web
 
 ## Users
 
-Recruiters and hiring managers checking Nishant Sharma's level, employer, and results, often on a phone. Engineers and possible freelance clients looking at how he builds.
+Recruiters and hiring managers screening Nishant Sharma’s level, employer, stack, and results — often on a phone, often in a few minutes. Engineers and possible freelance clients looking at how he builds.
 
 ## Product Purpose
 
-Nishant Sharma's personal portfolio. A visitor should learn who he is, where he works, and what he does within the first screen, then be able to download the résumé or email him.
+Nishant Sharma’s personal portfolio: one shareable URL that stands in for sending a résumé for first-pass screening. A visitor should learn who he is, where he works, and what he does within the first screen, see proof and skills in context as they continue, then email him (or download the résumé if they still need a PDF).
 
 ## Positioning
 
-Every figure on the page comes from the résumé. The 3D field shows his path from network engineering to full-stack AI tools without words.
+The site is the primary artifact. The résumé PDF remains available; it is not the main call to action. Every figure on the page comes from the résumé. Skills show up in the flow of work and experience (“on the fly”), not only as a late list. IA is **Hybrid D — Ledger → Proof**; look is **Mix N — Orbital Radius Desk** (`DESIGN.md`). Signal’s cyan–violet field is reference only.
 
 ## Operating Context
 
-One static page (Next.js static export on Vercel), called Signal. It offers a separate 1-page résumé PDF.
+One static page (Next.js static export on Vercel). Rebuild: keep résumé facts, `public/` assets that stay public, hosting, and content rules; Signal look and components are gone. Working name: **One-Stop** (Hybrid D + Mix N).
 
 ## Capabilities and Constraints
 
 - No server, no contact form, no analytics. Contact is an email button and social links.
-- All content lives in `content/site.ts`.
-- Budgets: the 3D chunk stays under 260 KB gzip (233 KB on 2026-11-12). Page JavaScript before the 3D code is 174 KB gzip against a 120 KB target; Next.js and React alone are about 171 KB, so this gap is known and open.
-- Motion is GSAP with ScrollTrigger and Lenis. The 3D field is React Three Fiber. No second animation library.
-- Dark theme by default. The first visit follows the system setting, and a saved choice persists.
-- No custom cursor. The cursor ring was removed on 2026-11-12 at Nishant's request.
+- All content lives in `content/site.ts` (or a retyped equivalent with the same privacy rules).
+- Motion uses one library only: GSAP (with ScrollTrigger; Lenis only if the concept still needs it). No second animation library.
+- Any heavy visual (3D, canvas, large media) is optional and concept-driven. If present, it loads in its own chunk after the page is interactive, with device tiers and a still fallback. Budgets are set in Stage 4 after measuring the empty app.
+- Theme behaviour (default, system, persistence) is decided with the look in Stages 3–5. No custom cursor (removed 2026-11-12; do not bring it back unless the Stage 5 mock includes it and the owner approves).
+- Never publish the phone number or `NishantResume.pdf`. The public résumé link stays `/resume.pdf`.
 
 ## Brand Commitments
 
 - Name shown as "Nishant Sharma"; title "Technical Team Lead".
-- The hero is the 3D field only, with no portrait photo (confirmed 2026-11-12).
-- Near-black ground with a cyan and violet accent pair. The look is in `DESIGN.md`.
+- No portrait photo in the hero (confirmed 2026-11-12).
+- Look tokens, type, and the clipped Mix N field are owned by `DESIGN.md`. No cyan/violet Signal identity.
 
 ## Evidence on Hand
 
 - Résumé content in `content/site.ts`, checked against `public/resume.pdf` by `__tests__/content.test.ts`.
 - No portrait photo, testimonials, talks, certifications, or awards beyond "97th percentile in Algorithms". Do not invent any (confirmed 2026-11-12).
-- No project links or screenshots yet.
+- No project links or screenshots yet. Do not invent URLs or images; add them only when real assets exist.
 
 ## Product Principles
 
 1. Only claims the résumé supports.
-2. Who, where, and what he does come first.
-3. Everything readable without JavaScript.
-4. The 3D field has a job. Nothing else is decoration.
+2. Who, where, and what he does come first; proof and skills follow without making the visitor hunt.
+3. The site replaces résumé-sharing for first-pass screening; the PDF is secondary.
+4. Skills appear in context with work and results, not only as a dump at the end.
+5. Everything readable without JavaScript.
+6. Any heavy visual has a job. Nothing else is decoration.
 
 ## Accessibility & Inclusion
 
-WCAG 2.2 AA. Reduced motion is respected everywhere. The 3D canvas is hidden from assistive technology, and every interactive element has a visible focus ring.
+WCAG 2.2 AA. Reduced motion is respected everywhere. Any decorative canvas is hidden from assistive technology. Every interactive element has a visible focus ring.

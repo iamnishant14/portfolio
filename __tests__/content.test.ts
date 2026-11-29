@@ -4,10 +4,13 @@ import {
   education,
   employer,
   languages,
+  outcomes,
   person,
+  projectById,
   projects,
   recognition,
   roles,
+  skillLens,
 } from '@/content/site'
 import { normalise, pdfText, PHONE_PATTERN, root } from './helpers'
 
@@ -52,6 +55,11 @@ describe('content/site.ts matches the résumé', () => {
       person.summary,
       ...roles.flatMap((role) => [role.summary, ...role.highlights.map((h) => h.text)]),
       ...projects.flatMap((project) => [project.description, project.outcome]),
+      ...outcomes.flatMap((row) => [
+        row.metric,
+        row.label,
+        'delta' in row ? (row.delta ?? '') : '',
+      ]),
     ]
     for (const claim of claims) {
       for (const figure of figures(claim)) {
@@ -66,16 +74,35 @@ describe('content/site.ts matches the résumé', () => {
     }
   })
 
+  it('ties every outcome row to a real project and résumé-backed metric', () => {
+    expect(outcomes.length).toBeGreaterThanOrEqual(4)
+    for (const row of outcomes) {
+      const project = projectById(row.projectId)
+      expect({ id: row.id, project: project?.id }).toEqual({
+        id: row.id,
+        project: row.projectId,
+      })
+      expect(project?.systemCode).toBeTruthy()
+      expect(row.skills.length).toBeGreaterThan(0)
+      for (const skill of row.skills) {
+        expect(skillLens).toContain(skill)
+      }
+    }
+  })
+
   it('has no phone number and no private résumé link', () => {
-    const all = JSON.stringify({ person, roles, earlierRoles, projects, education })
+    const all = JSON.stringify({ person, roles, earlierRoles, projects, outcomes, education })
     expect(all).not.toMatch(PHONE_PATTERN)
     expect(all).not.toContain('NishantResume')
     expect(person.resume.href).toBe('/resume.pdf')
   })
 
-  it('gives every project a unique id and a 3D shape', () => {
+  it('gives every project a unique id, system code, and field shape', () => {
     const ids = projects.map((project) => project.id)
     expect(new Set(ids).size).toBe(ids.length)
     expect(new Set(projects.map((project) => project.shape)).size).toBe(projects.length)
+    for (const project of projects) {
+      expect(project.systemCode.length).toBeGreaterThan(0)
+    }
   })
 })

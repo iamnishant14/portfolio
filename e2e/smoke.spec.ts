@@ -1,6 +1,7 @@
 import { expect, test, type Page } from '@playwright/test'
 
-const sections = ['#top', '#work', '#experience', '#skills', '#contact']
+/** Hybrid D spine — Stage 8 static page. */
+const sections = ['#top', '#outcomes', '#cases', '#path', '#skills', '#contact']
 
 /** Collects console errors and uncaught exceptions for the page's lifetime. */
 function watchErrors(page: Page) {
@@ -19,11 +20,10 @@ test('renders every section without errors or sideways scroll', async ({ page })
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(/Nishant\s*Sharma/)
   for (const id of sections) await expect(page.locator(id)).toBeAttached()
   await expect(page.getByRole('button', { name: /Switch to (light|dark) theme/ })).toBeVisible()
+  await expect(page.getByRole('link', { name: 'See outcomes' })).toBeVisible()
 
-  // Let the intro and the idle-time 3D mount finish, then scroll the page.
-  await page.waitForTimeout(2000)
   await page.locator('#contact').scrollIntoViewIfNeeded()
-  await page.waitForTimeout(500)
+  await page.waitForTimeout(300)
 
   const overflow = await page.evaluate(
     () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
@@ -49,18 +49,17 @@ test('the theme switch flips the theme and remembers it', async ({ page }) => {
 test.describe('reduced motion', () => {
   test.use({ reducedMotion: 'reduce' })
 
-  // The field still mounts, but holds the sphere and redraws only on scroll
-  // (DESIGN.md, 3D field), so two frames a second apart match.
-  test('shows the name at once and holds the field still', async ({ page }) => {
+  test('shows the name at once and keeps the field still', async ({ page }) => {
     const errors = watchErrors(page)
     await page.goto('/')
 
-    await expect(page.locator('html')).not.toHaveAttribute('data-motion')
     await expect(page.locator('#hero-name')).toBeVisible()
-    await page.waitForTimeout(2500)
-    const first = await page.screenshot()
-    await page.waitForTimeout(1000)
-    expect((await page.screenshot()).equals(first)).toBe(true)
+    await expect(page.locator('html')).toHaveAttribute('data-motion', 'reduce', {
+      timeout: 5000,
+    })
+    await expect(page.locator('#hero-name .ch')).toHaveCount(0)
+    await expect(page.locator('[data-field="still"]')).toBeAttached()
+    await expect(page.locator('canvas')).toHaveCount(0)
     expect(errors).toEqual([])
   })
 })
