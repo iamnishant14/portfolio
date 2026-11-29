@@ -1,20 +1,16 @@
 # Next Steps for Publishing and Maintenance
 
-Overhaul: **Mix N** under [redesign/onestop-plan.md](redesign/onestop-plan.md). Stages 1–11 ready; Stage 11 gate is open. Live URL is still the Signal build until Stage 12 merges.
+**Mix N** is ready to ship via [PR #22](https://github.com/iamnishant14/portfolio/pull/22) (CI green). Live URL is still Signal until that PR merges to `main`.
 
-## Active redesign
+## Ship now
 
-1. Reply **start Stage 12** / **ship** to merge [PR #22](https://github.com/iamnishant14/portfolio/pull/22) on approval.
-2. After merge: confirm `https://iamnishant14.vercel.app` serves Mix N.
-3. Privacy: no phone, no `NishantResume.pdf`.
-
-## Known gaps (from Stage 11)
-
-* Playwright e2e not in CI yet.
-* og.png is Mix N colour atmosphere without a wordmark lockup.
-* Optional: axe automation, FPS instrumentation.
+1. Merge [PR #22](https://github.com/iamnishant14/portfolio/pull/22) into `main`.
+2. Confirm <https://iamnishant14.vercel.app> shows Mix N (outcomes ledger + clipped amber field).
+3. Reply here if you want a post-merge live check.
 
 ## After ship
 
-* Phone check: field, scroll, theme, email, résumé download.
-* Tag the Signal-era commit when retiring it; move CHANGELOG Unreleased notes into a release.
+* Phone: field, scroll, theme, email, résumé download.
+* Optional: wire `npm run e2e` into CI; og wordmark; axe.
+* Tag the last Signal production commit; move CHANGELOG Unreleased into a dated release.
+* Privacy still: no phone, no `NishantResume.pdf`.

@@ -314,7 +314,7 @@ Reviewed `https://iamnishant14.vercel.app/` (light + dark + mobile; screenshots 
 
 ## Stage 11 — Polish and checks
 
-**Status:** ready for gate — checks run; gaps reported below.
+**Status:** **passed** 2026-11-29 (owner: continue → Stage 12). CI green.
 
 ### Polish done
 
@@ -343,7 +343,31 @@ Reviewed `https://iamnishant14.vercel.app/` (light + dark + mobile; screenshots 
 
 ### Stage 11 gate
 
-Results reported. Reply **start Stage 12** / **ship** to merge on approval.
+**Passed.**
+
+---
+
+## Stage 12 — Ship
+
+**Status:** ready to merge — CI green; owner approved continue → ship.
+
+### Ship checklist
+
+1. [x] Branch pushed; PR [#22](https://github.com/iamnishant14/portfolio/pull/22) open into `main`
+2. [x] CI + Vercel preview green
+3. [x] Checks and gaps reported (Stage 11)
+4. [ ] **Owner merges** PR #22 on GitHub (agent cannot merge)
+5. [ ] Confirm live `https://iamnishant14.vercel.app` serves Mix N (ledger + clipped field, not Signal sphere)
+6. [ ] After live: tag Signal-era commit if desired; move CHANGELOG Unreleased into a release note
+
+### After-merge steps
+
+- Phone check: field, scroll, theme, email, résumé
+- Optional: add `npm run e2e` to CI; og wordmark; axe
+
+### Stage 12 gate
+
+Merge + live confirm. Reply when merged if you want a live check.
 
 ---
 
@@ -387,8 +411,8 @@ See Stage 4 (reopened for Mix N). Page JS ≤ 240 KB gzip excluding field; field
 8. **Static page** — full desk. Done.
 9. **Motion layer** — GSAP desk motion. Done.
 10. **Heavy visual layer** — Mix N field. Done.
-11. **Polish and checks** — budgets + Lighthouse. **← gate open.**
-12. **Ship** — preview, PR, merge on approval, live check, docs.
+11. **Polish and checks** — budgets + Lighthouse. Done.
+12. **Ship** — **← awaiting owner merge** of PR #22.
 
 ## Decisions
 
@@ -402,5 +426,6 @@ See Stage 4 (reopened for Mix N). Page JS ≤ 240 KB gzip excluding field; field
 - **2026-11-28** — Stage 8: static Mix N page (ledger, cases, path, skills, contact). Passed → Stage 9.
 - **2026-11-28** — Stage 9: GSAP letter settle, skill lens, section reveals. Passed → Stage 10.
 - **2026-11-28** — Stage 10: clipped Mix N R3F field (~237 KB gzip); tiers + ledger morphs. Passed → Stage 11.
-- **2026-11-28** — Stage 11: polish (favicon/og/README); Lighthouse mobile 96/96/100/100; budgets pass; gaps listed.
+- **2026-11-28** — Stage 11: polish (favicon/og/README); Lighthouse mobile Perf 96 / A11y 100; budgets pass; gaps listed. Passed → Stage 12.
+- **2026-11-29** — Stage 12: ship prep; CI green; awaiting owner merge of PR #22.
 - **2026-11-12 (Signal, prior)** — Lessons in `docs/design-playbook.md` still apply.
