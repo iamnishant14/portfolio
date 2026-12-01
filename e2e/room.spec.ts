@@ -9,16 +9,11 @@ import {
   roles,
   skillGroups,
 } from '../content/site'
-
-// Must match TRACK in lib/stations.ts: hold 1, transition 1.5, five stations.
-const HOLD = 1
-const TRANSITION = 1.5
-const STATIONS = 5
+import { STATIONS, TRACK, progressFor } from '../lib/stations'
 
 /** scrollY at the middle of station i's hold, as jumpTo computes it. */
 async function holdTarget(page: Page, i: number) {
-  const total = STATIONS * HOLD + (STATIONS - 1) * TRANSITION
-  const progress = (i * (HOLD + TRANSITION) + HOLD / 2) / total
+  const progress = progressFor(i, STATIONS.length, TRACK)
   return page.evaluate((p) => {
     const room = document.getElementById('room')!
     return room.getBoundingClientRect().top + scrollY + p * (room.offsetHeight - innerHeight)

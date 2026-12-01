@@ -63,7 +63,6 @@ function smoothScroll() {
 
     event.preventDefault()
     lenis.scrollTo(id === 'top' ? 0 : target, {
-      // Lenis applies scroll-padding-top itself, so no offset here.
       onComplete: () => {
         if (!target.hasAttribute('tabindex') && !target.matches('a,button,input,textarea,select')) {
           target.setAttribute('tabindex', '-1')
