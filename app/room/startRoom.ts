@@ -57,6 +57,8 @@ export function startRoom(): () => void {
   let tween: gsap.core.Tween | null = null
   let markers: HTMLElement[] = []
   let stopped = false
+  let laidOut = { w: 0, h: 0 }
+  let resizeFrame = 0
 
   const stationFrames = () => manifest!.stations.map((s) => s.frame[orientation!])
   const n = () => manifest!.stations.length
@@ -124,6 +126,7 @@ export function startRoom(): () => void {
     }
     const vw = canvas!.clientWidth
     const vh = canvas!.clientHeight
+    laidOut = { w: vw, h: vh }
     const dpr = Math.min(devicePixelRatio || 1, 2)
     canvas!.width = Math.round(vw * dpr)
     canvas!.height = Math.round(vh * dpr)
@@ -148,6 +151,16 @@ export function startRoom(): () => void {
     if (reduced) placeSnapMarkers()
     ScrollTrigger.refresh()
     draw(true)
+  }
+
+  // At most once per frame, and only when the canvas changed size: on phones the
+  // room is 100vh, so the address bar showing or hiding leaves it as it is.
+  function onResize() {
+    cancelAnimationFrame(resizeFrame)
+    resizeFrame = requestAnimationFrame(() => {
+      if (canvas!.clientWidth === laidOut.w && canvas!.clientHeight === laidOut.h) return
+      layout()
+    })
   }
 
   // Under reduced motion there is no scrub; scroll snaps to each station's hold instead.
@@ -183,7 +196,7 @@ export function startRoom(): () => void {
         onUpdate: () => draw(),
       })
       layout()
-      addEventListener('resize', layout)
+      addEventListener('resize', onResize)
     })
     .catch(() => {
       // No manifest: the static first frame and the plain version still work.
@@ -195,7 +208,8 @@ export function startRoom(): () => void {
     running = null
     tween?.scrollTrigger?.kill()
     tween?.kill()
-    removeEventListener('resize', layout)
+    cancelAnimationFrame(resizeFrame)
+    removeEventListener('resize', onResize)
     markers.forEach((m) => m.remove())
     document.documentElement.style.scrollSnapType = ''
     delete document.documentElement.dataset.room

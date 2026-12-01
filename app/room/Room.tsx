@@ -37,7 +37,7 @@ export function Room() {
             srcSet="/room/portrait/0000.webp"
           />
           <img
-            className="room-first absolute inset-0 h-full w-full object-cover"
+            className="absolute inset-0 h-full w-full object-cover"
             src="/room/landscape/0000.webp"
             alt=""
             fetchPriority="high"

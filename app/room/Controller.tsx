@@ -63,7 +63,7 @@ export function Controller() {
     <nav
       data-controller
       aria-label="Jump to a station"
-      className="fixed right-4 bottom-4 z-20 flex items-center gap-3 rounded-[2rem] border border-line bg-bg-raised/90 p-3 text-ink shadow-lg backdrop-blur"
+      className="fixed right-4 bottom-4 z-20 flex items-center gap-3 rounded-[2rem] border border-line bg-bg-raised/90 p-3 text-ink"
     >
       <a
         href={person.resume.href}

@@ -283,6 +283,22 @@ test.describe('review focus', () => {
     await expect.poll(gap).toBeLessThanOrEqual(2)
   })
 
+  test('a small height-only resize still resizes the canvas', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 800 })
+    await page.goto('/')
+    await expect(page.locator('html')).toHaveAttribute('data-room', 'live')
+    await page.setViewportSize({ width: 1280, height: 860 })
+    await expect
+      .poll(() =>
+        page.evaluate(() => {
+          const canvas = document.querySelector<HTMLCanvasElement>('#room canvas')!
+          const dpr = Math.min(devicePixelRatio || 1, 2)
+          return canvas.height - Math.round(canvas.clientHeight * dpr)
+        }),
+      )
+      .toBe(0)
+  })
+
   for (const id of ['experience', 'contact']) {
     test(`a link to #${id} lands on that section`, async ({ page }) => {
       await page.goto(`/#${id}`)
