@@ -133,13 +133,13 @@ export function startRoom(): () => void {
     for (const s of manifest.stations) {
       const el = root!.querySelector<HTMLElement>(`[data-station="${s.id}"]`)
       if (!el) continue
-      // offsetWidth/Height ignore transforms, so this is the untransformed box.
+      // The declared box (Overlay's inline size), not offsetWidth: overlays are
+      // display:none until the room is live, and the couch flows at its own size.
+      const w = parseFloat(el.style.width)
+      const h = parseFloat(el.style.height)
       const q = projectQuad(s.quad[o], cover)
-      el.style.transform = toMatrix3d(quadMatrix(el.offsetWidth, el.offsetHeight, q))
-      el.toggleAttribute(
-        'data-compact',
-        BASE_TEXT * minTextScale(el.offsetWidth, el.offsetHeight, q) < MIN_TEXT,
-      )
+      el.style.transform = toMatrix3d(quadMatrix(w, h, q))
+      el.toggleAttribute('data-compact', BASE_TEXT * minTextScale(w, h, q) < MIN_TEXT)
     }
 
     root!.style.height = `${trackLength(TRACK, n()) * 100}vh`
@@ -208,15 +208,21 @@ export function jumpTo(station: number): void {
   const n = manifest.stations.length
   const top = root.getBoundingClientRect().top + scrollY
   const target = top + progressFor(station, n, TRACK) * (root.offsetHeight - innerHeight)
+  // The first data-focus that is shown: the label button while compact, else the content.
   const focus = () =>
-    root
-      .querySelector<HTMLElement>(`[data-station="${manifest.stations[station]?.id}"] [data-focus]`)
+    [
+      ...root.querySelectorAll<HTMLElement>(
+        `[data-station="${manifest.stations[station]?.id}"] [data-focus]`,
+      ),
+    ]
+      .find((el) => el.checkVisibility())
       ?.focus({ preventScroll: true })
 
   if (scrollState.lenis && !reducedMotion()) {
     scrollState.lenis.scrollTo(target, { duration: 1.2, onComplete: focus })
   } else {
     window.scrollTo({ top: target, behavior: 'instant' })
-    focus()
+    // The overlay stays inert until the next draw marks it active.
+    requestAnimationFrame(() => requestAnimationFrame(focus))
   }
 }

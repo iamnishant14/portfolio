@@ -1,6 +1,11 @@
 'use client'
 
 import { useEffect } from 'react'
+import { Couch } from './stations/Couch'
+import { Door } from './stations/Door'
+import { Monitor } from './stations/Monitor'
+import { Tv } from './stations/Tv'
+import { Whiteboard } from './stations/Whiteboard'
 
 /**
  * The room's scroll track. Server HTML is one screen showing frame 0, so it works
@@ -39,7 +44,13 @@ export function Room() {
           />
         </picture>
         <canvas aria-hidden="true" className="absolute inset-0 h-full w-full" />
-        <div data-overlays className="absolute inset-0" />
+        <div data-overlays className="absolute inset-0">
+          <Couch />
+          <Tv />
+          <Monitor />
+          <Whiteboard />
+          <Door />
+        </div>
       </div>
     </section>
   )

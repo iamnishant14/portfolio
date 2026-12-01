@@ -11,7 +11,7 @@ export function Footer() {
           {person.firstName} {person.lastName} · {host}
         </p>
         <a
-          href="#top"
+          href="#room"
           className="inline-flex items-center gap-2 transition-colors duration-200 hover:text-ink [&_svg]:size-4"
         >
           Back to top

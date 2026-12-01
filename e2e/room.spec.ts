@@ -1,4 +1,13 @@
 import { expect, test, type Page } from '@playwright/test'
+import {
+  earlierRoles,
+  education,
+  languages,
+  projects,
+  recognition,
+  roles,
+  skillGroups,
+} from '../content/site'
 
 // Must match TRACK in lib/stations.ts: hold 1, transition 1.5, five stations.
 const HOLD = 1
@@ -35,7 +44,7 @@ test.describe('controller', () => {
   })
 
   test('the Projects button jumps to the monitor', async ({ page }) => {
-    await page.getByRole('button', { name: 'Projects' }).click()
+    await page.locator('[data-controller]').getByRole('button', { name: 'Projects' }).click()
     await expectAtStation(page, 2)
   })
 
@@ -74,5 +83,129 @@ test.describe('without JavaScript', () => {
   test('hides the controller', async ({ page }) => {
     await page.goto('/')
     await expect(page.locator('[data-controller]')).toBeHidden()
+  })
+})
+
+/** The station's overlay; opens its panel first when it is too small to read in place. */
+async function openStation(page: Page, id: string) {
+  const station = page.locator(`[data-station="${id}"]`)
+  await expect(station).toHaveAttribute('data-active')
+  if ((await station.getAttribute('data-compact')) !== null) {
+    await station.locator('[data-overlay-label]').click()
+  }
+  return station
+}
+
+const focusedStation = (page: Page) =>
+  page.evaluate(() =>
+    document.activeElement?.closest('[data-station]')?.getAttribute('data-station'),
+  )
+
+test.describe('station overlays', () => {
+  test.beforeEach(async ({ page }) => {
+    await page.goto('/')
+    await expect(page.locator('html')).toHaveAttribute('data-room', 'live')
+  })
+
+  test('the page has one h1, the name', async ({ page }) => {
+    await expect(page.locator('h1')).toHaveCount(1)
+    await expect(page.locator('h1')).toHaveText(/^\s*Nishant\s+Sharma\s*$/)
+  })
+
+  test('no id appears twice', async ({ page }) => {
+    const dupes = await page.evaluate(() => {
+      const ids = [...document.querySelectorAll('[id]')].map((el) => el.id)
+      return ids.filter((id, i) => ids.indexOf(id) !== i)
+    })
+    expect(dupes).toEqual([])
+  })
+
+  test('only the active overlay is interactive', async ({ page }) => {
+    await expect(page.locator('[data-station="couch"]')).toHaveAttribute('data-active')
+    await expect(page.locator('[data-station="couch"]')).not.toHaveAttribute('inert')
+    for (const id of ['tv', 'monitor', 'whiteboard', 'door']) {
+      await expect(page.locator(`[data-station="${id}"]`)).toHaveAttribute('inert')
+    }
+  })
+
+  test('every overlay is pinned onto its object', async ({ page }) => {
+    for (const id of ['couch', 'tv', 'monitor', 'whiteboard', 'door']) {
+      await expect(page.locator(`[data-station="${id}"]`)).toHaveAttribute(
+        'style',
+        /matrix3d\((?!.*NaN)/,
+      )
+    }
+  })
+
+  test('a jump moves focus into the station', async ({ page }) => {
+    await page.keyboard.press('3')
+    await expectAtStation(page, 3)
+    await expect(page.locator('[data-station="whiteboard"]')).toHaveAttribute('data-active')
+    await expect.poll(() => focusedStation(page)).toBe('whiteboard')
+  })
+
+  test('Season 3 lists every Technical Team Lead highlight', async ({ page }) => {
+    await page.keyboard.press('1')
+    await expectAtStation(page, 1)
+    const tv = await openStation(page, 'tv')
+    await tv.getByText(/^Season 3 ·/).click()
+    const lead = roles.find((r) => r.title === 'Technical Team Lead')!
+    for (const h of lead.highlights) await expect(tv.getByText(h.text)).toBeVisible()
+  })
+
+  test('opening a message shows its outcome', async ({ page }) => {
+    await page.keyboard.press('2')
+    await expectAtStation(page, 2)
+    const monitor = await openStation(page, 'monitor')
+    const project = projects[0]!
+    await monitor.getByText(new RegExp(`· ${project.title}$`)).click()
+    await expect(monitor.getByText(project.outcome)).toBeVisible()
+  })
+})
+
+test.describe('with reduced motion', () => {
+  test.use({ reducedMotion: 'reduce' })
+
+  test('a jump still moves focus into the station', async ({ page }) => {
+    await page.goto('/')
+    await expect(page.locator('html')).toHaveAttribute('data-room', 'live')
+    await page.keyboard.press('3')
+    await expect.poll(() => focusedStation(page)).toBe('whiteboard')
+  })
+})
+
+test.describe('plain version without JavaScript', () => {
+  test.use({ javaScriptEnabled: false })
+
+  test('holds every fact', async ({ page }) => {
+    await page.goto('/')
+    const plain = page.locator('#plain')
+    const facts = [
+      ...roles.map((r) => r.title),
+      ...earlierRoles.map((r) => r.title),
+      ...projects.map((p) => p.title),
+      ...skillGroups.flatMap((g) => g.skills),
+      ...education.map((e) => e.degree),
+      ...languages.map((l) => l.name),
+      ...recognition,
+    ]
+    const text = await plain.innerText()
+    for (const fact of facts) expect(text).toContain(fact)
+  })
+
+  test('shows the couch and hides the other overlays', async ({ page }) => {
+    await page.goto('/')
+    await expect(page.locator('[data-station="couch"] h1')).toBeVisible()
+    for (const id of ['tv', 'monitor', 'whiteboard', 'door']) {
+      await expect(page.locator(`[data-station="${id}"]`)).toBeHidden()
+    }
+  })
+
+  test('the skip link goes to the plain version', async ({ page }) => {
+    await page.goto('/')
+    await expect(page.getByRole('link', { name: 'Skip to plain version' })).toHaveAttribute(
+      'href',
+      '#plain',
+    )
   })
 })

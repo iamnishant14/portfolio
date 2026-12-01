@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test'
 
-const sections = ['#top', '#work', '#experience', '#skills', '#contact']
+const sections = ['#room', '#work', '#experience', '#skills', '#contact']
 
 /** Collects console errors and uncaught exceptions for the page's lifetime. */
 function watchErrors(page: Page) {
@@ -56,7 +56,7 @@ test.describe('reduced motion', () => {
     await page.goto('/')
 
     await expect(page.locator('html')).not.toHaveAttribute('data-motion')
-    await expect(page.locator('#hero-name')).toBeVisible()
+    await expect(page.locator('[data-station="couch"] h1')).toBeVisible()
     await page.waitForTimeout(2500)
     const first = await page.screenshot()
     await page.waitForTimeout(1000)

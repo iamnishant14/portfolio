@@ -195,7 +195,7 @@ function introName() {
 
 /** Section titles rise line by line from a mask as they enter. */
 function revealTitles() {
-  for (const title of document.querySelectorAll<HTMLElement>('main h2')) {
+  for (const title of document.querySelectorAll<HTMLElement>('#plain h2')) {
     SplitText.create(title, {
       type: 'lines',
       mask: 'lines',
