@@ -48,11 +48,16 @@ export function Overlay({ station, boxWidth, boxHeight, label, inert = true, chi
             {label}
           </button>
           <dialog ref={dialog} aria-labelledby={title} className="overlay-panel">
-            <form method="dialog" className="overlay-close">
-              <button type="submit" className="btn btn-ghost">
+            {/* not <form method="dialog">: the page holds no forms */}
+            <div className="overlay-close">
+              <button
+                type="button"
+                className="btn btn-ghost"
+                onClick={() => dialog.current?.close()}
+              >
                 Close
               </button>
-            </form>
+            </div>
             <div data-lenis-prevent className="overlay-body">
               {children}
             </div>

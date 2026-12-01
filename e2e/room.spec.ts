@@ -3,6 +3,7 @@ import {
   earlierRoles,
   education,
   languages,
+  person,
   projects,
   recognition,
   roles,
@@ -151,6 +152,23 @@ test.describe('station overlays', () => {
     await tv.getByText(/^Season 3 ·/).click()
     const lead = roles.find((r) => r.title === 'Technical Team Lead')!
     for (const h of lead.highlights) await expect(tv.getByText(h.text)).toBeVisible()
+  })
+
+  test('the door holds the shuttle and social links', async ({ page }) => {
+    await page.keyboard.press('4')
+    await expectAtStation(page, 4)
+    const door = await openStation(page, 'door')
+    await expect(door.getByRole('link', { name: 'Hit the shuttle to email me' })).toHaveAttribute(
+      'href',
+      `mailto:${person.email}`,
+    )
+    for (const s of person.social) {
+      const link = door.getByRole('link', { name: s.label })
+      await expect(link).toHaveAttribute('href', s.href)
+      await expect(link).toHaveAttribute('target', '_blank')
+      await expect(link).toHaveAttribute('rel', /noopener/)
+    }
+    await expect(page.locator('form')).toHaveCount(0)
   })
 
   test('opening a message shows its outcome', async ({ page }) => {

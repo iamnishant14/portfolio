@@ -356,6 +356,65 @@ html:not([data-room='live']) [data-station='couch'],
   transform: none !important;
 }
 
+/* Door: the shuttle is the mail link; the socials sit under it. */
+.door {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 22px;
+  min-height: 100%;
+  padding: 22px;
+  text-align: center;
+}
+
+.shuttle {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 22px 14px;
+  border: 1px solid var(--color-cyan);
+  border-radius: 14px;
+  font-weight: 600;
+  transition: border-color 220ms ease;
+}
+
+.shuttle svg {
+  width: 56px;
+  height: 56px;
+  color: var(--color-accent);
+}
+
+@media (hover: hover) {
+  .shuttle:hover {
+    border-color: var(--color-violet);
+  }
+}
+
+/* The hit: the shuttle flies up and tilts, then settles. Ease-out, no bounce. */
+@media (prefers-reduced-motion: no-preference) {
+  .shuttle[data-hit] svg {
+    animation: shuttle-hit 300ms ease-out;
+  }
+}
+
+@keyframes shuttle-hit {
+  50% {
+    transform: translateY(-14px) rotate(-18deg);
+  }
+}
+
+.door-social {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.door-social .btn {
+  justify-content: center;
+  width: 100%;
+}
+
 /* No JS, or the room failed to start: only the couch; the plain version is below. */
 html:not([data-room='live']) [data-station]:not([data-station='couch']) {
   display: none;

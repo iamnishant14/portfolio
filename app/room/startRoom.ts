@@ -143,6 +143,8 @@ export function startRoom(): () => void {
     }
 
     root!.style.height = `${trackLength(TRACK, n()) * 100}vh`
+    // Lenis can keep the page length it measured before the track grew, which caps jumps.
+    scrollState.lenis?.resize()
     if (reduced) placeSnapMarkers()
     ScrollTrigger.refresh()
     draw(true)
