@@ -460,7 +460,11 @@ function Network({ tier, reduced, light }: { tier: Tier; reduced: boolean; light
     const t = frame.clock.elapsedTime
     const breathe = reduced
       ? { x: 0, y: 0, scale: 1 }
-      : { x: Math.sin(t * 0.27) * 0.08, y: Math.sin(t * 0.35) * 0.18, scale: 1 + Math.sin(t * 0.6) * 0.025 }
+      : {
+          x: Math.sin(t * 0.27) * 0.08,
+          y: Math.sin(t * 0.35) * 0.18,
+          scale: 1 + Math.sin(t * 0.6) * 0.025,
+        }
 
     f.group.position.set(m.place.x, m.place.y, 0)
     f.group.scale.setScalar(m.place.scale * breathe.scale)
@@ -510,7 +514,10 @@ function Network({ tier, reduced, light }: { tier: Tier; reduced: boolean; light
     // Links and pulses belong to the sphere. They fade out for the shapes.
     m.sphereWeight += ((state === 'sphere' ? 1 : 0) - m.sphereWeight) * (reduced ? 1 : ease(3, dt))
     const linkAlpha = m.sphereWeight * (1 - heroOut * 0.7) * m.place.alpha
-    f.materials.u.linkOpacity.value = Math.min(0.6, (light ? 0.22 : 0.16) * settings.links * linkAlpha)
+    f.materials.u.linkOpacity.value = Math.min(
+      0.6,
+      (light ? 0.22 : 0.16) * settings.links * linkAlpha,
+    )
     f.materials.u.pulseAlpha.value = 0.95 * linkAlpha
     f.lines.visible = linkAlpha > 0.01
     f.pulsePoints.visible = linkAlpha > 0.01

@@ -29,7 +29,7 @@ function subscribe(onChange: () => void) {
 /**
  * Switches between the dark and light themes. The first visit follows the
  * system setting; a choice is saved and applied before first paint by the
- * inline script in layout.tsx. The 3D field watches data-theme and recolours.
+ * inline script in layout.tsx.
  */
 export function ThemeToggle() {
   // The server cannot know the theme, so it renders the dark-theme button and

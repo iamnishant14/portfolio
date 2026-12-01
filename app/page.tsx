@@ -1,8 +1,7 @@
-import { Field } from './components/Field'
 import { Footer } from './components/Footer'
-import { Header } from './components/Header'
 import { Motion } from './components/Motion'
 import { PlainVersion } from './components/PlainVersion'
+import { ThemeToggle } from './components/ThemeToggle'
 import { Controller } from './room/Controller'
 import { Room } from './room/Room'
 
@@ -15,8 +14,10 @@ export default function Home() {
       >
         Skip to plain version
       </a>
-      <Field />
-      <Header />
+      {/* The controller replaces the nav; only the theme switch stays on top. */}
+      <div className="fixed top-3 right-3 z-20 rounded-full bg-bg/60">
+        <ThemeToggle />
+      </div>
       <main id="main">
         <Room />
         <PlainVersion />

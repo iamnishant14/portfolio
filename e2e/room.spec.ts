@@ -227,3 +227,101 @@ test.describe('plain version without JavaScript', () => {
     )
   })
 })
+
+test.describe('review focus', () => {
+  test('a jump right after load still draws a frame', async ({ page }) => {
+    await page.goto('/')
+    await page.keyboard.press('4')
+    await expect
+      .poll(() =>
+        page.evaluate(() => {
+          const canvas = document.querySelector<HTMLCanvasElement>('#room canvas')!
+          const ctx = canvas.getContext('2d')!
+          const { width: w, height: h } = canvas
+          return [
+            [w / 4, h / 4],
+            [w / 2, h / 2],
+            [(3 * w) / 4, (3 * h) / 4],
+          ].every(([x, y]) => ctx.getImageData(x!, y!, 1, 1).data[3]! > 0)
+        }),
+      )
+      .toBe(true)
+  })
+
+  test('turning to portrait swaps the frames and keeps the TV overlay on its quad', async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1280, height: 800 })
+    await page.goto('/')
+    await expect(page.locator('html')).toHaveAttribute('data-room', 'live')
+    await page.keyboard.press('1')
+    await expectAtStation(page, 1)
+
+    const portrait = page.waitForRequest(/\/room\/portrait\//)
+    await page.setViewportSize({ width: 390, height: 844 })
+    await portrait
+
+    const gap = () =>
+      page.evaluate(async () => {
+        const m = await (await fetch('/room/manifest.json')).json()
+        const canvas = document.querySelector<HTMLCanvasElement>('#room canvas')!
+        const vw = canvas.clientWidth
+        const vh = canvas.clientHeight
+        const scale = Math.max(vw / m.portrait.width, vh / m.portrait.height)
+        const ox = (vw - m.portrait.width * scale) / 2
+        const oy = (vh - m.portrait.height * scale) / 2
+        const pts = (m.stations[1].quad.portrait as number[][]).map(([x, y]) => [
+          x! * scale + ox,
+          y! * scale + oy,
+        ])
+        const xs = pts.map((p) => p[0]!)
+        const ys = pts.map((p) => p[1]!)
+        const c = canvas.getBoundingClientRect()
+        const r = document.querySelector('[data-station="tv"]')!.getBoundingClientRect()
+        return Math.max(
+          Math.abs(r.left - c.left - Math.min(...xs)),
+          Math.abs(r.right - c.left - Math.max(...xs)),
+          Math.abs(r.top - c.top - Math.min(...ys)),
+          Math.abs(r.bottom - c.top - Math.max(...ys)),
+        )
+      })
+    await expect.poll(gap).toBeLessThanOrEqual(2)
+  })
+
+  for (const id of ['experience', 'contact']) {
+    test(`a link to #${id} lands on that section`, async ({ page }) => {
+      await page.goto(`/#${id}`)
+      await expect(page.locator('html')).toHaveAttribute('data-room', 'live')
+      await expect(page.locator(`#${id}`)).toBeInViewport()
+      await page.waitForTimeout(1000)
+      await expect(page.locator(`#${id}`)).toBeInViewport()
+    })
+  }
+})
+
+test.describe('review focus with reduced motion', () => {
+  test.use({ reducedMotion: 'reduce' })
+
+  test('a jump is instant and only station frames load', async ({ page }) => {
+    const frames: string[] = []
+    page.on('request', (r) => {
+      const m = r.url().match(/\/room\/\w+\/(\d+)\.webp$/)
+      if (m) frames.push(m[1]!)
+    })
+    await page.goto('/')
+    await expect(page.locator('html')).toHaveAttribute('data-room', 'live')
+    const target = await holdTarget(page, 2)
+    const ms = await page.evaluate(async (t) => {
+      const start = performance.now()
+      document.dispatchEvent(new KeyboardEvent('keydown', { key: '2', bubbles: true }))
+      while (Math.abs(scrollY - t) > 4) {
+        if (performance.now() - start > 1000) return Infinity
+        await new Promise(requestAnimationFrame)
+      }
+      return performance.now() - start
+    }, target)
+    expect(ms).toBeLessThan(100)
+    await page.waitForTimeout(1000)
+    expect(new Set(frames)).toEqual(new Set(['0000', '0024', '0048', '0072', '0096']))
+  })
+})

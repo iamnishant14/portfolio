@@ -3,7 +3,7 @@ import { Pills, Section } from './Section'
 
 /**
  * Selected work as full-width rows split by a rule, not a grid of equal cards.
- * Each row carries data-shape so the 3D field can morph to it in step 6.
+ * Each row carries data-shape for the v2 3D stations (DESIGN.md, Room).
  * From 900px the title column sticks while its description scrolls past (a
  * CSS pin, so it holds with JavaScript off).
  */
@@ -23,7 +23,7 @@ export function Work() {
               aria-labelledby={`${project.id}-title`}
               className="grid gap-6 border-t border-line py-10 md:py-14 wide:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] wide:gap-12"
             >
-              <div className="wide:sticky wide:top-[calc(var(--header-h)+28px)] wide:self-start">
+              <div className="wide:sticky wide:top-7 wide:self-start">
                 <h3 id={`${project.id}-title`} className="type-title">
                   {project.title}
                 </h3>

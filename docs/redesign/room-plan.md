@@ -44,6 +44,7 @@ Stations, in scroll order:
 - First view on a phone under 3 s on 4G. Initial download under 5 MB.
 - Frames: a landscape set and a portrait set for phones. Only the frames near the first station load before first paint; the rest stream in.
 - Lighthouse mobile performance 85 or more.
+- **Measured 2026-12-01 (placeholder frames, Task 8):** Lighthouse mobile performance 96; 1.8 MB loaded before interaction; FCP and LCP 2.2 s, TBT 0 ms, CLS 0. Re-measure once the Blender renders replace the placeholders.
 - **Reduced motion:** no scrub. The controller and links jump straight to each station's still frame.
 - **No JavaScript, search engines, screen readers:** the full content renders as plain HTML text. The frames canvas is `aria-hidden`.
 

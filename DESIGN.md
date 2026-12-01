@@ -28,7 +28,7 @@ Rules:
 
 ### Light theme
 
-The light theme follows `prefers-color-scheme: light` unless `data-theme="dark"` is set on `<html>`. `data-theme="light"` forces it. The theme switch in the header sets `data-theme` and saves the choice in `localStorage` (`theme`); an inline script applies a saved choice before first paint, so the page never flashes the other theme. The cyan button fill stays the same. Cyan text on a light ground fails contrast, so `--accent` switches to a deep teal.
+The light theme follows `prefers-color-scheme: light` unless `data-theme="dark"` is set on `<html>`. `data-theme="light"` forces it. The theme switch, fixed at the top right over the room, sets `data-theme` and saves the choice in `localStorage` (`theme`); an inline script applies a saved choice before first paint, so the page never flashes the other theme. The cyan button fill stays the same. Cyan text on a light ground fails contrast, so `--accent` switches to a deep teal.
 
 | Token | Light value | Contrast on `--bg` |
 |---|---|---|
@@ -70,7 +70,7 @@ Self-host all three faces in the build (`next/font/google`), with `display: swap
 - **Primary button:** filled cyan, dark text, 48px tall, pill. Hover lightens to `#7BEBFF`. Press scales to 0.97.
 - **Ghost button:** 1px `--line` border on a 60% `--bg` fill so it reads over the room. Hover border turns violet.
 - **Controller (jump device, replaces the nav):** a generic game controller with no console maker's branding, docked in a corner. △ Experience, ○ Projects, □ Skills, ✕ Contact; Options downloads `/resume.pdf`. Keys 1 to 4 mirror the four buttons, except while focus is in a text input. Each button has a text label for screen readers.
-- **Theme switch:** a 40px round outlined button. It shows a sun in the dark theme and a moon in the light theme, and its label names the theme it switches to. Hover border turns violet.
+- **Theme switch:** a 40px round outlined button, fixed at the top right on a 60% `--bg` backing so it reads over the frames. It is the only control besides the controller. It shows a sun in the dark theme and a moon in the light theme, and its label names the theme it switches to. Hover border turns violet.
 - **Icons:** inline 24px stroke SVG at stroke width 2 (lucide style). No emoji or unicode symbols as icons.
 - **Focus:** 2px cyan outline, 3px offset, on every interactive element.
 
@@ -86,7 +86,7 @@ Self-host all three faces in the build (`next/font/google`), with `display: swap
 ## Room
 
 - **Frames:** pre-rendered stills on one fixed camera path, a landscape set and a portrait set for phones. Frames near the first station load first; the rest stream in. Until renders exist, numbered placeholder frames stand in.
-- **Assets:** free only. Poly Haven and ambientCG (CC0); Sketchfab CC-BY only if needed, credited on the page.
+- **Assets:** free only. Poly Haven and ambientCG (CC0); Sketchfab CC-BY only if needed, credited in the footer from `manifest.credits`.
 - **Stations:** 0 couch, 1 TV, 2 desk monitor, 3 whiteboard, 4 door with racket. Each has a frame range and one quad per orientation for its overlay.
 - **TV:** an original sitcom feel (title card, season and episode numbers), not any real show's look. Seasons are the roles; episodes are their highlights.
 - **Monitor:** a Kafka-style consumer. Topics hold the projects as messages; consuming one opens its details.

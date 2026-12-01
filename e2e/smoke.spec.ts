@@ -20,7 +20,7 @@ test('renders every section without errors or sideways scroll', async ({ page })
   for (const id of sections) await expect(page.locator(id)).toBeAttached()
   await expect(page.getByRole('button', { name: /Switch to (light|dark) theme/ })).toBeVisible()
 
-  // Let the intro and the idle-time 3D mount finish, then scroll the page.
+  // Let the room load its first frames, then scroll the page.
   await page.waitForTimeout(2000)
   await page.locator('#contact').scrollIntoViewIfNeeded()
   await page.waitForTimeout(500)
@@ -49,13 +49,11 @@ test('the theme switch flips the theme and remembers it', async ({ page }) => {
 test.describe('reduced motion', () => {
   test.use({ reducedMotion: 'reduce' })
 
-  // The field still mounts, but holds the sphere and redraws only on scroll
-  // (DESIGN.md, 3D field), so two frames a second apart match.
-  test('shows the name at once and holds the field still', async ({ page }) => {
+  // No scrub and no autoplay (DESIGN.md, Motion), so two frames a second apart match.
+  test('shows the name at once and holds the room still', async ({ page }) => {
     const errors = watchErrors(page)
     await page.goto('/')
 
-    await expect(page.locator('html')).not.toHaveAttribute('data-motion')
     await expect(page.locator('[data-station="couch"] h1')).toBeVisible()
     await page.waitForTimeout(2500)
     const first = await page.screenshot()

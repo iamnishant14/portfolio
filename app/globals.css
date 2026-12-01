@@ -29,7 +29,6 @@
 @layer base {
   :root {
     --gutter: clamp(16px, 4vw, 48px);
-    --header-h: 64px;
     color-scheme: dark;
   }
 
@@ -61,12 +60,10 @@
     background: var(--color-bg);
     color: var(--color-ink);
     -webkit-text-size-adjust: 100%;
-    scroll-padding-top: calc(var(--header-h) + 16px);
     scrollbar-color: var(--color-line) var(--color-bg);
     caret-color: var(--color-accent);
   }
 
-  /* No background here: the 3D field's canvas sits behind body (Field.tsx). */
   body {
     font-family: var(--font-sans);
     line-height: 1.6;
@@ -151,7 +148,6 @@
       scale 120ms ease;
   }
 
-  /* scale, not transform, so the press composes with the magnetic offset. */
   .btn:active {
     scale: 0.97;
   }
@@ -208,40 +204,6 @@
     .link:hover {
       text-decoration-color: var(--color-violet);
     }
-  }
-
-  /*
-   * Still image of the field: the hero's glow until the live field draws its
-   * first frame, and for good on devices without it (app/field/tier.ts).
-   * A cyan top and violet base, as the field colours nodes by height.
-   */
-  .field-still {
-    transition: opacity 700ms ease;
-    background:
-      radial-gradient(
-        closest-side at 50% 42%,
-        color-mix(in oklab, var(--color-cyan) 34%, transparent),
-        transparent 72%
-      ),
-      radial-gradient(
-        closest-side at 54% 64%,
-        color-mix(in oklab, var(--color-violet) 40%, transparent),
-        transparent 78%
-      );
-  }
-
-  /* The live field fades in over the glow once its first frame is drawn. */
-  .field-canvas {
-    opacity: 0;
-    transition: opacity 900ms ease;
-  }
-
-  [data-field='live'] .field-canvas {
-    opacity: 1;
-  }
-
-  [data-field='live'] .field-still {
-    opacity: 0;
   }
 }
 
