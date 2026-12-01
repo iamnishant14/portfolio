@@ -1,3 +1,4 @@
+import type Lenis from 'lenis'
 import type { ProjectShape } from '@/content/types'
 
 /**
@@ -14,6 +15,8 @@ export const scrollState = {
   shape: null as ProjectShape | null,
   /** 0 to 1 through the project in view. */
   shapeProgress: 0,
+  /** The smooth-scroll instance while motion is allowed, so the room can jump. */
+  lenis: null as Lenis | null,
 }
 
 export type ScrollState = typeof scrollState

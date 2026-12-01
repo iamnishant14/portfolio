@@ -7,6 +7,7 @@ import { Hero } from './components/Hero'
 import { Motion } from './components/Motion'
 import { Skills } from './components/Skills'
 import { Work } from './components/Work'
+import { Room } from './room/Room'
 
 export default function Home() {
   return (
@@ -20,6 +21,7 @@ export default function Home() {
       <Field />
       <Header />
       <main id="main">
+        <Room />
         <Hero />
         <Work />
         <Experience />

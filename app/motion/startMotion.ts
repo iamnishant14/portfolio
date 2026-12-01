@@ -112,6 +112,7 @@ function trackScroll() {
  */
 function smoothScroll() {
   const lenis = new Lenis({ autoRaf: false })
+  scrollState.lenis = lenis
   const raf = (time: number) => lenis.raf(time * 1000)
 
   lenis.on('scroll', ScrollTrigger.update)
@@ -142,6 +143,7 @@ function smoothScroll() {
   return () => {
     document.removeEventListener('click', onClick)
     gsap.ticker.remove(raf)
+    scrollState.lenis = null
     lenis.destroy()
   }
 }
