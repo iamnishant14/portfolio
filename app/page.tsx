@@ -7,6 +7,7 @@ import { Hero } from './components/Hero'
 import { Motion } from './components/Motion'
 import { Skills } from './components/Skills'
 import { Work } from './components/Work'
+import { Controller } from './room/Controller'
 import { Room } from './room/Room'
 
 export default function Home() {
@@ -30,6 +31,7 @@ export default function Home() {
       </main>
       <Footer />
       <Motion />
+      <Controller />
     </>
   )
 }

@@ -254,3 +254,8 @@
 [data-motion] [data-intro] {
   visibility: hidden;
 }
+
+/* No JS, or the room failed to start: no jumps, so no controller. */
+html:not([data-room='live']) [data-controller] {
+  display: none;
+}
