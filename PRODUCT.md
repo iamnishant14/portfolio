@@ -16,25 +16,27 @@ Nishant Sharma's personal portfolio. A visitor should learn who he is, where he 
 
 ## Positioning
 
-Every figure on the page comes from the résumé. The 3D field shows his path from network engineering to full-stack AI tools without words.
+Every figure on the page comes from the résumé. The page is Nishant's room: each object in it (TV, desk monitor, whiteboard, badminton racket) holds one part of his story, so explorers can wander and recruiters can jump straight to what they need.
 
 ## Operating Context
 
-One static page (Next.js static export on Vercel), called Signal. It offers a separate 1-page résumé PDF.
+One static page (Next.js static export on Vercel), called Nishant's Room. Scroll moves a fixed camera through pre-rendered frames of a realistic room, and HTML overlays sit on the objects in the frame. It offers a separate 1-page résumé PDF. The plan is `docs/redesign/room-plan.md`.
 
 ## Capabilities and Constraints
 
-- No server, no contact form, no analytics. Contact is an email button and social links.
+- No server, no contact form, no analytics. Contact is a `mailto:` link (the shuttle hit) plus LinkedIn and GitHub.
 - All content lives in `content/site.ts`.
-- Budgets: the 3D chunk stays under 260 KB gzip (233 KB on 2026-11-12). Page JavaScript before the 3D code is 174 KB gzip against a 120 KB target; Next.js and React alone are about 171 KB, so this gap is known and open.
-- Motion is GSAP with ScrollTrigger and Lenis. The 3D field is React Three Fiber. No second animation library.
+- Budgets: first view on a phone under 3 s on 4G; initial download under 5 MB, frames included; Lighthouse mobile performance 85 or more. Next.js and React alone are about 171 KB gzip.
+- Room frames are rendered by Nishant in Blender from free assets only (Poly Haven and ambientCG CC0; Sketchfab CC-BY only if needed, credited on the page). Phones get a portrait frame set.
+- Motion is GSAP with ScrollTrigger and Lenis; ScrollTrigger scrubs the frames. No second animation library. React Three Fiber stays in the repo for live stations in v2.
 - Dark theme by default. The first visit follows the system setting, and a saved choice persists.
 - No custom cursor. The cursor ring was removed on 2026-11-12 at Nishant's request.
 
 ## Brand Commitments
 
 - Name shown as "Nishant Sharma"; title "Technical Team Lead".
-- The hero is the 3D field only, with no portrait photo (confirmed 2026-11-12).
+- The first view is the room's couch station with name, title and lede, and no portrait photo (confirmed 2026-11-12, room concept 2026-12-01).
+- The jump device is a generic game controller with no console maker's branding. Sitcom styling is original, not any real show's look.
 - Near-black ground with a cyan and violet accent pair. The look is in `DESIGN.md`.
 
 ## Evidence on Hand
@@ -48,8 +50,8 @@ One static page (Next.js static export on Vercel), called Signal. It offers a se
 1. Only claims the résumé supports.
 2. Who, where, and what he does come first.
 3. Everything readable without JavaScript.
-4. The 3D field has a job. Nothing else is decoration.
+4. Every object in the room has a job. Nothing else is decoration.
 
 ## Accessibility & Inclusion
 
-WCAG 2.2 AA. Reduced motion is respected everywhere. The 3D canvas is hidden from assistive technology, and every interactive element has a visible focus ring.
+WCAG 2.2 AA. Reduced motion is respected everywhere. The frames canvas is hidden from assistive technology, all content also renders as plain HTML text, reduced motion jumps between stations with no scrub, and every interactive element has a visible focus ring.
