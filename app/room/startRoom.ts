@@ -59,14 +59,18 @@ export function startRoom(): () => void {
   let stopped = false
   let laidOut = { w: 0, h: 0 }
   let resizeFrame = 0
+  // Set in layout(), so draw() does no lookups on every scroll tick.
+  let frames: number[] = []
+  let overlays: (HTMLElement | null)[] = []
+  // The last frame of the old orientation, shown until a new one loads.
+  let fallback: { img: HTMLImageElement; o: Orientation } | null = null
 
-  const stationFrames = () => manifest!.stations.map((s) => s.frame[orientation!])
   const n = () => manifest!.stations.length
 
   function load() {
     const gen = ++generation
     const o = orientation!
-    const queue = loadOrder(stationFrames(), manifest![o].count, stationsOnly)
+    const queue = loadOrder(frames, manifest![o].count, stationsOnly)
     const next = () => {
       const i = queue.shift()
       if (i === undefined || gen !== generation) return
@@ -87,25 +91,18 @@ export function startRoom(): () => void {
 
   function draw(force = false) {
     if (!manifest || !orientation) return
-    const pos = frameAt(state.progress, stationFrames(), TRACK)
+    const pos = frameAt(state.progress, frames, TRACK)
     const i = nearestLoaded(pos.frame, loaded)
     if (i !== null && (force || i !== drawn)) {
-      const { width, height } = manifest[orientation]
-      ctx!.clearRect(0, 0, canvas!.width, canvas!.height)
-      const dpr = canvas!.width / canvas!.clientWidth
-      ctx!.drawImage(
-        images.get(i)!,
-        cover.x * dpr,
-        cover.y * dpr,
-        width * cover.scale * dpr,
-        height * cover.scale * dpr,
-      )
+      paint(images.get(i)!, orientation)
       drawn = i
+      fallback = null
       document.documentElement.dataset.room = 'live'
+    } else if (i === null && force && fallback) {
+      paint(fallback.img, fallback.o)
     }
     const shown = pos.station ?? nearestStation(state.progress, n(), TRACK)
-    manifest.stations.forEach((s, k) => {
-      const el = root!.querySelector<HTMLElement>(`[data-station="${s.id}"]`)
+    overlays.forEach((el, k) => {
       if (!el) return
       const active = pos.station === k
       el.inert = !active
@@ -114,11 +111,22 @@ export function startRoom(): () => void {
     })
   }
 
+  function paint(img: HTMLImageElement, o: Orientation) {
+    const { width, height } = manifest![o]
+    const fit = o === orientation ? cover : coverFit(width, height, laidOut.w, laidOut.h)
+    const dpr = canvas!.width / canvas!.clientWidth
+    ctx!.clearRect(0, 0, canvas!.width, canvas!.height)
+    ctx!.drawImage(img, fit.x * dpr, fit.y * dpr, width * fit.scale * dpr, height * fit.scale * dpr)
+  }
+
   function layout() {
     if (!manifest || stopped) return
     const o = pickOrientation(innerWidth, innerHeight)
     if (o !== orientation) {
+      const last = images.get(drawn)
+      if (last && orientation) fallback = { img: last, o: orientation }
       orientation = o
+      frames = manifest.stations.map((s) => s.frame[o])
       images = new Map()
       loaded = new Set()
       drawn = -1
@@ -133,9 +141,12 @@ export function startRoom(): () => void {
     const { width, height } = manifest[o]
     cover = coverFit(width, height, vw, vh)
 
-    for (const s of manifest.stations) {
-      const el = root!.querySelector<HTMLElement>(`[data-station="${s.id}"]`)
-      if (!el) continue
+    overlays = manifest.stations.map((s) =>
+      root!.querySelector<HTMLElement>(`[data-station="${s.id}"]`),
+    )
+    manifest.stations.forEach((s, k) => {
+      const el = overlays[k]
+      if (!el) return
       // The declared box (Overlay's inline size), not offsetWidth: overlays are
       // display:none until the room is live, and the couch flows at its own size.
       const w = parseFloat(el.style.width)
@@ -143,7 +154,7 @@ export function startRoom(): () => void {
       const q = projectQuad(s.quad[o], cover)
       el.style.transform = toMatrix3d(quadMatrix(w, h, q))
       el.toggleAttribute('data-compact', BASE_TEXT * minTextScale(w, h, q) < MIN_TEXT)
-    }
+    })
 
     root!.style.height = `${trackLength(TRACK, n()) * 100}vh`
     // Lenis can keep the page length it measured before the track grew, which caps jumps.
@@ -235,7 +246,8 @@ export function jumpTo(station: number): void {
       ?.focus({ preventScroll: true })
 
   if (scrollState.lenis && !reducedMotion()) {
-    scrollState.lenis.scrollTo(target, { duration: 1.2, onComplete: focus })
+    // lock: a wheel or touch mid-jump would stop the scroll short and skip the focus.
+    scrollState.lenis.scrollTo(target, { duration: 1.2, lock: true, onComplete: focus })
   } else {
     window.scrollTo({ top: target, behavior: 'instant' })
     // The overlay stays inert until the next draw marks it active.

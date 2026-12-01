@@ -243,6 +243,38 @@ test.describe('review focus', () => {
       .toBe(true)
   })
 
+  test('turning to portrait keeps a frame on screen until a portrait frame loads', async ({
+    page,
+  }) => {
+    await page.route(/\/room\/portrait\//, (route) => route.abort())
+    await page.setViewportSize({ width: 1280, height: 800 })
+    await page.goto('/')
+    await expect(page.locator('html')).toHaveAttribute('data-room', 'live')
+    await page.setViewportSize({ width: 390, height: 844 })
+    await expect
+      .poll(() =>
+        page.evaluate(() => {
+          const canvas = document.querySelector<HTMLCanvasElement>('#room canvas')!
+          if (canvas.width !== Math.round(canvas.clientWidth * Math.min(devicePixelRatio || 1, 2)))
+            return 'not laid out'
+          const ctx = canvas.getContext('2d')!
+          return ctx.getImageData(canvas.width / 2, canvas.height / 2, 1, 1).data[3]! > 0
+        }),
+      )
+      .toBe(true)
+  })
+
+  test('scrolling during a jump still lands on the station and moves focus', async ({ page }) => {
+    await page.goto('/')
+    await expect(page.locator('html')).toHaveAttribute('data-room', 'live')
+    await page.keyboard.press('3')
+    await page.waitForTimeout(200)
+    await page.mouse.move(640, 400)
+    await page.mouse.wheel(0, -400)
+    await expectAtStation(page, 3)
+    await expect.poll(() => focusedStation(page)).toBe('whiteboard')
+  })
+
   test('turning to portrait swaps the frames and keeps the TV overlay on its quad', async ({
     page,
   }) => {
