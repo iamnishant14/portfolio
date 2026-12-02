@@ -166,6 +166,19 @@ test.describe('station overlays', () => {
     await expect(page.locator('form')).toHaveCount(0)
   })
 
+  test('a number key does not jump while a panel is open', async ({ page }) => {
+    await page.keyboard.press('4')
+    await expectAtStation(page, 4)
+    const door = page.locator('[data-station="door"]')
+    test.skip((await door.getAttribute('data-compact')) === null, 'door reads in place here')
+    await openStation(page, 'door')
+    await expect(door.locator('dialog[open]')).toBeVisible()
+    const before = await page.evaluate(() => scrollY)
+    await page.keyboard.press('1')
+    await page.waitForTimeout(1500)
+    expect(await page.evaluate(() => scrollY)).toBe(before)
+  })
+
   test('opening a message shows its outcome', async ({ page }) => {
     await page.keyboard.press('2')
     await expectAtStation(page, 2)

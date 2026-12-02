@@ -52,6 +52,8 @@ export function Controller() {
       const el = e.target instanceof HTMLElement ? e.target : null
       const station = stationForKey(e.key, el, e.ctrlKey || e.metaKey || e.altKey)
       if (station === null || document.documentElement.dataset.room !== 'live') return
+      // A modal panel is open: the page behind it must not move.
+      if (document.querySelector('dialog[open]:modal')) return
       e.preventDefault()
       void jump(station)
     }
