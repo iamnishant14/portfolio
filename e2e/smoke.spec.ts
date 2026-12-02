@@ -35,8 +35,13 @@ test('renders every section without errors or sideways scroll', async ({ page })
 test('the theme switch flips the theme and remembers it', async ({ page }) => {
   await page.goto('/')
   const html = page.locator('html')
+  // The server renders the dark-theme label; wait for hydration so the label and click are live.
+  await expect(html).toHaveAttribute('data-room', 'live')
   const toggle = page.getByRole('button', { name: /Switch to (light|dark) theme/ })
-  const target = (await toggle.getAttribute('aria-label'))?.includes('light') ? 'light' : 'dark'
+  const shown = await page.evaluate(() =>
+    matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark',
+  )
+  const target = shown === 'light' ? 'dark' : 'light'
 
   await toggle.click()
   await expect(html).toHaveAttribute('data-theme', target)
