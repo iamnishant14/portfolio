@@ -62,6 +62,28 @@ Stations, in scroll order:
 
 Next, a separate plan: the Blender room and its render scripts.
 
+## Blender room (plan 2026-12-02)
+
+Tasks:
+
+1. `quads.py` plus tests.
+2. `render.py`.
+3. `fixture.py`.
+4. `encode-lib.ts`, `credits.json` and tests.
+5. `encode.mjs`.
+6. README plus the fixture end-to-end run.
+7. Gated real render set and release.
+
+Decisions:
+
+- The room is hand-built by Nishant in Blender.
+- `blender/` is gitignored.
+- Scene contract: `RoomCam`, five ordered markers, five four-vertex `quad.*` planes, 97 frames (see `scripts/room/README.md`).
+- 97 frames and the size caps stay.
+- Quality search runs 80 down to 50.
+- Credits live in `scripts/room/credits.json`.
+- Night mood: warm lamp key light plus screen glow.
+
 ## Decisions (2026-12-01)
 
 - Contact is `mailto:` plus LinkedIn and GitHub. No form.

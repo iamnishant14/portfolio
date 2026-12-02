@@ -12,7 +12,9 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "e2e": "playwright test",
-    "frames:placeholder": "node scripts/placeholder-frames.mjs"
+    "frames:placeholder": "node scripts/placeholder-frames.mjs",
+    "frames:encode": "node scripts/room/encode.mjs",
+    "test:py": "python3 -m unittest discover scripts/room"
   },
   "dependencies": {
     "@react-three/fiber": "^9.8.2",

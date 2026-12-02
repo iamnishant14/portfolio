@@ -13,3 +13,7 @@ NishantResume.pdf
 # Playwright output
 test-results
 playwright-report
+
+# Blender sources, renders and encoder scratch (scripts/room/README.md)
+/blender/
+__pycache__/
