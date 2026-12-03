@@ -45,6 +45,7 @@ Stations, in scroll order:
 - Frames: a landscape set and a portrait set for phones. Only the frames near the first station load before first paint; the rest stream in.
 - Lighthouse mobile performance 85 or more.
 - **Measured 2026-12-01 (placeholder frames, Task 8):** Lighthouse mobile performance 96; 1.8 MB loaded before interaction; FCP and LCP 2.2 s, TBT 0 ms, CLS 0. Re-measure once the Blender renders replace the placeholders.
+- **Measured 2026-12-03 (Cycles renders, quality 80):** Lighthouse mobile performance 98; 1.9 MB loaded before interaction; FCP and LCP 0.8 s, TBT 140 ms, CLS 0. Frames total 2.2 MB landscape and 1.5 MB portrait.
 - **Reduced motion:** no scrub. The controller and links jump straight to each station's still frame.
 - **No JavaScript, search engines, screen readers:** the full content renders as plain HTML text. The frames canvas is `aria-hidden`.
 

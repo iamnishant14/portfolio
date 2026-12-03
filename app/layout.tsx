@@ -10,7 +10,7 @@ const name = `${person.firstName} ${person.lastName}`
 const title = `${name}: ${person.role}`
 const description = `${person.roleLine}. ${person.lede}`
 
-/** public/og.png: the hero with the live field, 1200 × 630 (DESIGN.md). */
+/** public/og.png: the hero in the room, 1200 × 630 (DESIGN.md). */
 const ogImage = {
   url: '/og.png',
   width: 1200,

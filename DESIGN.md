@@ -85,7 +85,7 @@ Self-host all three faces in the build (`next/font/google`), with `display: swap
 
 ## Room
 
-- **Frames:** pre-rendered stills on one fixed camera path, a landscape set and a portrait set for phones. Frames near the first station load first; the rest stream in. Until renders exist, numbered placeholder frames stand in.
+- **Frames:** pre-rendered stills on one fixed camera path, a landscape set and a portrait set for phones. Frames near the first station load first; the rest stream in. Frames come from `scripts/room` (README there); `npm run frames:placeholder` restores numbered placeholders for work without renders.
 - **Assets:** free only. Poly Haven and ambientCG (CC0); Sketchfab CC-BY only if needed, credited in the footer from `manifest.credits`.
 - **Stations:** 0 couch, 1 TV, 2 desk monitor, 3 whiteboard, 4 door with racket. Each has a frame range and one quad per orientation for its overlay.
 - **TV:** an original sitcom feel (title card, season and episode numbers), not any real show's look. Seasons are the roles; episodes are their highlights.

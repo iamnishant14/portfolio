@@ -26,6 +26,18 @@ Build the fixture room (`blender/fixture.blend`):
 blender -b -P scripts/room/fixture.py
 ```
 
+Build the dressed night room (simple modern props, warm lamps, a window on a city at night, rendered with Cycles) into `blender/room.blend`. A re-run replaces hand edits, so it first copies an existing `room.blend` to `room.before-dress-<timestamp>.blend`:
+
+```
+blender -b -P scripts/room/dress.py
+```
+
+Cycles on the CPU takes about a minute a frame. To render on an Apple GPU (about 15 s a frame) without changing your Blender preferences, enable Metal for that run only:
+
+```
+blender -b blender/room.blend --python-expr "import bpy;p=bpy.context.preferences.addons['cycles'].preferences;p.compute_device_type='METAL';p.get_devices();[setattr(d,'use',True) for d in p.devices]" -P scripts/room/render.py -- --force
+```
+
 Render both orientations and write `stations.json` into `blender/renders/<name>/`:
 
 ```
