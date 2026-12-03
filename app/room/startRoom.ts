@@ -18,6 +18,7 @@ import {
 } from '@/lib/overlay'
 import { TRACK, frameAt, nearestStation, progressFor, trackLength } from '@/lib/stations'
 import { scrollState } from '../motion/scrollState'
+import { roomState, setLive } from './roomState'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -92,6 +93,17 @@ export function startRoom(): () => void {
   function draw(force = false) {
     if (!manifest || !orientation) return
     const pos = frameAt(state.progress, frames, TRACK)
+    roomState.progress = state.progress
+    roomState.station = pos.station
+    roomState.orientation = orientation
+    if (
+      roomState.liveReady &&
+      !roomState.live &&
+      pos.station !== null &&
+      orientation === 'landscape'
+    ) {
+      setLive(true)
+    }
     const i = nearestLoaded(pos.frame, loaded)
     if (i !== null && (force || i !== drawn)) {
       paint(images.get(i)!, orientation)
@@ -126,6 +138,8 @@ export function startRoom(): () => void {
       const last = images.get(drawn)
       if (last && orientation) fallback = { img: last, o: orientation }
       orientation = o
+      roomState.orientation = o
+      if (o === 'portrait' && roomState.live) setLive(false)
       frames = manifest.stations.map((s) => s.frame[o])
       images = new Map()
       loaded = new Set()
@@ -217,6 +231,7 @@ export function startRoom(): () => void {
     stopped = true
     generation++
     running = null
+    setLive(false)
     tween?.scrollTrigger?.kill()
     tween?.kill()
     cancelAnimationFrame(resizeFrame)

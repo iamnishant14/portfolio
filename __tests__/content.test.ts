@@ -73,9 +73,8 @@ describe('content/site.ts matches the résumé', () => {
     expect(person.resume.href).toBe('/resume.pdf')
   })
 
-  it('gives every project a unique id and a 3D shape', () => {
+  it('gives every project a unique id', () => {
     const ids = projects.map((project) => project.id)
     expect(new Set(ids).size).toBe(ids.length)
-    expect(new Set(projects.map((project) => project.shape)).size).toBe(projects.length)
   })
 })

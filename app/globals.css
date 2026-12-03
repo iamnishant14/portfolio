@@ -274,7 +274,8 @@ html:not([data-room='live']) [data-controller] {
   outline-offset: 4px;
 }
 
-[data-compact] > .overlay-panel[open] {
+[data-compact] > .overlay-panel[open],
+html[data-room-mode='3d'] [data-station] > .overlay-panel[open] {
   width: min(100vw - 2rem, 44rem);
   max-height: 85vh;
   padding: 0;
@@ -285,11 +286,13 @@ html:not([data-room='live']) [data-controller] {
   font-size: 1rem;
 }
 
-[data-compact] > .overlay-panel::backdrop {
+[data-compact] > .overlay-panel::backdrop,
+html[data-room-mode='3d'] [data-station] > .overlay-panel::backdrop {
   background: rgb(0 0 0 / 0.6);
 }
 
-[data-compact] > .overlay-panel .overlay-body {
+[data-compact] > .overlay-panel .overlay-body,
+html[data-room-mode='3d'] [data-station] > .overlay-panel[open] .overlay-body {
   max-height: calc(85vh - 64px);
   padding: 8px 24px 24px;
   background: none;
@@ -379,5 +382,114 @@ html:not([data-room='live']) [data-station='couch'],
 
 /* No JS, or the room failed to start: only the couch; the plain version is below. */
 html:not([data-room='live']) [data-station]:not([data-station='couch']) {
+  display: none;
+}
+
+html[data-room-mode='3d'] [data-station] > .overlay-panel[open] {
+  position: fixed;
+  inset: 0;
+  height: auto;
+  margin: auto;
+}
+
+/*
+ * Live 3D mode: one station is active at a time. Its label is a pill bottom-left,
+ * the content stays in the accessibility tree but clipped, and a dialog opens
+ * the content. The couch and door show their content only while focused.
+ */
+[data-live] {
+  opacity: 0;
+  transition: opacity 250ms;
+}
+
+.label-live {
+  display: none;
+}
+
+html[data-room-mode='3d'] [data-live] {
+  opacity: 1;
+}
+
+html[data-room-mode='3d'] [data-live] canvas.hovering {
+  cursor: pointer;
+}
+
+html[data-room-mode='3d'] [data-overlays] {
+  pointer-events: none;
+}
+
+html[data-room-mode='3d'] [data-station] {
+  transform: none !important;
+  position: fixed;
+  top: auto;
+  right: auto;
+  left: clamp(16px, 4vw, 48px);
+  bottom: clamp(16px, 4vw, 48px);
+  width: auto !important;
+  height: auto !important;
+}
+
+html[data-room-mode='3d'] [data-station] > .overlay-body,
+html[data-room-mode='3d'] [data-station] > .overlay-panel:not([open]) {
+  display: block;
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+html[data-room-mode='3d'] [data-station] > .overlay-label {
+  display: none;
+}
+
+html[data-room-mode='3d']
+  :is([data-station='tv'], [data-station='monitor'], [data-station='whiteboard'])[data-active]
+  > .overlay-label {
+  display: block;
+  width: auto;
+  height: auto;
+  padding: 12px 20px;
+  font-size: 1rem;
+  pointer-events: auto;
+}
+
+html[data-room-mode='3d'] [data-station] .label-frames {
+  display: none;
+}
+
+html[data-room-mode='3d'] [data-station] .label-live {
+  display: inline;
+}
+
+html[data-room-mode='3d']
+  [data-station]:is([data-station='couch'], [data-station='door']):has(:focus-visible)
+  > .overlay-body,
+html[data-room-mode='3d'] [data-station='door']:has(:focus-visible) > .overlay-panel:not([open]) {
+  position: static;
+  width: auto;
+  height: auto;
+  max-width: 34rem;
+  max-height: 70vh;
+  margin: 0;
+  padding: 22px;
+  overflow: auto;
+  clip: auto;
+  white-space: normal;
+  border: 1px solid var(--color-line);
+  border-radius: 14px;
+  background: var(--color-bg-raised);
+  color: var(--color-ink);
+  pointer-events: auto;
+}
+
+html[data-room-mode='3d']
+  [data-station='door']:has(:focus-visible)
+  > .overlay-panel:not([open])
+  .overlay-close {
   display: none;
 }

@@ -30,7 +30,7 @@ async function expectAtStation(page: Page, i: number) {
 
 test.describe('controller', () => {
   test.beforeEach(async ({ page }) => {
-    await page.goto('/')
+    await page.goto('/?live=0')
     await expect(page.locator('html')).toHaveAttribute('data-room', 'live')
   })
 
@@ -77,7 +77,7 @@ test.describe('without JavaScript', () => {
   test.use({ javaScriptEnabled: false })
 
   test('hides the controller', async ({ page }) => {
-    await page.goto('/')
+    await page.goto('/?live=0')
     await expect(page.locator('[data-controller]')).toBeHidden()
   })
 })
@@ -99,7 +99,7 @@ const focusedStation = (page: Page) =>
 
 test.describe('station overlays', () => {
   test.beforeEach(async ({ page }) => {
-    await page.goto('/')
+    await page.goto('/?live=0')
     await expect(page.locator('html')).toHaveAttribute('data-room', 'live')
   })
 
@@ -193,7 +193,7 @@ test.describe('with reduced motion', () => {
   test.use({ reducedMotion: 'reduce' })
 
   test('a jump still moves focus into the station', async ({ page }) => {
-    await page.goto('/')
+    await page.goto('/?live=0')
     await expect(page.locator('html')).toHaveAttribute('data-room', 'live')
     await page.keyboard.press('3')
     await expect.poll(() => focusedStation(page)).toBe('whiteboard')
@@ -204,7 +204,7 @@ test.describe('plain version without JavaScript', () => {
   test.use({ javaScriptEnabled: false })
 
   test('holds every fact', async ({ page }) => {
-    await page.goto('/')
+    await page.goto('/?live=0')
     const plain = page.locator('#plain')
     const facts = [
       ...roles.map((r) => r.title),
@@ -220,7 +220,7 @@ test.describe('plain version without JavaScript', () => {
   })
 
   test('shows the couch and hides the other overlays', async ({ page }) => {
-    await page.goto('/')
+    await page.goto('/?live=0')
     await expect(page.locator('[data-station="couch"] h1')).toBeVisible()
     for (const id of ['tv', 'monitor', 'whiteboard', 'door']) {
       await expect(page.locator(`[data-station="${id}"]`)).toBeHidden()
@@ -228,7 +228,7 @@ test.describe('plain version without JavaScript', () => {
   })
 
   test('the skip link goes to the plain version', async ({ page }) => {
-    await page.goto('/')
+    await page.goto('/?live=0')
     await expect(page.getByRole('link', { name: 'Skip to plain version' })).toHaveAttribute(
       'href',
       '#plain',
@@ -238,7 +238,7 @@ test.describe('plain version without JavaScript', () => {
 
 test.describe('review focus', () => {
   test('a jump right after load still draws a frame', async ({ page }) => {
-    await page.goto('/')
+    await page.goto('/?live=0')
     await page.keyboard.press('4')
     await expect
       .poll(() =>
@@ -261,7 +261,7 @@ test.describe('review focus', () => {
   }) => {
     await page.route(/\/room\/portrait\//, (route) => route.abort())
     await page.setViewportSize({ width: 1280, height: 800 })
-    await page.goto('/')
+    await page.goto('/?live=0')
     await expect(page.locator('html')).toHaveAttribute('data-room', 'live')
     await page.setViewportSize({ width: 390, height: 844 })
     await expect
@@ -278,7 +278,7 @@ test.describe('review focus', () => {
   })
 
   test('scrolling during a jump still lands on the station and moves focus', async ({ page }) => {
-    await page.goto('/')
+    await page.goto('/?live=0')
     await expect(page.locator('html')).toHaveAttribute('data-room', 'live')
     await page.keyboard.press('3')
     await page.waitForTimeout(200)
@@ -292,7 +292,7 @@ test.describe('review focus', () => {
     page,
   }) => {
     await page.setViewportSize({ width: 1280, height: 800 })
-    await page.goto('/')
+    await page.goto('/?live=0')
     await expect(page.locator('html')).toHaveAttribute('data-room', 'live')
     await page.keyboard.press('1')
     await expectAtStation(page, 1)
@@ -330,7 +330,7 @@ test.describe('review focus', () => {
 
   test('a small height-only resize still resizes the canvas', async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 800 })
-    await page.goto('/')
+    await page.goto('/?live=0')
     await expect(page.locator('html')).toHaveAttribute('data-room', 'live')
     await page.setViewportSize({ width: 1280, height: 860 })
     await expect
@@ -346,7 +346,7 @@ test.describe('review focus', () => {
 
   for (const id of ['experience', 'contact']) {
     test(`a link to #${id} lands on that section`, async ({ page }) => {
-      await page.goto(`/#${id}`)
+      await page.goto(`/?live=0#${id}`)
       await expect(page.locator('html')).toHaveAttribute('data-room', 'live')
       await expect(page.locator(`#${id}`)).toBeInViewport()
       await page.waitForTimeout(1000)
@@ -364,7 +364,7 @@ test.describe('review focus with reduced motion', () => {
       const m = r.url().match(/\/room\/\w+\/(\d+)\.webp$/)
       if (m) frames.push(m[1]!)
     })
-    await page.goto('/')
+    await page.goto('/?live=0')
     await expect(page.locator('html')).toHaveAttribute('data-room', 'live')
     const target = await holdTarget(page, 2)
     const ms = await page.evaluate(async (t) => {
@@ -380,4 +380,24 @@ test.describe('review focus with reduced motion', () => {
     await page.waitForTimeout(1000)
     expect(new Set(frames)).toEqual(new Set(['0000', '0024', '0048', '0072', '0096']))
   })
+})
+
+test('phones never load the live room', async ({ page }) => {
+  test.skip(page.viewportSize()?.width !== 390, 'phone project only')
+  const urls: string[] = []
+  page.on('request', (r) => urls.push(r.url()))
+  await page.goto('/')
+  await expect(page.locator('html')).toHaveAttribute('data-room', 'live')
+  const end = await page.evaluate(() => {
+    const room = document.getElementById('room')!
+    return room.getBoundingClientRect().top + scrollY + room.offsetHeight - innerHeight
+  })
+  for (let y = 0; y <= end; y += 400) {
+    await page.evaluate((v) => scrollTo(0, v), y)
+    await page.waitForTimeout(50)
+  }
+  await page.evaluate((v) => scrollTo(0, v), end)
+  await page.waitForTimeout(1000)
+  expect(urls.filter((u) => /\/room\/room\.glb|\/basis\//.test(u))).toEqual([])
+  expect(await page.evaluate(() => document.documentElement.dataset.roomMode)).toBeUndefined()
 })

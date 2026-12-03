@@ -17,3 +17,6 @@ playwright-report
 # Blender sources, renders and encoder scratch (scripts/room/README.md)
 /blender/
 __pycache__/
+
+# Uncompressed room export (npm run room:glb makes room.glb)
+public/room/room.raw.glb

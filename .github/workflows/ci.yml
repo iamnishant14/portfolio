@@ -22,6 +22,7 @@ jobs:
       - run: npm ci
       - run: npm run lint
       - run: npm run build
+      - run: npm run budget:live
       # After the build, which generates next-env.d.ts
       - run: npm run typecheck
       # After the build, so the leak tests also scan out/

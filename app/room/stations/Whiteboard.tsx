@@ -4,8 +4,15 @@ import { Overlay } from '../Overlay'
 /** Station 3: skill groups as headed lists. */
 export function Whiteboard() {
   return (
-    <Overlay station="whiteboard" boxWidth={380} boxHeight={324} label="Skills">
+    <Overlay
+      station="whiteboard"
+      boxWidth={380}
+      boxHeight={324}
+      label="Skills"
+      liveLabel="Open Skills"
+    >
       <div className="whiteboard">
+        <p data-skill-neighbours aria-live="polite" className="mb-2 font-medium" />
         <h2 id="room-whiteboard-title" className="sr-only">
           Skills
         </h2>

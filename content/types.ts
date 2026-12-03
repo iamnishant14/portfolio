@@ -40,9 +40,6 @@ export type EarlierRole = {
   skills: readonly string[]
 }
 
-/** The 3D field morphs into this shape at the project (plan, step 6). */
-export type ProjectShape = 'planes' | 'rings' | 'bars' | 'rack' | 'keys'
-
 export type Project = {
   id: string
   title: string
@@ -50,7 +47,6 @@ export type Project = {
   description: string
   outcome: string
   stack: readonly string[]
-  shape: ProjectShape
 }
 
 export type SkillGroup = { title: string; skills: readonly string[] }

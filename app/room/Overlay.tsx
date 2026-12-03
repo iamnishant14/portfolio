@@ -13,6 +13,8 @@ type Props = {
    * in the box; CSS then lays it out in normal flow instead (the couch).
    */
   label?: string
+  /** Live-mode button text; CSS shows only one of the label spans per mode. */
+  liveLabel?: string
   /** The couch is the no-JS hero, so it must not ship inert. */
   inert?: boolean
   children: ReactNode
@@ -24,8 +26,17 @@ type Props = {
  * The content lives once, in a <dialog>: CSS shows it in place while the box is
  * readable, and the label button opens it as a modal while the box is compact.
  */
-export function Overlay({ station, boxWidth, boxHeight, label, inert = true, children }: Props) {
+export function Overlay({
+  station,
+  boxWidth,
+  boxHeight,
+  label,
+  liveLabel,
+  inert = true,
+  children,
+}: Props) {
   const dialog = useRef<HTMLDialogElement>(null)
+  const button = useRef<HTMLButtonElement>(null)
   const title = `room-${station}-title`
 
   return (
@@ -39,15 +50,24 @@ export function Overlay({ station, boxWidth, boxHeight, label, inert = true, chi
       {label ? (
         <>
           <button
+            ref={button}
             type="button"
             data-overlay-label
             data-focus
             className="overlay-label"
             onClick={() => dialog.current?.showModal()}
           >
-            {label}
+            <span className="label-frames">{label}</span>
+            {liveLabel ? <span className="label-live">{liveLabel}</span> : null}
           </button>
-          <dialog ref={dialog} aria-labelledby={title} className="overlay-panel">
+          <dialog
+            ref={dialog}
+            aria-labelledby={title}
+            className="overlay-panel"
+            onClose={() => {
+              if (document.documentElement.dataset.roomMode === '3d') button.current?.focus()
+            }}
+          >
             {/* not <form method="dialog">: the page holds no forms */}
             <div className="overlay-close">
               <button

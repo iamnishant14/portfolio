@@ -22,6 +22,16 @@ export function trackLength(track: Track, n: number): number {
 
 /** Where scroll progress 0..1 lands: which frame, which station, how visible the overlay is. */
 export function frameAt(progress: number, frames: readonly number[], track: Track): FramePosition {
+  const pos = place(progress, frames, track)
+  return { ...pos, frame: Math.round(pos.frame) }
+}
+
+/** Same as frameAt's frame, unrounded: the live camera samples between frames. */
+export function cameraFrameAt(progress: number, frames: readonly number[], track: Track): number {
+  return place(progress, frames, track).frame
+}
+
+function place(progress: number, frames: readonly number[], track: Track): FramePosition {
   const n = frames.length
   const { hold, transition } = track
   const u = Math.min(Math.max(progress, 0), 1) * trackLength(track, n)
@@ -30,7 +40,7 @@ export function frameAt(progress: number, frames: readonly number[], track: Trac
   const r = u - i * (hold + transition)
   if (r <= hold) return { frame: frames[i]!, station: i, fade: 1 }
   const s = (r - hold) / transition
-  const frame = Math.round(frames[i]! + s * (frames[i + 1]! - frames[i]!))
+  const frame = frames[i]! + s * (frames[i + 1]! - frames[i]!)
   const fade = s < FADE ? 1 - s / FADE : s > 1 - FADE ? (s - (1 - FADE)) / FADE : 0
   return { frame, station: null, fade }
 }

@@ -57,13 +57,13 @@ This runs **ESLint** with the configuration bundled by `eslint-config-next`.  Fi
 ## Code style & conventions
 
 * **TypeScript** is the default language; use type‑checked code.
-* **React** components live under `app/components/`, the 3D field under `app/field/`, and the motion code under `app/motion/`.
+* **React** components live under `app/components/`, the room under `app/room/` (the live 3D room is in `app/room/live/`), and the motion code under `app/motion/`.
 * All content lives in `content/site.ts`.
 * All styling is done with **Tailwind CSS** and CSS variables defined in `app/globals.css`.
 * The look is specified in `DESIGN.md`.  Update it in the same commit as any design change.
 * For a larger redesign, follow the [Unified Design Plan](docs/design-playbook.md).
 * Prefer functional components and hooks over class components.
-* Unit tests live in `__tests__/`, e.g. `__tests__/field.test.ts`.  Browser tests live in `e2e/`.
+* Unit tests live in `__tests__/`, e.g. `__tests__/tier.test.ts`.  Browser tests live in `e2e/`.
 
 ## Adding Tests
 

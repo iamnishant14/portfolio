@@ -28,7 +28,7 @@ One static page (Next.js static export on Vercel), called Nishant's Room. Scroll
 - All content lives in `content/site.ts`.
 - Budgets: first view on a phone under 3 s on 4G; initial download under 5 MB, frames included; Lighthouse mobile performance 85 or more. Next.js and React alone are about 171 KB gzip.
 - Room frames are rendered by Nishant in Blender from free assets only (Poly Haven and ambientCG CC0; Sketchfab CC-BY only if needed, credited on the page). Phones get a portrait frame set.
-- Motion is GSAP with ScrollTrigger and Lenis; ScrollTrigger scrubs the frames. No second animation library. React Three Fiber stays in the repo for live stations in v2.
+- Motion is GSAP with ScrollTrigger and Lenis; ScrollTrigger scrubs the frames. No second animation library. The live room (React Three Fiber, baked GLB) upgrades `high`-tier landscape devices after first view; phones keep frames.
 - Dark theme by default. The first visit follows the system setting, and a saved choice persists.
 - No custom cursor. The cursor ring was removed on 2026-11-12 at Nishant's request.
 
@@ -54,4 +54,4 @@ One static page (Next.js static export on Vercel), called Nishant's Room. Scroll
 
 ## Accessibility & Inclusion
 
-WCAG 2.2 AA. Reduced motion is respected everywhere. The frames canvas is hidden from assistive technology, all content also renders as plain HTML text, reduced motion jumps between stations with no scrub, and every interactive element has a visible focus ring.
+WCAG 2.2 AA. Reduced motion is respected everywhere. The frames canvas is hidden from assistive technology, all content also renders as plain HTML text, reduced motion jumps between stations with no scrub, and every interactive element has a visible focus ring. In live mode the overlays stay in the DOM as screen-reader text, the WebGL layer is `aria-hidden`, and keyboard users get the open buttons and the focus-revealed links.

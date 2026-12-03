@@ -15,7 +15,6 @@ All user-visible content lives in `content/site.ts`, typed by `content/types.ts`
 | `projects` | Selected work |
 | `skillGroups` | Skill groups |
 | `education`, `languages`, `recognition` | Education, languages and awards |
-| `nav` | Header links |
 
 ## Editing Roles
 
@@ -36,10 +35,8 @@ Each entry in `roles` needs an `id`, `title`, `period`, `summary`, at least one 
      description: 'An app that does awesome things.',
      outcome: 'Used by 500 people each week.',
      stack: ['React', 'Next.js', 'Tailwind CSS'],
-     shape: 'rings',
    }
    ```
-   `shape` is the form the 3D field takes beside the project: `planes`, `rings`, `bars`, `rack` or `keys`. To add a new shape, add it to `ProjectShape` in `content/types.ts` and to `buildTargets` in `app/field/shapes.ts`.
 3. Run `npm run build` and `npm test`.
 
 ## Editing the Hero

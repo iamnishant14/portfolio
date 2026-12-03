@@ -97,7 +97,26 @@ Self-host all three faces in the build (`next/font/google`), with `display: swap
 - **Couch:** never compact. On phones, and before the room is live (including without JavaScript), it sits in normal flow at the bottom left, at most 34rem wide. The other overlays stay hidden until the room is live.
 - **Plain version:** below the room, `#plain` repeats every fact as plain sections. The skip link "Skip to plain version" goes there.
 - The canvas is `aria-hidden`. All content is real HTML.
-- **v2:** some stations become live 3D with React Three Fiber (already in the repo).
+
+## Live room (v2)
+
+An upgrade over the frames, never a replacement. Code is in `app/room/live`.
+
+- **Gate:** the `high` tier (`lib/tier.ts`) and landscape only. Phones and the `low` and `off` tiers keep frames and never download 3D code or `room.glb`. `?live=1` forces live mode when the tier is not `off`; `?live=0` blocks it.
+- **Load:** after hydration, on idle. GLTFLoader with KTX2 (transcoder at `/basis/`) and meshopt. `public/room/room.glb` comes from `scripts/room/export.py` plus `npm run room:glb`: baked Cycles lighting, unlit materials, capped at 8 MB. `npm run room:placeholder-glb` makes a placeholder that stands in until the real export.
+- **Swap:** at the next station hold (the couch included), `html[data-room-mode='3d']` is set and the canvas crossfades in over 250 ms. Frames keep running underneath. Portrait drops back to frames.
+- **Camera:** scroll drives the exported `RoomCam` animation along the same path as the frames. No free look. Reduced motion cuts instead of easing.
+- **Stations:** each `quad.*` plane becomes a canvas-texture screen drawn with the page fonts and colour tokens.
+  - Couch: name, role, lede and the résumé pill.
+  - TV: title card; episodes cycle every 4 s during its hold.
+  - Monitor: topic lines, one pulse per project, 6 s.
+  - Whiteboard: skills graph. Skills are linked by shared projects, each keeps its top 3 neighbours, the tapped node and its neighbours turn cyan, the rest stay violet.
+  - Door: the shuttle for email, plus LinkedIn and GitHub pills.
+  - Animations freeze under reduced motion.
+- **Taps:** the raycast hits only the active station's plane. Every item's hit area is at least 24x24 CSS px. Hover devices get a pointer cursor and a cyan glow. A tap opens the existing dialog with that item open and focused; couch and door taps click the real links.
+- **Accessibility:** overlays stay in the DOM as screen-reader text and the WebGL layer is `aria-hidden`. TV, monitor and whiteboard show "Open Experience", "Open Projects" and "Open Skills" buttons at the bottom left during their hold, and controller jumps focus them. Couch and door links show at the bottom left when keyboard-focused. Closing a dialog returns focus to its open button.
+- **Failure:** one console warning, `Live room unavailable, staying on frames:`, and the page stays on frames. No retry.
+- **Budgets:** live JS chunk at most 350 KB gzip and no 3D chunk on the initial page (`npm run budget:live`, run in CI); `room.glb` at most 8 MB; Lighthouse mobile 85 or more, desktop 90 or more; 55 fps at a hold (checked by hand).
 
 ## Content rules
 

@@ -4,7 +4,13 @@ import { Overlay } from '../Overlay'
 /** Station 2: projects as messages on topics; opening one marks it read. */
 export function Monitor() {
   return (
-    <Overlay station="monitor" boxWidth={360} boxHeight={222} label="Projects">
+    <Overlay
+      station="monitor"
+      boxWidth={360}
+      boxHeight={222}
+      label="Projects"
+      liveLabel="Open Projects"
+    >
       <div className="monitor font-mono">
         <h2 id="room-monitor-title" className="sr-only">
           Projects
@@ -13,7 +19,7 @@ export function Monitor() {
           <section key={t.name} aria-label={t.name} className="mt-3 first:mt-0">
             <h3 className="text-cyan">{t.name}</h3>
             {t.messages.map((m, j) => (
-              <details key={m.project.id} className="mt-1">
+              <details key={m.project.id} data-project={m.project.id} className="mt-1">
                 <summary
                   {...(i === 0 && j === 0 ? { 'data-focus': '' } : {})}
                   className="cursor-pointer"

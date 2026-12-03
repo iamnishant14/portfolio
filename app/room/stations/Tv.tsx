@@ -6,14 +6,20 @@ import { Overlay } from '../Overlay'
 export function Tv() {
   const all = seasons()
   return (
-    <Overlay station="tv" boxWidth={400} boxHeight={225} label="Seasons">
+    <Overlay
+      station="tv"
+      boxWidth={400}
+      boxHeight={225}
+      label="Seasons"
+      liveLabel="Open Experience"
+    >
       <div className="tv">
         <h2 id="room-tv-title" className="text-lg font-bold">
           {employer.name}
         </h2>
         <p className="type-meta text-ink-muted">{all.length} seasons, oldest first</p>
         {all.map((s, i) => (
-          <details key={s.number} className="mt-3">
+          <details key={s.number} data-season={s.number} className="mt-3">
             <summary
               {...(i === 0 ? { 'data-focus': '' } : {})}
               className="cursor-pointer font-semibold"

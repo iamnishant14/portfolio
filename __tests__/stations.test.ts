@@ -1,4 +1,11 @@
-import { STATIONS, frameAt, nearestStation, progressFor, trackLength } from '@/lib/stations'
+import {
+  STATIONS,
+  cameraFrameAt,
+  frameAt,
+  nearestStation,
+  progressFor,
+  trackLength,
+} from '@/lib/stations'
 
 const T = { hold: 1, transition: 1 }
 const F = [0, 24, 48, 72, 96]
@@ -52,5 +59,19 @@ describe('progressFor and nearestStation', () => {
     expect(nearestStation(1.4 / 9, 5, T)).toBe(0)
     expect(nearestStation(1.6 / 9, 5, T)).toBe(1)
     expect(nearestStation(1, 5, T)).toBe(4)
+  })
+})
+
+describe('cameraFrameAt', () => {
+  it('is unrounded mid-transition', () => {
+    const p = 1.3 / 9
+    const f = cameraFrameAt(p, F, T)
+    expect(f).toBeCloseTo(24 * 0.3)
+    expect(Number.isInteger(f)).toBe(false)
+    expect(frameAt(p, F, T).frame).toBe(Math.round(f))
+  })
+  it('equals the station frame at a hold', () => {
+    expect(cameraFrameAt(4.5 / 9, F, T)).toBe(48)
+    expect(cameraFrameAt(1, F, T)).toBe(96)
   })
 })

@@ -91,3 +91,51 @@ Decisions:
 - The uncommitted edits on `feat/livelier-field` in the main checkout stay there, untouched. This work lives in its own worktree off `origin/main` (`a6c8aca`).
 - `PRODUCT.md` and `DESIGN.md` are rewritten for the room in task 0.
 - Projects come from `content/site.ts` only. NetGenie is left out until the résumé lists it.
+
+## Live room (v2) plan 2026-12-03
+
+The live room is an upgrade over the frames: a baked GLB drawn with React Three Fiber on `high`-tier landscape devices. Behaviour is specified in `DESIGN.md` under "Live room (v2)".
+
+### Tasks
+
+1. Remove `app/field`; keep only the tier check (`lib/tier.ts`) and the seeded random helper (`lib/seeded.ts`).
+2. Skill graph (`lib/skill-graph.ts`).
+3. Live helpers (`lib/live.ts`).
+4. Blender export (`scripts/room/export.py`).
+5. Placeholder GLB and Basis transcoder.
+6. Room state and the swap (`app/room/roomState.ts`).
+7. Overlay markup.
+8. Live CSS (`html[data-room-mode='3d']`).
+9. Scene core and mount.
+10. Station planes.
+11. Budget script and CI (`npm run budget:live`).
+12. End-to-end tests.
+13. Docs.
+14. Real export and measurement (Nishant, manual, gated on his OK).
+
+### Decisions (planning rounds with Nishant, 2026-12-03)
+
+- Full live room as an upgrade over frames.
+- TV, monitor and whiteboard get live content; the TV and monitor are animated.
+- The live whiteboard is the v1.1 skills graph, with edges from shared projects.
+- `app/field` is removed except the tier check and the seeded random helper.
+- The model is exported from the same Blender scene with baked lighting.
+- Load on idle, with a crossfade. The swap is allowed at the couch.
+- Scroll drives the camera.
+- Taps go into 3D, and the overlays become screen-reader text. Dialogs show details.
+- Visible open buttons for keyboard users, and 24 px hit areas.
+- The couch and door are also drawn in 3D. Their taps click the real links, and the links show on keyboard focus.
+- Canvas textures draw the text.
+
+### Planner rulings
+
+- Live mode is landscape only.
+- Skills in a project stack but not in `skillGroups` are ignored.
+- Monitor pulses take 6 s.
+- Corners in the GLB are in glTF axes (Y up).
+- A placeholder GLB stands in until the real export.
+- `toktx` (`brew install ktx`) is needed for `npm run room:glb`.
+
+### Measurements
+
+To measure: Lighthouse mobile and desktop on the Vercel preview once the real room.glb lands.

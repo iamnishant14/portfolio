@@ -14,7 +14,7 @@ function watchErrors(page: Page) {
 
 test('renders every section without errors or sideways scroll', async ({ page }) => {
   const errors = watchErrors(page)
-  await page.goto('/')
+  await page.goto('/?live=0')
 
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(/Nishant\s*Sharma/)
   for (const id of sections) await expect(page.locator(id)).toBeAttached()
@@ -33,7 +33,7 @@ test('renders every section without errors or sideways scroll', async ({ page })
 })
 
 test('the theme switch flips the theme and remembers it', async ({ page }) => {
-  await page.goto('/')
+  await page.goto('/?live=0')
   const html = page.locator('html')
   // The server renders the dark-theme label; wait for hydration so the label and click are live.
   await expect(html).toHaveAttribute('data-room', 'live')
@@ -57,7 +57,7 @@ test.describe('reduced motion', () => {
   // No scrub and no autoplay (DESIGN.md, Motion), so two frames a second apart match.
   test('shows the name at once and holds the room still', async ({ page }) => {
     const errors = watchErrors(page)
-    await page.goto('/')
+    await page.goto('/?live=0')
 
     await expect(page.locator('[data-station="couch"] h1')).toBeVisible()
     await page.waitForTimeout(2500)

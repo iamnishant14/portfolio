@@ -6,16 +6,7 @@
  * Never add the phone number, and never link NishantResume.pdf (it holds
  * private contact details). The build test fails on either.
  */
-import type {
-  EarlierRole,
-  Education,
-  Language,
-  Link,
-  Person,
-  Project,
-  Role,
-  SkillGroup,
-} from './types'
+import type { EarlierRole, Education, Language, Person, Project, Role, SkillGroup } from './types'
 
 export const person = {
   firstName: 'Nishant',
@@ -154,7 +145,6 @@ export const projects = [
       'A full-stack platform for AI image, audio, and video generation with OpenAI APIs. React and Next.js front end, a Node.js middleware layer, and Django and FastAPI back-end services, hosted on Railway.',
     outcome: 'Built and deployed end to end as a personal project.',
     stack: ['React', 'Next.js', 'Node.js', 'Django', 'FastAPI', 'OpenAI API', 'Railway'],
-    shape: 'planes',
   },
   {
     id: 'blast-radius',
@@ -164,7 +154,6 @@ export const projects = [
       'A full-stack network observability application in React and Django. It uses OpenAI APIs to summarize incident impact, answer natural-language queries over network data, and suggest root causes.',
     outcome: 'Cut mean time to detect (MTTD) network incidents by 50%.',
     stack: ['React', 'Django', 'OpenAI API', 'Observability'],
-    shape: 'rings',
   },
   {
     id: 'capacity-management',
@@ -175,7 +164,6 @@ export const projects = [
     outcome:
       'Reached 95% efficiency and 100% utility in capacity planning for a business location, and cut legacy script runtime from about 10 hours to 20 minutes.',
     stack: ['Python', 'React', 'Django', 'Active Directory', 'CI/CD'],
-    shape: 'bars',
   },
   {
     id: 'network-infrastructure-service',
@@ -185,7 +173,6 @@ export const projects = [
       'Reworked the service back end with Django and MVC architecture, rolling cache techniques, and MySQL query optimization.',
     outcome: 'Cut application memory consumption by 65% and database CPU consumption by 50%.',
     stack: ['Django', 'MVC', 'MySQL', 'Caching', 'Query Optimization'],
-    shape: 'rack',
   },
   {
     id: 'feed-k',
@@ -194,7 +181,6 @@ export const projects = [
     description: 'A custom Android keyboard app with custom emoticon support.',
     outcome: 'Deployed the APK, which reached 3,000+ active downloads.',
     stack: ['Android'],
-    shape: 'keys',
   },
 ] as const satisfies readonly Project[]
 
@@ -257,10 +243,3 @@ export const languages = [
 
 /** The only recognition on the résumé. Do not add others. */
 export const recognition = ['97th percentile in Algorithms'] as const
-
-export const nav = [
-  { label: 'Work', href: '#work' },
-  { label: 'Experience', href: '#experience' },
-  { label: 'Skills', href: '#skills' },
-  { label: 'Contact', href: '#contact' },
-] as const satisfies readonly Link[]
