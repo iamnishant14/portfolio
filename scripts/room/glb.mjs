@@ -1,5 +1,5 @@
 // Compress public/room/room.raw.glb to public/room/room.glb (etc1s textures, meshopt).
-// Needs `toktx` (brew install ktx). Run: npm run room:glb
+// Needs `toktx` from the KTX-Software .pkg from github.com/KhronosGroup/KTX-Software/releases. Run: npm run room:glb
 import { spawnSync } from 'node:child_process'
 import { rmSync, statSync } from 'node:fs'
 import { dirname, join } from 'node:path'

@@ -63,12 +63,12 @@ Tests: `npm run test:py`.
 Bake the room to one unlit GLB for the live 3D view. Never saves the .blend.
 
 ```
-blender -b blender/room.blend -P scripts/room/export.py -- [--size 1024]
+blender -b blender/room.blend -P scripts/room/export.py -- --size 256
 npm run room:glb
 ```
 
-- Needs `toktx` for texture compression: `brew install ktx`.
-- `export.py` runs the same scene-contract checks as `render.py`, then for each visible non-`quad.*` mesh adds UV map `Lightmap`, bakes Cycles COMBINED into a `--size` square image (default 1024) and swaps the material for a Background shader on that image. The glTF exporter writes it as `KHR_materials_unlit`. Writes `public/room/room.raw.glb` (gitignored).
+- Needs `toktx` for texture compression: install the KTX-Software .pkg from github.com/KhronosGroup/KTX-Software/releases (Homebrew has no `ktx` formula).
+- `export.py` runs the same scene-contract checks as `render.py`, then for each visible non-`quad.*` mesh adds UV map `Lightmap`, first flips flat meshes that face out of the room (dress.py walls and poster face outward; a bake looks along the normal), bakes Cycles COMBINED into a `--size` square image (default 1024; the shipped room uses 256: 216 meshes at 1024 bake too slowly and overshoot the 8 MB budget) and swaps the material for a Background shader on that image. The glTF exporter writes it as `KHR_materials_unlit`. Writes `public/room/room.raw.glb` (gitignored).
 - `room:glb` runs `gltf-transform etc1s` then `meshopt`, deletes the raw file, writes `public/room/room.glb`.
 - Cap: `room.glb` must be 8 MB or less. Over it, the script exits 1 with `room.glb: <size> MB is over the 8 MB cap`.
 - Extras contract: each `quad.*` node carries `extras.corners`, 4 world-space points `[x, y, z]` in glTF axes (Y up, the same space as the exported nodes), ordered TL, TR, BR, BL as the camera sees them at that station's marker frame (landscape). The `quad.*` nodes are hidden from render but stay in the GLB. `RoomCam` exports with one animation.

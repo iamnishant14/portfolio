@@ -31,6 +31,21 @@ class Axes(unittest.TestCase):
         self.assertEqual(export.to_gltf_axes((1, 2, 3)), [1, 3, -2])
 
 
+class FacesAway(unittest.TestCase):
+    centre = (0, 0, 1.4)
+
+    def test_outward_wall_faces_away(self):
+        # wall.n as dressed: at y=+3, normal +y, out of the room.
+        self.assertTrue(export.faces_away((0, 1, 0), (0, 3, 1.4), self.centre))
+
+    def test_inward_floor_does_not(self):
+        self.assertFalse(export.faces_away((0, 0, 1), (0, 0, 0), self.centre))
+
+    def test_city_outside_facing_room_does_not(self):
+        # A building plane beyond the south window that faces the room.
+        self.assertFalse(export.faces_away((0, 1, 0), (0, -6, 1.4), self.centre))
+
+
 class Contract(unittest.TestCase):
     def test_ok(self):
         self.assertEqual(export.contract_errors(**OK), [])

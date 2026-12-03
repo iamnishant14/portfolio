@@ -25,7 +25,7 @@ The look is documented in [DESIGN.md](DESIGN.md), and the product facts are in [
 - **Node.js** ≥ 20.9 (recommended via nvm or the official installer)
 - **Git** – to clone the repository and push branches.
 - **Python 3** – only for `npm run test:py`.
-- **Blender** 4.2 or newer and `toktx` (`brew install ktx`) – only to render frames or export the live room.
+- **Blender** 4.2 or newer and `toktx` (install the KTX-Software .pkg from github.com/KhronosGroup/KTX-Software/releases) – only to render frames or export the live room.
 
 ### Setup
 

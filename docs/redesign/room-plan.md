@@ -134,7 +134,7 @@ The live room is an upgrade over the frames: a baked GLB drawn with React Three 
 - Monitor pulses take 6 s.
 - Corners in the GLB are in glTF axes (Y up).
 - A placeholder GLB stands in until the real export.
-- `toktx` (`brew install ktx`) is needed for `npm run room:glb`.
+- `toktx` (the KTX-Software .pkg from github.com/KhronosGroup/KTX-Software/releases) is needed for `npm run room:glb`.
 
 ### Measurements
 

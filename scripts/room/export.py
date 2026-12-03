@@ -50,6 +50,17 @@ def to_gltf_axes(p):
     return [x, z, -y]
 
 
+def faces_away(normal, centre, room_centre):
+    """True when a flat face at `centre` points away from `room_centre`."""
+    return sum(n * (c - r) for n, c, r in zip(normal, centre, room_centre)) > 0
+
+
+def is_flat(mesh):
+    """True when every polygon shares one normal (a plane, not a closed solid)."""
+    first = mesh.polygons[0].normal if mesh.polygons else None
+    return first is not None and all((p.normal - first).length < 1e-3 for p in mesh.polygons)
+
+
 def main():
     argv = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else []
     args = parse_args(argv)
@@ -106,7 +117,19 @@ def main():
         o for o in scene.objects
         if o.type == 'MESH' and not o.name.startswith('quad.') and not o.hide_render and o.visible_get()
     ]
+    # Cycles renders back faces, so dress.py's outward walls look fine in frames,
+    # but a bake looks along the normal: flip planes that face out of the room.
+    floor, ceiling = bpy.data.objects['floor'], bpy.data.objects['ceiling']
+    room_centre = (
+        floor.matrix_world @ floor.data.polygons[0].center
+        + ceiling.matrix_world @ ceiling.data.polygons[0].center
+    ) / 2
     for o in targets:
+        flip = is_flat(o.data) and faces_away(
+            o.matrix_world.to_3x3() @ o.data.polygons[0].normal,
+            o.matrix_world @ o.data.polygons[0].center,
+            room_centre,
+        )
         bpy.ops.object.select_all(action='DESELECT')
         o.select_set(True)
         bpy.context.view_layer.objects.active = o
@@ -114,6 +137,8 @@ def main():
         o.data.uv_layers.active = uv
         bpy.ops.object.mode_set(mode='EDIT')
         bpy.ops.mesh.select_all(action='SELECT')
+        if flip:
+            bpy.ops.mesh.flip_normals()
         bpy.ops.uv.smart_project(island_margin=ISLAND_MARGIN)
         bpy.ops.object.mode_set(mode='OBJECT')
 
