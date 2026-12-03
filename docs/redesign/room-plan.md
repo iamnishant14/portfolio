@@ -133,9 +133,16 @@ The live room is an upgrade over the frames: a baked GLB drawn with React Three 
 - Skills in a project stack but not in `skillGroups` are ignored.
 - Monitor pulses take 6 s.
 - Corners in the GLB are in glTF axes (Y up).
-- A placeholder GLB stands in until the real export.
+- The real export shipped 2026-12-04: 256 px lightmaps, `room.glb` 1.56 MB.
 - `toktx` (the KTX-Software .pkg from github.com/KhronosGroup/KTX-Software/releases) is needed for `npm run room:glb`.
 
 ### Measurements
 
-To measure: Lighthouse mobile and desktop on the Vercel preview once the real room.glb lands.
+**Measured 2026-12-04 (real room.glb, Lighthouse 12, local static build served by `serve`, median of 3 runs):**
+
+- Mobile (frames, live code not loaded): performance 91 (runs 96, 91, 91). LCP 2.7 to 3.5 s, TBT 0 ms, CLS 0. Target 85 met.
+- Desktop `?live=1`, hardware WebGL (`--use-angle=metal`): performance 100. LCP 0.6 s, TBT 50 ms. Target 90 met.
+- Desktop `?live=1`, software WebGL (SwiftShader): performance 83 (83, 83, 84). TBT about 350 ms, from one 308 ms task when the software GL context starts. Desktop `?live=0` on SwiftShader scores 96, so that task is the live room's cost without a GPU. Real `high`-tier devices have a GPU.
+- Live loads 4.4 MB in total: `room.glb` 1.1 MB over the wire, live chunk 298 KB, `basis_transcoder.wasm` 246 KB.
+- Not measured on the Vercel preview: Deployment Protection puts it behind a login.
+- Still to do: the 55 fps check on a real `high`-tier laptop, by hand.
