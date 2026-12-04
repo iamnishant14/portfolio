@@ -18,10 +18,23 @@ export default defineConfig({
     url: `http://localhost:${port}`,
     reuseExistingServer: !process.env.CI,
   },
-  projects: Object.entries(widths).flatMap(([name, width]) =>
-    (['dark', 'light'] as const).map((colorScheme) => ({
-      name: `${name}-${colorScheme}`,
-      use: { ...devices['Desktop Chrome'], viewport: { width, height: 844 }, colorScheme },
-    })),
-  ),
+  projects: [
+    ...Object.entries(widths).flatMap(([name, width]) =>
+      (['dark', 'light'] as const).map((colorScheme) => ({
+        name: `${name}-${colorScheme}`,
+        testIgnore: /live\.spec\.ts/,
+        use: { ...devices['Desktop Chrome'], viewport: { width, height: 844 }, colorScheme },
+      })),
+    ),
+    {
+      // The live room needs WebGL; SwiftShader gives headless Chrome a software GPU.
+      name: 'live',
+      testMatch: /live\.spec\.ts/,
+      use: {
+        ...devices['Desktop Chrome'],
+        viewport: { width: 1280, height: 800 },
+        launchOptions: { args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] },
+      },
+    },
+  ],
 })

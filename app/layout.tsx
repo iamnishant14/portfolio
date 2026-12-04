@@ -10,7 +10,7 @@ const name = `${person.firstName} ${person.lastName}`
 const title = `${name}: ${person.role}`
 const description = `${person.roleLine}. ${person.lede}`
 
-/** public/og.png: the hero with the live field, 1200 × 630 (DESIGN.md). */
+/** public/og.png: the hero in the room, 1200 × 630 (DESIGN.md). */
 const ogImage = {
   url: '/og.png',
   width: 1200,
@@ -46,12 +46,9 @@ export const viewport: Viewport = {
 
 /**
  * Runs before first paint. Applies a saved theme choice (ThemeToggle.tsx) so
- * the page never flashes the other theme. Then, when motion is allowed, it
- * flags <html> so CSS can hold the hero name and intro lines for the intro
- * (globals.css). If the
- * motion bundle never runs, the flag clears itself after 2.5s.
+ * the page never flashes the other theme.
  */
-const motionFlag = `(function(){try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}try{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;var d=document.documentElement;d.setAttribute('data-motion','');setTimeout(function(){d.removeAttribute('data-motion')},2500)}catch(e){}})()`
+const themeScript = `(function(){try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}})()`
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
@@ -61,8 +58,8 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       suppressHydrationWarning
     >
       <body>
-        <Script id="motion-flag" strategy="beforeInteractive">
-          {motionFlag}
+        <Script id="theme" strategy="beforeInteractive">
+          {themeScript}
         </Script>
         {children}
       </body>

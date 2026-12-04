@@ -29,7 +29,6 @@
 @layer base {
   :root {
     --gutter: clamp(16px, 4vw, 48px);
-    --header-h: 64px;
     color-scheme: dark;
   }
 
@@ -61,12 +60,10 @@
     background: var(--color-bg);
     color: var(--color-ink);
     -webkit-text-size-adjust: 100%;
-    scroll-padding-top: calc(var(--header-h) + 16px);
     scrollbar-color: var(--color-line) var(--color-bg);
     caret-color: var(--color-accent);
   }
 
-  /* No background here: the 3D field's canvas sits behind body (Field.tsx). */
   body {
     font-family: var(--font-sans);
     line-height: 1.6;
@@ -151,7 +148,6 @@
       scale 120ms ease;
   }
 
-  /* scale, not transform, so the press composes with the magnetic offset. */
   .btn:active {
     scale: 0.97;
   }
@@ -209,48 +205,356 @@
       text-decoration-color: var(--color-violet);
     }
   }
+}
 
-  /*
-   * Still image of the field: the hero's glow until the live field draws its
-   * first frame, and for good on devices without it (app/field/tier.ts).
-   * A cyan top and violet base, as the field colours nodes by height.
-   */
-  .field-still {
-    transition: opacity 700ms ease;
-    background:
-      radial-gradient(
-        closest-side at 50% 42%,
-        color-mix(in oklab, var(--color-cyan) 34%, transparent),
-        transparent 72%
-      ),
-      radial-gradient(
-        closest-side at 54% 64%,
-        color-mix(in oklab, var(--color-violet) 40%, transparent),
-        transparent 78%
-      );
-  }
-
-  /* The live field fades in over the glow once its first frame is drawn. */
-  .field-canvas {
-    opacity: 0;
-    transition: opacity 900ms ease;
-  }
-
-  [data-field='live'] .field-canvas {
-    opacity: 1;
-  }
-
-  [data-field='live'] .field-still {
-    opacity: 0;
-  }
+/* No JS, or the room failed to start: no jumps, so no controller. */
+html:not([data-room='live']) [data-controller] {
+  display: none;
 }
 
 /*
- * Set before first paint by the inline script in layout.tsx, only when motion
- * is allowed. Holds the hero name and intro lines until the intro plays.
- * Cleared by Motion.tsx, or after 2.5s if it never runs.
+ * Station overlays. startRoom pins each box onto its object with a matrix3d from
+ * the top-left corner, sets opacity, and sets data-compact when text in the box
+ * would render under 14px.
  */
-[data-motion] #hero-name,
-[data-motion] [data-intro] {
-  visibility: hidden;
+[data-station] {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-origin: 0 0;
+  color: var(--color-ink);
+}
+
+.skill-graph {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 380 / 324;
+  container-type: inline-size;
+}
+.skill-graph svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.skill-graph line {
+  stroke: var(--color-line);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+  transition: stroke 200ms;
+}
+.skill-graph line[data-hot] {
+  stroke: var(--color-cyan);
+}
+.skill-graph [data-skill] {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 1.84cqw;
+  min-height: 24px;
+  padding: 0;
+  background: none;
+  border: 0;
+  font-size: 2.63cqw;
+  line-height: 1;
+  white-space: nowrap;
+  color: var(--color-ink);
+  transform: translate(-0.92cqw, -50%);
+  transition:
+    color 200ms,
+    opacity 200ms;
+  cursor: pointer;
+}
+.skill-graph [data-skill][data-flip] {
+  flex-direction: row-reverse;
+  transform: translate(calc(-100% + 0.92cqw), -50%);
+}
+.skill-graph .dot {
+  width: 1.84cqw;
+  height: 1.84cqw;
+  border-radius: 999px;
+  background: currentColor;
+  flex: none;
+}
+.skill-graph [data-lit='on'] {
+  color: var(--color-cyan);
+}
+.skill-graph [data-lit='off'] {
+  color: var(--color-violet);
+  opacity: 0.55;
+}
+@media (prefers-reduced-motion: reduce) {
+  .skill-graph line,
+  .skill-graph [data-skill] {
+    transition: none;
+  }
+}
+
+[data-station] .overlay-body {
+  height: 100%;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 12px 14px;
+  border-radius: 6px;
+  background: color-mix(in oklab, var(--color-bg) 82%, transparent);
+}
+
+/* Readable in place: the dialog is shown inline and the label button hidden. */
+[data-station]:not([data-compact]) > .overlay-label,
+[data-station]:not([data-compact]) .overlay-close {
+  display: none;
+}
+
+[data-station]:not([data-compact]) > .overlay-panel {
+  display: block;
+  position: static;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+}
+
+/* Too small: the whole box is one button that opens the panel. */
+.overlay-label {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  border: 2px solid var(--color-cyan);
+  border-radius: 12px;
+  background: color-mix(in oklab, var(--color-bg) 70%, transparent);
+  font-family: var(--font-display);
+  font-size: 3rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.overlay-label:focus-visible {
+  outline: 4px solid var(--color-cyan);
+  outline-offset: 4px;
+}
+
+[data-compact] > .overlay-panel[open],
+html[data-room-mode='3d'] [data-station] > .overlay-panel[open] {
+  width: min(100vw - 2rem, 44rem);
+  max-height: 85vh;
+  padding: 0;
+  border: 1px solid var(--color-line);
+  border-radius: 16px;
+  background: var(--color-bg-raised);
+  color: var(--color-ink);
+  font-size: 1rem;
+}
+
+[data-compact] > .overlay-panel::backdrop,
+html[data-room-mode='3d'] [data-station] > .overlay-panel::backdrop {
+  background: rgb(0 0 0 / 0.6);
+}
+
+[data-compact] > .overlay-panel .overlay-body,
+html[data-room-mode='3d'] [data-station] > .overlay-panel[open] .overlay-body {
+  max-height: calc(85vh - 64px);
+  padding: 8px 24px 24px;
+  background: none;
+}
+
+.overlay-close {
+  display: flex;
+  justify-content: flex-end;
+  padding: 12px 12px 0;
+}
+
+/*
+ * The couch is the hero, so it never hides behind a button: when its box is too
+ * small (phones), or before the room is live (no JS), it sits in normal flow
+ * bottom-left over the first frame.
+ */
+html:not([data-room='live']) [data-station='couch'],
+[data-station='couch'][data-compact] {
+  top: auto;
+  right: var(--gutter);
+  bottom: 24px;
+  left: var(--gutter);
+  width: auto !important;
+  height: auto !important;
+  max-width: 34rem;
+  transform: none !important;
+}
+
+/* Door: the shuttle is the mail link; the socials sit under it. */
+.door {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 22px;
+  min-height: 100%;
+  padding: 22px;
+  text-align: center;
+}
+
+.shuttle {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 22px 14px;
+  border: 1px solid var(--color-cyan);
+  border-radius: 14px;
+  font-weight: 600;
+  transition: border-color 220ms ease;
+}
+
+.shuttle svg {
+  width: 56px;
+  height: 56px;
+  color: var(--color-accent);
+}
+
+@media (hover: hover) {
+  .shuttle:hover {
+    border-color: var(--color-violet);
+  }
+}
+
+/* The hit: the shuttle flies up and tilts, then settles. Ease-out, no bounce. */
+@media (prefers-reduced-motion: no-preference) {
+  .shuttle[data-hit] svg {
+    animation: shuttle-hit 300ms ease-out;
+  }
+}
+
+@keyframes shuttle-hit {
+  50% {
+    transform: translateY(-14px) rotate(-18deg);
+  }
+}
+
+.door-social {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.door-social .btn {
+  justify-content: center;
+  width: 100%;
+}
+
+/* No JS, or the room failed to start: only the couch; the plain version is below. */
+html:not([data-room='live']) [data-station]:not([data-station='couch']) {
+  display: none;
+}
+
+html[data-room-mode='3d'] [data-station] > .overlay-panel[open] {
+  position: fixed;
+  inset: 0;
+  height: auto;
+  margin: auto;
+}
+
+/*
+ * Live 3D mode: one station is active at a time. Its label is a pill bottom-left,
+ * the content stays in the accessibility tree but clipped, and a dialog opens
+ * the content. The couch and door show their content only while focused.
+ */
+[data-live] {
+  opacity: 0;
+  transition: opacity 250ms;
+}
+
+.label-live {
+  display: none;
+}
+
+html[data-room-mode='3d'] [data-live] {
+  opacity: 1;
+}
+
+html[data-room-mode='3d'] [data-live] canvas.hovering {
+  cursor: pointer;
+}
+
+html[data-room-mode='3d'] [data-overlays] {
+  pointer-events: none;
+}
+
+html[data-room-mode='3d'] [data-station] {
+  transform: none !important;
+  position: fixed;
+  top: auto;
+  right: auto;
+  left: clamp(16px, 4vw, 48px);
+  bottom: clamp(16px, 4vw, 48px);
+  width: auto !important;
+  height: auto !important;
+}
+
+html[data-room-mode='3d'] [data-station] > .overlay-body,
+html[data-room-mode='3d'] [data-station] > .overlay-panel:not([open]) {
+  display: block;
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+html[data-room-mode='3d'] [data-station] > .overlay-label {
+  display: none;
+}
+
+html[data-room-mode='3d']
+  :is([data-station='tv'], [data-station='monitor'], [data-station='whiteboard'])[data-active]
+  > .overlay-label {
+  display: block;
+  width: auto;
+  height: auto;
+  padding: 12px 20px;
+  font-size: 1rem;
+  pointer-events: auto;
+}
+
+html[data-room-mode='3d'] [data-station] .label-frames {
+  display: none;
+}
+
+html[data-room-mode='3d'] [data-station] .label-live {
+  display: inline;
+}
+
+html[data-room-mode='3d']
+  [data-station]:is([data-station='couch'], [data-station='door']):has(:focus-visible)
+  > .overlay-body,
+html[data-room-mode='3d'] [data-station='door']:has(:focus-visible) > .overlay-panel:not([open]) {
+  position: static;
+  width: auto;
+  height: auto;
+  max-width: 34rem;
+  max-height: 70vh;
+  margin: 0;
+  padding: 22px;
+  overflow: auto;
+  clip: auto;
+  white-space: normal;
+  border: 1px solid var(--color-line);
+  border-radius: 14px;
+  background: var(--color-bg-raised);
+  color: var(--color-ink);
+  pointer-events: auto;
+}
+
+html[data-room-mode='3d']
+  [data-station='door']:has(:focus-visible)
+  > .overlay-panel:not([open])
+  .overlay-close {
+  display: none;
 }

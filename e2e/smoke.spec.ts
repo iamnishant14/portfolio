@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test'
 
-const sections = ['#top', '#work', '#experience', '#skills', '#contact']
+const sections = ['#room', '#work', '#experience', '#skills', '#contact']
 
 /** Collects console errors and uncaught exceptions for the page's lifetime. */
 function watchErrors(page: Page) {
@@ -14,13 +14,13 @@ function watchErrors(page: Page) {
 
 test('renders every section without errors or sideways scroll', async ({ page }) => {
   const errors = watchErrors(page)
-  await page.goto('/')
+  await page.goto('/?live=0')
 
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(/Nishant\s*Sharma/)
   for (const id of sections) await expect(page.locator(id)).toBeAttached()
   await expect(page.getByRole('button', { name: /Switch to (light|dark) theme/ })).toBeVisible()
 
-  // Let the intro and the idle-time 3D mount finish, then scroll the page.
+  // Let the room load its first frames, then scroll the page.
   await page.waitForTimeout(2000)
   await page.locator('#contact').scrollIntoViewIfNeeded()
   await page.waitForTimeout(500)
@@ -33,10 +33,15 @@ test('renders every section without errors or sideways scroll', async ({ page })
 })
 
 test('the theme switch flips the theme and remembers it', async ({ page }) => {
-  await page.goto('/')
+  await page.goto('/?live=0')
   const html = page.locator('html')
+  // The server renders the dark-theme label; wait for hydration so the label and click are live.
+  await expect(html).toHaveAttribute('data-room', 'live')
   const toggle = page.getByRole('button', { name: /Switch to (light|dark) theme/ })
-  const target = (await toggle.getAttribute('aria-label'))?.includes('light') ? 'light' : 'dark'
+  const shown = await page.evaluate(() =>
+    matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark',
+  )
+  const target = shown === 'light' ? 'dark' : 'light'
 
   await toggle.click()
   await expect(html).toHaveAttribute('data-theme', target)
@@ -49,14 +54,12 @@ test('the theme switch flips the theme and remembers it', async ({ page }) => {
 test.describe('reduced motion', () => {
   test.use({ reducedMotion: 'reduce' })
 
-  // The field still mounts, but holds the sphere and redraws only on scroll
-  // (DESIGN.md, 3D field), so two frames a second apart match.
-  test('shows the name at once and holds the field still', async ({ page }) => {
+  // No scrub and no autoplay (DESIGN.md, Motion), so two frames a second apart match.
+  test('shows the name at once and holds the room still', async ({ page }) => {
     const errors = watchErrors(page)
-    await page.goto('/')
+    await page.goto('/?live=0')
 
-    await expect(page.locator('html')).not.toHaveAttribute('data-motion')
-    await expect(page.locator('#hero-name')).toBeVisible()
+    await expect(page.locator('[data-station="couch"] h1')).toBeVisible()
     await page.waitForTimeout(2500)
     const first = await page.screenshot()
     await page.waitForTimeout(1000)

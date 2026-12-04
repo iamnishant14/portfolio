@@ -22,7 +22,11 @@ jobs:
       - run: npm ci
       - run: npm run lint
       - run: npm run build
+      - run: npm run budget:live
       # After the build, which generates next-env.d.ts
       - run: npm run typecheck
       # After the build, so the leak tests also scan out/
       - run: npm test
+      # The room's browser tests serve out/ from the build above
+      - run: npx playwright install --with-deps chromium
+      - run: npm run e2e
