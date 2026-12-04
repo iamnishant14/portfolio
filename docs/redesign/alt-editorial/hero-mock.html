@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-motion="allowed">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nishant Sharma — Editorial (Alt Design)</title>
+  <style>
+    :root {
+      --bg: #FAFAF8;
+      --ink: #1A1A1A;
+      --ink-muted: #6B6B6B;
+      --accent: #D94F3D;
+      --accent-dim: #B84030;
+      --line: #E0E0DC;
+      --serif: 'Instrument Serif', Georgia, 'Times New Roman', serif;
+      --sans: 'Instrument Sans', system-ui, sans-serif;
+      --mono: 'Source Code Pro', monospace;
+    }
+    [data-theme="dark"] {
+      --bg: #0A0A0A;
+      --ink: #F0F0F0;
+      --ink-muted: #7A7A7A;
+      --accent: #E8604D;
+      --accent-dim: #C8503D;
+      --line: #2A2A2A;
+    }
+    [data-motion="reduced"] { --transition-speed: 0.01ms !important; animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { background: var(--bg); color: var(--ink); font-family: var(--sans); line-height: 1.6; overflow-x: hidden; }
+    body { min-height: 100vh; }
+    .no-js body { overflow: auto; }
+    /* Top bar */
+    .top-bar { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; align-items: center; justify-content: space-between; padding: 16px 24px; border-bottom: 1px solid var(--line); background: var(--bg); }
+    .brand { font-weight: 700; font-size: 0.85rem; color: var(--ink); text-decoration: none; letter-spacing: -0.02em; }
+    .top-controls { display: flex; gap: 8px; }
+    /* Editorial grid */
+    .editorial-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; grid-template-rows: auto; gap: 0; min-height: 100vh; }
+    .grid-cell { border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 40px 24px; position: relative; overflow: hidden; transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1); }
+    .grid-cell:hover { background: color-mix(in srgb, var(--accent) 3%, var(--bg)); }
+    .grid-cell.wide { grid-column: span 2; }
+    .grid-cell.tall { grid-row: span 2; }
+    .grid-cell.hero-cell { grid-column: span 3; padding: 120px 48px 80px; }
+    .grid-cell .cell-label { font-family: var(--mono); font-size: 0.6rem; color: var(--accent); letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 12px; }
+    .grid-cell h2 { font-family: var(--serif); font-size: clamp(1.5rem, 3vw, 2.8rem); font-weight: 400; letter-spacing: -0.02em; line-height: 1.15; margin-bottom: 16px; }
+    .grid-cell p { font-size: 0.9rem; color: var(--ink-muted); line-height: 1.7; }
+    .grid-cell .big-number { font-family: var(--serif); font-size: clamp(4rem, 8vw, 8rem); font-weight: 400; color: var(--accent); line-height: 1; margin-bottom: 16px; }
+    .grid-cell .big-number span { font-size: 0.4em; color: var(--ink-muted); }
+    /* Project cards */
+    .project-item { padding: 24px 0; border-bottom: 1px solid var(--line); cursor: default; transition: all 0.3s ease; }
+    .project-item:hover { padding-left: 12px; }
+    .project-item:last-child { border-bottom: none; }
+    .project-name { font-family: var(--serif); font-size: 1.3rem; font-weight: 400; margin-bottom: 4px; }
+    .project-desc { font-size: 0.8rem; color: var(--ink-muted); }
+    .project-tags { display: flex; gap: 6px; margin-top: 8px; }
+    .project-tag { font-family: var(--mono); font-size: 0.6rem; padding: 2px 8px; border: 1px solid var(--line); border-radius: 999px; color: var(--ink-muted); }
+    /* Experience list */
+    .exp-item { padding: 16px 0; border-bottom: 1px solid var(--line); display: grid; grid-template-columns: 80px 1fr; gap: 16px; }
+    .exp-year { font-family: var(--mono); font-size: 0.7rem; color: var(--accent); }
+    .exp-role { font-family: var(--serif); font-size: 1rem; }
+    .exp-company { font-size: 0.8rem; color: var(--ink-muted); }
+    /* Skills grid */
+    .skill-list { display: flex; flex-wrap: wrap; gap: 8px; }
+    .skill-item { font-family: var(--mono); font-size: 0.7rem; padding: 4px 10px; border: 1px solid var(--line); border-radius: 4px; color: var(--ink-muted); }
+    /* Contact */
+    .contact-row { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 16px; }
+    .contact-link { font-family: var(--mono); font-size: 0.75rem; padding: 10px 20px; border: 1px solid var(--accent); border-radius: 4px; color: var(--accent); text-decoration: none; transition: all 0.3s ease; }
+    .contact-link:hover { background: var(--accent); color: #FFF; }
+    /* Controls */
+    .controls { position: fixed; bottom: 16px; right: 24px; z-index: 100; display: flex; gap: 8px; }
+    .mock-btn { font-family: var(--mono); font-size: 0.7rem; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--ink-muted); cursor: pointer; transition: all 0.2s ease; }
+    .mock-btn:hover { border-color: var(--accent); color: var(--accent); }
+    /* Mobile */
+    @media (max-width: 768px) {
+      .editorial-grid { grid-template-columns: 1fr; }
+      .grid-cell.wide, .grid-cell.tall, .grid-cell.hero-cell { grid-column: span 1; grid-row: span 1; }
+      .grid-cell { padding: 32px 20px; }
+      .grid-cell.hero-cell { padding: 80px 20px 40px; }
+      .grid-cell .big-number { font-size: 4rem; }
+    }
+  </style>
+</head>
+<body class="no-js">
+  <div class="top-bar">
+    <a href="#" class="brand">NS — Editorial</a>
+    <div class="top-controls">
+      <button class="mock-btn" id="theme-toggle" aria-label="Toggle theme">🌙 Dark</button>
+      <button class="mock-btn" id="reset-view" aria-label="Reset">↺ Reset</button>
+    </div>
+  </div>
+  <div class="editorial-grid" id="editorial-grid">
+    <!-- Hero: Welcome -->
+    <div class="grid-cell hero-cell">
+      <div class="cell-label">Portfolio · 2025</div>
+      <h2>Nishant Sharma</h2>
+      <p>Technical Team Lead at JPMorgan Chase &amp; Co. Building systems that scale to millions of users.</p>
+    </div>
+    <!-- Big stat -->
+    <div class="grid-cell tall">
+      <div class="big-number">8<span>+</span></div>
+      <p>Years building production systems. From startups to enterprise at JPMC.</p>
+    </div>
+    <!-- About -->
+    <div class="grid-cell">
+      <div class="cell-label">About</div>
+      <h2>Engineering leader who codes.</h2>
+      <p>I lead teams building AI tools, infrastructure automation, and capacity management systems at one of the world's largest banks.</p>
+    </div>
+    <!-- Projects -->
+    <div class="grid-cell wide">
+      <div class="cell-label">Selected Projects</div>
+      <h2>What I've Built</h2>
+      <div class="project-item"><div class="project-name">AI Desk</div><div class="project-desc">Enterprise AI assistant for workplace productivity</div><div class="project-tags"><span class="project-tag">React</span><span class="project-tag">FastAPI</span><span class="project-tag">OpenAI</span></div></div>
+      <div class="project-item"><div class="project-name">Blast Radius</div><div class="project-desc">Infrastructure impact analysis and visualization</div><div class="project-tags"><span class="project-tag">Python</span><span class="project-tag">Graph DB</span><span class="project-tag">D3</span></div></div>
+      <div class="project-item"><div class="project-name">Capacity Management</div><div class="project-desc">ML-powered resource forecasting at scale</div><div class="project-tags"><span class="project-tag">Python</span><span class="project-tag">ML</span><span class="project-tag">K8s</span></div></div>
+      <div class="project-item"><div class="project-name">Network Infrastructure</div><div class="project-desc">Automated network provisioning and monitoring</div><div class="project-tags"><span class="project-tag">Go</span><span class="project-tag">Terraform</span><span class="project-tag">AWS</span></div></div>
+    </div>
+    <!-- Experience -->
+    <div class="grid-cell">
+      <div class="cell-label">Experience</div>
+      <h2>Career Timeline</h2>
+      <div class="exp-item"><div class="exp-year">2024–</div><div><div class="exp-role">Technical Team Lead</div><div class="exp-company">JPMorgan Chase & Co.</div></div></div>
+      <div class="exp-item"><div class="exp-year">2021–24</div><div><div class="exp-role">Associate</div><div class="exp-company">JPMorgan Chase & Co.</div></div></div>
+      <div class="exp-item"><div class="exp-year">2018–21</div><div><div class="exp-role">SWE II</div><div class="exp-company">JPMorgan Chase & Co.</div></div></div>
+      <div class="exp-item"><div class="exp-year">2016–18</div><div><div class="exp-role">Software Engineer</div><div class="exp-company">Startups</div></div></div>
+    </div>
+    <!-- Skills -->
+    <div class="grid-cell wide">
+      <div class="cell-label">Tech Stack</div>
+      <h2>Tools &amp; Technologies</h2>
+      <div class="skill-list">
+        <span class="skill-item">React</span><span class="skill-item">Next.js</span><span class="skill-item">TypeScript</span>
+        <span class="skill-item">Python</span><span class="skill-item">Django</span><span class="skill-item">FastAPI</span>
+        <span class="skill-item">OpenAI</span><span class="skill-item">Docker</span><span class="skill-item">Kubernetes</span>
+        <span class="skill-item">Terraform</span><span class="skill-item">Go</span><span class="skill-item">PostgreSQL</span>
+        <span class="skill-item">Redis</span><span class="skill-item">AWS</span><span class="skill-item">Kafka</span>
+      </div>
+    </div>
+    <!-- Contact -->
+    <div class="grid-cell">
+      <div class="cell-label">Contact</div>
+      <h2>Let's Talk</h2>
+      <div class="contact-row">
+        <a href="mailto:nishantnks@hotmail.com" class="contact-link">Email</a>
+        <a href="#" class="contact-link">LinkedIn</a>
+        <a href="#" class="contact-link">GitHub</a>
+        <a href="/resume.pdf" class="contact-link">Resume</a>
+      </div>
+    </div>
+  </div>
+  <div class="controls">
+    <button class="mock-btn" id="theme-toggle2" aria-label="Toggle theme">🌙 Dark</button>
+    <button class="mock-btn" id="reset-view2" aria-label="Reset">↺ Reset</button>
+  </div>
+  <script>
+    (function() {
+      'use strict';
+      const state = { theme:'dark', reducedMotion: window.matchMedia('(prefers-reduced-motion: reduce)').matches };
+      if (state.reducedMotion) document.documentElement.setAttribute('data-motion', 'reduced');
+      document.body.classList.remove('no-js');
+      function updateThemeBtns() {
+        const txt = state.theme === 'dark' ? '🌙 Dark' : '☀️ Light';
+        document.getElementById('theme-toggle').textContent = txt;
+        document.getElementById('theme-toggle2').textContent = txt;
+      }
+      function toggleTheme() {
+        state.theme = state.theme === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', state.theme);
+        updateThemeBtns();
+      }
+      document.getElementById('theme-toggle').addEventListener('click', toggleTheme);
+      document.getElementById('theme-toggle2').addEventListener('click', toggleTheme);
+      document.getElementById('reset-view').addEventListener('click', () => { window.scrollTo({ top: 0, behavior: state.reducedMotion ? 'auto' : 'smooth' }); });
+      document.getElementById('reset-view2').addEventListener('click', () => { window.scrollTo({ top: 0, behavior: state.reducedMotion ? 'auto' : 'smooth' }); });
+      // Intersection observer for reveal animations
+      const cells = document.querySelectorAll('.grid-cell');
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.style.opacity = '1';
+            entry.target.style.transform = 'translateY(0)';
+          }
+        });
+      }, { threshold: 0.1 });
+      cells.forEach(cell => {
+        cell.style.opacity = '0';
+        cell.style.transform = 'translateY(20px)';
+        cell.style.transition = `all 0.6s cubic-bezier(0.16, 1, 0.3, 1)`;
+        observer.observe(cell);
+      });
+    })();
+  </script>
+</body>
+</html>

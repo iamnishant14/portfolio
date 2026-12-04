@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Topology · Mock</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<script>
+(function () {
+  var t = null; try { t = localStorage.getItem('mock-theme') } catch (e) {}
+  if (!t) t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'
+  document.documentElement.dataset.theme = t
+  var rm = new URLSearchParams(location.search).get('motion') === 'reduce' ||
+    matchMedia('(prefers-reduced-motion: reduce)').matches
+  document.documentElement.dataset_motion = rm ? 'reduce' : 'full'
+  if (!rm) { document.documentElement.classList.add('intro'); setTimeout(() => document.documentElement.classList.remove('intro'), 2500) }
+})()
+</script>
+<style>
+:root, :root[data-theme="dark"] { --bg: #0B0B0F; --bg-raised: #14141B; --ink: #ECEDF3; --ink-muted: #A3A5B8; --line: #26262F; --accent: #3BEFBD; --accent-fill: #3BEFBD; --on-accent: #06121A; --glow: rgba(59,239,189,.12); }
+:root[data-theme="light"] { --bg: #F5F5F8; --bg-raised: #FFFFFF; --ink: #101018; --ink-muted: #4B4D60; --line: #DCDCE5; --accent: #006B85; --accent-fill: #FFFFFF; --on-accent: #006B85; --glow: rgba(0,107,133,.08); }
+* { box-sizing: border-box; margin: 0; } html { -webkit-text-size-adjust: 100%; scroll-beavior: smooth; } body { background: var(--bg); color: var(--ink); font: 400 1rem/1.6 DM Sans, system-ui, sans-serif; transition: background-color .25s, color .25s; } .mono { font-family: IBM Plex Mono, ui-monospace, monospace; font-size: .8rem; letter-spacing: .02em; } a { color: inherit; text-decoration: none; } :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; } .skip { position: absolute; left: -9999px; top: 0; } .skip:focus { left: 16px; top: 16px; z-index: 50; background: var(--bg-raised); padding: 8px 14px; border-radius: 999px; } header { position: fixed; top: 0; left: 0; right: 0; z-index: 10; display: flex; align-items: center; background: color-mix(in srgb, var(--bg) 88%, transparent); gap: 28px; padding: 16px clamp(16px, 4vw, 48px); } mark { font-weight: 700; font-size: 1rem; letter-spacing: -.02em; } nav { margin-left: auto; display: flex; align-items: center; gap: 22px; } nav a.link { color: var(--ink-muted); font-weight: 500; font-size: .95rem; } nav a.link:hover { color: var(--ink); } pill { border: 1px solid var(--line); border-radius: 999px; padding: 8px 16px; text-decoration: none; font-weight: 600; font-size: .9rem; background: color-mix(in srgb, var(--bg) 70%, transparent); } icon-btnicon-btn { width: 40px; height: 40px; border-radius: 999px; border: 1px solid var(--line); background: color-mix(in srgb, var(--bg) 70%, transparent); color: var(--ink); display: grid; place-items: center; cursor: pointer; } @media (hover: hover) { .pill:hover, .icon-btn:hover { border-color: var(--accent); } } @media (max-width: 720px) { nav a.link { display: none; } } main { position: relative; z-index: 2; section { padding: 0 clamp(16px, 4vw, 48px); min-height: 100svh; position: relative; } .hero { min-height: 100svh; display: flex; flex-direction: column; justify-content: flex-end; padding-bottom: 80px; } .name { font-weight: 800; letter-spacing: -.03em; } .name .line { display: block; overflow: hidden; padding-bottom: .04em; } .name .ch { display: inline-block; } .intro .name { visibility: hidden; } .role { margin-top: 22px; max-width: 34ch; font-weight: 500; } .lede { margin-top: 12px; max-width: 48ch; color: var(--ink-muted); } .ctas { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 12px; } .btn { display: inline-flex; align-items: center; height: 48px; padding: 0 22px; border-radius: 999px; font-weight: 600; text-decoration: none; transition: background-color .2s, border-color .2s, transform .1s; } .btn:active { transform: scale(.97); } .btn.primary { background: var(--accent-fill); color: var(--on-accent); } .btn.ghost { border: 1px solid var(--line); background: color-mix(in srgb, var(--bg) 60%, transparent); } @media (hover: hover) { .btn.primary:hover { opacity: .9; } .btn.ghost:hover { border-color: var(--accent); } } .meta { margin-top: 22px; color: var(--ink-muted); } h2 { font-weight: 800; letter-spacing: -.02em; margin-bottom: 36px; } .block { padding-top: 120px; padding-bottom: 80px; max-width: 640px; } @media (min-width: 900px) { .block { max-width: 46%; } } .contact { min-height: 90svh; display: flex; flex-direction: column; justify-content: center; } .contact .socials { margin-top: 22px; display: flex; gap: 22px; } .footer { position: relative; z-index: 2; padding: 28px clamp(16px, 4vw, 48px); border-top: 1px solid var(--line); color: var(--ink-muted); } .mockbar { position: fixed; left: 16px; bottom: 16px; z-index: 20; max-width: min(360px, calc(100vw - 32px)); background: var(--bg-raised); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; font-size: .8rem; } .mockbar summary { cursor: pointer; font-weight: 600; } .mockbar ul { padding-left: 18px; margin-top: 8px; color: var(--ink-muted); } .mockbar a { color: var(--accent); } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="fallback" aria-hidden="true"></div>
+<canvas id="gl" aria-hidden="true" style="pointer-events:none;"></canvas>
+
+<header>
+  <a class="mark" href="#top">NS</a>
+  <nav aria-label="Main">
+    <a class="link" href="#work">Work</a>
+    <a class="link" href="#experience">Experience</a>
+    <a class="link" href="#contact">Contact</a>
+    <a class="pill" href="/resume.pdf">Résumé</a>
+    <button class="icon-btn" id="theme" type="button" aria-label="Switch theme"></button>
+  </nav>
+</header>
+
+<main id="main">
+  <section class="hero" id="top">
+    <h1 class="name" aria-label="Nishant Sharma"><span class="line" aria-hidden="true">Nishant</span><span class="line" aria-hidden="true">Sharma</span></h1>
+    <p class="role">Technical Team Lead at JPMorgan Chase &amp; Co., Bengaluru</p>
+    <p class="lede">I build network observability and capacity tools, and lead the team that ships them.</p>
+    <div class="ctas">
+      <a class="btn primary" href="mailto:nishantnks@hotmail.com">Email me</a>
+      <a class="btn ghost" href="/resume.pdf" download="Nishant_Sharma_Resume.pdf">Download résumé</a>
+    </div>
+    <p class="meta mono">8+ years in software · Network engineering to full-stack AI tools</p>
+  </section>
+
+  <section id="work">
+    <div class="block">
+      <h2>Selected work</h2>
+      <article class="project-item visible">
+        <p class="mono">Application · Project</p>
+        <h3>AI Desk</h3>
+        <p class="kind mono">Personal project</p>
+        <p>A full-stack platform for AI image, audio, and video generation with OpenAI APIs. React and Next.js front end, a Node.js middleware layer, and Django and FastAPI back-end services, hosted on Railway.</p>
+        <p>Built and deployed end to end as a personal project.</p>
+        <ul class="chips"><li>React</li><li>Next.js</li><li>Node.js</li><li>Django</li><li>FastAPI</li><li>OpenAI API</li><li>Railway</li></ul>
+      </article>
+      <article class="project-item visible">
+        <p class="mono">Network · Observability</p>
+        <h3>Blast Radius · AI Network Observability</h3>
+        <p class="kind mono">JPMorgan Chase &amp; Co.</p>
+        <p>A full-stack network observability application in React and Django. It uses OpenAI APIs to summarize incident impact, answer natural-language queries over network data, and suggest root causes.</p>
+        <p>Cut mean time to detect (MTTD) network incidents by 50%.</p>
+        <ul class="chips"><li>React</li><li>Django</li><li>OpenAI API</li><li>Observability</li></ul>
+      </article>
+      <article class="project-item visible">
+        <p class="mono">Data · Capacity Planning</p>
+        <h3>Capacity Management Tool</h3>
+        <p class="kind mono">JPMorgan Chase &amp; Co.</p>
+        <p>A tool for capacity analysis and failover scenarios across several locations. Version 1 ran on Core Python with CI/CD. Version 2 moved to ReactJS and Django, with custom Active Directory authentication and automated builds.</p>
+        <p>Reached 95% efficiency and 100% utility in capacity planning for a business location, and cut legacy script runtime from about 10 hours to 20 minutes.</p>
+        <ul class="chips"><li>Python</li><li>React</li><li>Django</li><li>Active Directory</li><li>CI/CD</li></ul>
+      </article>
+      <article class="project-item visible">
+        <p class="mono">Infrastructure · Service</p>
+        <h3>Network Infrastructure Service</h3>
+        <p class="kind mono">JPMorgan Chase &amp; Co.</p>
+        <p>Reworked the service back end with Django and MVC architecture, rolling cache techniques, and MySQL query optimization.</p>
+        <p>Cut application memory consumption by 65% and database CPU consumption by 50%.</p>
+        <ul class="chips"><li>Django</li><li>MVC</li><li>MySQL</li><li>Caching</li><li>Query Optimization</li></ul>
+      </article>
+      <article class="project-item visible">
+        <p class="mono">Mobile · Keyboard</p>
+        <h3>Feed Keyboard</h3>
+        <p class="kind mono">Android app · 2017 – 2018</p>
+        <p>A custom Android keyboard app with custom emoticon support.</p>
+        <p>Deployed the APK, which reached 3,000+ active downloads.</p>
+        <ul class="chips"><li>Android</li></ul>
+      </article>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="block">
+      <h2>Experience</h2>
+      <div class="timeline">
+        <div class="timeline-row">
+          <p class="mono">Jan 2024 – Present</p>
+          <h3>Technical Team Lead</h3>
+          <p>Leading the team that builds full-stack and AI-powered tooling for network infrastructure.</p>
+          <ul class="highlights">
+            <li><span class="metric">−50%</span> Built Blast Radius using OpenAI APIs for incident impact summarization, reducing MTTD by 50%</li>
+            <li><span class="metric">−60%</span> Reduced system downtime by 60%, saving $500K annually</li>
+            <li><span class="metric">−65%</span> Reduced application memory consumption by 65%</li>
+            <li><span class="metric">−50%</span> Cut deployment time by 50% with automated CI/CD pipelines</li>
+            <li><span class="metric">+15%</span> Raised customer satisfaction by 15%</li>
+            <li><span class="metric">50%</span> 50% improvement in development time for newly designed components</li>
+          </ul>
+        </div>
+        <div class="timeline-row">
+          <p class="mono">Jan 2021 – Jan 2024</p>
+          <h3>Associate</h3>
+          <p>Built version 2 of the Capacity Management Tool and automated its build and release process.</p>
+          <ul class="highlights">
+            <li><span class="metric">95%</span> Developed CMT V2 reaching 100% utility and 95% efficiency</li>
+            <li><span class="metric">−70%</span> Custom AD authentication reduced login time by 70%</li>
+            <li><span class="metric">−85%</span> Fully automated CI/CD processes reduced manual intervention by 85%</li>
+            <li><span class="metric">95%</span> 95% client satisfaction rate</li>
+          </ul>
+        </div>
+        <div class="timeline-row">
+          <p class="mono">Jan 2018 – Jan 2021</p>
+          <h3>Software Engineer II</h3>
+          <p>Joined as Technology Intern in Mumbai, became engineer, then engineer II. Built version 1 of the Capacity Management Tool.</p>
+          <ul class="highlights">
+            <li><span class="metric">10 h → 20 min</span> Reduced legacy capacity management scripts from about 10 hours to 20 minutes</li>
+            <li>Developed CMT V1 in Core Python with intensive CI/CD</li>
+            <li>Performance optimization and delivery of the capacity management tool</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <h2>Let's talk</h2>
+    <p class="lede">Email is the fastest way to reach me.</p>
+    <div class="ctas"><a class="btn primary" href="mailto:nishantnks@hotmail.com">nishantnks@hotmail.com</a></div>
+    <p class="socials"><a href="https://www.linkedin.com/in/iamnishant14/">LinkedIn</a><a href="https://github.com/iamnishant14">GitHub</a></p>
+  </section>
+</main>
+<footer class="mono">© 2026 Nishant Sharma</footer>
+
+<details class="mockbar">
+  <summary>Topology · mock controls</summary>
+  <ul>
+    <li><a id="rm" href="?motion=reduce">Toggle reduced motion</a></li>
+    <li><a href="../index.html">All versions</a></li>
+  </ul>
+</details>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js"></script>
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js" } }</script>
+<script type="module">
+const pre = require('pre');
+pre.init();
+
+var renderer, camera, scene, animationLoop;
+var nodeMeshs = [], linkMeshs = [];
+
+function initScene() {
+  renderer = new THREE.WebGLRenderer({ canvas: document.getElementById('gl'), antialias: true });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.setSize(window.innerWidth, window.innerHeight);
+  
+  camera = new THREE.PerspectiveCamera(50, window.innerWidth / window.innerHeight, 0.1, 100);
+  camera.position.z = 8;
+  camera.lookAt(0, 0, 0);
+  
+  scene = new THREE.Scene();
+  scene.background = new THREE.Color('#0B0B0F');
+  
+  var nodePositions = [
+    new THREE.Vector3(-3, 0.5, 0), new THREE.Vector3(-1.5, -1, 0),
+    new THREE.Vector3(0, 0, 0), new THREE.Vector3(1.5, -1, 0),
+    new THREE.Vector3(3, 0.5, 0), new THREE.Vector3(-3, -1.5, 0),
+    new THREE.Vector3(-1.5, 1.5, 0), new THREE.Vector3(1.5, 1.5, 0),
+    new THREE.Vector3(3, -1.5, 0), new THREE.Vector3(-3, 1.5, 0),
+    new THREE.Vector3(0, -1.5, 0), new THREE.Vector3(0, 1.5, 0)
+];
+for (var i = 0; i < nodePositions.length; i++) {
+  var geo = new THREE.SphereGeometry(0.2, 16, 16);
+  var mat = new THREE.MeshStandardMaterial({
+    color: '#3BEFBD', emissivity: 0.3, emissiveIntensity: 0.5, roughness: 0.3, metalness: 0.3
+});
+  var mesh = new THREE.Mesh(geo, mat);
+  mesh.position.copy(nodePositions[i]);
+  mesh.userData.nodeIndex = i;
+  mesh.name = 'node';
+  scene.add(mesh);
+  nodeMeshs.push(mesh);
+}
+
+var edges = [
+  [0,1],[1,2],[2,3],[3,4],[0,5],[0,6],[0,9],[0,10],[1,6],[1,7],[2,6],[2,7],[3,7],[3,8],[4,8],[5,6],[5,9],[6,7],[7,8],[8,9],[9,10],[10,11]
+];
+for (var e of edges) {
+  var pts = [nodePositions[e[0]], nodePositions[e[1]]];
+  var lineMat = new THREE.LineBasicMaterial({ color: '#3BEFBD', linewidth: 2, transparent: true });
+  var lineGeo = new THREE.LineGeometry(pts);
+  var lineMesh = new THREE.Line(lineGeo, lineMat);
+  scene.add(lineMesh);
+  linkMeshs.push(lineMesh);
+}
+
+scene.add(new THREE.AmbientLight(0x404040, 0.5));
+scene.add(new THREE.DirectionalLight(0xffffff, 0.8));
+
+window.addEventListener('resize', () => {
+  camera.aspect = window.innerWidth / window.innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(window.innerWidth, window.innerHeight);
+});
+
+function animate() {
+  requestAnimationFrame(animate);
+  camera.position.x += Math.sin(Date.now()) * 0.0005;
+  camera.position.y += Math.cos(Date.now()) * 0.0005;
+  camera.lookAt(0, 0, 0);
+  renderer.render(scene, camera);
+}
+
+function requestRender() {
+  renderer.render(scene, camera);
+}
+
+if (RM) {
+  animate = function () { renderer.render(scene, camera); };
+  animationLoop = function () { requestAnimationFrame(animationLoop); };
+} else {
+  animationLoop = function () { requestAnimationFrame(animationLoop); animate(); };
+  animationLoop();
+}
+</script>
+</body>
+</html>

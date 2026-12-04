@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title><Slug Name · Mock</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- fonts loaded in custom.css per version -->
+<script>
+// Theme before first paint
+(function () {
+  var t = null; try { t = localStorage.getItem('mock-theme') } catch (e) {}
+  if (!t) t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'
+  document.documentElement.dataset.theme = t
+  var rm = new URLSearchParams(location.search).get('motion') === 'reduce' ||
+    matchMedia('(prefers-reduced-motion: reduce)').matches
+  document.documentElement.dataset.motion = rm ? 'reduce' : 'full'
+  // Hide intro only when motion will play it; show again after 2.5s if script never loads.
+  if (!rm) { document.documentElement.classList.add('intro'); setTimeout(() => document.documentElement.classList.remove('intro'), 2500) }
+})()
+</script>
+<style>
+/* base.css */ /* Custom.css goes here */
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="fallback" aria-hidden="true"></div>
+<canvas id="gl" aria-hidden="true" style="pointer-events:none;"></canvas>
+
+<header>
+  <a class="mark" href="#top">NS</a>
+  <nav aria-label="Main">
+    <a class="link" href="#work">Work</a>
+    <a class="link" href="#experience">Experience</a>
+    <a class="link" href="#contact">Contact</a>
+    <a class="pill" href="/resume.pdf">Résumé</a>
+    <button class="icon-btn" id="theme" type="button" aria-label="Switch theme"></button>
+  </nav>
+</header>
+
+<main id="main">
+  <section class="hero" id="top">
+    <h1 class="name" aria-label="Nishant Sharma"><span class="line" aria-hidden="true">Nishant</span><span class="line" aria-hidden="true">Sharma</span></h1>
+    <p class="role">Technical Team Lead at JPMorgan Chase &amp; Co., Bengaluru</p>
+    <p class="lede">I build network observability and capacity tools, and lead the team that ships them.</p>
+    <div class="ctas">
+      <a class="btn primary" href="mailto:nishantnks@hotmail.com">Email me</a>
+      <a class="btn ghost" href="/resume.pdf" download="Nishant_Sharma_Resume.pdf">Download résumé</a>
+    </div>
+    <p class="meta mono">8+ years in software · Network engineering to full-stack AI tools</p>
+  </section>
+
+  <section id="work">
+    <!-- work section body — varies by direction -->
+  </section>
+
+  <section id="experience">
+    <!-- experience section body — varies by direction -->
+  </section>
+
+  <section class="contact" id="contact">
+    <h2>Let's talk</h2>
+    <p class="lede">Email is the fastest way to reach me.</p>
+    <div class="ctas"><a class="btn primary" href="mailto:nishantnks@hotmail.com">nishantnks@hotmail.com</a></div>
+    <p class="socials"><a href="https://www.linkedin.com/in/iamnishant14/">LinkedIn</a><a href="https://github.com/iamnishant14">GitHub</a></p>
+  </section>
+</main>
+<footer class="mono">© 2026 Nishant Sharma</footer>
+
+<details class="mockbar">
+  <summary><Slug Name · mock controls</summary>
+  <ul>
+    <li><a id="rm" href="?motion=reduce">Toggle reduced motion</a></li>
+    <li><a href="../index.html">All versions</a></li>
+  </ul>
+</details>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js"></script>
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js" } }</script>
+<script type="module">
+<!-- pre.js for theme switch, etc. -->
+<!-- scene.js goes here -->
+</script>
+</body>
+</html>""""</html>

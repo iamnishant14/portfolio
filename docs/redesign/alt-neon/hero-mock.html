@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-motion="allowed">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nishant Sharma — Neon Particles (Alt Design)</title>
+<style>
+:root {
+  --bg: #0B0B0F; --ink: #ECEDF3; --ink-muted: #A3A5B8; --line: #26262F;
+  --cyan: #3FE0FF; --pink: #FF6C8B; --gold: #FFB36C; --violet: #8B6CFF;
+  --font-display: 'Anybody', system-ui, sans-serif;
+  --font-body: 'Hanken Grotesk', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+[data-theme="light"] {
+  --bg: #F5F5F8; --ink: #101018; --ink-muted: #4B4D60; --line: #DCDCE5;
+}
+[data-motion="reduced"] { --transition-speed: 0.01ms !important; animation-duration: 0.01ms !important; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { overflow: hidden; width: 100%; height: 100%; background: var(--bg); color: var(--ink); font-family: var(--font-body); }
+.top-bar {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 12px 24px; background: color-mix(in srgb, var(--bg) 85%, transparent);
+  border-bottom: 1px solid var(--line); backdrop-filter: blur(12px);
+}
+.top-bar .mark { font-family: var(--font-display); font-weight: 700; font-size: 1.1rem; }
+.top-bar .nav-links { display: flex; gap: 20px; list-style: none; }
+.top-bar .nav-links a { color: var(--ink-muted); text-decoration: none; font-size: 0.85rem; cursor: pointer; transition: color 0.2s; }
+.top-bar .nav-links a:hover, .top-bar .nav-links a.active { color: var(--cyan); }
+#canvas-container { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 1; }
+#canvas-container canvas { display: block; width: 100%; height: 100%; }
+.info-panel {
+  position: fixed; z-index: 50; background: color-mix(in srgb, var(--bg) 92%, transparent);
+  border: 1px solid var(--cyan); border-radius: 14px; padding: 20px 24px;
+  max-width: 380px; opacity: 0; transform: scale(0.9);
+  transition: opacity 0.4s ease, transform 0.4s ease; pointer-events: none;
+  backdrop-filter: blur(12px); box-shadow: 0 0 20px rgba(63,224,255,0.2);
+}
+.info-panel.visible { opacity: 1; transform: scale(1); pointer-events: auto; }
+.info-panel h3 { font-family: var(--font-display); font-size: 1.2rem; color: var(--cyan); margin-bottom: 8px; text-shadow: 0 0 10px var(--cyan); }
+.info-panel p { font-size: 0.9rem; color: var(--ink-muted); line-height: 1.5; margin-bottom: 6px; }
+.info-panel .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.info-panel .tag { font-family: var(--font-mono); font-size: 0.7rem; padding: 3px 8px; background: var(--line); border-radius: 999px; color: var(--cyan); border: 1px solid var(--cyan); }
+.controls-bar {
+  position: fixed; bottom: 24px; left: 24px; z-index: 100;
+  display: flex; gap: 10px;
+}
+.ctrl-btn {
+  font-family: var(--font-body); font-size: 0.75rem;
+  padding: 8px 14px; border-radius: 999px;
+  border: 1px solid var(--cyan); background: var(--bg);
+  color: var(--cyan); cursor: pointer; transition: all 0.2s;
+}
+.ctrl-btn:hover { background: var(--cyan); color: var(--bg); box-shadow: 0 0 15px var(--cyan); }
+.nav-hints {
+  position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%);
+  z-index: 100; text-align: center;
+  font-family: var(--font-mono); font-size: 0.7rem; color: var(--ink-muted);
+  background: color-mix(in srgb, var(--bg) 80%, transparent);
+  padding: 8px 16px; border-radius: 999px; border: 1px solid var(--cyan);
+}
+.cursor-neon {
+  position: fixed; width: 200px; height: 200px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(63,224,255,0.1) 0%, transparent 70%);
+  pointer-events: none; z-index: 2;
+  transform: translate(-50%, -50%);
+}
+@media (max-width: 768px) {
+  .top-bar { padding: 8px 16px; }
+  .info-panel { max-width: 280px; padding: 14px 16px; box-shadow: 0 0 10px rgba(63,224,255,0.15); }
+}
+</style>
+</head>
+<body class="no-js">
+<nav class="top-bar" role="navigation" aria-label="Main navigation">
+  <span class="mark">NS</span>
+  <ul class="nav-links">
+    <li><a href="#" data-section="hero" class="active">Home</a></li>
+    <li><a href="#" data-section="work">Work</a></li>
+    <li><a href="#" data-section="experience">Experience</a></li>
+    <li><a href="#" data-section="skills">Skills</a></li>
+    <li><a href="#" data-section="contact">Contact</a></li>
+  </ul>
+  <div style="display:flex;gap:8px;">
+    <button class="ctrl-btn" id="theme-toggle" aria-label="Toggle theme">🌙 Dark</button>
+  </div>
+</nav>
+<div id="canvas-container">
+</div>
+<div class="cursor-neon" id="cursor-neon"></div>
+<div class="info-panel" id="info-panel">
+  <button class="close-btn" style="position:absolute;top:10px;right:14px;background:none;border:none;color:var(--cyan);font-size:1.2rem;cursor:pointer;" onclick="this.parentElement.classList.remove('visible')">&#x2715;</button>
+  <h3 id="info-title"></h3>
+  <p id="info-desc"></p>
+  <div class="tags" id="info-stack"></div>
+</div>
+<div class="controls-bar">
+  <button class="ctrl-btn" id="theme-btn2" aria-label="Toggle theme">🌙 Dark</button>
+  <button class="ctrl-btn" id="pulse-btn">⚡ Pulse</button>
+</div>
+<div class="nav-hints"><span>Move mouse for neon glow</span><span>•</span><span>Click tiles to reveal</span></div>
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<script>
+
+const PROJECTS = [
+  { title: 'AI Desk', desc: 'Full-stack AI platform for image, audio, and video generation.', stack: ['React','Next.js','Django','FastAPI'] },
+  { title: 'Blast Radius', desc: 'AI Network Observability — cuts MTTD by 50%.', stack: ['React','Django','OpenAI API'] },
+  { title: 'Capacity Tool', desc: 'Capacity planning reaching 95% efficiency.', stack: ['Python','React','Django'] },
+  { title: 'Network Service', desc: 'Cut memory by 65%, CPU by 50%.', stack: ['Django','MySQL','Caching'] },
+  { title: 'Feed K', desc: 'Android keyboard with 3,000+ downloads.', stack: ['Android'] },
+];
+const EXPERIENCE = [
+  { title: 'Technical Team Lead', period: '2024-Present', metric: 'Team Lead' },
+  { title: 'Associate', period: '2021-2024', metric: 'Senior' },
+  { title: 'Software Engineer II', period: '2018-2021', metric: 'Engineer' },
+];
+const SKILLS = ['React','Python','AI','Docker','MySQL','Android','Django','Kubernetes'];
+
+// === THREE.JS 3D SCENE - NEON PARTICLES + FLOATING TILES ===
+const container = document.getElementById('canvas-container');
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x0B0B0F);
+scene.fog = new THREE.FogExp2(0x0B0B0F, 0.008);
+const camera = new THREE.PerspectiveCamera(60, window.innerWidth/window.innerHeight, 0.1, 1000);
+camera.position.set(0, 5, 20);
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setSize(window.innerWidth, window.innerHeight);
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+container.appendChild(renderer.domElement);
+
+// Ambient light
+scene.add(new THREE.AmbientLight(0x202040, 0.3));
+
+// Floating project tiles (neon outlined)
+const tileObjects = [];
+PROJECTS.forEach((p, i) => {
+  const angle = (i / PROJECTS.length) * Math.PI * 2;
+  const radius = 12;
+  const tx = Math.cos(angle) * radius;
+  const tz = Math.sin(angle) * radius;
+  const colors = [0x3FE0FF, 0xFF6C8B, 0x6CFF8B, 0xFFB36C, 0x8B6CFF];
+  
+  // Tile (dark with neon edge)
+  const tileGeo = new THREE.BoxGeometry(3, 2, 0.1);
+  const tileMat = new THREE.MeshStandardMaterial({ color: 0x0a0a12, roughness: 0.5, metalness: 0.3 });
+  const tile = new THREE.Mesh(tileGeo, tileMat);
+  tile.position.set(tx, 3, tz);
+  tile.lookAt(0, 3, 0);
+  tile.userData = { type: 'project', data: p, floatPhase: Math.random() * Math.PI * 2 };
+  scene.add(tile);
+  tileObjects.push(tile);
+  
+  // Neon edge
+  const edgeGeo = new THREE.EdgesGeometry(tileGeo);
+  const edgeMat = new THREE.LineBasicMaterial({ color: colors[i], transparent: true, opacity: 0.8 });
+  const edge = new THREE.LineSegments(edgeGeo, edgeMat);
+  edge.position.copy(tile.position);
+  edge.lookAt(0, 3, 0);
+  scene.add(edge);
+  tile.userData.edge = edge;
+  
+  // Glow light
+  const pl = new THREE.PointLight(colors[i], 0.5, 10);
+  pl.position.set(tx, 3, tz);
+  scene.add(pl);
+  tile.userData.pl = pl;
+});
+
+// Experience floating diamonds
+EXPERIENCE.forEach((e, i) => {
+  const dx = (i - 1) * 10;
+  const dz = 25;
+  const diamondGeo = new THREE.OctahedronGeometry(1, 0);
+  const diamondMat = new THREE.MeshStandardMaterial({ color: 0x0a0a12, roughness: 0.3, metalness: 0.5 });
+  const diamond = new THREE.Mesh(diamondGeo, diamondMat);
+  diamond.position.set(dx, 4, dz);
+  diamond.userData = { type: 'experience', data: e, floatPhase: Math.random() * Math.PI * 2 };
+  scene.add(diamond);
+  tileObjects.push(diamond);
+  
+  // Neon edge
+  const edgeGeo = new THREE.EdgesGeometry(diamondGeo);
+  const edgeMat = new THREE.LineBasicMaterial({ color: 0x8B6CFF, transparent: true, opacity: 0.8 });
+  const edge = new THREE.LineSegments(edgeGeo, edgeMat);
+  edge.position.copy(diamond.position);
+  scene.add(edge);
+  diamond.userData.edge = edge;
+  
+  const pl = new THREE.PointLight(0x8B6CFF, 0.5, 8);
+  pl.position.set(dx, 4, dz);
+  scene.add(pl);
+  diamond.userData.pl = pl;
+});
+
+// Skills as orbiting neon spheres
+SKILLS.forEach((s, i) => {
+  const angle = (i / SKILLS.length) * Math.PI * 2;
+  const radius = 20;
+  const ox = Math.cos(angle) * radius;
+  const oz = Math.sin(angle) * radius;
+  const orbGeo = new THREE.SphereGeometry(0.6, 16, 16);
+  const orbMat = new THREE.MeshStandardMaterial({ color: 0x0a0a12, roughness: 0.3, metalness: 0.5 });
+  const orb = new THREE.Mesh(orbGeo, orbMat);
+  orb.position.set(ox, 2, oz);
+  orb.userData = { type: 'skill', data: { title: s, desc: 'Core competency' }, orbitAngle: angle, orbitRadius: radius, floatPhase: Math.random() * Math.PI * 2 };
+  scene.add(orb);
+  tileObjects.push(orb);
+  
+  // Neon ring
+  const ringGeo = new THREE.TorusGeometry(1, 0.05, 8, 32);
+  const ringMat = new THREE.MeshBasicMaterial({ color: 0xFFB36C, transparent: true, opacity: 0.6 });
+  const ring = new THREE.Mesh(ringGeo, ringMat);
+  ring.position.copy(orb.position);
+  ring.rotation.x = Math.PI / 2;
+  scene.add(ring);
+  orb.userData.ring = ring;
+  
+  const pl = new THREE.PointLight(0xFFB36C, 0.3, 6);
+  pl.position.copy(orb.position);
+  scene.add(pl);
+  orb.userData.pl = pl;
+});
+
+// Particle system (neon dust)
+const particleCount = 1000;
+const particleGeo = new THREE.BufferGeometry();
+const particlePositions = new Float32Array(particleCount * 3);
+const particleColors = new Float32Array(particleCount * 3);
+const colors = [
+  new THREE.Color(0x3FE0FF),
+  new THREE.Color(0xFF6C8B),
+  new THREE.Color(0xFFB36C),
+  new THREE.Color(0x8B6CFF),
+  new THREE.Color(0x6CFF8B)
+];
+for (let i = 0; i < particleCount; i++) {
+  particlePositions[i * 3] = (Math.random() - 0.5) * 80;
+  particlePositions[i * 3 + 1] = Math.random() * 20;
+  particlePositions[i * 3 + 2] = (Math.random() - 0.5) * 80;
+  const c = colors[Math.floor(Math.random() * colors.length)];
+  particleColors[i * 3] = c.r;
+  particleColors[i * 3 + 1] = c.g;
+  particleColors[i * 3 + 2] = c.b;
+}
+particleGeo.setAttribute('position', new THREE.BufferAttribute(particlePositions, 3));
+particleGeo.setAttribute('color', new THREE.BufferAttribute(particleColors, 3));
+const particleMat = new THREE.PointsMaterial({ size: 0.1, vertexColors: true, transparent: true, opacity: 0.6 });
+const particles = new THREE.Points(particleGeo, particleMat);
+scene.add(particles);
+
+// Connection lines between nearby tiles
+const lineMat = new THREE.LineBasicMaterial({ color: 0x3FE0FF, transparent: true, opacity: 0.15 });
+for (let i = 0; i < tileObjects.length; i++) {
+  for (let j = i + 1; j < tileObjects.length; j++) {
+    const dist = tileObjects[i].position.distanceTo(tileObjects[j].position);
+    if (dist < 25) {
+      const lineGeo = new THREE.BufferGeometry().setFromPoints([tileObjects[i].position, tileObjects[j].position]);
+      const line = new THREE.Line(lineGeo, lineMat);
+      scene.add(line);
+    }
+  }
+}
+
+// Interaction
+const raycaster = new THREE.Raycaster();
+const mouse = new THREE.Vector2();
+
+container.addEventListener('mousemove', e => {
+  mouse.x = (e.clientX / window.innerWidth) * 2 - 1;
+  mouse.y = -(e.clientY / window.innerHeight) * 2 + 1;
+  
+  // Update cursor neon
+  const cursorNeon = document.getElementById('cursor-neon');
+  cursorNeon.style.left = e.clientX + 'px';
+  cursorNeon.style.top = e.clientY + 'px';
+});
+
+container.addEventListener('click', e => {
+  mouse.x = (e.clientX / window.innerWidth) * 2 - 1;
+  mouse.y = -(e.clientY / window.innerHeight) * 2 + 1;
+  
+  raycaster.setFromCamera(mouse, camera);
+  const intersects = raycaster.intersectObjects(scene.children, true);
+  for (const hit of intersects) {
+    let obj = hit.object;
+    while (obj.parent && !obj.userData.type) obj = obj.parent;
+    if (obj.userData.type) {
+      showInfo(obj.userData.data);
+      // Pulse edge
+      if (obj.userData.edge) {
+        const origOpacity = obj.userData.edge.material.opacity;
+        obj.userData.edge.material.opacity = 1;
+        setTimeout(() => obj.userData.edge.material.opacity = origOpacity, 500);
+      }
+      break;
+    }
+  }
+});
+
+// Pulse button
+document.getElementById('pulse-btn').addEventListener('click', () => {
+  tileObjects.forEach(obj => {
+    if (obj.userData.edge) {
+      obj.userData.edge.material.opacity = 1;
+      setTimeout(() => {
+        if (obj.userData.edge) obj.userData.edge.material.opacity = 0.8;
+      }, 800);
+    }
+    if (obj.userData.pl) {
+      const origIntensity = obj.userData.pl.intensity;
+      obj.userData.pl.intensity = 2;
+      setTimeout(() => obj.userData.pl.intensity = origIntensity, 800);
+    }
+  });
+});
+
+// Theme toggle
+document.getElementById('theme-toggle').addEventListener('click', () => {
+  const h = document.documentElement;
+  const c = h.getAttribute('data-theme');
+  const n = c === 'dark' ? 'light' : 'dark';
+  h.setAttribute('data-theme', n);
+});
+document.getElementById('theme-btn2').addEventListener('click', () => {
+  const h = document.documentElement;
+  const c = h.getAttribute('data-theme');
+  const n = c === 'dark' ? 'light' : 'dark';
+  h.setAttribute('data-theme', n);
+});
+
+function showInfo(d) {
+  const panel = document.getElementById('info-panel');
+  document.getElementById('info-title').textContent = d.title;
+  document.getElementById('info-desc').textContent = d.desc || '';
+  const s = document.getElementById('info-stack');
+  s.innerHTML = '';
+  (d.stack || []).forEach(t => {
+    const tg = document.createElement('span');
+    tg.className = 'tag';
+    tg.textContent = t;
+    s.appendChild(tg);
+  });
+  panel.classList.add('visible');
+}
+
+let time = 0;
+function animate() {
+  requestAnimationFrame(animate);
+  time += 0.016;
+  
+  camera.position.x = Math.sin(time * 0.1) * 3;
+  camera.position.y = 5 + Math.sin(time * 0.15) * 1;
+  camera.lookAt(0, 3, 0);
+  
+  // Float tiles
+  tileObjects.forEach(obj => {
+    if (obj.userData.floatPhase !== undefined) {
+      obj.position.y += Math.sin(time * 0.5 + obj.userData.floatPhase) * 0.003;
+      if (obj.userData.edge) {
+        obj.userData.edge.position.y = obj.position.y;
+      }
+      if (obj.userData.pl) {
+        obj.userData.pl.position.y = obj.position.y;
+      }
+    }
+    // Orbit skills
+    if (obj.userData.orbitAngle !== undefined) {
+      obj.userData.orbitAngle += 0.002;
+      obj.position.x = Math.cos(obj.userData.orbitAngle) * obj.userData.orbitRadius;
+      obj.position.z = Math.sin(obj.userData.orbitAngle) * obj.userData.orbitRadius;
+      obj.position.y = 2 + Math.sin(time * 0.5 + obj.userData.floatPhase) * 0.5;
+      if (obj.userData.ring) {
+        obj.userData.ring.position.copy(obj.position);
+        obj.userData.ring.position.y += 0.6;
+      }
+      if (obj.userData.pl) {
+        obj.userData.pl.position.copy(obj.position);
+      }
+    }
+  });
+  
+  // Animate particles
+  const positions = particles.geometry.attributes.position.array;
+  for (let i = 0; i < particleCount; i++) {
+    positions[i * 3 + 1] += Math.sin(time + i * 0.1) * 0.002;
+    positions[i * 3] += Math.cos(time * 0.5 + i * 0.05) * 0.001;
+  }
+  particles.geometry.attributes.position.needsUpdate = true;
+  
+  renderer.render(scene, camera);
+}
+animate();
+window.addEventListener('resize', () => { camera.aspect = window.innerWidth / window.innerHeight; camera.updateProjectionMatrix(); renderer.setSize(window.innerWidth, window.innerHeight); });
+</script>
+</body>
+</html>

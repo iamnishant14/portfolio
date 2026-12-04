@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-motion="allowed">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nishant Sharma — Crosses & Tunnel (Alt Design)</title>
+<style>
+:root {
+  --bg: #0B0B0F; --ink: #ECEDF3; --ink-muted: #A3A5B8; --line: #26262F;
+  --cyan: #3FE0FF; --violet: #8B6CFF; --accent: #3FE0FF;
+  --font-display: 'Anybody', system-ui, sans-serif;
+  --font-body: 'Hanken Grotesk', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+[data-theme="light"] {
+  --bg: #F5F5F8; --ink: #101018; --ink-muted: #4B4D60; --line: #DCDCE5;
+  --accent: #006B85;
+}
+[data-motion="reduced"] { --transition-speed: 0.01ms !important; animation-duration: 0.01ms !important; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { overflow: hidden; width: 100%; height: 100%; background: var(--bg); color: var(--ink); font-family: var(--font-body); }
+.no-js body { overflow: auto; }
+.top-bar {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 12px 24px; background: color-mix(in srgb, var(--bg) 85%, transparent);
+  border-bottom: 1px solid var(--line); backdrop-filter: blur(12px);
+}
+.top-bar .mark { font-family: var(--font-display); font-weight: 700; font-size: 1.1rem; letter-spacing: -0.02em; }
+.top-bar .nav-links { display: flex; gap: 20px; list-style: none; }
+.top-bar .nav-links a { color: var(--ink-muted); text-decoration: none; font-size: 0.85rem; cursor: pointer; transition: color 0.2s; }
+.top-bar .nav-links a:hover, .top-bar .nav-links a.active { color: var(--accent); }
+#canvas-container { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 1; }
+#canvas-container canvas { display: block; width: 100%; height: 100%; }
+.info-panel {
+  position: fixed; z-index: 50; background: color-mix(in srgb, var(--bg) 92%, transparent);
+  border: 1px solid var(--line); border-radius: 14px; padding: 20px 24px;
+  max-width: 380px; opacity: 0; transform: translateY(20px);
+  transition: opacity 0.4s ease, transform 0.4s ease; pointer-events: none;
+  backdrop-filter: blur(12px);
+}
+.info-panel.visible { opacity: 1; transform: translateY(0); pointer-events: auto; }
+.info-panel h3 { font-family: var(--font-display); font-size: 1.2rem; color: var(--accent); margin-bottom: 8px; }
+.info-panel p { font-size: 0.9rem; color: var(--ink-muted); line-height: 1.5; margin-bottom: 6px; }
+.info-panel .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.info-panel .tag { font-family: var(--font-mono); font-size: 0.7rem; padding: 3px 8px; background: var(--line); border-radius: 999px; color: var(--ink-muted); }
+.info-panel .metric { font-family: var(--font-mono); font-size: 1.4rem; font-weight: 700; color: var(--cyan); }
+.info-panel .close-btn {
+  position: absolute; top: 10px; right: 14px; background: none; border: none;
+  color: var(--ink-muted); font-size: 1.2rem; cursor: pointer; padding: 4px;
+}
+.controls-bar {
+  position: fixed; bottom: 24px; left: 24px; z-index: 100;
+  display: flex; gap: 10px;
+}
+.ctrl-btn {
+  font-family: var(--font-body); font-size: 0.75rem;
+  padding: 8px 14px; border-radius: 999px;
+  border: 1px solid var(--line); background: var(--bg);
+  color: var(--ink-muted); cursor: pointer; transition: all 0.2s;
+}
+.ctrl-btn:hover { border-color: var(--accent); color: var(--accent); }
+.scroll-hint {
+  position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%);
+  z-index: 100; text-align: center;
+  font-family: var(--font-mono); font-size: 0.75rem; color: var(--ink-muted);
+  background: color-mix(in srgb, var(--bg) 80%, transparent);
+  padding: 8px 16px; border-radius: 999px; border: 1px solid var(--line);
+  transition: opacity 1s ease;
+}
+.scroll-hint.fade { opacity: 0; }
+@media (max-width: 768px) {
+  .top-bar { padding: 8px 16px; }
+  .top-bar .nav-links { gap: 12px; }
+  .top-bar .nav-links a { font-size: 0.75rem; }
+  .info-panel { max-width: 280px; padding: 14px 16px; }
+  .info-panel h3 { font-size: 1rem; }
+}
+</style>
+</head>
+<body class="no-js">
+<nav class="top-bar" role="navigation" aria-label="Main navigation">
+  <span class="mark">NS</span>
+  <ul class="nav-links">
+    <li><a href="#" data-section="hero" class="active">Home</a></li>
+    <li><a href="#" data-section="work">Work</a></li>
+    <li><a href="#" data-section="experience">Experience</a></li>
+    <li><a href="#" data-section="skills">Skills</a></li>
+    <li><a href="#" data-section="contact">Contact</a></li>
+  </ul>
+  <div style="display:flex;gap:8px;">
+    <button class="ctrl-btn" id="theme-toggle" aria-label="Toggle theme">🌙 Dark</button>
+  </div>
+</nav>
+<div id="canvas-container">
+</div>
+<div class="info-panel" id="info-panel">
+  <button class="close-btn" aria-label="Close">&#x2715;</button>
+  <h3 id="info-title"></h3>
+  <p id="info-desc"></p>
+  <p class="metric" id="info-metric"></p>
+  <div class="tags" id="info-stack"></div>
+</div>
+<div class="controls-bar">
+  <button class="ctrl-btn" id="theme-btn2" aria-label="Toggle theme">🌙 Dark</button>
+</div>
+<div class="scroll-hint" id="scroll-hint">&#x25BC; Click crosses to explore &#xB7; Scroll through the tunnel</div>
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<script>
+
+const PROJECTS = [
+  { title: 'AI Desk', desc: 'Full-stack AI platform for image, audio, and video generation.', stack: ['React','Next.js','Django','FastAPI'] },
+  { title: 'Blast Radius', desc: 'AI Network Observability — cuts MTTD by 50%.', stack: ['React','Django','OpenAI API'] },
+  { title: 'Capacity Tool', desc: 'Capacity planning reaching 95% efficiency.', stack: ['Python','React','Django'] },
+  { title: 'Network Service', desc: 'Cut memory by 65%, CPU by 50%.', stack: ['Django','MySQL','Caching'] },
+  { title: 'Feed K', desc: 'Android keyboard with 3,000+ downloads.', stack: ['Android'] },
+];
+const EXPERIENCE = [
+  { title: 'Technical Team Lead', period: '2024-Present', metric: 'Team Lead' },
+  { title: 'Associate', period: '2021-2024', metric: 'Senior' },
+  { title: 'Software Engineer II', period: '2018-2021', metric: 'Engineer' },
+];
+
+// === THREE.JS 3D SCENE ===
+const container = document.getElementById('canvas-container');
+const scene = new THREE.Scene();
+scene.fog = new THREE.FogExp2(0x0B0B0F, 0.015);
+const camera = new THREE.PerspectiveCamera(60, window.innerWidth/window.innerHeight, 0.1, 1000);
+camera.position.set(0, 0, 10);
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setSize(window.innerWidth, window.innerHeight);
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+container.appendChild(renderer.domElement);
+
+scene.add(new THREE.AmbientLight(0x404060, 0.5));
+const dl = new THREE.DirectionalLight(0xffffff, 0.6);
+dl.position.set(5, 8, 5);
+scene.add(dl);
+
+// === CROSSES (clickable) ===
+const crossGroup = new THREE.Group();
+const crossPositions = [
+  { x: -6, y: 2, z: 5, label: '01', color: 0x3FE0FF },
+  { x: 6, y: -1, z: 8, label: '02', color: 0x8B6CFF },
+  { x: -3, y: 4, z: 12, label: '03', color: 0xECEDF3 },
+  { x: 4, y: -3, z: 15, label: '04', color: 0x3FE0FF },
+  { x: 0, y: 1, z: 18, label: '05', color: 0x8B6CFF },
+];
+const crossZones = [];
+crossPositions.forEach((pos, i) => {
+  const cg = new THREE.Group();
+  // Horizontal bar
+  const hb = new THREE.Mesh(
+    new THREE.BoxGeometry(1.5, 0.2, 0.2),
+    new THREE.MeshStandardMaterial({ color: pos.color, roughness: 0.4, metalness: 0.2 })
+  );
+  // Vertical bar
+  const vb = new THREE.Mesh(
+    new THREE.BoxGeometry(0.2, 1.5, 0.2),
+    new THREE.MeshStandardMaterial({ color: pos.color, roughness: 0.4, metalness: 0.2 })
+  );
+  vb.position.y = 0;
+  cg.add(hb);
+  cg.add(vb);
+  cg.position.set(pos.x, pos.y, pos.z);
+  cg.rotation.z = Math.random() * 0.5 - 0.25;
+  cg.userData = { type: 'project', index: i, data: PROJECTS[i], originalPos: { ...pos }, clicked: false };
+  scene.add(cg);
+  crossZones.push(cg);
+});
+
+// === TUNNEL (scroll-driven) ===
+const tunnelGroup = new THREE.Group();
+const tunnelSegments = 20;
+const tunnelRadius = 3;
+for (let i = 0; i < tunnelSegments; i++) {
+  const frameGeo = new THREE.TorusGeometry(tunnelRadius, 0.05, 8, 24);
+  const colors = [0x3FE0FF, 0x8B6CFF, 0xECEDF3];
+  const frameMat = new THREE.MeshStandardMaterial({
+    color: colors[i % 3], emissive: colors[i % 3], emissiveIntensity: 0.3,
+    transparent: true, opacity: 0.6
+  });
+  const frame = new THREE.Mesh(frameGeo, frameMat);
+  frame.position.z = -3 - (i / tunnelSegments) * 60;
+  tunnelGroup.add(frame);
+  // Inner glow ring
+  const glowGeo = new THREE.TorusGeometry(tunnelRadius * 0.95, 0.02, 4, 24);
+  const glowMat = new THREE.MeshBasicMaterial({ color: colors[i % 3], transparent: true, opacity: 0.3 });
+  const glow = new THREE.Mesh(glowGeo, glowMat);
+  glow.position.z = frame.position.z;
+  tunnelGroup.add(glow);
+}
+scene.add(tunnelGroup);
+
+// Experience zones in tunnel
+EXPERIENCE.forEach((exp, i) => {
+  const z = -3 - ((i + 5) / tunnelSegments) * 60;
+  const monGeo = new THREE.OctahedronGeometry(0.6, 0);
+  const monMat = new THREE.MeshStandardMaterial({ color: 0x8B6CFF, emissive: 0x8B6CFF, emissiveIntensity: 0.3, roughness: 0.2, metalness: 0.5 });
+  const mon = new THREE.Mesh(monGeo, monMat);
+  mon.position.set(0, 0, z);
+  mon.userData = { type: 'experience', index: i, data: exp };
+  scene.add(mon);
+  crossZones.push(mon);
+  // Point light
+  const pl = new THREE.PointLight(0x8B6CFF, 0.5, 5);
+  pl.position.set(0, 0, z);
+  scene.add(pl);
+});
+
+// Contact lantern at end
+const lanternGroup = new THREE.Group();
+const lanternBody = new THREE.Mesh(new THREE.CylinderGeometry(0.4, 0.6, 1.5, 8), new THREE.MeshStandardMaterial({ color: 0xFF6C8B, emissive: 0xFF6C8B, emissiveIntensity: 0.5, roughness: 0.3 }));
+lanternBody.position.y = 0;
+lanternGroup.add(lanternBody);
+const lanternGlow = new THREE.PointLight(0xFF6C8B, 2, 15);
+lanternGlow.position.y = 0;
+lanternGroup.add(lanternGlow);
+lanternGroup.position.set(0, 0, -63);
+scene.add(lanternGroup);
+
+// Astronaut at end of tunnel
+const astroGroup = new THREE.Group();
+const ab = new THREE.Mesh(new THREE.CapsuleGeometry(0.3, 0.6, 8, 16), new THREE.MeshStandardMaterial({ color: 0xECEDF3, roughness: 0.3, metalness: 0.1 }));
+ab.position.y = -0.3;
+astroGroup.add(ab);
+const ah = new THREE.Mesh(new THREE.SphereGeometry(0.35, 16, 16), new THREE.MeshStandardMaterial({ color: 0x3FE0FF, roughness: 0.1, metalness: 0.3 }));
+ah.position.y = 0.25;
+astroGroup.add(ah);
+const av = new THREE.Mesh(new THREE.SphereGeometry(0.25, 16, 8, 0, Math.PI * 2, 0, Math.PI / 2), new THREE.MeshStandardMaterial({ color: 0x0B0B0F, roughness: 0.05, metalness: 0.8 }));
+av.position.set(0, 0.25, 0.15);
+astroGroup.add(av);
+astroGroup.position.set(0, -0.3, -63);
+scene.add(astroGroup);
+
+// Floating particles
+const particleCount = 500;
+const particleGeo = new THREE.BufferGeometry();
+const particlePos = new Float32Array(particleCount * 3);
+for (let i = 0; i < particleCount; i++) {
+  particlePos[i * 3] = (Math.random() - 0.5) * 20;
+  particlePos[i * 3 + 1] = (Math.random() - 0.5) * 10;
+  particlePos[i * 3 + 2] = Math.random() * -60;
+}
+particleGeo.setAttribute('position', new THREE.BufferAttribute(particlePos, 3));
+const particleMat = new THREE.PointsMaterial({ color: 0x3FE0FF, size: 0.05, transparent: true, opacity: 0.5 });
+const particles = new THREE.Points(particleGeo, particleMat);
+scene.add(particles);
+
+// Interaction
+const raycaster = new THREE.Raycaster();
+const mouse = new THREE.Vector2();
+let scrollZ = 0;
+let hoveredCross = null;
+
+container.addEventListener('mousemove', e => {
+  mouse.x = (e.clientX / window.innerWidth) * 2 - 1;
+  mouse.y = -(e.clientY / window.innerHeight) * 2 + 1;
+});
+
+container.addEventListener('click', e => {
+  mouse.x = (e.clientX / window.innerWidth) * 2 - 1;
+  mouse.y = -(e.clientY / window.innerHeight) * 2 + 1;
+  raycaster.setFromCamera(mouse, camera);
+  
+  crossZones.forEach(z => {
+    if (z.userData.type === 'project' && !z.userData.clicked) {
+      if (raycaster.intersectObjects(z.children, true).length > 0) {
+        showInfo(z.userData.data);
+        z.userData.clicked = true;
+        // Burst animation
+        const scale = 2;
+        z.scale.set(scale, scale, scale);
+        z.children.forEach(child => {
+          if (child.material && child.material.emissive) {
+            child.material.emissiveIntensity = 2;
+          }
+        });
+      }
+    }
+    if (z.userData.type === 'experience' && raycaster.intersectObjects(z.children ? [z] : [z], true).length > 0) {
+      showInfo(z.userData.data);
+    }
+  });
+  
+  if (raycaster.intersectObjects(lanternGroup.children, true).length > 0) {
+    showInfo({ title: 'Contact', desc: 'nishantnks@hotmail.com', metric: 'Email', stack: [] });
+  }
+});
+
+container.addEventListener('wheel', e => {
+  scrollZ += e.deltaY * 0.005;
+  scrollZ = Math.max(-60, Math.min(10, scrollZ));
+}, { passive: true });
+
+function showInfo(d) {
+  const infoPanel = document.getElementById('info-panel');
+  document.getElementById('info-title').textContent = d.title;
+  document.getElementById('info-desc').textContent = d.desc;
+  const m = document.getElementById('info-metric');
+  m.textContent = d.metric || '';
+  m.style.fontSize = d.metric ? '1.4rem' : '0';
+  const s = document.getElementById('info-stack');
+  s.innerHTML = '';
+  (d.stack || []).forEach(t => {
+    const tg = document.createElement('span');
+    tg.className = 'tag';
+    tg.textContent = t;
+    s.appendChild(tg);
+  });
+  infoPanel.classList.add('visible');
+}
+
+const infoPanel = document.getElementById('info-panel');
+document.querySelector('.close-btn').addEventListener('click', () => infoPanel.classList.remove('visible'));
+document.getElementById('theme-toggle').addEventListener('click', () => {
+  const h = document.documentElement;
+  const c = h.getAttribute('data-theme');
+  const n = c === 'dark' ? 'light' : 'dark';
+  h.setAttribute('data-theme', n);
+});
+document.getElementById('theme-btn2').addEventListener('click', () => {
+  const h = document.documentElement;
+  const c = h.getAttribute('data-theme');
+  const n = c === 'dark' ? 'light' : 'dark';
+  h.setAttribute('data-theme', n);
+});
+
+let time = 0;
+function animate() {
+  requestAnimationFrame(animate);
+  time += 0.016;
+  
+  camera.position.z = 10 + scrollZ;
+  
+  // Cross rotation and burst
+  crossZones.forEach(z => {
+    if (z.userData.type === 'project') {
+      z.rotation.z += Math.sin(time + z.userData.index) * 0.002;
+      z.rotation.y += 0.005;
+      if (z.userData.clicked) {
+        // Decay burst effect
+        z.scale.lerp(new THREE.Vector3(1, 1, 1), 0.05);
+        z.children.forEach(child => {
+          if (child.material && child.material.emissiveIntensity > 0.3) {
+            child.material.emissiveIntensity *= 0.98;
+          }
+        });
+      }
+    }
+  });
+  
+  // Tunnel glow pulse
+  tunnelGroup.children.forEach((child, i) => {
+    if (child.material) {
+      child.material.opacity = 0.3 + Math.sin(time * 2 + i * 0.5) * 0.2;
+    }
+  });
+  
+  // Astronaut float
+  astroGroup.position.y = -0.3 + Math.sin(time * 0.5) * 0.2;
+  astroGroup.rotation.y = Math.sin(time * 0.3) * 0.1;
+  
+  // Particles drift
+  const positions = particleGeo.attributes.position.array;
+  for (let i = 0; i < particleCount; i++) {
+    positions[i * 3 + 1] += Math.sin(time + i) * 0.002;
+  }
+  particleGeo.attributes.position.needsUpdate = true;
+  
+  // Lantern pulse
+  lanternGlow.intensity = 1.5 + Math.sin(time * 2) * 0.5;
+  
+  renderer.render(scene, camera);
+}
+animate();
+setTimeout(() => document.getElementById('scroll-hint').classList.add('fade'), 5000);
+window.addEventListener('resize', () => { camera.aspect = window.innerWidth / window.innerHeight; camera.updateProjectionMatrix(); renderer.setSize(window.innerWidth, window.innerHeight); });
+</script>
+</body>
+</html>

@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-motion="allowed">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nishant Sharma — Horizontal Scroll (Alt Design)</title>
+  <style>
+    :root {
+      --bg: #0A0E1A;
+      --ink: #E8EAF0;
+      --ink-muted: #7A8090;
+      --accent: #2DD4BF;
+      --accent-dim: #1A9E93;
+      --line: #1E2840;
+      --frame-bg: #0F1525;
+      --sans: 'Instrument Sans', system-ui, sans-serif;
+      --serif: Georgia, 'Times New Roman', serif;
+      --mono: 'Source Code Pro', monospace;
+    }
+    [data-theme="light"] {
+      --bg: #F0F4FF;
+      --ink: #1A1A2E;
+      --ink-muted: #5A6070;
+      --accent: #0D9488;
+      --accent-dim: #14B8A6;
+      --line: #D0D8E8;
+      --frame-bg: #E8EEF8;
+    }
+    [data-motion="reduced"] { --transition-speed: 0.01ms !important; animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { overflow: hidden; width: 100%; height: 100%; background: var(--bg); color: var(--ink); font-family: var(--sans); }
+    .no-js body { overflow: auto; }
+    /* Top progress bar */
+    .progress-bar { position: fixed; top: 0; left: 0; right: 0; z-index: 100; height: 4px; background: var(--line); }
+    .progress-fill { height: 100%; background: var(--accent); width: 0%; transition: width 0.4s ease; }
+    /* Navigation dots */
+    .nav-dots { position: fixed; top: 16px; right: 24px; z-index: 100; display: flex; gap: 8px; }
+    .nav-dot { width: 10px; height: 10px; border-radius: 50%; border: 1.5px solid var(--ink-muted); background: transparent; cursor: pointer; transition: all 0.3s ease; }
+    .nav-dot.active { background: var(--accent); border-color: var(--accent); transform: scale(1.3); }
+    /* Brand */
+    .brand { position: fixed; top: 14px; left: 24px; z-index: 100; font-weight: 700; font-size: 0.85rem; color: var(--ink); text-decoration: none; letter-spacing: -0.02em; }
+    .brand-controls { position: fixed; top: 14px; left: 120px; z-index: 100; display: flex; gap: 8px; }
+    /* Horizontal scroll container */
+    .scroll-container { display: flex; height: 100vh; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; -ms-overflow-style: none; }
+    .scroll-container::-webkit-scrollbar { display: none; }
+    /* Each frame */
+    .frame { flex: 0 0 100vw; height: 100vh; scroll-snap-align: start; position: relative; display: flex; align-items: center; justify-content: center; padding: 80px 60px 40px; overflow: hidden; }
+    .frame-content { max-width: 1100px; width: 100%; opacity: 0; transform: translateX(60px); transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1); }
+    .frame.visible .frame-content { opacity: 1; transform: translateX(0); }
+    .frame-number { font-family: var(--mono); font-size: 0.65rem; color: var(--accent); letter-spacing: 0.1em; margin-bottom: 16px; text-transform: uppercase; }
+    .frame h2 { font-size: clamp(2rem, 5vw, 4rem); font-weight: 700; letter-spacing: -0.03em; line-height: 1.1; margin-bottom: 20px; }
+    .frame p { font-size: 1.05rem; color: var(--ink-muted); max-width: 600px; line-height: 1.7; }
+    /* Hero frame special */
+    .frame.hero { background: linear-gradient(135deg, var(--bg) 0%, color-mix(in srgb, var(--accent) 8%, var(--bg)) 100%); }
+    .frame.hero h2 { font-size: clamp(2.5rem, 6vw, 5rem); }
+    .frame.hero .tagline { font-family: var(--mono); font-size: 0.8rem; color: var(--accent); margin-bottom: 12px; letter-spacing: 0.05em; }
+    /* Work frame */
+    .work-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-top: 24px; }
+    .work-item { background: var(--frame-bg); border: 1px solid var(--line); border-radius: 8px; padding: 20px; transition: all 0.3s ease; cursor: default; }
+    .work-item:hover { border-color: var(--accent); transform: translateY(-2px); }
+    .work-item h4 { font-size: 0.9rem; font-weight: 600; margin-bottom: 6px; }
+    .work-item p { font-size: 0.8rem; color: var(--ink-muted); }
+    /* Experience frame */
+    .timeline { margin-top: 24px; }
+    .timeline-item { padding: 16px 0; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; align-items: baseline; }
+    .timeline-item:last-child { border-bottom: none; }
+    .timeline-role { font-weight: 600; font-size: 1rem; }
+    .timeline-company { color: var(--accent); font-family: var(--mono); font-size: 0.75rem; margin-top: 4px; }
+    .timeline-year { font-family: var(--mono); font-size: 0.75rem; color: var(--ink-muted); white-space: nowrap; }
+    /* Skills frame */
+    .skill-bars { margin-top: 24px; display: flex; flex-wrap: wrap; gap: 12px; }
+    .skill-tag { font-family: var(--mono); font-size: 0.75rem; padding: 6px 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--frame-bg); color: var(--ink-muted); transition: all 0.3s ease; }
+    .skill-tag:hover { border-color: var(--accent); color: var(--accent); }
+    /* Contact frame */
+    .contact-links { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 24px; }
+    .contact-link { font-family: var(--mono); font-size: 0.8rem; padding: 12px 24px; border: 1px solid var(--accent); border-radius: 8px; color: var(--accent); text-decoration: none; transition: all 0.3s ease; }
+    .contact-link:hover { background: var(--accent); color: #FFF; }
+    /* Scroll hint */
+    .scroll-hint { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); z-index: 100; font-family: var(--mono); font-size: 0.7rem; color: var(--ink-muted); display: flex; align-items: center; gap: 8px; }
+    .scroll-hint .arrow { display: inline-block; animation: scrollBounce 2s infinite; }
+    @keyframes scrollBounce { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(8px); } }
+    /* Controls */
+    .controls { position: fixed; bottom: 16px; right: 24px; z-index: 100; display: flex; gap: 8px; }
+    .mock-btn { font-family: var(--mono); font-size: 0.7rem; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--ink-muted); cursor: pointer; transition: all 0.2s ease; }
+    .mock-btn:hover { border-color: var(--accent); color: var(--accent); }
+    /* Mobile */
+    @media (max-width: 768px) {
+      .frame { padding: 70px 24px 30px; }
+      .frame h2 { font-size: clamp(1.5rem, 8vw, 2.5rem); }
+      .work-grid { grid-template-columns: 1fr; }
+      .timeline-item { flex-direction: column; gap: 4px; }
+      .nav-dots { top: 12px; right: 12px; }
+      .brand { left: 12px; font-size: 0.75rem; }
+      .brand-controls { left: 100px; }
+    }
+  </style>
+</head>
+<body class="no-js">
+  <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+  <a href="#" class="brand">NS — Horizontal</a>
+  <div class="brand-controls">
+    <button class="mock-btn" id="theme-toggle" aria-label="Toggle theme">🌙 Dark</button>
+    <button class="mock-btn" id="reset-scroll" aria-label="Reset scroll">↺ Reset</button>
+  </div>
+  <div class="nav-dots" id="nav-dots"></div>
+  <div class="scroll-container" id="scroll-container">
+    <!-- Hero Frame -->
+    <div class="frame hero" data-section="0">
+      <div class="frame-content">
+        <div class="tagline">TECHNICAL TEAM LEAD</div>
+        <h2>Nishant<br>Sharma</h2>
+        <p>Building scalable systems at JPMorgan Chase &amp; Co. — AI, infrastructure, and everything in between.</p>
+      </div>
+    </div>
+    <!-- Work Frame -->
+    <div class="frame" data-section="1">
+      <div class="frame-content">
+        <div class="frame-number">02 — Selected Work</div>
+        <h2>Projects I've<br>Built &amp; Scaled</h2>
+        <p>From AI-powered desk assistants to blast-radius analysis — production systems serving millions.</p>
+        <div class="work-grid">
+          <div class="work-item"><h4>AI Desk</h4><p>Enterprise AI assistant · React, FastAPI</p></div>
+          <div class="work-item"><h4>Blast Radius</h4><p>Infrastructure impact analysis · Python, Graph</p></div>
+          <div class="work-item"><h4>Capacity Mgmt</h4><p>Resource forecasting · ML, Kubernetes</p></div>
+          <div class="work-item"><h4>Network Infra</h4><p>Network automation · Go, Terraform</p></div>
+        </div>
+      </div>
+    </div>
+    <!-- Experience Frame -->
+    <div class="frame" data-section="2">
+      <div class="frame-content">
+        <div class="frame-number">03 — Experience</div>
+        <h2>Where I've<br>Worked</h2>
+        <div class="timeline">
+          <div class="timeline-item"><div><div class="timeline-role">Technical Team Lead</div><div class="timeline-company">JPMorgan Chase & Co.</div></div><div class="timeline-year">2024 – Present</div></div>
+          <div class="timeline-item"><div><div class="timeline-role">Associate</div><div class="timeline-company">JPMorgan Chase & Co.</div></div><div class="timeline-year">2021 – 2024</div></div>
+          <div class="timeline-item"><div><div class="timeline-role">SWE II</div><div class="timeline-company">JPMorgan Chase & Co.</div></div><div class="timeline-year">2018 – 2021</div></div>
+          <div class="timeline-item"><div><div class="timeline-role">Software Engineer</div><div class="timeline-company">Various startups</div></div><div class="timeline-year">2016 – 2018</div></div>
+        </div>
+      </div>
+    </div>
+    <!-- Skills Frame -->
+    <div class="frame" data-section="3">
+      <div class="frame-content">
+        <div class="frame-number">04 — Skills</div>
+        <h2>Tech Stack<br>&amp; Tools</h2>
+        <div class="skill-bars">
+          <span class="skill-tag">React</span><span class="skill-tag">Next.js</span><span class="skill-tag">TypeScript</span>
+          <span class="skill-tag">Python</span><span class="skill-tag">Django</span><span class="skill-tag">FastAPI</span>
+          <span class="skill-tag">OpenAI</span><span class="skill-tag">Docker</span><span class="skill-tag">Kubernetes</span>
+          <span class="skill-tag">Terraform</span><span class="skill-tag">Go</span><span class="skill-tag">PostgreSQL</span>
+          <span class="skill-tag">Redis</span><span class="skill-tag">AWS</span><span class="skill-tag">Kafka</span>
+        </div>
+      </div>
+    </div>
+    <!-- Contact Frame -->
+    <div class="frame" data-section="4">
+      <div class="frame-content">
+        <div class="frame-number">05 — Contact</div>
+        <h2>Let's<br>Connect</h2>
+        <p>Open to conversations about leadership, architecture, and building great products.</p>
+        <div class="contact-links">
+          <a href="mailto:nishantnks@hotmail.com" class="contact-link">📧 Email</a>
+          <a href="#" class="contact-link">💼 LinkedIn</a>
+          <a href="#" class="contact-link">🐙 GitHub</a>
+          <a href="/resume.pdf" class="contact-link">📄 Resume</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-hint"><span class="arrow">→</span> Scroll or swipe to explore</div>
+  <div class="controls">
+    <button class="mock-btn" id="theme-toggle2" aria-label="Toggle theme">🌙 Dark</button>
+    <button class="mock-btn" id="reset-scroll2" aria-label="Reset scroll">↺ Reset</button>
+  </div>
+  <script>
+    (function() {
+      'use strict';
+      const state = { theme:'dark', motion:'allowed', reducedMotion: window.matchMedia('(prefers-reduced-motion: reduce)').matches };
+      if (state.reducedMotion) document.documentElement.setAttribute('data-motion', 'reduced');
+      document.body.classList.remove('no-js');
+      const container = document.getElementById('scroll-container');
+      const frames = document.querySelectorAll('.frame');
+      const dotsContainer = document.getElementById('nav-dots');
+      const progressFill = document.getElementById('progress-fill');
+      const totalFrames = frames.length;
+      // Create nav dots
+      for (let i = 0; i < totalFrames; i++) {
+        const dot = document.createElement('button');
+        dot.className = 'nav-dot';
+        dot.setAttribute('aria-label', `Section ${i+1}`);
+        dot.addEventListener('click', () => { frames[i].scrollIntoView({ behavior: state.reducedMotion ? 'auto' : 'smooth', inline:'start', block:'nearest' }); });
+        dotsContainer.appendChild(dot);
+      }
+      const dots = dotsContainer.querySelectorAll('.nav-dot');
+      // Intersection observer to track active frame
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          const idx = parseInt(entry.target.dataset.section);
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            dots.forEach((d, i) => d.classList.toggle('active', i === idx));
+            const pct = (idx / (totalFrames - 1)) * 100;
+            progressFill.style.width = pct + '%';
+          }
+        });
+      }, { threshold: 0.5 });
+      frames.forEach(f => observer.observe(f));
+      // Theme toggle
+      function updateThemeBtns() {
+        const txt = state.theme === 'dark' ? '🌙 Dark' : '☀️ Light';
+        document.getElementById('theme-toggle').textContent = txt;
+        document.getElementById('theme-toggle2').textContent = txt;
+      }
+      document.getElementById('theme-toggle').addEventListener('click', () => {
+        state.theme = state.theme === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', state.theme);
+        updateThemeBtns();
+      });
+      document.getElementById('theme-toggle2').addEventListener('click', () => {
+        state.theme = state.theme === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', state.theme);
+        updateThemeBtns();
+      });
+      // Reset
+      function resetScroll() {
+        container.scrollTo({ left: 0, behavior: state.reducedMotion ? 'auto' : 'smooth' });
+      }
+      document.getElementById('reset-scroll').addEventListener('click', resetScroll);
+      document.getElementById('reset-scroll2').addEventListener('click', resetScroll);
+      // Keyboard nav
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
+          e.preventDefault();
+          const current = container.scrollLeft;
+          const frameW = container.offsetWidth;
+          const next = Math.min(current + frameW, (totalFrames - 1) * frameW);
+          container.scrollTo({ left: next, behavior: state.reducedMotion ? 'auto' : 'smooth' });
+        }
+        if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+          e.preventDefault();
+          const current = container.scrollLeft;
+          const frameW = container.offsetWidth;
+          const prev = Math.max(current - frameW, 0);
+          container.scrollTo({ left: prev, behavior: state.reducedMotion ? 'auto' : 'smooth' });
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

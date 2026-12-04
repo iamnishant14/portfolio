@@ -16,7 +16,8 @@ export default defineConfig({
   webServer: {
     command: `python3 -m http.server ${port} --directory out`,
     url: `http://localhost:${port}`,
-    reuseExistingServer: !process.env.CI,
+    // A server already on the port may be serving another checkout, so fail instead.
+    reuseExistingServer: false,
   },
   projects: Object.entries(widths).flatMap(([name, width]) =>
     (['dark', 'light'] as const).map((colorScheme) => ({

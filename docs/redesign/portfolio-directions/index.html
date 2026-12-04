@@ -1,0 +1,164 @@
+<title>Portfolio Directions</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+  /* Layout: one column of version rows, each a swatch strip + facts + links. */
+  :root {
+    --bg: #F4F5F3; --surface: #FFFFFF; --fg: #16191A; --muted: #535A5C; --line: #D9DDDB; --accent: #1F5FD6;
+    --display: 'Space Grotesk', system-ui, sans-serif; --body: 'Inter', system-ui, sans-serif; --mono: 'JetBrains Mono', ui-monospace, monospace;
+  }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg: #121415; --surface: #1A1D1E; --fg: #E9ECEB; --muted: #A2AAAC; --line: #2C3133; --accent: #8DB3FF; color-scheme: dark } }
+  :root[data-theme="dark"] { --bg: #121415; --surface: #1A1D1E; --fg: #E9ECEB; --muted: #A2AAAC; --line: #2C3133; --accent: #8DB3FF; color-scheme: dark }
+  body { background: var(--bg); color: var(--fg); font: 400 16px/1.6 var(--body); }
+  .wrap { max-width: 980px; margin: 0 auto; padding-block: 48px 64px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: grid; gap: 28px; }
+  h1 { font: 700 clamp(2rem, 5vw, 3rem)/1.05 var(--display); letter-spacing: -.02em; text-wrap: balance; }
+  .intro { color: var(--muted); max-width: 64ch; }
+  .mono { font-family: var(--mono); font-size: .8rem; }
+  a { color: var(--accent); }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .v { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; display: grid; grid-template-columns: 180px 1fr; }
+  @media (max-width: 680px) { .v { grid-template-columns: 1fr; } }
+  .sw { display: grid; grid-template-rows: 3fr 1fr 1fr; min-height: 140px; }
+  @media (max-width: 680px) { .sw { grid-template-rows: none; grid-template-columns: 3fr 1fr 1fr; min-height: 56px; } }
+  .sw span { display: flex; align-items: flex-end; padding: 8px 10px; font: 400 .7rem var(--mono); }
+  .body { padding: 20px 22px; display: grid; gap: 10px; min-width: 0; }
+  .body h2 { font: 700 1.5rem/1.1 var(--display); letter-spacing: -.01em; }
+  .body h2 small { font: 400 .95rem var(--body); color: var(--muted); letter-spacing: 0; }
+  dl { display: grid; grid-template-columns: 6.5rem 1fr; gap: 4px 14px; font-size: .95rem; }
+  dt { color: var(--muted); }
+  dd { margin: 0; min-width: 0; }
+  .links { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 4px; font-weight: 600; }
+  .rules { border-top: 1px solid var(--line); padding-top: 24px; color: var(--muted); font-size: .95rem; }
+  .rules h2 { font: 700 1.1rem var(--display); color: var(--fg); margin-bottom: 8px; }
+  .rules ul { padding-left: 18px; display: grid; gap: 4px; }
+</style>
+
+<main class="wrap">
+  <header style="display:grid;gap:12px">
+    <h1>Eight directions for the portfolio</h1>
+    <p class="intro">Each mock is a working page with real 3D, motion, both themes and a reduced-motion switch. All copy comes from <span class="mono">content/site.ts</span>. Stack, Packet and Workbench stay from the first round; Terrain, Fiber, Terminal, Blocks and Monument are new. Scroll each one from top to Contact, then pick one, or ask for a mix.</p>
+  </header>
+
+  <article class="v">
+    <div class="sw" aria-hidden="true"><span style="background:#120F0D;color:#F2EADF">#120F0D</span><span style="background:#FF6A2B;color:#1A0A02">#FF6A2B</span><span style="background:#F2EADF;color:#120F0D">#F2EADF</span></div>
+    <div class="body">
+      <h2>A · Stack <small>the career as the OSI model</small></h2>
+      <dl>
+        <dt>3D</dt><dd>Seven stacked layer plates. Scroll lights the layer each section belongs to; a project slides its plate out like a tray.</dd>
+        <dt>Type</dt><dd>Archivo (wide display), Inter Tight, IBM Plex Mono</dd>
+        <dt>Contrast</dt><dd>Lowest text pair 5.7:1 (accent on light). Warm dark first.</dd>
+        <dt>Watch for</dt><dd>The layer metaphor needs a reader who knows OSI; the side rail explains it.</dd>
+      </dl>
+      <p class="links"><a href="a-stack/mock.html">Open Stack</a><a href="a-stack/mock.html?motion=reduce">Reduced motion</a></p>
+    </div>
+  </article>
+
+  <article class="v">
+    <div class="sw" aria-hidden="true"><span style="background:#07111F;color:#E8F0FF">#07111F</span><span style="background:#C6FF3D;color:#0B1400">#C6FF3D</span><span style="background:#E8F0FF;color:#07111F">#E8F0FF</span></div>
+    <div class="body">
+      <h2>B · Packet <small>one packet, every hop</small></h2>
+      <dl>
+        <dt>3D</dt><dd>A network topology seen from above. A packet flies a route from router to router; each section is a hop, ending at the inbox.</dd>
+        <dt>Type</dt><dd>Space Grotesk, Hanken Grotesk, JetBrains Mono</dd>
+        <dt>Contrast</dt><dd>Lowest text pair 6.3:1. Lime buttons get an ink outline in the light theme.</dd>
+        <dt>Watch for</dt><dd>Camera flight is the most camera motion of the set; reduced motion holds an overview.</dd>
+      </dl>
+      <p class="links"><a href="b-packet/mock.html">Open Packet</a><a href="b-packet/mock.html?motion=reduce">Reduced motion</a></p>
+    </div>
+  </article>
+
+
+  <article class="v">
+    <div class="sw" aria-hidden="true"><span style="background:#0C1517;color:#EAF4F2">#0C1517</span><span style="background:#5CF2C7;color:#0C1517">#5CF2C7</span><span style="background:#FFC46B;color:#0C1517">#FFC46B</span></div>
+    <div class="body">
+      <h2>D · Workbench <small>a desk in a dark studio</small></h2>
+      <dl>
+        <dt>3D</dt><dd>A small desk built from plain shapes. The camera visits the monitor (projects), the rack (experience), the notebook (skills) and the lamp (contact).</dd>
+        <dt>Type</dt><dd>Bricolage Grotesque, Hanken Grotesk, JetBrains Mono</dd>
+        <dt>Contrast</dt><dd>Lowest text pair 4.7:1 (mint-green accent on light). Dark first, with a daylight theme.</dd>
+        <dt>Watch for</dt><dd>Heaviest scene, with shadows; needs a lighter tier on phones.</dd>
+      </dl>
+      <p class="links"><a href="d-workbench/mock.html">Open Workbench</a><a href="d-workbench/mock.html?motion=reduce">Reduced motion</a></p>
+    </div>
+  </article>
+
+  <article class="v">
+    <div class="sw" aria-hidden="true"><span style="background:#EEE9DD;color:#1A1916">#EEE9DD</span><span style="background:#9C3B17;color:#FFFFFF">#9C3B17</span><span style="background:#11120F;color:#ECE7DA">#11120F</span></div>
+    <div class="body">
+      <h2>E · Terrain <small>a contour map that reshapes itself</small></h2>
+      <dl>
+        <dt>3D</dt><dd>A topographic surface drawn as contour lines. Each section raises a new landform: a crater ring for the incident tool, terraces for capacity, a row of keys for the keyboard app.</dd>
+        <dt>Type</dt><dd>Fraunces (italic accent), Instrument Sans, IBM Plex Mono</dd>
+        <dt>Contrast</dt><dd>Lowest text pair 5.7:1 (rust accent on paper). Light first.</dd>
+        <dt>Watch for</dt><dd>Calm and editorial; the one shader is cheap, so it suits phones well.</dd>
+      </dl>
+      <p class="links"><a href="e-terrain/mock.html">Open Terrain</a><a href="e-terrain/mock.html?motion=reduce">Reduced motion</a></p>
+    </div>
+  </article>
+  <article class="v">
+    <div class="sw" aria-hidden="true"><span style="background:#0E0A12;color:#F4EDF7">#0E0A12</span><span style="background:#FF8A66;color:#1A0A06">#FF8A66</span><span style="background:#F7F1EE;color:#1E1522">#F7F1EE</span></div>
+    <div class="body">
+      <h2>F · Fiber <small>light pulses through a cable bundle</small></h2>
+      <dl>
+        <dt>3D</dt><dd>Forty fibre strands drawn in one instanced call. Pulses travel along them; each section spreads, pinches or waves the bundle.</dd>
+        <dt>Type</dt><dd>Syne (uppercase display), DM Sans, DM Mono</dd>
+        <dt>Contrast</dt><dd>Lowest text pair 5.3:1 (coral accent on light). Dark first.</dd>
+        <dt>Watch for</dt><dd>The loudest type of the set; the name is very large on phones.</dd>
+      </dl>
+      <p class="links"><a href="f-fiber/mock.html">Open Fiber</a><a href="f-fiber/mock.html?motion=reduce">Reduced motion</a></p>
+    </div>
+  </article>
+  <article class="v">
+    <div class="sw" aria-hidden="true"><span style="background:#0D0B07;color:#F5EBD3">#0D0B07</span><span style="background:#FFB000;color:#1A1200">#FFB000</span><span style="background:#F4EEDC;color:#1D1A12">#F4EEDC</span></div>
+    <div class="body">
+      <h2>G · Terminal <small>an amber CRT that types your résumé</small></h2>
+      <dl>
+        <dt>3D</dt><dd>A boxy monitor built from plain shapes. Its curved screen types one shell command per section, using résumé facts only.</dd>
+        <dt>Type</dt><dd>IBM Plex Mono (display), IBM Plex Sans</dd>
+        <dt>Contrast</dt><dd>Lowest text pair 5.1:1 (amber-brown accent on light). Dark first.</dd>
+        <dt>Watch for</dt><dd>Retro theme is a strong taste call; the screen text is decoration, so all facts are also in the page.</dd>
+      </dl>
+      <p class="links"><a href="g-terminal/mock.html">Open Terminal</a><a href="g-terminal/mock.html?motion=reduce">Reduced motion</a></p>
+    </div>
+  </article>
+  <article class="v">
+    <div class="sw" aria-hidden="true"><span style="background:#ECEFE8;color:#17201A">#ECEFE8</span><span style="background:#2B4ACB;color:#FFFFFF">#2B4ACB</span><span style="background:#10141A;color:#E8EDF2">#10141A</span></div>
+    <div class="body">
+      <h2>H · Blocks <small>an isometric city of 81 blocks</small></h2>
+      <dl>
+        <dt>3D</dt><dd>A 9×9 grid of boxes under an isometric camera. Each section rebuilds the skyline: three towers, a ring, bar rows, steps, and one tall beacon for Contact.</dd>
+        <dt>Type</dt><dd>Gabarito, Figtree, JetBrains Mono, with rounded solid cards</dd>
+        <dt>Contrast</dt><dd>Lowest text pair 6.1:1. Light first.</dd>
+        <dt>Watch for</dt><dd>Friendliest of the set; shadows are switched off on phones.</dd>
+      </dl>
+      <p class="links"><a href="h-blocks/mock.html">Open Blocks</a><a href="h-blocks/mock.html?motion=reduce">Reduced motion</a></p>
+    </div>
+  </article>
+  <article class="v">
+    <div class="sw" aria-hidden="true"><span style="background:#0B0B0B;color:#F3F0EA">#0B0B0B</span><span style="background:#FF4433;color:#0B0B0B">#FF4433</span><span style="background:#EFECE6;color:#121110">#EFECE6</span></div>
+    <div class="body">
+      <h2>I · Monument <small>one glyph, lit in red</small></h2>
+      <dl>
+        <dt>3D</dt><dd>A single extruded glyph: NS, then 01–05 for the projects, 8+ for experience, { } for skills and @ for Contact. It flips over between sections.</dd>
+        <dt>Type</dt><dd>Anton (very tall caps), Manrope, JetBrains Mono</dd>
+        <dt>Contrast</dt><dd>Lowest text pair 5.1:1 (red accent on light). Dark first.</dd>
+        <dt>Watch for</dt><dd>The simplest scene, but it loads a 60 KB font file for the 3D glyphs.</dd>
+      </dl>
+      <p class="links"><a href="i-monument/mock.html">Open Monument</a><a href="i-monument/mock.html?motion=reduce">Reduced motion</a></p>
+    </div>
+  </article>
+
+  <section class="rules">
+    <h2>What every version keeps</h2>
+    <ul>
+      <li>Name, role, employer, email and résumé on the first screen, as real HTML. The canvas is decoration only.</li>
+      <li>Résumé facts only. No portrait, custom cursor, phone number, testimonials or awards.</li>
+      <li>One filled button per view, no gradient text, no glass cards, no hero metric row.</li>
+      <li>GSAP is the only animation library. Three.js is pinned to 0.187.0, as on the live site. Pixel ratio is capped at 1.5, and drawing stops in hidden tabs.</li>
+      <li>Every text colour passes WCAG AA (4.5:1) in both themes.</li>
+    </ul>
+    <p class="mono" style="margin-top:12px">Each mock has a Controls panel in a corner. It lists the extras you can refuse.</p>
+  </section>
+</main>
