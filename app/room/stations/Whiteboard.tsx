@@ -1,7 +1,12 @@
 import { skillGroups } from '@/content/site'
+import { buildSkillGraph, layoutGraph } from '@/lib/skill-graph'
 import { Overlay } from '../Overlay'
+import { SkillGraph } from './SkillGraph'
 
-/** Station 3: skill groups as headed lists. */
+const GRAPH = buildSkillGraph()
+const POS = layoutGraph(GRAPH)
+
+/** Station 3: skills graph; the grouped list stays as screen-reader text. */
 export function Whiteboard() {
   return (
     <Overlay
@@ -12,12 +17,11 @@ export function Whiteboard() {
       liveLabel="Open Skills"
     >
       <div className="whiteboard">
-        <p data-skill-neighbours aria-live="polite" className="mb-2 font-medium" />
+        <SkillGraph graph={GRAPH} pos={POS} />
         <h2 id="room-whiteboard-title" className="sr-only">
           Skills
         </h2>
-        {/* tabIndex: something to focus on a jump; the lists hold no controls */}
-        <div data-focus tabIndex={-1} className="columns-2 gap-4 outline-none">
+        <div className="sr-only">
           {skillGroups.map((g) => (
             <div key={g.title} className="mb-3 break-inside-avoid">
               <h3 className="font-bold">{g.title}</h3>

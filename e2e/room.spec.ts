@@ -9,7 +9,10 @@ import {
   roles,
   skillGroups,
 } from '../content/site'
+import { neighbourText, neighbours } from '../lib/skill-graph'
 import { STATIONS, TRACK, progressFor } from '../lib/stations'
+
+const SKILLS = skillGroups.flatMap((g) => g.skills)
 
 /** scrollY at the middle of station i's hold, as jumpTo computes it. */
 async function holdTarget(page: Page, i: number) {
@@ -210,7 +213,7 @@ test.describe('plain version without JavaScript', () => {
       ...roles.map((r) => r.title),
       ...earlierRoles.map((r) => r.title),
       ...projects.map((p) => p.title),
-      ...skillGroups.flatMap((g) => g.skills),
+      ...SKILLS,
       ...education.map((e) => e.degree),
       ...languages.map((l) => l.name),
       ...recognition,
@@ -400,4 +403,93 @@ test('phones never load the live room', async ({ page }) => {
   await page.waitForTimeout(1000)
   expect(urls.filter((u) => /\/room\/room\.glb|\/basis\//.test(u))).toEqual([])
   expect(await page.evaluate(() => document.documentElement.dataset.roomMode)).toBeUndefined()
+})
+
+type Loc = ReturnType<Page['locator']>
+
+async function expectReactPicked(scope: Loc) {
+  await expect(scope.locator('[data-skill-neighbours]')).toHaveText(neighbourText('React'))
+  for (const name of ['React', ...neighbours('React')]) {
+    await expect(scope.locator(`[data-skill="${name}"]`)).toHaveAttribute('data-lit', 'on')
+  }
+  await expect(scope.locator('[data-lit="off"]')).toHaveCount(
+    SKILLS.length - neighbours('React').length - 1,
+  )
+  await expect(scope.locator('[aria-pressed="true"]')).toHaveCount(1)
+  await expect(scope.locator('[data-skill="React"]')).toHaveAttribute('aria-pressed', 'true')
+}
+
+test.describe('whiteboard graph', () => {
+  test.beforeEach(async ({ page }) => {
+    await page.goto('/?live=0')
+    await expect(page.locator('html')).toHaveAttribute('data-room', 'live')
+    await page.keyboard.press('3')
+  })
+
+  test('draws every skill', async ({ page }) => {
+    const wb = await openStation(page, 'whiteboard')
+    await expect(wb.locator('svg')).toHaveCount(1)
+    await expect(wb.locator('[data-skill]')).toHaveCount(SKILLS.length)
+    await expect(wb.locator('[data-skill][data-lit]')).toHaveCount(0)
+    const duration = await wb
+      .locator('[data-skill="React"]')
+      .evaluate((el) => getComputedStyle(el).transitionDuration)
+    expect(duration).toContain('0.2s')
+  })
+
+  test('pick lights neighbours', async ({ page }) => {
+    const wb = await openStation(page, 'whiteboard')
+    await wb.locator('[data-skill="React"]').click()
+    await expectReactPicked(wb)
+  })
+
+  test('second pick clears', async ({ page }) => {
+    const wb = await openStation(page, 'whiteboard')
+    await wb.locator('[data-skill="React"]').click()
+    await wb.locator('[data-skill="React"]').click()
+    await expect(wb.locator('[data-skill][data-lit]')).toHaveCount(0)
+    await expect(wb.locator('[data-skill-neighbours]')).toHaveText('')
+    await expect(wb.locator('[data-skill="React"]')).toHaveAttribute('aria-pressed', 'false')
+  })
+
+  test('keyboard pick', async ({ page }) => {
+    const wb = await openStation(page, 'whiteboard')
+    await wb.locator('[data-skill="React"]').focus()
+    await page.keyboard.press('Space')
+    await expectReactPicked(wb)
+  })
+
+  test.describe('reduced motion', () => {
+    test.use({ reducedMotion: 'reduce' })
+
+    test('node transitions are off', async ({ page }) => {
+      const wb = await openStation(page, 'whiteboard')
+      const duration = await wb
+        .locator('[data-skill="React"]')
+        .evaluate((el) => getComputedStyle(el).transitionDuration)
+      expect(duration).toBe('0s')
+    })
+  })
+
+  test('sr-only list keeps all skills', async ({ page }) => {
+    const wb = await openStation(page, 'whiteboard')
+    expect(await wb.locator('.sr-only h3').allTextContents()).toEqual(
+      skillGroups.map((g) => g.title),
+    )
+    expect(await wb.locator('.sr-only li').allTextContents()).toEqual(SKILLS)
+  })
+})
+
+test.describe('whiteboard graph on a phone', () => {
+  test('compact panel on a phone', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 })
+    await page.goto('/?live=0')
+    await expect(page.locator('html')).toHaveAttribute('data-room', 'live')
+    await page.keyboard.press('3')
+    await expect(page.locator('[data-station="whiteboard"]')).toHaveAttribute('data-compact')
+    await openStation(page, 'whiteboard')
+    const dialog = page.locator('dialog[open]')
+    await dialog.locator('[data-skill="React"]').click()
+    await expectReactPicked(dialog)
+  })
 })

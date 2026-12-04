@@ -90,7 +90,7 @@ Self-host all three faces in the build (`next/font/google`), with `display: swap
 - **Stations:** 0 couch, 1 TV, 2 desk monitor, 3 whiteboard, 4 door with racket. Each has a frame range and one quad per orientation for its overlay.
 - **TV:** an original sitcom feel (title card, season and episode numbers), not any real show's look. Seasons are the roles; episodes are their highlights.
 - **Monitor:** a Kafka-style consumer. Topics hold the projects as messages; consuming one opens its details.
-- **Whiteboard:** v1 lists the skill groups. v1.1 draws the skills graph and lights up nearest neighbours.
+- **Whiteboard:** the skills graph. Skills are linked by shared projects and each keeps its top 3 neighbours. In frames mode it is an inline SVG with one button per skill: picking a skill turns it and its neighbours cyan, the rest violet at 55%, and names them in a line above the graph; picking it again clears. Colour changes take 200ms, none under reduced motion. The grouped list stays as screen-reader text.
 - **Door:** hitting the shuttle opens `mailto:`; LinkedIn and GitHub sit beside it. The shuttle is a link card: a 56px stroke shuttlecock over "Hit the shuttle to email me", 1px cyan border, 14px radius, violet on hover. On activation, and only when motion is allowed, the shuttle flies up and tilts for 300ms (ease-out, no bounce). The socials are full-width ghost buttons that open in a new tab. The page has no `<form>`; the panel's Close is a plain button.
 - **Overlay box:** each station declares a box about 0.85× its landscape quad (couch 510×272, TV 400×225, monitor 360×222, whiteboard 380×324, door 240×780). The box text sits on a semi-transparent `--bg` fill and scrolls inside the box.
 - **Compact overlay:** when 16px text would project below 14px, the box shows only a label button instead: display font at 3rem, cyan border, filling the box. The button opens the content in a native `<dialog>` panel, `min(100vw - 2rem, 44rem)` wide, at most 85vh tall, on `--bg-raised` with 1rem text and a dimmed backdrop. The content exists once and shows in place or in the panel.
@@ -110,7 +110,7 @@ An upgrade over the frames, never a replacement. Code is in `app/room/live`.
   - Couch: name, role, lede and the résumé pill.
   - TV: title card; episodes cycle every 4 s during its hold.
   - Monitor: topic lines, one pulse per project, 6 s.
-  - Whiteboard: skills graph. Skills are linked by shared projects, each keeps its top 3 neighbours, the tapped node and its neighbours turn cyan, the rest stay violet.
+  - Whiteboard: skills graph. Skills are linked by shared projects, each keeps its top 3 neighbours, the tapped node and its neighbours turn cyan, the rest stay violet. A tap also picks the skill in the overlay graph.
   - Door: the shuttle for email, plus LinkedIn and GitHub pills.
   - Animations freeze under reduced motion.
 - **Taps:** the raycast hits only the active station's plane. Every item's hit area is at least 24x24 CSS px. Hover devices get a pointer cursor and a cyan glow. A tap opens the existing dialog with that item open and focused; couch and door taps click the real links.

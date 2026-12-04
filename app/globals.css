@@ -225,6 +225,71 @@ html:not([data-room='live']) [data-controller] {
   color: var(--color-ink);
 }
 
+.skill-graph {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 380 / 324;
+  container-type: inline-size;
+}
+.skill-graph svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.skill-graph line {
+  stroke: var(--color-line);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+  transition: stroke 200ms;
+}
+.skill-graph line[data-hot] {
+  stroke: var(--color-cyan);
+}
+.skill-graph [data-skill] {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 1.84cqw;
+  min-height: 24px;
+  padding: 0;
+  background: none;
+  border: 0;
+  font-size: 2.63cqw;
+  line-height: 1;
+  white-space: nowrap;
+  color: var(--color-ink);
+  transform: translate(-0.92cqw, -50%);
+  transition:
+    color 200ms,
+    opacity 200ms;
+  cursor: pointer;
+}
+.skill-graph [data-skill][data-flip] {
+  flex-direction: row-reverse;
+  transform: translate(calc(-100% + 0.92cqw), -50%);
+}
+.skill-graph .dot {
+  width: 1.84cqw;
+  height: 1.84cqw;
+  border-radius: 999px;
+  background: currentColor;
+  flex: none;
+}
+.skill-graph [data-lit='on'] {
+  color: var(--color-cyan);
+}
+.skill-graph [data-lit='off'] {
+  color: var(--color-violet);
+  opacity: 0.55;
+}
+@media (prefers-reduced-motion: reduce) {
+  .skill-graph line,
+  .skill-graph [data-skill] {
+    transition: none;
+  }
+}
+
 [data-station] .overlay-body {
   height: 100%;
   overflow: auto;

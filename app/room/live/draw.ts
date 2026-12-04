@@ -1,7 +1,7 @@
 import { person } from '@/content/site'
 import { episodeAt, type HitRect } from '@/lib/live'
 import { seasons, topics } from '@/lib/room-content'
-import { buildSkillGraph, layoutGraph, neighbourText, neighbours } from '@/lib/skill-graph'
+import { buildSkillGraph, layoutGraph, neighbours } from '@/lib/skill-graph'
 import type { STATIONS } from '@/lib/stations'
 import type { Fonts, Tokens } from './textures'
 
@@ -287,8 +287,8 @@ export function tap(st: StationId, id: string, s: DrawState) {
     openDetails(`details[data-project="${id}"]`)
   } else {
     s.picked = id
-    const el = q('[data-skill-neighbours]')
-    if (el) el.textContent = neighbourText(id)
     open('whiteboard')
+    const node = q(`[data-station="whiteboard"] [data-skill="${CSS.escape(id)}"]`)
+    if (node?.getAttribute('aria-pressed') !== 'true') node?.click()
   }
 }
