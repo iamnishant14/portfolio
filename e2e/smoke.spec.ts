@@ -32,6 +32,36 @@ test('renders every section without errors or sideways scroll', async ({ page })
   expect(errors).toEqual([])
 })
 
+/** Aborts every script chunk whose source contains `marker`. */
+async function blockChunk(page: Page, marker: string) {
+  const blocked: string[] = []
+  await page.route('**/_next/static/chunks/*.js', async (route) => {
+    const response = await route.fetch()
+    if (!(await response.text()).includes(marker)) return route.fulfill({ response })
+    blocked.push(route.request().url())
+    return route.abort()
+  })
+  return blocked
+}
+
+// `uPull` is a uniform in the scene; `mipmapBlur` only ships with the bloom.
+for (const [part, marker] of [
+  ['scene', 'uPull'],
+  ['bloom', 'mipmapBlur'],
+] as const) {
+  test(`keeps the page when the 3D ${part} fails to load`, async ({ page, colorScheme }) => {
+    const width = page.viewportSize()?.width ?? 0
+    test.skip(part === 'bloom' && (colorScheme !== 'dark' || width <= 720), 'no bloom here')
+    const blocked = await blockChunk(page, marker)
+    await page.goto('/')
+
+    await expect.poll(() => blocked.length).toBeGreaterThan(0)
+    await page.waitForTimeout(1000)
+    await expect(page.locator('#hero-name')).toBeVisible()
+    await expect(page.locator('html')).not.toHaveAttribute('data-field', 'live')
+  })
+}
+
 test('the theme switch flips the theme and remembers it', async ({ page }) => {
   await page.goto('/')
   const html = page.locator('html')
@@ -62,5 +92,21 @@ test.describe('reduced motion', () => {
     await page.waitForTimeout(1000)
     expect((await page.screenshot()).equals(first)).toBe(true)
     expect(errors).toEqual([])
+  })
+
+  test('keeps the field still when the pointer moves', async ({ page }) => {
+    await page.goto('/')
+    await expect(page.locator('html')).toHaveAttribute('data-field', 'live')
+    await page.waitForTimeout(2500)
+    const first = await page.screenshot()
+
+    // The field renders on demand here, so scroll to make it draw new frames.
+    await page.mouse.move((page.viewportSize()?.width ?? 0) - 5, 800)
+    for (let i = 0; i < 12; i++) {
+      await page.evaluate((y) => scrollTo(0, y), i % 2 ? 0 : 2)
+      await page.waitForTimeout(100)
+    }
+    await page.waitForTimeout(800)
+    expect((await page.screenshot()).equals(first)).toBe(true)
   })
 })

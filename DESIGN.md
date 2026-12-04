@@ -98,8 +98,8 @@ Self-host all three faces in the build (`next/font/google`), with `display: swap
 - **Cursor:** fine pointers pull nearby nodes toward the cursor in screen space and lean the field slightly. Touch does nothing.
 - **Light theme:** light-theme colours with normal blending and no bloom, since additive glow vanishes on a light ground.
 - **Budget:** the 3D chunk loads after hydration, when the browser is idle, and stays under 260 KB gzip. The canvas starts with its loop stopped and compiles its shaders with `compileAsync` before the first frame, so shader setup never blocks the page in one long task. Device pixel ratio capped at 1.5. The render loop stops while the tab is hidden.
-- **Reduced motion:** the field still draws, but holds the sphere: no spin, morphs, twinkle, pulses or cursor pull. It renders on demand and redraws only on scroll.
-- **Fallback:** the still glow sits under the canvas and fades out once the first frame draws (`data-field="live"` on `<html>`).
+- **Reduced motion:** the field still draws, but holds the sphere: no spin, morphs, twinkle, pulses, cursor pull or pointer lean. It renders on demand and redraws only on scroll.
+- **Fallback:** the still glow sits under the canvas and fades out once the first frame draws (`data-field="live"` on `<html>`). If the 3D code fails to load or throws, the canvas goes and the glow stays; the page is unaffected.
 - The canvas is `aria-hidden` and ignores pointer events. All content is real HTML above it.
 - **Code:** `app/components/Field.tsx` picks the tier and loads `app/field/Scene.tsx` (React Three Fiber, postprocessing for bloom; no drei). The scene reads `app/motion/scrollState.ts` each frame.
 

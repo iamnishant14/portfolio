@@ -474,8 +474,10 @@ function Network({ tier, reduced, light }: { tier: Tier; reduced: boolean; light
     // Rotation: a slow spin as a sphere, a gentle sway as a shape. The sway
     // target is taken to the nearest turn so leaving the sphere never spins
     // the shape round.
-    m.lean.x += (m.pointer.x - m.lean.x) * ease(2.4, dt)
-    m.lean.y += (-m.pointer.y - m.lean.y) * ease(2.4, dt)
+    if (!reduced) {
+      m.lean.x += (m.pointer.x - m.lean.x) * ease(2.4, dt)
+      m.lean.y += (-m.pointer.y - m.lean.y) * ease(2.4, dt)
+    }
     if (state === 'sphere') {
       if (!reduced) m.rotY += dt * 0.3
     } else {
