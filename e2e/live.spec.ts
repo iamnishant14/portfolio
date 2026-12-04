@@ -105,6 +105,14 @@ async function tapItem(page: Page, station: Station, id: string) {
 
 const dialog = (page: Page, station: string) => page.locator(`[data-station="${station}"] dialog`)
 
+/** The ticker messages drift by design and a slow page can click after one moved on: retry the tap. */
+async function tapMessage(page: Page) {
+  await expect(async () => {
+    await tapItem(page, 'monitor', projectId)
+    await expect(dialog(page, 'monitor')).toHaveJSProperty('open', true, { timeout: 1000 })
+  }).toPass({ timeout: 10_000 })
+}
+
 function watchConsole(page: Page) {
   const warns: string[] = []
   const errors: string[] = []
@@ -156,11 +164,19 @@ test('jumps focus the open button', async ({ page }) => {
   }
 })
 
+test('a jump pressed mid-jump still lands', async ({ page }) => {
+  await openLive(page)
+  await page.keyboard.press(KEY.whiteboard)
+  await page.keyboard.press(KEY.door)
+  await expect(page.locator('[data-station="door"] a[href^="mailto:"]')).toBeFocused({
+    timeout: 15_000,
+  })
+})
+
 test('tapping a message opens it', async ({ page }) => {
   await openLive(page)
   await hold(page, 'monitor', projectId)
-  await tapItem(page, 'monitor', projectId)
-  await expect(dialog(page, 'monitor')).toHaveJSProperty('open', true)
+  await tapMessage(page)
   const details = page.locator(`details[data-project="${projectId}"]`)
   await expect(details).toHaveJSProperty('open', true)
   await expect(details.locator('summary')).toBeFocused()
@@ -176,11 +192,11 @@ test('TV card cycles and opens its season', async ({ page }) => {
   await page.waitForTimeout(4500)
   await expect.poll(episode, { timeout: 3000 }).not.toBe(first)
 
+  // Reduced motion pins the first episode (episodeAt); the media change can take a while to land.
   await page.emulateMedia({ reducedMotion: 'reduce' })
-  await page.waitForTimeout(300)
-  const still = await episode()
+  await expect.poll(episode, { timeout: 5000 }).toBe(0)
   await page.waitForTimeout(5000)
-  expect(await episode()).toBe(still)
+  expect(await episode()).toBe(0)
 
   await tapItem(page, 'tv', 'card')
   await expect(dialog(page, 'tv')).toHaveJSProperty('open', true)
@@ -226,8 +242,7 @@ test('couch and door taps use the real links', async ({ page }) => {
 test('closing returns focus', async ({ page }) => {
   await openLive(page)
   await hold(page, 'monitor', projectId)
-  await tapItem(page, 'monitor', projectId)
-  await expect(dialog(page, 'monitor')).toHaveJSProperty('open', true)
+  await tapMessage(page)
   await page.keyboard.press('Escape')
   await expect(dialog(page, 'monitor')).toHaveJSProperty('open', false)
   await expect(page.getByRole('button', { name: 'Open Projects' })).toBeFocused()

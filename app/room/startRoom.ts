@@ -32,6 +32,8 @@ const reducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)').match
 
 /** Set while the room runs, so jumpTo can find the track. */
 let running: { root: HTMLElement; manifest: Manifest } | null = null
+/** The station a jump is heading to; draw() focuses into it once its overlay turns active. */
+let arriving: { station: number; focus: () => void } | null = null
 
 /**
  * The room: scrubs the frame sequence on a canvas as #room scrolls past, and keeps
@@ -119,6 +121,12 @@ export function startRoom(): () => void {
       const active = pos.station === k
       el.inert = !active
       el.toggleAttribute('data-active', active)
+      if (active && arriving?.station === k) {
+        // shortcut: waits until the target turns active, however late; a later jump replaces it
+        const { focus } = arriving
+        arriving = null
+        focus()
+      }
       el.style.opacity = String(k === shown ? pos.fade : 0)
     })
   }
@@ -231,6 +239,7 @@ export function startRoom(): () => void {
     stopped = true
     generation++
     running = null
+    arriving = null
     setLive(false)
     tween?.scrollTrigger?.kill()
     tween?.kill()
@@ -260,12 +269,17 @@ export function jumpTo(station: number): void {
       .find((el) => el.checkVisibility())
       ?.focus({ preventScroll: true })
 
+  // The scrub lets the overlay turn active after the scroll ends, so draw() focuses on arrival.
+  arriving = { station, focus }
+  if (root.querySelector(`[data-station="${manifest.stations[station]?.id}"][data-active]`)) {
+    arriving = null
+    focus()
+  }
   if (scrollState.lenis && !reducedMotion()) {
-    // lock: a wheel or touch mid-jump would stop the scroll short and skip the focus.
-    scrollState.lenis.scrollTo(target, { duration: 1.2, lock: true, onComplete: focus })
+    // lock: a wheel or touch mid-jump would stop the scroll short.
+    // force: Lenis drops scrollTo while locked, so a jump pressed mid-jump would be lost.
+    scrollState.lenis.scrollTo(target, { duration: 1.2, lock: true, force: true })
   } else {
     window.scrollTo({ top: target, behavior: 'instant' })
-    // The overlay stays inert until the next draw marks it active.
-    requestAnimationFrame(() => requestAnimationFrame(focus))
   }
 }
