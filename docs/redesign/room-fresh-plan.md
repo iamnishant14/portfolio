@@ -28,7 +28,7 @@ This plan follows `docs/design-playbook.md`. It does **not** continue `feat/nish
 ### What we rebuild
 
 - Homepage identity: **Signal field → Nishant's Room** (rebuild, not refine).
-- Navigation: header links → generic controller jump device.
+- Navigation: header links → DualSense (PS5) face buttons (keys 1–4).
 - Contact: email button → shuttle `mailto:` plus LinkedIn and GitHub.
 - Heavy visual: R3F network field → pre-rendered room frames, then optional live GLB on `high` tier landscape.
 
@@ -38,8 +38,8 @@ Draft table retired. Canonical numbers: **Stage 4**.
 
 ### Animation and interaction stack
 
-- Scroll scrub only (Lenis on the GSAP ticker). No autoplay through the room.
-- Controller + keys 1–4 jump to stations; Options downloads `/resume.pdf`.
+- Scroll scrub pans into the room then back to the shoulder (Lenis on the GSAP ticker). No autoplay.
+- DualSense + keys 1–4 change room look and TV channel; Options downloads `/resume.pdf`.
 - Live mode (Stage 10): R3F + baked `room.glb`, idle load, crossfade at a hold.
 
 ### Branch and PR hygiene
@@ -70,7 +70,7 @@ Rewrote `PRODUCT.md` for Nishant's Room: users (incl. application links), purpos
 
 ### The idea (two sentences)
 
-Nishant's Room is a realistic apartment you scroll through on a fixed camera path: each object (couch, TV, monitor, whiteboard, door) holds one part of his résumé story. Recruiters jump with a docked controller; explorers scrub the path; everyone can read the same facts as plain HTML without JavaScript.
+Nishant's Room is a realistic apartment whose home camera sits over Nishant's shoulder on the couch, DualSense in his hands. Scroll pans into a room object then back to that shoulder; face buttons restyle the room and swap the TV channel. Everyone can read the same facts as plain HTML without JavaScript.
 
 ### Visual direction (locked hybrid)
 
@@ -117,7 +117,7 @@ Scroll progress ↔ frame index ↔ station hold. Controller face buttons mirror
 | **Skipped** | `<video>` currentTime scrub | Overlay quads harder to keep pixel-true; iOS inline quirks |
 | **Skipped** | Cyberpunk glitch / scanlines / neon green | Recruiter-hostile; fights WCAG and DESIGN bans |
 | **Skipped** | `@react-three/postprocessing` bloom on live room | Signal taught bloom cost; live budget ~three+R3F already |
-| **Skipped** | Official DualShock / PlayStation art | Sony marks on face-button set and diamond layout |
+| **Owner override 2026-12-05** | DualSense (PS5) jump pad | Owner asked for the actual PS5 controller in the Stage 5 mock |
 
 ### Alternatives considered
 
@@ -137,7 +137,7 @@ Scroll progress ↔ frame index ↔ station hold. Controller face buttons mirror
 | Look | **Hybrid:** Direction C interaction language (material-matched station UIs) + Direction A night lighting (warm lamp + cool screen glow). |
 | Assets | OK to reuse Cycles WebP frames and `room.glb` binaries later; no code copy from PR #23. |
 | Open PRs #22 / #23 / #24 | Park for now. |
-| First-visit coach | Yes — one-time line “1–4 jump · scroll explores”, then `localStorage` so it does not return. |
+| First-visit coach | Yes — one-time line “△○□✕ changes the TV · scroll pans then returns”, then `localStorage`. |
 | Contact | Shuttle → `mailto:` + LinkedIn + GitHub. |
 | NetGenie | Out until the résumé lists it. |
 | Skills | v1.1 graph (shared-project edges, top-3 neighbours); readable labels (≥12px), not sub-9px. |
@@ -153,7 +153,7 @@ Scroll progress ↔ frame index ↔ station hold. Controller face buttons mirror
   - Monitor — Kafka consumer CLI (topic, partition, offset, key).
   - Whiteboard — dry-erase ink + magnet-like graph nodes.
   - Door — sports-retail shuttle card → `mailto:`; LinkedIn / GitHub ghost buttons.
-- **Controller:** original generic pad (no DualShock silhouette, no Sony wordmarks). Face glyphs are **our** triangle / circle / square / cross drawings plus visible text labels (Experience, Projects, Skills, Contact). Keys 1–4 are the keyboard equivalent. Active face fills cyan on that station's hold.
+- **Controller:** DualSense Cosmic White in his hands, camera at the shoulder. Face buttons △○□✕ restyle the room and swap the TV (Experience / Projects / Skills / Contact). Keys 1–4 match. Scroll pans into the room then back to the shoulder. No PlayStation wordmark or Sony logo. Active face fills cyan.
 - **Tokens:** keep Signal's near-black / cyan / violet (already WCAG-tuned, including light-theme `--accent` `#006B85`). Full table in Stage 5 `DESIGN.md`. Ban gradient text, glass blur, drop shadows, emoji icons, custom cursor, scanlines, glitch.
 - **Overlay fill:** opaque or ≥92% `--bg` behind text. Semi-transparent glass over a bright TV/monitor fails WCAG 1.4.3 (contrast is measured after compositing).
 - **Type on objects:** Anybody for couch name; Hanken for prose; JetBrains **only** on the Kafka monitor and episode codes — not on couch or door.
@@ -221,7 +221,7 @@ Taste-skill classifies this as **software / tech**: a cinematic scene is allowed
 
 ### Controller (legal + a11y)
 
-Sony has US marks on the PlayStation face-button set and the diamond layout. We never ship DualShock photos, “PS5”, or Sony-supplied art. We draw **original** geometric prompts **and** text labels. Keyboard 1–4 is the equivalent control (WCAG 2.5.8). Visible focus 2px cyan / 3px offset. Minimum target **24×24 CSS px** (prefer 48px pills already in DESIGN).
+Owner overrode the generic-pad lock on 2026-12-05: jump device is a DualSense silhouette with original (not Sony-supplied) art, no PlayStation wordmark or Sony logo. Face-button colours follow DualSense. Keyboard 1–4 is the equivalent control (WCAG 2.5.8). Visible focus 2px cyan / 3px offset. Face targets ≥44px.
 
 ### Accessibility (WCAG 2.2 AA)
 
@@ -267,7 +267,7 @@ Sony has US marks on the PlayStation face-button set and the diamond layout. We 
 
 ### Implementation order (unchanged playbook)
 
-Measure empty-app gzip in Stage 6 before arguing the 240 KB cap. Stage 5 mock must include: couch, controller, coach line, compact-TV dialog, both themes — so extras can be refused before React.
+Measure empty-app gzip in Stage 6 before arguing the 240 KB cap. Stage 5 mock must include: OTS couch, DualSense in hands, TV channels, pan-then-return, coach, both themes.
 
 ---
 
@@ -323,14 +323,14 @@ First view on a phone stays **under 3 s on 4G** (already in Stage 1 / PRODUCT; n
 | 3 Concept | Done (`d62c3f6`) |
 | 3b Research | Done — tables locked unchanged in Stage 4 |
 | 4 Budgets and fallbacks | Locked this commit — awaiting owner accept |
-| 5 Direction sign-off | Mock + `DESIGN.md` |
+| 5 Direction sign-off | Mock accepted 2026-12-05 (OTS + DualSense + TV channels). `DESIGN.md` this pass. |
 | 6–12 | Scaffold → content → static → motion → heavy → polish → ship |
 
 ---
 
 ## Tasks after Stage 4 gate
 
-5. HTML mock + `DESIGN.md` (couch + controller + coach + compact dialog + both themes).
+5. HTML mock + `DESIGN.md` (OTS couch + DualSense in hands + TV channels + pan-then-return + coach + both themes).
 6. Scaffold: strip Signal field; tokens; CI + e2e + `budget:live` hooks.
 7. Content helpers + tests (seasons, topics, graph).
 8. Static stations + `#plain` + controller markup.

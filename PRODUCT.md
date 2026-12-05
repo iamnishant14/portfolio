@@ -16,11 +16,11 @@ Nishant Sharma's personal portfolio. A visitor should learn who he is, where he 
 
 ## Positioning
 
-Every figure on the page comes from the résumé. The page is **Nishant's Room**: each object holds one part of his story so explorers can wander and recruiters can jump straight to what they need.
+Every figure on the page comes from the résumé. The page is **Nishant's Room**. Home camera is over Nishant's shoulder on the couch, DualSense in his hands. Scroll pans into a room object then back to that shoulder. Face buttons change the room look and the TV channel.
 
 ## Operating Context
 
-One static page (Next.js static export on Vercel), called Nishant's Room. Scroll moves a fixed camera through pre-rendered frames of a realistic room; HTML overlays sit on the objects in the frame. On high-tier landscape devices a live baked GLB may upgrade the frames after first view. The site offers a separate 1-page résumé PDF. The plan is `docs/redesign/room-fresh-plan.md`.
+One static page (Next.js static export on Vercel), called Nishant's Room. Home hold is over-the-shoulder on the couch with a DualSense in frame. Scroll scrubs a pan into the room and back to the shoulder. DualSense face buttons restyle the room and swap the TV channel. HTML overlays sit on the TV and the couch intro. On high-tier landscape devices a live baked GLB may upgrade the frames after first view. The site offers a separate 1-page résumé PDF. The plan is `docs/redesign/room-fresh-plan.md`.
 
 ## Capabilities and Constraints
 
@@ -35,20 +35,20 @@ One static page (Next.js static export on Vercel), called Nishant's Room. Scroll
 ## Brand Commitments
 
 - Name shown as "Nishant Sharma"; title "Technical Team Lead"; employer JPMorgan Chase & Co., Bengaluru.
-- First view is the couch station with name, title, and lede — no portrait photo (confirmed 2026-11-12; room concept 2026-12-05).
-- Jump device is a generic game controller with no console maker's branding. Sitcom styling on the TV is original, not any real show's look.
+- First view is over Nishant's shoulder on the couch: name, title, and lede in overlay; DualSense in his hands; TV in front — no portrait photo (confirmed 2026-11-12; OTS lock 2026-12-05).
+- Jump device is a DualSense (PS5) in his hands. Face buttons change the room look and the TV (triangle experience, circle projects, square skills, cross contact); keys 1–4 match. Sitcom styling on the TV is original, not any real show's look. Scroll pans into the room then back to the shoulder.
 - Look hybrid (locked 2026-12-05): night Ops Lounge lighting + material-matched station UIs (sitcom slate, Kafka CLI, dry-erase skills graph, shuttle card). Colour, type, and space live in `DESIGN.md` (written at Stage 5).
-- First visit may show a one-time coach line: “1–4 jump · scroll explores”, then not again.
+- First visit may show a one-time coach line: “△○□✕ changes the TV · scroll pans then returns”, then not again.
 
 ## Stations (content jobs)
 
-| Station | Object | Content |
+| Channel | Room look + TV | Content |
 |---|---|---|
-| 0 | Couch + controller | Intro: name, title, lede; résumé download; email |
-| 1 | TV | Experience as sitcom seasons (roles); episodes = role highlights |
-| 2 | Desk monitor | Projects as Kafka messages on topics (from `projects` in `content/site.ts`) |
-| 3 | Whiteboard | Skills graph (shared-project edges, top-3 neighbours) |
-| 4 | Door + racket | Contact: shuttle `mailto:`, LinkedIn, GitHub |
+| Home | OTS couch, DualSense in hands | Name, title, lede; résumé download; email |
+| △ Experience | Warmer living-room look; sitcom on TV | Roles as sitcom seasons; episodes = role highlights |
+| ○ Projects | Cooler ops look; Kafka on TV | Projects as Kafka messages on topics (from `projects` in `content/site.ts`) |
+| □ Skills | Violet work-wall look; graph on TV | Skills graph (shared-project edges, top-3 neighbours) |
+| ✕ Contact | Exit look; shuttle on TV | `mailto:`, LinkedIn, GitHub |
 
 Projects currently in content: AI Desk, Blast Radius, Capacity Management Tool, Network Infrastructure Service, Feed K. **NetGenie is out** until the résumé lists it.
 
@@ -67,4 +67,4 @@ Projects currently in content: AI Desk, Blast Radius, Capacity Management Tool, 
 
 ## Accessibility & Inclusion
 
-WCAG 2.2 AA. Reduced motion is respected everywhere. The frames canvas and any WebGL layer are `aria-hidden`; all content also renders as plain HTML in `#plain`. Reduced motion jumps between stations with no scrub. Every interactive element has a visible focus ring. In live mode, overlays stay in the DOM as screen-reader text; keyboard users get open buttons and focus-revealed links.
+WCAG 2.2 AA. Reduced motion is respected everywhere. The frames canvas and any WebGL layer are `aria-hidden`; all content also renders as plain HTML in `#plain`. Reduced motion skips the pan: still home hold, instant TV channel. Every interactive element has a visible focus ring. In live mode, overlays stay in the DOM as screen-reader text; keyboard users get DualSense and keys 1–4.
