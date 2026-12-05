@@ -4,7 +4,9 @@ Greenfield rebuild of the homepage as **Nishant's Room**. Branch `cursor/nishant
 
 This plan follows `docs/design-playbook.md`. It does **not** continue `feat/nishants-room` (PR #23), Mix N (PR #22), or Playwright-on-Signal (PR #24). Those PRs stay **parked**. No TypeScript or CSS is copied from PR #23. Binary room assets (Cycles frames / `room.glb`) may be reused later with Nishant's OK.
 
-## Stage 1 — Constraints (this commit)
+## Stage 1 — Constraints
+
+**Status:** done (`1d204b5`). Owner started Stage 2 on 2026-12-05.
 
 ### Platform and repo
 
@@ -62,7 +64,13 @@ Fallbacks: portrait frame set on phones; `prefers-reduced-motion` → still fram
 
 **Rebuild** the homepage to Nishant's Room. Keep content, résumé PDF, hosting, and the installed motion/3D packages. Treat Signal's look and field as something to move away from.
 
-**Gate:** Nishant confirms Stage 1 (rebuild + constraints). Then Stage 2 updates `PRODUCT.md`.
+**Gate:** passed by “start stage 2”.
+
+## Stage 2 — Product truth (this commit)
+
+Rewrote `PRODUCT.md` for Nishant's Room: users (incl. application links), purpose, positioning, operating context, contact, budgets draft, stations, NetGenie exclusion, accessibility, and brand hybrid lock. Content source and privacy rules unchanged.
+
+**Gate:** Nishant confirms the facts in `PRODUCT.md`. Then Stage 3 formalises the concept sentence.
 
 ---
 
@@ -112,18 +120,17 @@ Ambient glue: scrub + hold gravity + controller face lights. No metric hero stri
 
 | Stage | Status |
 |---|---|
-| 1 Constraints | Done in this commit — awaiting owner gate |
-| 2 Product truth | Next |
-| 3 Concept | Hybrid recorded; formal gate after PRODUCT |
+| 1 Constraints | Done |
+| 2 Product truth | Done in this commit — awaiting owner gate |
+| 3 Concept | Hybrid recorded; formal gate after PRODUCT OK |
 | 4 Budgets and fallbacks | Draft table above; formal gate later |
 | 5 Direction sign-off | Mock + `DESIGN.md` |
 | 6–12 | Scaffold → content → static → motion → heavy → polish → ship |
 
 ---
 
-## Tasks after Stage 1 gate
+## Tasks after Stage 2 gate
 
-2. Rewrite `PRODUCT.md` for Room.
 3. Formal concept gate (stations + hybrid look sentence).
 4. Lock budget numbers.
 5. HTML mock + `DESIGN.md`.
