@@ -4,7 +4,7 @@ Greenfield rebuild of the homepage as **Nishant's Room**. Branch `cursor/nishant
 
 This plan follows `docs/design-playbook.md`. It does **not** continue `feat/nishants-room` (PR #23), Mix N (PR #22), or Playwright-on-Signal (PR #24). Those PRs stay **parked**. No TypeScript or CSS is copied from PR #23. Binary room assets (Cycles frames / `room.glb`) may be reused later with Nishant's OK.
 
-**Agents:** from Stage 5 (and earlier if Nishant wants), each task uses the Plan → Review → Act loop in `docs/redesign/room-fresh-agents.md`. Planner, Reviewer, and Actor are three different models Nishant chooses. Coordinator does not implement Room UI once that loop is on.
+**Agents:** from Stage 5 (and earlier if Nishant wants), each stage uses the Orchestrate → Plan → Review → Act loop in `docs/redesign/room-fresh-agents.md`. The Orchestrator plans the task list and which agents to spin, then checks the result is as expected. Planner / Reviewer / Actor stay on three other models. Orchestrator does not implement Room UI.
 
 ## Stage 1 — Constraints
 
@@ -152,7 +152,7 @@ Scroll progress ↔ frame index ↔ station hold. Controller face buttons mirror
 | Contact | Shuttle → `mailto:` + LinkedIn + GitHub. |
 | NetGenie | Out until the résumé lists it. |
 | Skills | v1.1 graph (shared-project edges, top-3 neighbours); readable labels (≥12px), not sub-9px. |
-| Agents | Plan → Review → Act (`docs/redesign/room-fresh-agents.md`). Planner `composer-2.5-fast`, Reviewer `grok-4.7-medium`, Actor `composer-2.5`. Mandatory from Stage 5. |
+| Agents | Orchestrate → Plan → Review → Act (`docs/redesign/room-fresh-agents.md`). Orchestrator `grok-4.7-high`, Planner `composer-2.5-fast`, Reviewer `grok-4.7-medium`, Actor `composer-2.5`. Mandatory from Stage 5. |
 
 ### Look hybrid (detail for Stage 5)
 
