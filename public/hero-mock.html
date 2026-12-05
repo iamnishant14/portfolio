@@ -1,0 +1,533 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nishant's Room — couch hero mock</title>
+<script>
+(function(){try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,300..800&family=Hanken+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0B0B0F;
+    --bg-raised: #14141B;
+    --ink: #ECEDF3;
+    --ink-muted: #A3A5B8;
+    --line: #26262F;
+    --cyan: #3FE0FF;
+    --violet: #8B6CFF;
+    --on-accent: #06121A;
+    --accent: #3FE0FF;
+    --focus: #3FE0FF;
+    --font-display: 'Anybody', 'Arial Narrow', sans-serif;
+    --font-body: 'Hanken Grotesk', 'Helvetica Neue', Arial, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+    --gutter: clamp(16px, 4vw, 48px);
+    --ease-out: cubic-bezier(.16, 1, .3, 1);
+    color-scheme: dark;
+  }
+
+  @media (prefers-color-scheme: light) {
+    :root:not([data-theme='dark']) {
+      --bg: #F5F5F8;
+      --bg-raised: #FFFFFF;
+      --ink: #101018;
+      --ink-muted: #4B4D60;
+      --line: #DCDCE5;
+      --violet: #6A4BF0;
+      --accent: #006B85;
+      color-scheme: light;
+    }
+  }
+
+  :root[data-theme='light'] {
+    --bg: #F5F5F8;
+    --bg-raised: #FFFFFF;
+    --ink: #101018;
+    --ink-muted: #4B4D60;
+    --line: #DCDCE5;
+    --violet: #6A4BF0;
+    --accent: #006B85;
+    color-scheme: light;
+  }
+
+  :root[data-theme='dark'] {
+    --bg: #0B0B0F;
+    --bg-raised: #14141B;
+    --ink: #ECEDF3;
+    --ink-muted: #A3A5B8;
+    --line: #26262F;
+    --violet: #8B6CFF;
+    --accent: #3FE0FF;
+    color-scheme: dark;
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); color: var(--ink); }
+  body {
+    font: 400 1rem/1.6 var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  ::selection { background: var(--violet); color: #fff; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  :focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+
+  /* Night room: flat ground + warm lamp + cool screen (no photo, no 3D) */
+  .room-field {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+  }
+  .room-field::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(42vmax 42vmax at 18% 78%, rgba(255, 176, 96, .22), transparent 62%),
+      radial-gradient(36vmax 36vmax at 78% 38%, rgba(63, 224, 255, .14), transparent 58%),
+      var(--bg);
+    pointer-events: none;
+  }
+
+  .page-header {
+    position: relative;
+    z-index: 3;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    padding: 16px var(--gutter);
+    min-height: 56px;
+  }
+
+  .theme-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    background: var(--bg-raised);
+    color: var(--ink-muted);
+    cursor: pointer;
+    transition: border-color .2s, color .2s;
+  }
+  .theme-toggle:hover { border-color: var(--violet); color: var(--ink); }
+  .theme-toggle svg { width: 18px; height: 18px; }
+
+  main { position: relative; z-index: 1; }
+
+  .couch {
+    min-height: 100svh;
+    display: grid;
+    align-content: end;
+    padding: 0 var(--gutter) clamp(28px, 6vh, 72px);
+    padding-bottom: max(clamp(28px, 6vh, 72px), 120px);
+  }
+
+  .couch-panel {
+    max-width: 52rem;
+    padding: clamp(20px, 4vw, 32px) 0;
+    background: color-mix(in srgb, var(--bg) 94%, transparent);
+  }
+
+  h1 {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(3.4rem, 13vw, 6rem);
+    line-height: .9;
+    letter-spacing: -0.02em;
+    font-variation-settings: 'wdth' 125;
+  }
+
+  .role {
+    margin: 22px 0 0;
+    font: 500 clamp(1.05rem, 2.2vw, 1.35rem)/1.35 var(--font-body);
+    max-width: 34ch;
+  }
+
+  .lede {
+    margin: 14px 0 0;
+    max-width: 46ch;
+    color: var(--ink-muted);
+    opacity: 1;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 28px;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 48px;
+    min-width: 48px;
+    padding: 0 22px;
+    border-radius: 999px;
+    font: 600 1rem/1 var(--font-body);
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    transition: transform .25s var(--ease-out), background-color .2s, border-color .2s;
+    color: inherit;
+  }
+  .btn:active { transform: scale(.97); }
+  .btn-primary { background: var(--cyan); color: var(--on-accent); }
+  .btn-primary:hover { background: #7BEBFF; text-decoration: none; }
+  .btn-ghost {
+    border: 1px solid var(--line);
+    background: var(--bg-raised);
+  }
+  .btn-ghost:hover { border-color: var(--violet); text-decoration: none; }
+  .btn svg { width: 18px; height: 18px; flex-shrink: 0; }
+
+  .scroll-hint {
+    min-height: 40vh;
+    padding: 48px var(--gutter);
+    border-top: 1px solid var(--line);
+    color: var(--ink-muted);
+    max-width: 46ch;
+  }
+
+  /* Coach: must not cover h1 (h1 is bottom-left; coach top-right) */
+  .coach {
+    position: fixed;
+    top: 72px;
+    right: var(--gutter);
+    z-index: 4;
+    max-width: min(280px, calc(100vw - 2 * var(--gutter)));
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 12px 14px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: var(--bg-raised);
+    font-size: .9rem;
+    line-height: 1.4;
+    color: var(--ink-muted);
+  }
+  .coach[hidden] { display: none; }
+  .coach-dismiss {
+    flex-shrink: 0;
+    min-width: 24px;
+    min-height: 24px;
+    padding: 0;
+    border: none;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--ink-muted);
+    font: 600 1.1rem/1 var(--font-body);
+    cursor: pointer;
+  }
+  .coach-dismiss:hover { color: var(--ink); }
+
+  /* Generic rounded pad — axis-aligned bar, not DualShock diamond */
+  .controller {
+    position: fixed;
+    z-index: 5;
+    right: var(--gutter);
+    bottom: clamp(16px, 3vh, 32px);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 12px 14px;
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    background: var(--bg-raised);
+    max-width: calc(100vw - 2 * var(--gutter));
+  }
+
+  .ctrl-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-width: 48px;
+    min-height: 48px;
+    padding: 8px 10px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--bg);
+    color: var(--ink);
+    font: 500 .7rem/1.2 var(--font-body);
+    cursor: pointer;
+    transition: border-color .2s, background-color .2s, transform .25s var(--ease-out);
+  }
+  .ctrl-btn:active { transform: scale(.97); }
+  .ctrl-btn:hover { border-color: var(--violet); }
+  .ctrl-btn.is-active { background: var(--cyan); color: var(--on-accent); border-color: var(--cyan); }
+  .ctrl-btn.is-active .ctrl-glyph { stroke: var(--on-accent); }
+  .ctrl-glyph { width: 22px; height: 22px; stroke: var(--ink-muted); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .ctrl-label { white-space: nowrap; }
+  .ctrl-key {
+    font: 400 .65rem/1 var(--font-mono);
+    color: var(--ink-muted);
+  }
+  .ctrl-btn.is-active .ctrl-key { color: var(--on-accent); opacity: .85; }
+
+  /* Sitcom slate dialog */
+  dialog {
+    margin: auto;
+    max-width: min(520px, calc(100vw - 32px));
+    max-height: 85vh;
+    padding: 0;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: var(--bg-raised);
+    color: var(--ink);
+    overflow: hidden;
+  }
+  dialog::backdrop {
+    background: rgba(0, 0, 0, .55);
+  }
+  .dialog-inner {
+    display: flex;
+    flex-direction: column;
+    max-height: 85vh;
+  }
+  .dialog-head {
+    padding: 20px 22px 16px;
+    border-bottom: 1px solid var(--line);
+  }
+  .dialog-head h2 {
+    margin: 0;
+    font: 600 1.25rem/1.3 var(--font-body);
+  }
+  .dialog-meta {
+    margin-top: 8px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 20px;
+    font: 400 .8rem/1.4 var(--font-mono);
+    color: var(--ink-muted);
+  }
+  .dialog-episode { color: var(--accent); }
+  .dialog-body {
+    padding: 20px 22px 24px;
+    overflow-y: auto;
+    font-size: 1rem;
+    line-height: 1.6;
+  }
+  .dialog-close {
+    align-self: flex-end;
+    margin: 0 16px 16px;
+    min-height: 48px;
+    padding: 0 20px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--bg);
+    font: 600 1rem/1 var(--font-body);
+    color: var(--ink);
+    cursor: pointer;
+    transition: border-color .2s, transform .25s var(--ease-out);
+  }
+  .dialog-close:hover { border-color: var(--violet); }
+  .dialog-close:active { transform: scale(.97); }
+
+  @media (max-width: 520px) {
+    .controller {
+      left: var(--gutter);
+      right: var(--gutter);
+      justify-content: space-between;
+    }
+    .ctrl-btn { flex: 1 1 calc(50% - 8px); min-width: 24px; }
+    .coach { left: var(--gutter); right: var(--gutter); max-width: none; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .btn, .ctrl-btn, .dialog-close, .theme-toggle { transition: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="room-field" aria-hidden="true"></div>
+
+<header class="page-header">
+  <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to light theme" title="Switch to light theme">
+    <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <circle cx="12" cy="12" r="4"/>
+      <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+    </svg>
+    <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
+      <path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/>
+    </svg>
+  </button>
+</header>
+
+<div class="coach" id="coach" role="status" aria-live="polite">
+  <span>1–4 jump · scroll explores</span>
+  <button type="button" class="coach-dismiss" id="coach-dismiss" aria-label="Dismiss coach">×</button>
+</div>
+
+<main id="top">
+  <section class="couch" aria-labelledby="name">
+    <div class="couch-panel">
+      <h1 id="name">Nishant Sharma</h1>
+      <p class="role">Technical Team Lead</p>
+      <p class="lede">I build network observability and capacity tools, and lead the team that ships them.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="/resume.pdf">Download résumé</a>
+        <a class="btn btn-ghost" href="mailto:nishantnks@hotmail.com">Email me</a>
+      </div>
+    </div>
+  </section>
+  <section class="scroll-hint" id="below" tabindex="-1" aria-label="Scroll continues">
+    <p>Scroll explores the room in the full build. This block is a stand-in so the couch mock has somewhere to scroll.</p>
+  </section>
+</main>
+
+<nav class="controller" aria-label="Jump to station">
+  <button type="button" class="ctrl-btn" id="ctrl-experience" data-station="experience" data-key="1">
+    <svg class="ctrl-glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4 L20 18 H4 Z"/></svg>
+    <span class="ctrl-label">Experience</span>
+    <span class="ctrl-key">1</span>
+  </button>
+  <button type="button" class="ctrl-btn" id="ctrl-projects" data-station="projects" data-key="2">
+    <svg class="ctrl-glyph" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7"/></svg>
+    <span class="ctrl-label">Projects</span>
+    <span class="ctrl-key">2</span>
+  </button>
+  <button type="button" class="ctrl-btn" id="ctrl-skills" data-station="skills" data-key="3">
+    <svg class="ctrl-glyph" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="1"/></svg>
+    <span class="ctrl-label">Skills</span>
+    <span class="ctrl-key">3</span>
+  </button>
+  <button type="button" class="ctrl-btn" id="ctrl-contact" data-station="contact" data-key="4">
+    <svg class="ctrl-glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6 L18 18 M18 6 L6 18"/></svg>
+    <span class="ctrl-label">Contact</span>
+    <span class="ctrl-key">4</span>
+  </button>
+</nav>
+
+<dialog id="experience-dialog" aria-labelledby="dialog-title">
+  <div class="dialog-inner">
+    <div class="dialog-head">
+      <h2 id="dialog-title">Technical Team Lead</h2>
+      <div class="dialog-meta">
+        <span>Jan 2024 – Present</span>
+        <span class="dialog-episode">S03E01</span>
+      </div>
+    </div>
+    <div class="dialog-body">
+      <p>Leading the team that builds full-stack and AI-powered tooling for network infrastructure.</p>
+    </div>
+    <button type="button" class="dialog-close" id="dialog-close">Close</button>
+  </div>
+</dialog>
+
+<script>
+(function () {
+  var STORAGE_THEME = 'theme';
+  var STORAGE_COACH = 'room-fresh-coach';
+  var lightQuery = '(prefers-color-scheme: light)';
+
+  function currentTheme() {
+    var set = document.documentElement.getAttribute('data-theme');
+    if (set === 'light' || set === 'dark') return set;
+    return matchMedia(lightQuery).matches ? 'light' : 'dark';
+  }
+
+  function syncThemeToggle() {
+    var theme = currentTheme();
+    var next = theme === 'dark' ? 'light' : 'dark';
+    var btn = document.getElementById('theme-toggle');
+    var sun = btn.querySelector('.icon-sun');
+    var moon = btn.querySelector('.icon-moon');
+    btn.setAttribute('aria-label', 'Switch to ' + next + ' theme');
+    btn.setAttribute('title', 'Switch to ' + next + ' theme');
+    if (theme === 'dark') {
+      sun.hidden = false;
+      moon.hidden = true;
+    } else {
+      sun.hidden = true;
+      moon.hidden = false;
+    }
+  }
+
+  document.getElementById('theme-toggle').addEventListener('click', function () {
+    var next = currentTheme() === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    try { localStorage.setItem(STORAGE_THEME, next); } catch (e) {}
+    syncThemeToggle();
+  });
+
+  matchMedia(lightQuery).addEventListener('change', syncThemeToggle);
+  new MutationObserver(syncThemeToggle).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+  syncThemeToggle();
+
+  var coach = document.getElementById('coach');
+  function dismissCoach() {
+    coach.hidden = true;
+    try { localStorage.setItem(STORAGE_COACH, 'dismissed'); } catch (e) {}
+  }
+  try {
+    if (localStorage.getItem(STORAGE_COACH) === 'dismissed') coach.hidden = true;
+  } catch (e) {}
+  document.getElementById('coach-dismiss').addEventListener('click', dismissCoach);
+
+  var dialog = document.getElementById('experience-dialog');
+  var experienceBtn = document.getElementById('ctrl-experience');
+  var lastFocus = null;
+
+  function openExperience() {
+    lastFocus = experienceBtn;
+    experienceBtn.classList.add('is-active');
+    dialog.showModal();
+  }
+
+  function closeExperience() {
+    dialog.close();
+  }
+
+  dialog.addEventListener('close', function () {
+    if (lastFocus) lastFocus.focus();
+    experienceBtn.classList.remove('is-active');
+  });
+
+  document.getElementById('dialog-close').addEventListener('click', closeExperience);
+
+  experienceBtn.addEventListener('click', function (e) {
+    e.preventDefault();
+    openExperience();
+  });
+
+  ['ctrl-projects', 'ctrl-skills', 'ctrl-contact'].forEach(function (id) {
+    document.getElementById(id).addEventListener('click', function (e) {
+      e.preventDefault();
+    });
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.altKey || e.ctrlKey || e.metaKey) return;
+    if (dialog.open && e.key === 'Escape') return;
+    var key = e.key;
+    if (key === '1') {
+      e.preventDefault();
+      openExperience();
+    } else if (key === '2' || key === '3' || key === '4') {
+      e.preventDefault();
+    }
+  });
+})();
+</script>
+</body>
+</html>
