@@ -32,20 +32,9 @@ This plan follows `docs/design-playbook.md`. It does **not** continue `feat/nish
 - Contact: email button → shuttle `mailto:` plus LinkedIn and GitHub.
 - Heavy visual: R3F network field → pre-rendered room frames, then optional live GLB on `high` tier landscape.
 
-### Budgets (draft — research-backed recommendations in Research; lock in Stage 4)
+### Budgets
 
-| Budget | Target |
-|---|---|
-| Page JS before live (gzip) | ≤ 240 KB (empty app ~171 KB) |
-| First view on phone (4G) | under 3 s |
-| Initial download (first view) | under 5 MB |
-| Lighthouse mobile performance | ≥ 85 |
-| Lighthouse desktop performance | ≥ 90 |
-| Live JS chunk (gzip) | ≤ 350 KB; no 3D on the initial page |
-| `room.glb` | ≤ 8 MB |
-| Hold frame rate (manual, real GPU) | ≥ 55 fps |
-
-Fallbacks: portrait frame set on phones; `prefers-reduced-motion` → still frames + instant jumps; no JS → `#plain` HTML; save-data / low tier → frames only, never download live chunk.
+Draft table retired. Canonical numbers: **Stage 4**.
 
 ### Animation and interaction stack
 
@@ -137,7 +126,7 @@ Scroll progress ↔ frame index ↔ station hold. Controller face buttons mirror
 - **C alone** — material UIs without locking night mood: risk of mismatched frame grade.
 - **Hybrid (chosen)** — C UIs + A lighting: distinct interaction, shippable with existing night renders.
 
-**Gate:** Nishant started research before locking Stage 4. Concept stands; budgets below are **recommended from research**, not locked until “start stage 4”.
+**Gate:** passed by “start stage 4”. Concept stands. Numbers locked in Stage 4 (research table copied, no new figures).
 
 ---
 
@@ -153,6 +142,7 @@ Scroll progress ↔ frame index ↔ station hold. Controller face buttons mirror
 | NetGenie | Out until the résumé lists it. |
 | Skills | v1.1 graph (shared-project edges, top-3 neighbours); readable labels (≥12px), not sub-9px. |
 | Agents | Orchestrate → Plan → Review → Act (`docs/redesign/room-fresh-agents.md`). Orchestrator `grok-4.7-high`, Planner `composer-2.5-fast`, Reviewer `grok-4.7-medium`, Actor `composer-2.5`. Mandatory from Stage 5. |
+| Stage 4 budgets | Locked 2026-12-05 from the research recommended table and tier draft. No number changes. First-view 3 s on 4G kept. Tiers stay high / low / off. |
 
 ### Look hybrid (detail for Stage 5)
 
@@ -170,7 +160,7 @@ Scroll progress ↔ frame index ↔ station hold. Controller face buttons mirror
 
 ---
 
-## Research (2026-12-05) — before Stage 4 lock
+## Research (2026-12-05) — locked unchanged in Stage 4
 
 Deep pass after Stage 3. Sources: Next.js 16 static-export + lazy-loading docs; playbook Signal lessons; current `main` PRODUCT/DESIGN/CI; WCAG 2.2; WebAIM contrast; image-sequence and `matrix3d` literature; bundlephobia three@0.187; ui-ux-pro-max style/type/motion; taste-skill house rules for a **software** page. **No TypeScript copied from PR #23.**
 
@@ -242,7 +232,7 @@ Sony has US marks on the PlayStation face-button set and the diamond layout. We 
 - Native `<dialog>` for compact panels; restore focus on close.
 - Coach is a live region, dismissible, never covers the name.
 
-### Device tiers (draft for Stage 4)
+### Device tiers (locked unchanged in Stage 4)
 
 | Tier | Who | What they get |
 |---|---|---|
@@ -260,7 +250,7 @@ Sony has US marks on the PlayStation face-button set and the diamond layout. We 
 - Failure: one `console.warn`, stay on frames, no retry.
 - Taps raycast the **active** station plane only; ≥24px hits; they click real overlay controls (dialogs/links stay source of truth).
 
-### Recommended budgets (not locked)
+### Recommended budgets (locked unchanged in Stage 4)
 
 | Budget | Recommend | Why |
 |---|---|---|
@@ -281,6 +271,49 @@ Measure empty-app gzip in Stage 6 before arguing the 240 KB cap. Stage 5 mock mu
 
 ---
 
+## Stage 4 — Budgets and fallbacks (this commit)
+
+**Status:** locked 2026-12-05. Numbers copied from research; none changed. Awaiting owner accept (playbook gate).
+
+First view on a phone stays **under 3 s on 4G** (already in Stage 1 / PRODUCT; not in the research table). Accessibility: **WCAG 2.2 AA**.
+
+### Locked budgets
+
+| Budget | Target | Why |
+|---|---|---|
+| Page JS before live (gzip) | ≤ **240 KB** | Empty app ~171 KB + GSAP/Lenis/room runtime; Signal's 120 KB target was below the floor |
+| Live JS chunk (gzip) | ≤ **350 KB** | three ~186 KB + R3F ~55 KB + loaders; no bloom |
+| `room.glb` | ≤ **8 MB** | Owner asset; existing export ~1.6 MB is well under |
+| Frames on disk (per orientation) | ≤ **2.5 MB** landscape, ≤ **2.0 MB** portrait | First-view &lt;5 MB total with JS |
+| First view download | ≤ **5 MB** | Couch frame + page JS + fonts; not the full 97 |
+| First view on phone (4G) | under **3 s** | Recruiter phones; already in PRODUCT |
+| Lighthouse mobile | ≥ **85** | Recruiter phones |
+| Lighthouse desktop | ≥ **90** | Live GPU path |
+| Hold FPS (manual GPU) | ≥ **55** | Live at a station hold |
+| Overlay readable type | ≥ **14px** projected, else compact | WCAG + DESIGN |
+| Skill labels | ≥ **12px** | Prior graph accepted 8.75px; we do not |
+
+### Locked device tiers
+
+| Tier | Who | What they get |
+|---|---|---|
+| **off** | No WebGL2, Save-Data, or `deviceMemory` ≤ 2 | Frames only; hold-frames if reduced-motion/Save-Data; **never** fetch live JS or `room.glb` |
+| **low** | Phones, portrait, coarse pointer | Portrait or landscape frames; no live |
+| **high** | Desktop landscape, WebGL2, not Save-Data | Frames first; idle-load live GLB; crossfade at next hold |
+
+`?live=0` blocks live. `?live=1` forces it only if tier ≠ `off`.
+
+### Locked fallbacks
+
+- **Reduced motion:** still hold frames and instant jumps; no Lenis, no scrub; live motion freezes; coach still once.
+- **No JavaScript:** full content in `#plain`.
+- **Save-Data:** hold frames only; never the live chunk.
+- **No WebGL2:** tier `off` — frames only; never fetch live JS or `room.glb`.
+
+**Gate:** Nishant accepts these numbers. Then Stage 5 mock + `DESIGN.md`.
+
+---
+
 ## Playbook status
 
 | Stage | Status |
@@ -288,16 +321,15 @@ Measure empty-app gzip in Stage 6 before arguing the 240 KB cap. Stage 5 mock mu
 | 1 Constraints | Done |
 | 2 Product truth | Done |
 | 3 Concept | Done (`d62c3f6`) |
-| 3b Research | Done in this commit — feeds Stage 4 |
-| 4 Budgets and fallbacks | Draft **recommended** table above; lock on “start stage 4” |
+| 3b Research | Done — tables locked unchanged in Stage 4 |
+| 4 Budgets and fallbacks | Locked this commit — awaiting owner accept |
 | 5 Direction sign-off | Mock + `DESIGN.md` |
 | 6–12 | Scaffold → content → static → motion → heavy → polish → ship |
 
 ---
 
-## Tasks after research / Stage 4 gate
+## Tasks after Stage 4 gate
 
-4. Lock the recommended budget table into Stage 4 (numbers above unless Nishant changes them).
 5. HTML mock + `DESIGN.md` (couch + controller + coach + compact dialog + both themes).
 6. Scaffold: strip Signal field; tokens; CI + e2e + `budget:live` hooks.
 7. Content helpers + tests (seasons, topics, graph).

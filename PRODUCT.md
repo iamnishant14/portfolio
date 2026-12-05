@@ -26,10 +26,10 @@ One static page (Next.js static export on Vercel), called Nishant's Room. Scroll
 
 - No server, no contact form, no analytics. Contact is a shuttle hit that opens `mailto:`, plus LinkedIn and GitHub.
 - All content lives in `content/site.ts`. Never publish the phone number or `NishantResume.pdf`. The public résumé link is `/resume.pdf`.
-- Budgets (formal lock in Stage 4): first view on a phone under 3 s on 4G; initial download under 5 MB including frames; Lighthouse mobile ≥ 85 and desktop ≥ 90; live JS chunk ≤ 350 KB gzip with no 3D on the initial page; `room.glb` ≤ 8 MB; ≥ 55 fps at a hold on a real GPU (manual).
+- Budgets (Stage 4 locked): page JS before live ≤ 240 KB gzip; first view on a phone under 3 s on 4G; first-view download under 5 MB; frames on disk ≤ 2.5 MB landscape and ≤ 2.0 MB portrait; Lighthouse mobile ≥ 85 and desktop ≥ 90; live JS chunk ≤ 350 KB gzip with no 3D on the initial page; `room.glb` ≤ 8 MB; ≥ 55 fps at a hold on a real GPU (manual); overlay type ≥ 14px projected else compact; skill labels ≥ 12px.
 - Room frames are rendered in Blender from free assets only (Poly Haven and ambientCG CC0; Sketchfab CC-BY only if needed, credited on the page). Phones get a portrait frame set.
 - Motion is GSAP with ScrollTrigger and Lenis; ScrollTrigger scrubs the frames. No second animation library. Live room uses React Three Fiber. No new UI libraries without asking.
-- Fallbacks: portrait frames on phones; `prefers-reduced-motion` → still frames and instant jumps; no JavaScript → full content in `#plain`; save-data / low / off tiers never download the live chunk.
+- Fallbacks: portrait frames on phones; `prefers-reduced-motion` → still hold frames and instant jumps; no JavaScript → full content in `#plain`; Save-Data → hold frames only, never the live chunk; no WebGL2 → tier `off` (frames only, never fetch live JS or `room.glb`). Low and off tiers never download the live chunk.
 - Dark theme by default. The first visit follows the system setting; a saved choice persists. No custom cursor (removed 2026-11-12).
 
 ## Brand Commitments
