@@ -66,11 +66,67 @@ Fallbacks: portrait frame set on phones; `prefers-reduced-motion` → still fram
 
 **Gate:** passed by “start stage 2”.
 
-## Stage 2 — Product truth (this commit)
+## Stage 2 — Product truth
+
+**Status:** done (`1c39dbf`). Owner started Stage 3 on 2026-12-05.
 
 Rewrote `PRODUCT.md` for Nishant's Room: users (incl. application links), purpose, positioning, operating context, contact, budgets draft, stations, NetGenie exclusion, accessibility, and brand hybrid lock. Content source and privacy rules unchanged.
 
-**Gate:** Nishant confirms the facts in `PRODUCT.md`. Then Stage 3 formalises the concept sentence.
+**Gate:** passed by “start stage 3”.
+
+## Stage 3 — Concept (this commit)
+
+### The idea (two sentences)
+
+Nishant's Room is a realistic apartment you scroll through on a fixed camera path: each object (couch, TV, monitor, whiteboard, door) holds one part of his résumé story. Recruiters jump with a docked controller; explorers scrub the path; everyone can read the same facts as plain HTML without JavaScript.
+
+### Visual direction (locked hybrid)
+
+| Layer | Choice |
+|---|---|
+| World | Night Ops Lounge — warm lamp key + cool screen glow (Direction A lighting) |
+| Overlays | Material Channel — each station UI matches the object (Direction C) |
+| Colour strategy | Near-black ground; cyan single CTA; violet selection/hover. No cyan↔violet gradient text or buttons |
+| Type (Stage 5 will pin faces) | Wide display for the name; clean grotesque body; mono only for Kafka/episode codes |
+| Layout | Full-viewport cover-fit frames; overlays projected onto object quads; couch never a card grid |
+| Motion | Scroll scrub only; hold gravity (200ms); controller face lights on active station; reduced motion = cuts |
+
+### Stations (scroll order)
+
+0. **Couch + controller** — intro: name as brand signal, title, lede; résumé (cyan) + email (ghost); first-visit coach once.
+1. **TV** — experience as original sitcom seasons/episodes (no real-show IP).
+2. **Desk monitor** — projects as Kafka messages; consume opens details.
+3. **Whiteboard** — skills graph (shared-project edges, top-3 neighbours); labels ≥12px.
+4. **Door + racket** — shuttle card → `mailto:`; LinkedIn + GitHub.
+
+### Ambient glue
+
+Scroll progress ↔ frame index ↔ station hold. Controller face buttons mirror the held station. Live GLB (later) follows the same path. No metric strip, floating badges, or glass cards on the first view.
+
+### Resources
+
+| Status | Item | Why |
+|---|---|---|
+| **Picked** | GSAP + ScrollTrigger + Lenis | Already in repo; scrub + smooth scroll |
+| **Picked** | R3F + three (live v2 only) | Already in repo; tier-gated upgrade |
+| **Picked** | Blender Cycles frames + optional `room.glb` binaries | Owner OK to reuse; free CC0/CC-BY assets with credits |
+| **Picked** | `content/site.ts` | Only content source; résumé-tested |
+| **Ideas only** | Motion-driven / parallax storytelling patterns | Confirmed scrub+holds, not multi-layer parallax |
+| **Ideas only** | PR #23 Room behaviour notes | Behaviour reference; **no code copy** |
+| **Skipped** | Mix N (amber ledger / IBM Plex desk) | Competing homepage; parked |
+| **Skipped** | Signal network field as hero | Replaced by the room |
+| **Skipped** | Daylight re-light (Direction B alone) | Extra Blender pass; hybrid keeps night lighting |
+| **Skipped** | Framer Motion / second animation lib | Playbook + PRODUCT forbid |
+| **Skipped** | Contact form / analytics / server | PRODUCT constraints |
+
+### Alternatives considered
+
+- **A alone** — night chrome uniform overlays: faster, less distinctive per object.
+- **B alone** — daylight flat: warmer for recruiters; needs new lighting.
+- **C alone** — material UIs without locking night mood: risk of mismatched frame grade.
+- **Hybrid (chosen)** — C UIs + A lighting: distinct interaction, shippable with existing night renders.
+
+**Gate:** Nishant confirms this concept. Then Stage 4 locks budget numbers.
 
 ---
 
@@ -100,38 +156,21 @@ Rewrote `PRODUCT.md` for Nishant's Room: users (incl. application links), purpos
 
 ---
 
-## Concept (preview — Stage 3 gate still required)
-
-One realistic room. Scroll moves a fixed camera through pre-rendered frames. HTML overlays sit on the objects. Explorers wander; recruiters jump with the controller.
-
-Stations, scroll order:
-
-0. Couch + controller — name, title, lede; résumé + email CTAs.
-1. TV, sitcom style — roles as seasons; highlights as episodes.
-2. Desk monitor, Kafka — projects as messages; consume opens details.
-3. Whiteboard — skills graph; pick a skill to light neighbours.
-4. Badminton racket by the door — contact.
-
-Ambient glue: scrub + hold gravity + controller face lights. No metric hero strip, no card grid on the first view.
-
----
-
 ## Playbook status
 
 | Stage | Status |
 |---|---|
 | 1 Constraints | Done |
-| 2 Product truth | Done in this commit — awaiting owner gate |
-| 3 Concept | Hybrid recorded; formal gate after PRODUCT OK |
-| 4 Budgets and fallbacks | Draft table above; formal gate later |
+| 2 Product truth | Done |
+| 3 Concept | Done in this commit — awaiting owner gate |
+| 4 Budgets and fallbacks | Draft table in Stage 1; formal gate next |
 | 5 Direction sign-off | Mock + `DESIGN.md` |
 | 6–12 | Scaffold → content → static → motion → heavy → polish → ship |
 
 ---
 
-## Tasks after Stage 2 gate
+## Tasks after Stage 3 gate
 
-3. Formal concept gate (stations + hybrid look sentence).
 4. Lock budget numbers.
 5. HTML mock + `DESIGN.md`.
 6. Scaffold: strip Signal field from this branch; tokens; CI green shell.
