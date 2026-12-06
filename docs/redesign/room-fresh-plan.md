@@ -324,7 +324,8 @@ First view on a phone stays **under 3 s on 4G** (already in Stage 1 / PRODUCT; n
 | 3b Research | Done — tables locked unchanged in Stage 4 |
 | 4 Budgets and fallbacks | Locked this commit — awaiting owner accept |
 | 5 Direction sign-off | Mock accepted 2026-12-05 (OTS + DualSense + TV channels). `DESIGN.md` this pass. |
-| 6–12 | Scaffold → content → static → motion → heavy → polish → ship |
+| 6 Scaffold | Done — Signal field gone; tokens; CI, e2e, budget:live |
+| 7–12 | Content → static → motion → heavy → polish → ship |
 
 ---
 

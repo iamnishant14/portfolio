@@ -3,14 +3,13 @@ import Script from 'next/script'
 import type { ReactNode } from 'react'
 import { person } from '@/content/site'
 import { body, display, mono } from './fonts'
-import 'lenis/dist/lenis.css'
 import './globals.css'
 
 const name = `${person.firstName} ${person.lastName}`
 const title = `${name}: ${person.role}`
 const description = `${person.roleLine}. ${person.lede}`
 
-/** public/og.png: the hero with the live field, 1200 × 630 (DESIGN.md). */
+/** public/og.png: Signal hero with the network field, 1200 × 630 (unchanged). */
 const ogImage = {
   url: '/og.png',
   width: 1200,
@@ -44,14 +43,9 @@ export const viewport: Viewport = {
   colorScheme: 'dark light',
 }
 
-/**
- * Runs before first paint. Applies a saved theme choice (ThemeToggle.tsx) so
- * the page never flashes the other theme. Then, when motion is allowed, it
- * flags <html> so CSS can hold the hero name and intro lines for the intro
- * (globals.css). If the
- * motion bundle never runs, the flag clears itself after 2.5s.
- */
-const motionFlag = `(function(){try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}try{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;var d=document.documentElement;d.setAttribute('data-motion','');setTimeout(function(){d.removeAttribute('data-motion')},2500)}catch(e){}})()`
+/** Applies a saved theme choice before first paint so the page never flashes. */
+const themeFlag =
+  "(function(){try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}})()"
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
@@ -61,8 +55,8 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       suppressHydrationWarning
     >
       <body>
-        <Script id="motion-flag" strategy="beforeInteractive">
-          {motionFlag}
+        <Script id="theme-flag" strategy="beforeInteractive">
+          {themeFlag}
         </Script>
         {children}
       </body>

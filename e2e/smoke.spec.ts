@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test'
 
-const sections = ['#top', '#work', '#experience', '#skills', '#contact']
+const sections = ['#top', '#plain', '#work', '#experience', '#skills', '#contact']
 
 /** Collects console errors and uncaught exceptions for the page's lifetime. */
 function watchErrors(page: Page) {
@@ -12,18 +12,18 @@ function watchErrors(page: Page) {
   return errors
 }
 
-test('renders every section without errors or sideways scroll', async ({ page }) => {
+test('renders the name and every content section without errors or sideways scroll', async ({
+  page,
+}) => {
   const errors = watchErrors(page)
   await page.goto('/')
 
+  await expect(page.locator('a[href="#plain"]')).toBeAttached()
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(/Nishant\s*Sharma/)
   for (const id of sections) await expect(page.locator(id)).toBeAttached()
   await expect(page.getByRole('button', { name: /Switch to (light|dark) theme/ })).toBeVisible()
 
-  // Let the intro and the idle-time 3D mount finish, then scroll the page.
-  await page.waitForTimeout(2000)
   await page.locator('#contact').scrollIntoViewIfNeeded()
-  await page.waitForTimeout(500)
 
   const overflow = await page.evaluate(
     () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
@@ -49,18 +49,12 @@ test('the theme switch flips the theme and remembers it', async ({ page }) => {
 test.describe('reduced motion', () => {
   test.use({ reducedMotion: 'reduce' })
 
-  // The field still mounts, but holds the sphere and redraws only on scroll
-  // (DESIGN.md, 3D field), so two frames a second apart match.
-  test('shows the name at once and holds the field still', async ({ page }) => {
+  test('shows the name at once', async ({ page }) => {
     const errors = watchErrors(page)
     await page.goto('/')
 
     await expect(page.locator('html')).not.toHaveAttribute('data-motion')
-    await expect(page.locator('#hero-name')).toBeVisible()
-    await page.waitForTimeout(2500)
-    const first = await page.screenshot()
-    await page.waitForTimeout(1000)
-    expect((await page.screenshot()).equals(first)).toBe(true)
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
     expect(errors).toEqual([])
   })
 })
