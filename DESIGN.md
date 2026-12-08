@@ -1,6 +1,6 @@
 # DESIGN.md: Nishant's Room
 
-Written from the Stage 5 mock (`docs/redesign/room-fresh/hero-mock.html`, accepted 2026-12-05). PRODUCT.md owns the content truth; this file owns the look. Tokens stay in `app/globals.css` (`@theme`); fonts load through `next/font/google` in `app/fonts.ts`. The Signal field is gone. The room is the world.
+Written from the Stage 5 mock (`docs/redesign/room-fresh/hero-mock.html`, accepted 2026-12-05). PRODUCT.md owns the content truth; this file owns the look. Tokens stay in `app/globals.css` (`@theme`); fonts load through `next/font/local` in `app/fonts.ts` (OFL files under `app/fonts/`). The Signal field is gone. The room is the world.
 
 ## World
 
@@ -70,7 +70,7 @@ Follows `prefers-color-scheme: light` unless `data-theme="dark"` is set. `data-t
 
 | Role | Face | Settings |
 |---|---|---|
-| Display | Anybody (Google Fonts, OFL) | Weight 700, width axis 125, tracking −0.02em, line height 0.9 |
+| Display | Anybody (OFL, self-hosted) | Weight 700, width 125 instance, tracking −0.02em, line height 0.9 |
 | Body | Hanken Grotesk | 400 for text, 500–600 for labels and buttons, line height 1.6 |
 | Data | JetBrains Mono | Kafka lines, episode codes, DualSense keycaps. Never for the name, lede, or door copy |
 
@@ -81,7 +81,7 @@ Scale:
 - Measure: 34ch for the role line, 42–46ch for the lede. TV copy stays inside the bezel.
 - Projected overlay type under 14px becomes a compact native `<dialog>` (Stage 4). Skill labels ≥12px.
 
-Self-host all three faces (`next/font/google`), `display: swap`.
+Self-host all three faces (`next/font/local` under `app/fonts/`), `display: swap`.
 
 ## Space and layout
 
@@ -91,6 +91,12 @@ Self-host all three faces (`next/font/google`), `display: swap`.
 - Spacing steps: 8, 12, 14, 22, 28, 36, 80 px. Use the nearest step.
 - Radius: 999px for buttons and pills, 14px for coach and legend, 10px for the TV chassis, 50% for DualSense faces and the theme switch.
 - Elevation: UI chrome is `1px solid --line` only. No glass blur. The DualSense and TV may take one offset shadow so they sit in the room (`0 12px 28px` / `0 18px 48px` black).
+
+## Stage 8 implementation (static)
+
+- **Layout CSS:** `app/room/room.css` — layout **A**: chrome disjoint (`#tv`, `#top`, `#dualsense`) at all widths; monitor/whiteboard/door via `#room-station-dock` + native `<dialog>` at every breakpoint (no floating station cards in Stage 8). Imported from `RoomPage.tsx`.
+- **Channel behaviour (static):** `data-look` on `<html>` from `app/layout.tsx` (`idle` SSR); `RoomPage` sets `dataset.look` on face keys 1–4 only. TV panels toggle with `hidden`; room wash transitions ≤450ms in CSS. No scroll listener, no Lenis/GSAP in `app/room`.
+- **Plain fallback:** `PlainContent.tsx` below the pan track; `#plain` and section ids unchanged.
 
 ## Components
 
