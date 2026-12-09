@@ -36,7 +36,15 @@ test('the theme switch flips the theme and remembers it', async ({ page }) => {
   await page.goto('/')
   const html = page.locator('html')
   const toggle = page.getByRole('button', { name: /Switch to (light|dark) theme/ })
-  const target = (await toggle.getAttribute('aria-label'))?.includes('light') ? 'light' : 'dark'
+
+  // Wait for client hydration so aria-label matches live theme (not SSR dark default).
+  const initial = await page.evaluate(() => {
+    const set = document.documentElement.dataset.theme
+    if (set === 'light' || set === 'dark') return set
+    return matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'
+  })
+  const target = initial === 'dark' ? 'light' : 'dark'
+  await expect(toggle).toHaveAttribute('aria-label', `Switch to ${target} theme`)
 
   await toggle.click()
   await expect(html).toHaveAttribute('data-theme', target)

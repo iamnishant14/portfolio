@@ -46,7 +46,7 @@ async function assertCompactDock(page: import('@playwright/test').Page) {
 
   await page.locator('#station-door-compact-trigger').click()
   await expect(page.locator('#station-door-dialog')).toBeVisible()
-  await expect(page.locator('#station-door-dialog')).toContainText('mailto:')
+  await expect(page.locator('#station-door-dialog a[href^="mailto:"]')).toBeVisible()
   await page.getByRole('button', { name: 'Close' }).first().click()
 }
 

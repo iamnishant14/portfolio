@@ -95,6 +95,7 @@ Self-host all three faces (`next/font/local` under `app/fonts/`), `display: swap
 ## Stage 8 implementation (static)
 
 - **Layout CSS:** `app/room/room.css` — layout **A**: chrome disjoint (`#tv`, `#top`, `#dualsense`) at all widths; monitor/whiteboard/door via `#room-station-dock` + native `<dialog>` at every breakpoint (no floating station cards in Stage 8). Imported from `RoomPage.tsx`.
+- **Mobile chrome:** TV pinned small (200px) under the header; `#top` is a fixed band between TV bottom and the dock (`top` + `bottom` + `overflow: auto`) so the name never overlaps DualSense or the TV.
 - **Channel behaviour (static):** `data-look` on `<html>` from `app/layout.tsx` (`idle` SSR); `RoomPage` sets `dataset.look` on face keys 1–4 only. TV panels toggle with `hidden`; room wash transitions ≤450ms in CSS. No scroll listener, no Lenis/GSAP in `app/room`.
 - **Plain fallback:** `PlainContent.tsx` below the pan track; `#plain` and section ids unchanged.
 

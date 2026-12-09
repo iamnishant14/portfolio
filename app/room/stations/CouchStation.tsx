@@ -9,11 +9,11 @@ export function CouchStation() {
       <h1 id="room-name" className="type-name">
         {name}
       </h1>
-      <p className="mt-[22px] max-w-[34ch] text-[clamp(1.05rem,2.2vw,1.35rem)] leading-[1.35] font-medium">
+      <p className="couch-role max-w-[34ch] text-[clamp(1.05rem,2.2vw,1.35rem)] leading-[1.35] font-medium">
         {person.role}
       </p>
-      <p className="mt-3.5 max-w-[46ch] text-ink-muted">{person.lede}</p>
-      <div className="mt-7 flex flex-wrap gap-3">
+      <p className="couch-lede max-w-[46ch] text-ink-muted">{person.lede}</p>
+      <div className="couch-actions flex flex-wrap gap-3">
         <a
           className="btn btn-primary"
           href={person.resume.href}

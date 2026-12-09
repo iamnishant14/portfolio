@@ -194,6 +194,18 @@ html[data-look='contact'] {
   border-radius: var(--radius-card);
 }
 
+.couch-role {
+  margin-top: 22px;
+}
+
+.couch-lede {
+  margin-top: 14px;
+}
+
+.couch-actions {
+  margin-top: 28px;
+}
+
 /* Stations */
 .station-card {
   padding: 14px 16px;
@@ -654,7 +666,7 @@ html[data-look='contact'] {
   }
 }
 
-/* Mobile chrome (layout A) */
+/* Mobile chrome (layout A) — TV small at top; #top band between TV and dock */
 @media (max-width: 56.249rem) {
   #dualsense {
     position: fixed;
@@ -696,14 +708,40 @@ html[data-look='contact'] {
     padding: 0 10px;
   }
 
+  #tv {
+    top: 6px;
+    width: 200px;
+  }
+
   #top {
     left: var(--gutter);
     right: var(--gutter);
     max-width: 36rem;
+    /* room-stage offset + TV top + 200×9/16 + gap */
+    top: calc(var(--header-h) + 6px + 113px + var(--room-gap));
+    bottom: calc(var(--room-ds-stack) + var(--room-gap) + var(--room-dock-h) + var(--room-gap));
+    overflow: auto;
   }
 
-  #tv {
-    width: min(88vw, 640px);
+  #top.couch-panel {
+    padding: 12px 14px;
+  }
+
+  #top .type-name {
+    font-size: clamp(1.85rem, 8vw, 2.4rem);
+    line-height: 0.95;
+  }
+
+  #top .couch-role {
+    margin-top: 10px;
+  }
+
+  #top .couch-lede {
+    margin-top: 8px;
+  }
+
+  #top .couch-actions {
+    margin-top: 12px;
   }
 
   .shoulder-room {
