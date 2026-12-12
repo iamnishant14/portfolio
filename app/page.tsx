@@ -1,33 +1,23 @@
-import { Contact } from './components/Contact'
-import { Experience } from './components/Experience'
-import { Field } from './components/Field'
-import { Footer } from './components/Footer'
-import { Header } from './components/Header'
-import { Hero } from './components/Hero'
-import { Motion } from './components/Motion'
-import { Skills } from './components/Skills'
-import { Work } from './components/Work'
+import { ThemeToggle } from './components/ThemeToggle'
+import { PlainContent } from './room/PlainContent'
+import { RoomPage } from './room/RoomPage'
 
 export default function Home() {
   return (
     <>
       <a
-        href="#main"
+        href="#plain"
         className="sr-only z-30 rounded-full bg-cyan px-4 py-2 font-semibold text-on-accent focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
       >
-        Skip to content
+        Skip to plain version
       </a>
-      <Field />
-      <Header />
+      <header className="relative z-[6] flex min-h-14 items-center justify-end px-[var(--gutter)] py-4">
+        <ThemeToggle />
+      </header>
       <main id="main">
-        <Hero />
-        <Work />
-        <Experience />
-        <Skills />
-        <Contact />
+        <RoomPage />
+        <PlainContent />
       </main>
-      <Footer />
-      <Motion />
     </>
   )
 }

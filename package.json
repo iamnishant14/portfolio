@@ -9,6 +9,7 @@
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "test": "jest",
+    "budget:live": "node scripts/budget-live.mjs",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "e2e": "playwright test"

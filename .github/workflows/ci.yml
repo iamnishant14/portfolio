@@ -26,3 +26,7 @@ jobs:
       - run: npm run typecheck
       # After the build, so the leak tests also scan out/
       - run: npm test
+      - run: npm run budget:live
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
+      - run: npm run e2e
