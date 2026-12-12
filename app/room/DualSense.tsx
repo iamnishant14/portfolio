@@ -114,7 +114,7 @@ export function DualSense({ activeChannel, onSelect }: Props) {
             <button
               key={look}
               type="button"
-              className={`ds-face ${FACE_CLASS[look]}${activeChannel === look ? 'is-active' : ''}`}
+              className={`ds-face ${FACE_CLASS[look]}${activeChannel === look ? ' is-active' : ''}`}
               aria-label={label}
               onClick={() => onSelect(look)}
             >

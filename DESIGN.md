@@ -105,7 +105,7 @@ Self-host all three faces (`next/font/local` under `app/fonts/`), `display: swap
 - **Ghost button:** 1px `--line` on `--bg-raised`. Hover border turns violet.
 - **Theme switch:** 40px round outlined button. Sun in dark, moon in light. Label names the theme it switches to.
 - **Coach:** one-time live region, top-right, never covering the name. Copy: “△○□✕ changes the TV · scroll pans then returns”. Dismiss writes `room-fresh-coach`.
-- **DualSense:** Cosmic White silhouette in the lower-right, no PlayStation wordmark or Sony logo. Face buttons ≥40px. Active face fills cyan. Keys 1–4 match △○□✕. A compact legend lists Experience / Projects / Skills / Contact.
+- **DualSense:** Cosmic White silhouette in the lower-right, no PlayStation wordmark or Sony logo. Face buttons scale inside the pad diamond (no overlap; ≥24px when the body fits); keys 1–4 remain the small-target equivalent. Active face fills cyan. Keys 1–4 match △○□✕. A compact legend lists Experience / Projects / Skills / Contact.
 - **TV:** 16:9 bezel. Idle slate is the room title. Channels swap in place. Sitcom episode code in cyan mono. Kafka in JetBrains on cyan. Skills as dry-erase pills. Contact as shuttle + LinkedIn + GitHub.
 - **Icons:** inline stroke SVG, stroke width 2. No emoji as icons. DualSense glyphs are triangle, circle, square, cross drawings.
 - **Focus:** 2px cyan outline, 3px offset, on every interactive element.

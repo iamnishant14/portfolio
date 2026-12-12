@@ -24,6 +24,24 @@ async function assertMobileStack(page: import('@playwright/test').Page) {
   expect(topBox!.y + topBox!.height).toBeLessThanOrEqual(dsBox!.y - 8)
 }
 
+async function assertFaceButtonsDisjoint(page: import('@playwright/test').Page) {
+  const labels = [
+    'Experience on the TV',
+    'Projects on the TV',
+    'Skills on the TV',
+    'Contact on the TV',
+  ]
+  const boxes = await Promise.all(
+    labels.map((name) => page.getByRole('button', { name }).boundingBox()),
+  )
+  for (let i = 0; i < boxes.length; i++) {
+    expect(boxes[i]).toBeTruthy()
+    for (let j = i + 1; j < boxes.length; j++) {
+      expect(intersects(boxes[i]!, boxes[j]!)).toBe(false)
+    }
+  }
+}
+
 async function assertCompactDock(page: import('@playwright/test').Page) {
   await expect(page.locator('#room-station-dock')).toBeVisible()
   await expect(page.locator('#station-monitor-compact-trigger')).toBeVisible()
@@ -71,6 +89,7 @@ test.describe('room static stage 8 layout A', () => {
     }
 
     await assertChromeDisjoint(page)
+    await assertFaceButtonsDisjoint(page)
     await assertCompactDock(page)
 
     await expect(page.locator('#top h1')).toBeVisible()
