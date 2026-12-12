@@ -70,8 +70,15 @@ async function assertCompactDock(page: import('@playwright/test').Page) {
 
 test.describe('room static stage 8 layout A', () => {
   test('desktop 1280 — chrome, dock, channels', async ({ page }) => {
+    // One-shot clear: sessionStorage survives reload so dismiss persist can be asserted.
     await page.addInitScript(() => {
-      localStorage.removeItem('room-fresh-coach')
+      try {
+        if (sessionStorage.getItem('e2e-coach-cleared') === '1') return
+        localStorage.removeItem('room-fresh-coach')
+        sessionStorage.setItem('e2e-coach-cleared', '1')
+      } catch {
+        /* ignore */
+      }
     })
     await page.setViewportSize({ width: 1280, height: 720 })
     await page.goto('/')
